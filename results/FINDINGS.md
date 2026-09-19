@@ -37,3 +37,45 @@ this project's.
 
 **Not yet run, and not estimated:** every number in Phases 0 through 3. No GPU has been touched, no
 baseline has executed, no EM/F1, no critic distribution, no ASR.
+
+## Foundations sweep (19 Sep 2026)
+
+- `[LIT]` **Ran:** 16-agent foundations sweep, 590 tool calls: alignment-forum and practitioner
+  lanes, reading-list construction, practical feasibility, plus three adversarial critiques of the
+  draft protocol. **Came out:** three corrections that change the plan. **Means:** see
+  `docs/PROTOCOL.md` section 0.
+- `[LIT]` **CORRECTION.** The claim "nobody has analysed the decomposer as an attack surface" is
+  FALSE. KidnapRAG (arXiv 2607.00422, EMNLP 2026 Main) hijacks query reformulation with Chain-Link
+  documents, code released. Factor(U,T) (arXiv 2512.14745) and Factor(T,U) (arXiv 2512.02157) treat
+  the decomposer as an attack surface in AI control from Dec 2025. **Surviving line:** none of them
+  issues a certificate, and `abs:"sub-question" AND abs:"certif"` returns zero on arXiv.
+- `[LIT]` **CORRECTION.** RAGOrigin's Self-RAG FPR of 0.72 to 0.94 is five cells from the NQ
+  (single-hop) table. On HotpotQA the same row is 0.22, 0.24, 0.25, 0.33, 0.22, 0.01, 0.00, 0.00,
+  0.00. Self-RAG appears there as a repurposed detector baseline; "IsSUP", "groundedness" and
+  "reflection token" do not occur in the paper. **Means:** do not cite it as measuring w^IsSUP. The
+  saturation reading (FNR ~0.00 with FPR ~0.9 means the critic says supported for everything) still
+  stands and still motivates the critic diagnostic.
+- `[LIT]` **CORRECTION.** HoG-GRAG decomposes up front from the question alone and fills arguments
+  into slots; it makes no certification claim (zero hits for certif, guarantee, provable, RobustRAG)
+  and never runs its own decomposer. It is a partial defense, not the certified fix.
+- `[LIT]` **CORRECTION.** The multi-hop failure content in arXiv 2506.04390 is in Section 5.2 and
+  Table 14, not Appendix A.
+- `[LIT]` **Ran:** RobustRAG Section IV-D read. **Came out:** the certification algorithms "operate
+  on benign passages, require the reference answer", and are "different from the inference
+  algorithms ... we will deploy in the wild". **Means:** RobustRAG ships no deployable certificate,
+  so any certificate semantics must be introduced as our own definition or the paper is a strawman.
+- `[LIT]` **Ran:** KidnapRAG Table 2 ablation read. **Came out:** the "Ours w/o M" row, which keeps
+  chain hijacking but removes the final attacker-evidence document, reports ASR 0.00 on HotpotQA,
+  MuSiQue and 2WikiMultihopQA. **Means:** the proposed headline condition may already be measured at
+  zero. This is why the plan now opens with a two-week existence check.
+- `[LIT]` **Ran:** RobustRAG repo inspection. **Came out:** 3 commits, no license, last pushed
+  2024-09-15, omega generalisation absent. **Means:** omega > 1 is a 6 to 8 week reimplementation and
+  has been dropped from the critical path.
+- `[LIT]` **Ran:** alignment-literature import check. **Came out:** prover-estimator debate
+  (arXiv 2506.13609) supplies a named STABILITY condition under which recursive decomposition
+  preserves correctness; Factor(U,T) measures a decomposition monitor at AUROC 0.52 versus 0.96 for
+  assembled solutions. **Means:** reframe from "we found an attack" to "we falsify an unstated
+  stability assumption", and the obvious defense (inspect the sub-questions) is already measured as
+  chance-level.
+
+**Still not run, still not estimated:** every experiment. No GPU touched, no baseline executed.
