@@ -4,3 +4,11 @@ __pycache__/
 .venv/
 venv/
 *.egg-info/
+build/
+dist/
+# Raw run artifacts: large, regenerable. Derived summaries live in results/.
+runs/
+*.faiss
+*.npy
+.cache/
+slurm-*.out

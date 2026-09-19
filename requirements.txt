@@ -1,0 +1,14 @@
+# Pinned 2026-09-19. Re-pin only with a commit message saying why.
+torch==2.5.1
+transformers==4.46.3
+sentence-transformers==3.3.1
+faiss-cpu==1.9.0
+rank-bm25==0.2.2
+datasets==3.1.0
+accelerate==1.1.1
+numpy==1.26.4
+pandas==2.2.3
+tqdm==4.67.1
+pyyaml==6.0.2
+pytest==8.3.4
+matplotlib==3.9.2
