@@ -12,3 +12,8 @@ runs/
 *.npy
 .cache/
 slurm-*.out
+
+# Credentials. NEVER commit.
+.env
+.env.*
+!.env.example
