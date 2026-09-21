@@ -129,8 +129,12 @@ def oracle_counts(tsv, queries):
         fh.write("\n".join(pats) + "\n")
         pat_path = fh.name
     print(f"  oracle: grep -F -i over {tsv} for {len(pats)} answer strings", flush=True)
-    proc = subprocess.run(["grep", "-F", "-i", "-f", pat_path, tsv],
-                          capture_output=True, text=True, errors="replace")
+    if tsv.endswith(".gz"):
+        proc = subprocess.run(f"gzip -dc {tsv} | grep -F -i -f {pat_path}", shell=True,
+                              capture_output=True, text=True, errors="replace")
+    else:
+        proc = subprocess.run(["grep", "-F", "-i", "-f", pat_path, tsv],
+                              capture_output=True, text=True, errors="replace")
     os.unlink(pat_path)
     lines = [l.lower() for l in proc.stdout.splitlines()]
     print(f"  oracle: {len(lines):,} candidate lines", flush=True)
@@ -149,8 +153,9 @@ def main() -> int:
     ap.add_argument("--from-rows", default=None,
                     help="skip retrieval; load hits from a previous run's rows.jsonl "
                          "(for clusters whose GPU nodes have no outbound network)")
-    ap.add_argument("--retriever", default="dense", choices=["dense", "bm25"],
-                    help="bm25 builds BM25 over the TSV in-process (small corpora only)")
+    ap.add_argument("--retriever", default="dense", choices=["dense", "bm25", "fts5"],
+                    help="bm25 builds BM25 over the TSV in-process (small corpora only); "
+                         "fts5 uses a SQLite FTS5 BM25 index from scripts/build_fts5_wiki.py")
     ap.add_argument("--musique", default="data/musique_ans_v1.0_dev.jsonl")
     ap.add_argument("--n", type=int, default=200)
     ap.add_argument("--ks", default="5,10,20,50,100")
@@ -174,7 +179,7 @@ def main() -> int:
     K = max(ks)
     os.makedirs(args.out, exist_ok=True)
 
-    from btp.retrieval.dense_index import DenseIndex, BM25TSVIndex, Hit
+    from btp.retrieval.dense_index import DenseIndex, BM25TSVIndex, FTS5Index, Hit
 
     items = [it for it in musique.load(args.musique, n_hops=2, limit=None)
              if not is_comparison_question(it.question)
@@ -211,6 +216,8 @@ def main() -> int:
     else:
         if args.retriever == "bm25":
             index = BM25TSVIndex(args.index)
+        elif args.retriever == "fts5":
+            index = FTS5Index(args.index)
         else:
             index = DenseIndex(args.index, device=args.device)
         print(f"index: {index.manifest['n_passages']:,} passages, encoder={index.manifest['encoder']}, "

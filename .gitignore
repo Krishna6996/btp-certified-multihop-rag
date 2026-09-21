@@ -19,3 +19,5 @@ slurm-*.out
 !.env.example
 .venv-api/
 data/smoke_psgs.tsv*
+data/wiki/
+smoke_fts5.db

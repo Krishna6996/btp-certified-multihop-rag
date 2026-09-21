@@ -324,6 +324,51 @@ class BM25TSVIndex:
         return out
 
 
+_FTS_STOP = {
+    "a", "an", "the", "of", "in", "on", "at", "to", "for", "by", "with", "and", "or", "is", "was",
+    "are", "were", "be", "been", "who", "whom", "whose", "what", "which", "where", "when", "how",
+    "did", "does", "do", "that", "this", "it", "its", "from", "as", "has", "had", "have",
+}
+
+
+class FTS5Index:
+    """BM25 over a SQLite FTS5 table built by scripts/build_fts5_wiki.py.
+
+    Query = OR of the question's content tokens, ranked by FTS5's bm25(). This
+    is a standard BM25 retriever, weaker than dense; r it finds is a lower
+    bound. Same .search interface as DenseIndex."""
+
+    def __init__(self, db_path: str):
+        import sqlite3
+        self.con = sqlite3.connect(db_path)
+        self.con.execute("PRAGMA cache_size=-400000")
+        mp = db_path + ".manifest.json"
+        self.manifest = json.load(open(mp)) if os.path.exists(mp) else {
+            "tsv": db_path, "n_passages": self.con.execute("SELECT count(*) FROM psgs").fetchone()[0],
+            "encoder": "bm25-fts5", "index_kind": "fts5", "limit": None,
+            "recall_check": {"recall_at_k": 1.0, "k": None}}
+
+    @staticmethod
+    def _terms(q: str) -> List[str]:
+        import re
+        toks = re.findall(r"[A-Za-z0-9]+", q.lower())
+        return [t for t in toks if t not in _FTS_STOP and len(t) > 1]
+
+    def search(self, queries: Sequence[str], k: int) -> List[List[Hit]]:
+        out = []
+        for q in queries:
+            terms = self._terms(q)
+            if not terms:
+                out.append([])
+                continue
+            match = " OR ".join(f'"{t}"' for t in terms)
+            cur = self.con.execute(
+                "SELECT rowid, title, text, rank FROM psgs WHERE psgs MATCH ? ORDER BY rank LIMIT ?",
+                (match, k))
+            out.append([Hit(int(r[0]), -float(r[3]), str(r[0]), r[1], r[2]) for r in cur.fetchall()])
+        return out
+
+
 class DenseIndex:
     def __init__(self, out: str, device: str = "cuda", nprobe: int = 64):
         import faiss
