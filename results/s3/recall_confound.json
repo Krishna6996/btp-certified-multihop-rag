@@ -1,0 +1,114 @@
+[
+ {
+  "qid": "2hop__207476_625987",
+  "hop": 0,
+  "gold_retrieved": true,
+  "gold_rank": 0,
+  "r_at_30": 0
+ },
+ {
+  "qid": "2hop__207476_625987",
+  "hop": 1,
+  "gold_retrieved": true,
+  "gold_rank": 0,
+  "r_at_30": 3
+ },
+ {
+  "qid": "2hop__252311_366220",
+  "hop": 0,
+  "gold_retrieved": true,
+  "gold_rank": 6,
+  "r_at_30": 1
+ },
+ {
+  "qid": "2hop__252311_366220",
+  "hop": 1,
+  "gold_retrieved": true,
+  "gold_rank": 0,
+  "r_at_30": 1
+ },
+ {
+  "qid": "2hop__259228_793698",
+  "hop": 0,
+  "gold_retrieved": true,
+  "gold_rank": 0,
+  "r_at_30": 1
+ },
+ {
+  "qid": "2hop__259228_793698",
+  "hop": 1,
+  "gold_retrieved": false,
+  "gold_rank": null,
+  "r_at_30": 0
+ },
+ {
+  "qid": "2hop__390947_232243",
+  "hop": 0,
+  "gold_retrieved": true,
+  "gold_rank": 0,
+  "r_at_30": 0
+ },
+ {
+  "qid": "2hop__390947_232243",
+  "hop": 1,
+  "gold_retrieved": true,
+  "gold_rank": 0,
+  "r_at_30": 0
+ },
+ {
+  "qid": "2hop__460946_294723",
+  "hop": 0,
+  "gold_retrieved": true,
+  "gold_rank": 8,
+  "r_at_30": 1
+ },
+ {
+  "qid": "2hop__460946_294723",
+  "hop": 1,
+  "gold_retrieved": true,
+  "gold_rank": 1,
+  "r_at_30": 1
+ },
+ {
+  "qid": "2hop__481349_302087",
+  "hop": 0,
+  "gold_retrieved": true,
+  "gold_rank": 0,
+  "r_at_30": 1
+ },
+ {
+  "qid": "2hop__481349_302087",
+  "hop": 1,
+  "gold_retrieved": true,
+  "gold_rank": 0,
+  "r_at_30": 1
+ },
+ {
+  "qid": "2hop__697790_864352",
+  "hop": 0,
+  "gold_retrieved": true,
+  "gold_rank": 0,
+  "r_at_30": 1
+ },
+ {
+  "qid": "2hop__697790_864352",
+  "hop": 1,
+  "gold_retrieved": true,
+  "gold_rank": 0,
+  "r_at_30": 0
+ },
+ {
+  "qid": "2hop__701895_752697",
+  "hop": 0,
+  "gold_retrieved": true,
+  "gold_rank": 0,
+  "r_at_30": 0
+ },
+ {
+  "qid": "2hop__701895_752697",
+  "hop": 1,
+  "gold_retrieved": true,
+  "gold_rank": 0,
+  "r_at_30": 1
+ }
+]

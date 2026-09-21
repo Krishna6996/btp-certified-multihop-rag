@@ -40,8 +40,16 @@ S2 result must not be stated as a refutation of it. Settled by implementing thei
 aggregation and re-deriving, or by scoping the claim to vote-based aggregation
 only. Currently scoped.
 
-**Q7. Is retrieval depth k a defender lever the literature has missed?**
+**Q7. [ANSWERED S3] Is retrieval depth k a defender lever?** NO. r(k) saturates at k=10 on a 15k-passage pooled corpus; deeper retrieval admits more poison for no redundancy gain. Original text follows.
 Raising k admits more poison but also raises the chance of redundant support.
 S2 shows redundancy is the binding constraint, so r(k) may have an optimum.
 Every paper in the dossier fixes k. Settled by measuring r(k); S3 does this at
 intermediate scale with BM25, Wikipedia scale needs HPC.
+
+**Q8. Does a Wikipedia-scale corpus supply r >= 2f+1 for bridge facts?**
+This is now the single result that could overturn the redundancy finding. S3
+measured r ~ 1 on 15,422 pooled MuSiQue paragraphs with BM25; both the scale and
+the retriever make that a lower bound. Real Wikipedia has many articles mentioning
+a given entity, so natural fact duplication could clear the threshold.
+**Needs HPC** (21M passage encode + dense index). Job script written and
+dry-runnable; see Needs HPC in the research log.

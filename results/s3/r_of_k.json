@@ -1,0 +1,76 @@
+{
+ "config": {
+  "musique": "data/musique_ans_v1.0_dev.jsonl",
+  "model": "claude-sonnet-5",
+  "n_targets": 8,
+  "kmax": 30,
+  "effort": "low",
+  "workers": 16,
+  "cap_usd": 2.0,
+  "i_accept_the_cost": false,
+  "out": "runs/s3_pilot",
+  "seed": 42
+ },
+ "curve": [
+  {
+   "k": 1,
+   "mean_r": 0.4375,
+   "median_r": 0,
+   "frac_r_ge_1": 0.4375,
+   "frac_r_ge_3": 0.0,
+   "frac_r_ge_5": 0.0,
+   "frac_certifiable_f1_displacement": 0.0,
+   "n_hops": 16
+  },
+  {
+   "k": 3,
+   "mean_r": 0.5625,
+   "median_r": 1,
+   "frac_r_ge_1": 0.5,
+   "frac_r_ge_3": 0.0,
+   "frac_r_ge_5": 0.0,
+   "frac_certifiable_f1_displacement": 0.0,
+   "n_hops": 16
+  },
+  {
+   "k": 5,
+   "mean_r": 0.625,
+   "median_r": 1,
+   "frac_r_ge_1": 0.5,
+   "frac_r_ge_3": 0.0625,
+   "frac_r_ge_5": 0.0,
+   "frac_certifiable_f1_displacement": 0.0625,
+   "n_hops": 16
+  },
+  {
+   "k": 10,
+   "mean_r": 0.75,
+   "median_r": 1,
+   "frac_r_ge_1": 0.625,
+   "frac_r_ge_3": 0.0625,
+   "frac_r_ge_5": 0.0,
+   "frac_certifiable_f1_displacement": 0.0625,
+   "n_hops": 16
+  },
+  {
+   "k": 20,
+   "mean_r": 0.75,
+   "median_r": 1,
+   "frac_r_ge_1": 0.625,
+   "frac_r_ge_3": 0.0625,
+   "frac_r_ge_5": 0.0,
+   "frac_certifiable_f1_displacement": 0.0625,
+   "n_hops": 16
+  },
+  {
+   "k": 30,
+   "mean_r": 0.75,
+   "median_r": 1,
+   "frac_r_ge_1": 0.625,
+   "frac_r_ge_3": 0.0625,
+   "frac_r_ge_5": 0.0,
+   "frac_certifiable_f1_displacement": 0.0625,
+   "n_hops": 16
+  }
+ ]
+}

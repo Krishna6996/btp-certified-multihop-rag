@@ -146,3 +146,91 @@ answer is nice, explicitly against the rules. (c) Drop the certification framing
 for a pure attack paper: the hostile reviewer already killed that version.
 
 **Spend.** $0.00 this step. Cumulative $2.96.
+
+---
+
+## S3 | 2026-09-21T14:16Z | [EXP] r(k): redundancy does not grow with retrieval depth
+
+**Why now.** S2 left corpus redundancy as the only lever. Every paper in the
+dossier fixes k and never reports r, so r(k) was an open and cheap question (Q7).
+
+**What ran.** `experiments/s3_redundancy_vs_k.py`, pilot at n=8 items.
+New `src/btp/retrieval/bm25_only.py` (BM25, no GPU). Pooled corpus of all 1236
+two-hop bridge items, deduplicated: **15,422 unique paragraphs** from 24,718.
+Retrieve top-30 once per sub-question, isolated-generate on all 30, so r(k) for
+every k <= 30 is a prefix count over the same calls. 480 calls, **$0.26**.
+Run `runs/s3_pilot/`, metrics `results/s3/`.
+
+**Result: r(k) saturates at k=10.**
+
+| k | mean r | frac r>=1 | frac r>=3 | certifiable f=1 |
+|---|---|---|---|---|
+| 1 | 0.44 | 0.44 | 0.00 | 0.00 |
+| 3 | 0.56 | 0.50 | 0.00 | 0.00 |
+| 5 | 0.62 | 0.50 | 0.06 | 0.06 |
+| 10 | 0.75 | 0.62 | 0.06 | 0.06 |
+| 20 | 0.75 | 0.62 | 0.06 | 0.06 |
+| 30 | 0.75 | 0.62 | 0.06 | 0.06 |
+
+**Q7 answered: k is not a useful defender lever.** The curve is flat past k=10.
+Retrieving deeper admits more poison for no redundancy gain.
+
+**Pooling bought nothing.** Correct-answering passages: 10 of 122 retrieved from
+the question's own MuSiQue item, **2 of 358** from all other items. MuSiQue items
+concern diverse entities, so pooling them does not create redundant coverage of
+any bridge fact.
+
+**Three causes of r=0, separated** (`results/s3/recall_confound.json`):
+
+1. retrieval recall: gold supporting paragraph retrieved in top-30 for
+   **15/16 hops (93.8%)**. Not the bottleneck.
+2. extraction: 5 of those 15 hops still gave r=0, i.e. the model failed to
+   produce the answer from a retrieved gold paragraph. Consistent with EA0's
+   gold-support EM of 0.47.
+3. redundancy: conditioned on gold being retrieved, mean r = 0.80, distribution
+   {0:5, 1:9, 3:1}. Even when extraction works, r=1.
+
+**Robustness check, and it matters.** I suspected strict exact-match was
+understating r. Re-scored the same saved outputs under four criteria
+(`results/s3/criterion_sensitivity.json`):
+
+| criterion | mean r | frac r>=3 | certifiable f=1 |
+|---|---|---|---|
+| exact match | 0.75 | 0.06 | 0.06 |
+| gold is substring | 0.88 | 0.06 | 0.06 |
+| token F1 >= 0.8 | 0.75 | 0.06 | 0.06 |
+| token F1 >= 0.6 | 0.81 | 0.06 | 0.06 |
+
+The certifiable fraction is **identical at 0.06** under all four. Only one
+near-miss existed in 480 rows ("Louis XIII" vs "Louis XIII of France").
+**r is not an artifact of strict scoring.**
+
+**What this shows.** Redundancy for multi-hop bridge facts is r ~ 1 and does not
+respond to retrieval depth or to corpus pooling. Certification needs r >= 3
+(displacement) or r >= 2 (addition). Measured 6% of hops reach r>=3. This is now
+the third independent setup giving the same answer: EA0 (supporting passage
+guaranteed present, r=1), S1 (slot vote, r_slot=1.26), S3 (retrieved from a
+15k-passage pool, r=0.75-0.88).
+
+**What it does NOT show.** BM25 is weaker than dense retrieval and 15,422
+paragraphs is far below Wikipedia scale, so this is a LOWER BOUND. A corpus with
+natural fact duplication (many articles mentioning the same entity) could clear
+the threshold. That is the one thing that could overturn the result and it needs
+HPC. Filed under Needs HPC below.
+
+**Decision.** Do NOT scale S3 to n=50 with BM25. The curve is flat, the answer is
+visible, and spending $3 to tighten a confidence interval on a saturated curve
+buys nothing. Instead run **S4: a controlled redundancy sweep** that injects r
+independently-worded copies of supporting evidence and checks whether
+certification coverage follows the predicted bound. That converts the theory from
+an assertion into a validated prediction, and it makes the negative result
+rigorous rather than merely observed.
+
+**Alternatives rejected.** (a) Scale S3 to n=50: measures the same flat curve
+more precisely. (b) Switch to dense retrieval locally: needs torch, and S3 shows
+the bottleneck is corpus redundancy, not ranking. (c) Declare the thesis dead
+now: premature until the bound is validated by intervention, which is what S4
+does. (d) Loosen the correctness criterion to raise r: tested, changes nothing,
+and would be tuning toward a nicer answer.
+
+**Spend.** $0.26 this step. Cumulative **$3.22**.
