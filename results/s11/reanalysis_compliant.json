@@ -1,0 +1,29 @@
+{
+ "compliance": {
+  "2": 0.6666666666666666,
+  "3": 0.6,
+  "4": 0.4
+ },
+ "compliant_subset": [
+  {
+   "n_hops": 2,
+   "n_valid": 20,
+   "frac_changed": 0.55,
+   "median_jaccard": 0.375
+  },
+  {
+   "n_hops": 3,
+   "n_valid": 18,
+   "frac_changed": 0.5555555555555556,
+   "median_jaccard": 0.4166666666666667
+  },
+  {
+   "n_hops": 4,
+   "n_valid": 12,
+   "frac_changed": 0.9166666666666666,
+   "median_jaccard": 0.42857142857142855
+  }
+ ],
+ "overall": 0.64,
+ "n_valid": 50
+}

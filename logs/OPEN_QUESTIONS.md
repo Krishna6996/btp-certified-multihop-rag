@@ -132,3 +132,13 @@ zero-hit intersection in S10 must be re-checked by a dedicated sweep covering
 retrieval robustness, evidence aggregation, certified-ensemble, and
 benchmark-critique literatures, with an explicit adjacent-field lane. **Must run
 before any writing.** This is the single largest remaining risk to the thesis.
+
+**Q18. [OPEN, was S11] Is the sub-question template question-determined?**
+The gate on C3. S11 attempted it and produced an invalid number twice over:
+condition-A compliance was 0.56 (the model wrote hop 0 instead of hop 1), and the
+Jaccard predicate metric counts verbosity because condition A writes
+self-contained questions restating the chain. Qualitative evidence from compliant
+terse pairs points to HIGH determinacy, which would demote C3 from new object to
+asymmetry result. Fixed design: score exact agreement on the gold RELATION label,
+available for the 37.8% of MuSiQue sub-questions written as triples, instead of
+Jaccard over free text. Cheap. **Must run before C3 is claimed.**

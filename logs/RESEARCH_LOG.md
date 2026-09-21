@@ -732,3 +732,74 @@ loop so the job is queueable. (3) Adjacent-field novelty sweep before any
 writing.
 
 **Spend.** $0.00 this step. Cumulative **$3.80**.
+
+---
+
+## S11 | 2026-09-21T15:38Z | [EXP, FAILED] Template determinacy. Measurement invalid, twice.
+
+**Why now.** An external review identified template determinacy as THE gate on
+C3: if the sub-question template is fixed by the original question and only the
+slot comes from evidence, then certifying the sub-question is RobustRAG applied
+to hop i-1 with the bridge entity as the answer, and C3 is a relabeling.
+
+**What ran.** `experiments/s11_template_determinacy.py`. Two conditions per
+item: A sees only the original question and must write hop-1's sub-question with
+BLANK for the unknown bridge entity; B sees question plus hop-0 evidence.
+Predicate compared by Jaccard over template content words with the slot removed.
+30 items each at 2, 3, 4 hops. 180 calls, **$0.11**.
+
+**Headline as printed: 0.756 template-change rate. THIS NUMBER IS INVALID.**
+
+**Confound 1, compliance.** Condition A ignored the instruction and wrote HOP
+0's sub-question instead of hop 1's, e.g. A="Who is the manufacturer of the
+Learjet 60?" against B="Who owns Bombardier Aerospace?". Compliance, measured as
+A containing BLANK: **2-hop 0.67, 3-hop 0.60, 4-hop 0.40, overall 0.56**. So
+nearly half the headline was measuring WHICH HOP the model chose, not whether
+evidence shapes the template.
+
+**Confound 2, and it survives the first fix.** On the compliant subset the rate
+is 0.640 (n=50, Wilson 95% CI [0.501, 0.759]), but inspection shows the metric
+is counting verbosity. Condition A writes a SELF-CONTAINED question restating
+hop 0; condition B writes a terse one. Same predicate, low Jaccard:
+
+    A = "Who are the parents of BLANK, the father of Philippe, Duke of Orleans?"
+    B = "Who are the parents of Louis XIII of France?"          jac = 0.17
+
+    A = "What administrative territorial entity owns BLANK (the owner of
+         Ciudad Deportiva)?"
+    B = "What administrative territorial entity is Nuevo Laredo part of?"  jac = 0.27
+
+Both pairs share the predicate. Jaccard over free text penalises A's
+restatement as template change.
+
+**What the qualitative evidence actually suggests.** The clean cases point the
+other way: "Who founded BLANK?" -> "Who founded Orion Pictures?" (jac 1.00),
+"Where is BLANK headquartered?" -> "Where is the German Aerospace Center
+headquartered?" (jac 1.00). Where condition A complied AND was terse, the
+template is identical. So the review's prediction, that the template is largely
+question-determined, is probably right, and my measurement failed to show it.
+
+**Result: NULL. The gate did not pass and it did not fail. It did not run.**
+C3's new-object status is unresolved, and the printed 0.756 must not be cited.
+
+**The fixed design, and it is free of both confounds.** MuSiQue writes 37.8% of
+sub-questions as explicit relation triples ("#1 >> spouse"), so the gold
+RELATION is available as a label. Instead of Jaccard over generated free text,
+ask each condition for the relation only and score exact agreement against the
+gold relation. Then the question is whether condition A recovers the gold
+relation as often as condition B, which is an exact comparison with no verbosity
+term and no hop-selection ambiguity. Run on the triple-form subset only.
+
+**Decision.** Re-run S11 with the relation-label design before any claim about
+C3. Until then C3 is stated as unresolved rather than as the upside, and the
+thesis recommendation rests on C1 and C2 only, both of which the same review
+also weakened (see S12).
+
+**Alternatives rejected.** (a) Report 0.756 with caveats: it is an artifact of
+two confounds and would be the worst kind of number to put in a log that slides
+are built from. (b) Report 0.640 from the compliant subset: still confounded by
+verbosity, as the examples show. (c) Fix the prompt and rerun immediately with
+the same Jaccard metric: confound 2 survives any prompt fix, because it is in
+the metric.
+
+**Spend.** $0.11 this step. Cumulative **$3.91**.

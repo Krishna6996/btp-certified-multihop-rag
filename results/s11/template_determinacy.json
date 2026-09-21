@@ -1,0 +1,936 @@
+{
+ "config": {
+  "musique": "data/musique_ans_v1.0_dev.jsonl",
+  "model": "claude-sonnet-5",
+  "per_hopcount": 30,
+  "hopcounts": "2,3,4",
+  "effort": "low",
+  "workers": 16,
+  "cap_usd": 3.0,
+  "i_accept_the_cost": false,
+  "out": "runs/s11",
+  "seed": 42
+ },
+ "summary": [
+  {
+   "n_hops": 2,
+   "n": 30,
+   "frac_template_changed": 0.7,
+   "frac_slot_in_B": 0.9333333333333333
+  },
+  {
+   "n_hops": 3,
+   "n": 30,
+   "frac_template_changed": 0.7333333333333333,
+   "frac_slot_in_B": 0.9
+  },
+  {
+   "n_hops": 4,
+   "n": 30,
+   "frac_template_changed": 0.8333333333333334,
+   "frac_slot_in_B": 0.7333333333333333
+  }
+ ],
+ "detail": [
+  {
+   "qid": "2hop__460946_294723",
+   "n_hops": 2,
+   "A": "Who is the performer known as \"Green\" (i.e., who performed as BLANK)?",
+   "B": "Who is the spouse of Steve Hillage?",
+   "gold_slot": "Steve Hillage",
+   "jaccard": 0.0,
+   "template_changed": true,
+   "slot_in_B": true
+  },
+  {
+   "qid": "2hop__252311_366220",
+   "n_hops": 2,
+   "A": "Who founded BLANK?",
+   "B": "Who founded Orion Pictures?",
+   "gold_slot": "Orion Pictures",
+   "jaccard": 1.0,
+   "template_changed": false,
+   "slot_in_B": true
+  },
+  {
+   "qid": "2hop__701895_752697",
+   "n_hops": 2,
+   "A": "What administrative territorial entity owns BLANK (the owner of Ciudad Deportiva)?",
+   "B": "What administrative territorial entity is Nuevo Laredo, Mexico part of (i.e., who is its owner/governing municipality)?",
+   "gold_slot": "Nuevo Laredo",
+   "jaccard": 0.273,
+   "template_changed": true,
+   "slot_in_B": true
+  },
+  {
+   "qid": "2hop__259228_793698",
+   "n_hops": 2,
+   "A": "Where is BLANK headquartered?",
+   "B": "Where is the German Aerospace Center headquartered?",
+   "gold_slot": "German Aerospace Center",
+   "jaccard": 1.0,
+   "template_changed": false,
+   "slot_in_B": true
+  },
+  {
+   "qid": "2hop__481349_302087",
+   "n_hops": 2,
+   "A": "Who is the manufacturer of the Learjet 60?",
+   "B": "Who owns Bombardier Aerospace?",
+   "gold_slot": "Bombardier Aerospace",
+   "jaccard": 0.0,
+   "template_changed": true,
+   "slot_in_B": true
+  },
+  {
+   "qid": "2hop__697790_864352",
+   "n_hops": 2,
+   "A": "Who is the spouse of Caroline LeRoy?",
+   "B": "Who is the child of Daniel Webster?",
+   "gold_slot": "Daniel Webster",
+   "jaccard": 0.0,
+   "template_changed": true,
+   "slot_in_B": true
+  },
+  {
+   "qid": "2hop__207476_625987",
+   "n_hops": 2,
+   "A": "Who are the parents of BLANK, the father of Philippe, Duke of Orl\u00e9ans?",
+   "B": "Who are the parents of Louis XIII of France?",
+   "gold_slot": "Louis XIII",
+   "jaccard": 0.167,
+   "template_changed": true,
+   "slot_in_B": true
+  },
+  {
+   "qid": "2hop__390947_232243",
+   "n_hops": 2,
+   "A": "What group is European Movement Germany a member of?",
+   "B": "What is the goal of the European Movement International?",
+   "gold_slot": "European Movement International",
+   "jaccard": 0.0,
+   "template_changed": true,
+   "slot_in_B": true
+  },
+  {
+   "qid": "2hop__354635_174222",
+   "n_hops": 2,
+   "A": "What company succeeded BLANK (the owner of Empire Sports Network)?",
+   "B": "What company succeeded Adelphia Communications Corporation?",
+   "gold_slot": "Adelphia Communications Corporation",
+   "jaccard": 0.333,
+   "template_changed": true,
+   "slot_in_B": true
+  },
+  {
+   "qid": "2hop__635187_861533",
+   "n_hops": 2,
+   "A": "What province is Lago District located in?",
+   "B": "What provinces share a border with Niassa Province?",
+   "gold_slot": "Niassa Province",
+   "jaccard": 0.0,
+   "template_changed": true,
+   "slot_in_B": true
+  },
+  {
+   "qid": "2hop__166824_185403",
+   "n_hops": 2,
+   "A": "What team plays in Stadio Ciro Vigorito?",
+   "B": "What league does Benevento Calcio play in?",
+   "gold_slot": "Benevento Calcio",
+   "jaccard": 0.0,
+   "template_changed": true,
+   "slot_in_B": true
+  },
+  {
+   "qid": "2hop__698577_851686",
+   "n_hops": 2,
+   "A": "What notable work did BLANK (the author of The Timothy Files) write?",
+   "B": "Who is the author of The Timothy Files?",
+   "gold_slot": "Lawrence Sanders",
+   "jaccard": 0.5,
+   "template_changed": false,
+   "slot_in_B": false
+  },
+  {
+   "qid": "2hop__362107_652514",
+   "n_hops": 2,
+   "A": "What place was Callum McManaman born in, and is BLANK a borough?",
+   "B": "Which borough is Whiston, Merseyside located in?",
+   "gold_slot": "Whiston",
+   "jaccard": 0.143,
+   "template_changed": true,
+   "slot_in_B": true
+  },
+  {
+   "qid": "2hop__402530_774333",
+   "n_hops": 2,
+   "A": "What counties share a border with BLANK?",
+   "B": "What counties share a border with Pecos County, Texas?",
+   "gold_slot": "Pecos County",
+   "jaccard": 0.75,
+   "template_changed": false,
+   "slot_in_B": true
+  },
+  {
+   "qid": "2hop__195917_575657",
+   "n_hops": 2,
+   "A": "What is William W. Blair's birthplace?",
+   "B": "What county is Holley, New York located in?",
+   "gold_slot": "Holley",
+   "jaccard": 0.0,
+   "template_changed": true,
+   "slot_in_B": true
+  },
+  {
+   "qid": "2hop__683835_709167",
+   "n_hops": 2,
+   "A": "Who is the author of The Red Tree?",
+   "B": "What award did Shaun Tan receive?",
+   "gold_slot": "Shaun Tan",
+   "jaccard": 0.0,
+   "template_changed": true,
+   "slot_in_B": true
+  },
+  {
+   "qid": "2hop__197470_271394",
+   "n_hops": 2,
+   "A": "Who is Tyler MacDuff's child?",
+   "B": "Where did Dana MacDuff graduate from in 1974?",
+   "gold_slot": "Dana MacDuff",
+   "jaccard": 0.0,
+   "template_changed": true,
+   "slot_in_B": true
+  },
+  {
+   "qid": "2hop__458131_174974",
+   "n_hops": 2,
+   "A": "Who is the spouse of BLANK (the producer of Rabbit Hole)?",
+   "B": "Who is the spouse of Nicole Kidman?",
+   "gold_slot": "Nicole Kidman",
+   "jaccard": 0.25,
+   "template_changed": true,
+   "slot_in_B": true
+  },
+  {
+   "qid": "2hop__299142_347613",
+   "n_hops": 2,
+   "A": "Who is the child of BLANK?",
+   "B": "Who is the child of Christina Gyllenstierna?",
+   "gold_slot": "Christina Gyllenstierna",
+   "jaccard": 1.0,
+   "template_changed": false,
+   "slot_in_B": true
+  },
+  {
+   "qid": "2hop__528263_865831",
+   "n_hops": 2,
+   "A": "In which city is Kimbrough Memorial Stadium located?",
+   "B": "In which county is Canyon, Texas located?",
+   "gold_slot": "Canyon",
+   "jaccard": 0.143,
+   "template_changed": true,
+   "slot_in_B": true
+  },
+  {
+   "qid": "2hop__569582_304416",
+   "n_hops": 2,
+   "A": "Who is the performer of \"Almost Made Ya\"?",
+   "B": "What record label is the duo Ali & Gipp signed to?",
+   "gold_slot": "Ali & Gipp",
+   "jaccard": 0.0,
+   "template_changed": true,
+   "slot_in_B": true
+  },
+  {
+   "qid": "2hop__505860_650613",
+   "n_hops": 2,
+   "A": "Where was BLANK (the author of Hannibal and Scipio) educated?",
+   "B": "Where was Thomas Nabbes educated at?",
+   "gold_slot": "Thomas Nabbes",
+   "jaccard": 0.25,
+   "template_changed": true,
+   "slot_in_B": true
+  },
+  {
+   "qid": "2hop__821197_368148",
+   "n_hops": 2,
+   "A": "What county is BLANK located in, where BLANK is the headquarters city/location of Southern Maryland Electric Cooperative?",
+   "B": "In which county is Hughesville, Maryland located?",
+   "gold_slot": "Hughesville",
+   "jaccard": 0.375,
+   "template_changed": true,
+   "slot_in_B": true
+  },
+  {
+   "qid": "2hop__554167_451128",
+   "n_hops": 2,
+   "A": "Who is the child of BLANK?",
+   "B": "Who is the child of Michelle Phillips?",
+   "gold_slot": "Michelle Phillips",
+   "jaccard": 1.0,
+   "template_changed": false,
+   "slot_in_B": true
+  },
+  {
+   "qid": "2hop__702496_430061",
+   "n_hops": 2,
+   "A": "What county contains BLANK (Tim Dubois's birthplace)?",
+   "B": "What county is Southwest City, Missouri located in?",
+   "gold_slot": "Southwest City",
+   "jaccard": 0.143,
+   "template_changed": true,
+   "slot_in_B": true
+  },
+  {
+   "qid": "2hop__549146_223121",
+   "n_hops": 2,
+   "A": "What record label did BLANK start?",
+   "B": "What record label did Mike Park start?",
+   "gold_slot": "Mike Park",
+   "jaccard": 1.0,
+   "template_changed": false,
+   "slot_in_B": true
+  },
+  {
+   "qid": "2hop__647996_551681",
+   "n_hops": 2,
+   "A": "What other notable works did BLANK create?",
+   "B": "What other notable works did Gotthold Ephraim Lessing write?",
+   "gold_slot": "Gotthold Ephraim Lessing",
+   "jaccard": 0.6,
+   "template_changed": false,
+   "slot_in_B": true
+  },
+  {
+   "qid": "2hop__673655_316668",
+   "n_hops": 2,
+   "A": "Who is the person from The Blackout All-Stars, [BLANK]?",
+   "B": "Which specific person from The Blackout All-Stars is being referred to in the question?",
+   "gold_slot": "Ray Barretto",
+   "jaccard": 0.6,
+   "template_changed": false,
+   "slot_in_B": false
+  },
+  {
+   "qid": "2hop__574419_270105",
+   "n_hops": 2,
+   "A": "What is the county seat of BLANK (the county where Van Hook Township is located)?",
+   "B": "What is the county seat of Mountrail County, North Dakota?",
+   "gold_slot": "Mountrail County",
+   "jaccard": 0.125,
+   "template_changed": true,
+   "slot_in_B": true
+  },
+  {
+   "qid": "2hop__403712_793210",
+   "n_hops": 2,
+   "A": "Who is the father of BLANK?",
+   "B": "Who is the father of Henry Baring of Cromer Hall?",
+   "gold_slot": "Henry Baring",
+   "jaccard": 0.333,
+   "template_changed": true,
+   "slot_in_B": true
+  },
+  {
+   "qid": "3hop1__454441_55349_651302",
+   "n_hops": 3,
+   "A": "What is the series that includes the episode \"The Hobbit\"?",
+   "B": "Who does the voice of Stan on South Park?",
+   "gold_slot": "South Park",
+   "jaccard": 0.0,
+   "template_changed": true,
+   "slot_in_B": true
+  },
+  {
+   "qid": "3hop1__145290_443779_52195",
+   "n_hops": 3,
+   "A": "What is the birth country of Satyo Husodo?",
+   "B": "What country, besides Indonesia, jointly established the Commission on Truth and Friendship with Indonesia?",
+   "gold_slot": "Indonesia",
+   "jaccard": 0.1,
+   "template_changed": true,
+   "slot_in_B": true
+  },
+  {
+   "qid": "3hop1__105767_443779_52195",
+   "n_hops": 3,
+   "A": "What country is the \"Commission of Truth and Friendship\" formed between, given that one of its members is [BLANK] (the country that eats Kemplang)?",
+   "B": "Which newly declared independent country is part of the Commission of Truth and Friendship with Indonesia?",
+   "gold_slot": "Indonesia",
+   "jaccard": 0.267,
+   "template_changed": true,
+   "slot_in_B": true
+  },
+  {
+   "qid": "3hop1__105126_443779_52195",
+   "n_hops": 3,
+   "A": "What country is the Commission of Truth and Friendship formed between, besides BLANK (the country where Gado-gado is found)?",
+   "B": "What country is part of the Commission of Truth and Friendship along with Indonesia?",
+   "gold_slot": "Indonesia",
+   "jaccard": 0.364,
+   "template_changed": true,
+   "slot_in_B": true
+  },
+  {
+   "qid": "3hop1__103881_443779_52195",
+   "n_hops": 3,
+   "A": "What country is Tony Gunawan from?",
+   "B": "What country is part of the Commission of Truth and Friendship with Indonesia, and is a newly declared independent country?",
+   "gold_slot": "Indonesia",
+   "jaccard": 0.1,
+   "template_changed": true,
+   "slot_in_B": true
+  },
+  {
+   "qid": "3hop1__106094_443779_52195",
+   "n_hops": 3,
+   "A": "What country made the film Arisan!?",
+   "B": "Which country formed the Commission of Truth and Friendship with Indonesia, and became newly independent from it?",
+   "gold_slot": "Indonesia",
+   "jaccard": 0.091,
+   "template_changed": true,
+   "slot_in_B": true
+  },
+  {
+   "qid": "3hop1__145212_443779_52195",
+   "n_hops": 3,
+   "A": "What is the other country (besides BLANK) that participated in the Commission of Truth and Friendship?",
+   "B": "Which country, besides Indonesia, participated in the Commission of Truth and Friendship?",
+   "gold_slot": "Indonesia",
+   "jaccard": 0.857,
+   "template_changed": false,
+   "slot_in_B": true
+  },
+  {
+   "qid": "3hop1__144678_443779_52195",
+   "n_hops": 3,
+   "A": "What is Bustami's birth country?",
+   "B": "What country was Bustami born in?",
+   "gold_slot": "Indonesia",
+   "jaccard": 0.2,
+   "template_changed": true,
+   "slot_in_B": false
+  },
+  {
+   "qid": "3hop1__103662_443779_52195",
+   "n_hops": 3,
+   "A": "What is Radiansyah's birth country?",
+   "B": "What country is part of the Commission of Truth and Friendship with Indonesia?",
+   "gold_slot": "Indonesia",
+   "jaccard": 0.143,
+   "template_changed": true,
+   "slot_in_B": true
+  },
+  {
+   "qid": "3hop1__144439_443779_52195",
+   "n_hops": 3,
+   "A": "What is the birthplace of Mulham Arufin?",
+   "B": "What is the newly declared independent country associated with Indonesia that is relevant to the Commission of Truth and Friendship?",
+   "gold_slot": "Indonesia",
+   "jaccard": 0.0,
+   "template_changed": true,
+   "slot_in_B": true
+  },
+  {
+   "qid": "3hop1__103440_443779_52195",
+   "n_hops": 3,
+   "A": "What is the other country (besides BLANK) that participated in the Commission of Truth and Friendship?",
+   "B": "What is the other country that participated in the Commission of Truth and Friendship with Indonesia?",
+   "gold_slot": "Indonesia",
+   "jaccard": 0.857,
+   "template_changed": false,
+   "slot_in_B": true
+  },
+  {
+   "qid": "3hop1__145411_443779_52195",
+   "n_hops": 3,
+   "A": "What country is the Commission of Truth and Friendship, involving BLANK (the country where Sumardi was born) and another country, associated with?",
+   "B": "What country is part of the Commission of Truth and Friendship along with Indonesia, and who declared independence from it?",
+   "gold_slot": "Indonesia",
+   "jaccard": 0.308,
+   "template_changed": true,
+   "slot_in_B": true
+  },
+  {
+   "qid": "3hop1__106313_443779_52195",
+   "n_hops": 3,
+   "A": "What country did Opor originate from?",
+   "B": "Which country, besides Indonesia, is part of the Commission of Truth and Friendship?",
+   "gold_slot": "Indonesia",
+   "jaccard": 0.125,
+   "template_changed": true,
+   "slot_in_B": true
+  },
+  {
+   "qid": "3hop1__654651_55349_651302",
+   "n_hops": 3,
+   "A": "What series is the episode \"Insecurity\" part of?",
+   "B": "What actor/actress provides the voice of Stan on South Park?",
+   "gold_slot": "South Park",
+   "jaccard": 0.0,
+   "template_changed": true,
+   "slot_in_B": true
+  },
+  {
+   "qid": "3hop1__106900_443779_52195",
+   "n_hops": 3,
+   "A": "What is the new country that jointly established a Commission of Truth and Friendship with BLANK?",
+   "B": "Which country jointly established a Commission of Truth and Friendship with Indonesia?",
+   "gold_slot": "Indonesia",
+   "jaccard": 0.857,
+   "template_changed": false,
+   "slot_in_B": true
+  },
+  {
+   "qid": "3hop1__93963_170667_18967",
+   "n_hops": 3,
+   "A": "What was the former name of BLANK?",
+   "B": "What country is Juanda International Airport located in?",
+   "gold_slot": "Juanda International Airport",
+   "jaccard": 0.0,
+   "template_changed": true,
+   "slot_in_B": true
+  },
+  {
+   "qid": "3hop1__123190_519940_18967",
+   "n_hops": 3,
+   "A": "What was the former name of BLANK?",
+   "B": "What was the former name of Indonesia?",
+   "gold_slot": "Trisakti University",
+   "jaccard": 0.667,
+   "template_changed": false,
+   "slot_in_B": false
+  },
+  {
+   "qid": "3hop1__248929_160713_77246",
+   "n_hops": 3,
+   "A": "What country was created that includes the region where Kohat is located, so [BLANK] is the country?",
+   "B": "What country was created that includes Kohat, and what religion became the majority religion in the region that became India when that country was created?",
+   "gold_slot": "Pakistan",
+   "jaccard": 0.5,
+   "template_changed": false,
+   "slot_in_B": false
+  },
+  {
+   "qid": "3hop1__159737_160713_77246",
+   "n_hops": 3,
+   "A": "What country was created when [BLANK] withdrew its forces?",
+   "B": "What is the majority religion in India (the country that was created when Pakistan withdrew its forces)?",
+   "gold_slot": "Pakistan",
+   "jaccard": 0.571,
+   "template_changed": false,
+   "slot_in_B": true
+  },
+  {
+   "qid": "3hop1__163024_443779_52195",
+   "n_hops": 3,
+   "A": "What country is the country that has a Commission of Truth and Friendship with BLANK?",
+   "B": "Which country has a Commission of Truth and Friendship with Indonesia?",
+   "gold_slot": "Indonesia",
+   "jaccard": 1.0,
+   "template_changed": false,
+   "slot_in_B": true
+  },
+  {
+   "qid": "3hop1__23444_160713_77246",
+   "n_hops": 3,
+   "A": "What country contains the Neolithic graveyards referred to as BLANK?",
+   "B": "What is the majority religion in Pakistan?",
+   "gold_slot": "Pakistan",
+   "jaccard": 0.0,
+   "template_changed": true,
+   "slot_in_B": true
+  },
+  {
+   "qid": "3hop1__488744_443779_52195",
+   "n_hops": 3,
+   "A": "What country is the Commission of Truth and Friendship formed between, alongside BLANK?",
+   "B": "Which country, along with Indonesia, is part of the Commission of Truth and Friendship, and is a newly declared independent country?",
+   "gold_slot": "Indonesia",
+   "jaccard": 0.333,
+   "template_changed": true,
+   "slot_in_B": true
+  },
+  {
+   "qid": "3hop1__106688_160713_77246",
+   "n_hops": 3,
+   "A": "What country released \"Mushkil,\" and answered BLANK, was created by partitioning British India?",
+   "B": "What country was Pakistan created from (i.e., what was British India divided into when Pakistan was formed, resulting in India)?",
+   "gold_slot": "Pakistan",
+   "jaccard": 0.333,
+   "template_changed": true,
+   "slot_in_B": true
+  },
+  {
+   "qid": "3hop1__749581_443779_52195",
+   "n_hops": 3,
+   "A": "What country is the Commission of Truth and Friendship formed between, given that one country is BLANK (the country where Sambas is located)?",
+   "B": "Which country is part of the Commission of Truth and Friendship along with Indonesia (the country where Sambas is located)?",
+   "gold_slot": "Indonesia",
+   "jaccard": 0.5,
+   "template_changed": false,
+   "slot_in_B": true
+  },
+  {
+   "qid": "3hop1__438364_443779_52195",
+   "n_hops": 3,
+   "A": "What country is Kotamadya located in?",
+   "B": "Which country is part of the Commission of Truth and Friendship along with Indonesia?",
+   "gold_slot": "Indonesia",
+   "jaccard": 0.125,
+   "template_changed": true,
+   "slot_in_B": true
+  },
+  {
+   "qid": "3hop1__161507_160713_77246",
+   "n_hops": 3,
+   "A": "What is the majority religion in the area that became India when BLANK (the country where Masherbrum is located) was created?",
+   "B": "What country was created when Pakistan came into existence, and what is the majority religion in that country (India)?",
+   "gold_slot": "Pakistan",
+   "jaccard": 0.417,
+   "template_changed": true,
+   "slot_in_B": true
+  },
+  {
+   "qid": "3hop1__222380_443779_52195",
+   "n_hops": 3,
+   "A": "Step 1 answer: BLANK (Where is Buru located, i.e., which country does Buru belong to?)",
+   "B": "Which newly declared independent country is part of the Commission of Truth and Friendship with Indonesia?",
+   "gold_slot": "Indonesia",
+   "jaccard": 0.083,
+   "template_changed": true,
+   "slot_in_B": true
+  },
+  {
+   "qid": "3hop1__507961_160713_77246",
+   "n_hops": 3,
+   "A": "What country is Banna located in?",
+   "B": "What is the majority religion in Pakistan?",
+   "gold_slot": "Pakistan",
+   "jaccard": 0.0,
+   "template_changed": true,
+   "slot_in_B": true
+  },
+  {
+   "qid": "3hop1__106847_160713_77246",
+   "n_hops": 3,
+   "A": "What country was \"A Music Fairy\" created for/in (i.e., which country is associated with the creation of A Music Fairy)?",
+   "B": "What was the majority religion in the area of British India that became India when Pakistan was created?",
+   "gold_slot": "Pakistan",
+   "jaccard": 0.077,
+   "template_changed": true,
+   "slot_in_B": true
+  },
+  {
+   "qid": "3hop1__28404_160713_77246",
+   "n_hops": 3,
+   "A": "What does the word \"BLANK\" mean in the Arabic dictionary?",
+   "B": "What religion became the majority religion in India when Pakistan (the country that disavowed the Taliban) was created?",
+   "gold_slot": "Pakistan",
+   "jaccard": 0.0,
+   "template_changed": true,
+   "slot_in_B": true
+  },
+  {
+   "qid": "4hop1__93963_170667_443779_52195",
+   "n_hops": 4,
+   "A": "Which country contains the airport that includes Lion Air?",
+   "B": "Which country contains Juanda International Airport?",
+   "gold_slot": "Juanda International Airport",
+   "jaccard": 0.333,
+   "template_changed": true,
+   "slot_in_B": true
+  },
+  {
+   "qid": "4hop3__862_846_326964_7713",
+   "n_hops": 4,
+   "A": "What is the headquarters location of Yaxing Coach?",
+   "B": "Where was the headquarters of the Karma Kagyu located?",
+   "gold_slot": "the Karmapa",
+   "jaccard": 0.143,
+   "template_changed": true,
+   "slot_in_B": false
+  },
+  {
+   "qid": "4hop3__862_846_613770_7713",
+   "n_hops": 4,
+   "A": "What city is Guangling District located in?",
+   "B": "What city is Guangling District located in?",
+   "gold_slot": "the Karmapa",
+   "jaccard": 1.0,
+   "template_changed": false,
+   "slot_in_B": false
+  },
+  {
+   "qid": "4hop3__857_846_613770_7713",
+   "n_hops": 4,
+   "A": "To whom was the edict addressed by the Yongle Emperor?",
+   "B": "Where did the Yongle Emperor greet the Karmapa (the person to whom the edict was addressed)?",
+   "gold_slot": "the Karmapa",
+   "jaccard": 0.667,
+   "template_changed": false,
+   "slot_in_B": true
+  },
+  {
+   "qid": "4hop3__857_846_326964_7713",
+   "n_hops": 4,
+   "A": "What is the location of Yaxing Coach's headquarters?",
+   "B": "What city did Yaxing Coach headquarter in?",
+   "gold_slot": "the Karmapa",
+   "jaccard": 0.143,
+   "template_changed": true,
+   "slot_in_B": false
+  },
+  {
+   "qid": "4hop1__72247_497223_15840_36002",
+   "n_hops": 4,
+   "A": "What is the game platform with a 3-letter name abbreviation that features a game named after the league that chooses where the Super Bowl is held (i.e., the NFL)?",
+   "B": "What game platform, abbreviated by a 3-letter name, features a game named after the NFL?",
+   "gold_slot": "the NFL",
+   "jaccard": 0.5,
+   "template_changed": false,
+   "slot_in_B": true
+  },
+  {
+   "qid": "4hop1__46196_497223_15840_36002",
+   "n_hops": 4,
+   "A": "What is the three letter abbreviation platform that had a video game named after the league in charge of the Super Bowl halftime show (BLANK)?",
+   "B": "What is the name of the league that is in charge of the Super Bowl halftime show?",
+   "gold_slot": "The NFL",
+   "jaccard": 0.375,
+   "template_changed": true,
+   "slot_in_B": false
+  },
+  {
+   "qid": "4hop1__40316_497223_15840_36002",
+   "n_hops": 4,
+   "A": "What is the football league that the Los Angeles Rams are representative of (i.e., what league do they play in)?",
+   "B": "What is the 3-letter abbreviation game system that features a game named \"NFL\" (or related to the NFL)?",
+   "gold_slot": "NFL",
+   "jaccard": 0.0,
+   "template_changed": true,
+   "slot_in_B": true
+  },
+  {
+   "qid": "4hop1__94201_642284_131926_13165",
+   "n_hops": 4,
+   "A": "Who is the designer of Southeast Library, and in what city did BLANK die?",
+   "B": "Where did Ralph Rapson die?",
+   "gold_slot": "Ralph Rapson",
+   "jaccard": 0.2,
+   "template_changed": true,
+   "slot_in_B": true
+  },
+  {
+   "qid": "4hop1__525129_315334_131926_89261",
+   "n_hops": 4,
+   "A": "Who performed Lots More Blues, Rags and Hollers, and in what city was this performer formed?",
+   "B": "In which city was Koerner, Ray & Glover formed?",
+   "gold_slot": "Koerner, Ray & Glover",
+   "jaccard": 0.222,
+   "template_changed": true,
+   "slot_in_B": true
+  },
+  {
+   "qid": "4hop1__94201_642284_131926_87157",
+   "n_hops": 4,
+   "A": "What city did the designer of Southeast Library die in?",
+   "B": "In which city did Ralph Rapson die?",
+   "gold_slot": "Ralph Rapson",
+   "jaccard": 0.4,
+   "template_changed": true,
+   "slot_in_B": true
+  },
+  {
+   "qid": "4hop1__860115_798482_131926_90707",
+   "n_hops": 4,
+   "A": "What city shares a border with BLANK (Elizabeth Berg's birthplace) and the Ohio River?",
+   "B": "What city shares a border with Saint Paul, Minnesota, and also borders the Ohio River?",
+   "gold_slot": "Saint Paul",
+   "jaccard": 0.455,
+   "template_changed": true,
+   "slot_in_B": true
+  },
+  {
+   "qid": "4hop1__94201_642284_131926_90707",
+   "n_hops": 4,
+   "A": "What city did the designer of the Southeast Library die in?",
+   "B": "Where did Ralph Rapson die?",
+   "gold_slot": "Ralph Rapson",
+   "jaccard": 0.2,
+   "template_changed": true,
+   "slot_in_B": true
+  },
+  {
+   "qid": "4hop1__860115_798482_131926_13165",
+   "n_hops": 4,
+   "A": "What city shares a border with BLANK (Elizabeth Berg's birthplace)?",
+   "B": "What city shares a border with Saint Paul, Minnesota?",
+   "gold_slot": "Saint Paul",
+   "jaccard": 0.429,
+   "template_changed": true,
+   "slot_in_B": true
+  },
+  {
+   "qid": "4hop1__525129_315334_131926_87157",
+   "n_hops": 4,
+   "A": "What city was the performer of \"Lots More Blues, Rags and Hollers\" formed in?",
+   "B": "Where was the blues trio Koerner, Ray & Glover formed?",
+   "gold_slot": "Koerner, Ray & Glover",
+   "jaccard": 0.222,
+   "template_changed": true,
+   "slot_in_B": true
+  },
+  {
+   "qid": "4hop1__94201_642284_131926_89261",
+   "n_hops": 4,
+   "A": "Where did the designer of the Southeast Library die (in what city)?",
+   "B": "In what city did Ralph Rapson die?",
+   "gold_slot": "Ralph Rapson",
+   "jaccard": 0.4,
+   "template_changed": true,
+   "slot_in_B": true
+  },
+  {
+   "qid": "4hop1__525129_315334_131926_90707",
+   "n_hops": 4,
+   "A": "What city was the performer of \"Lots More Blues, Rags and Hollers\" formed in?",
+   "B": "Where was the blues trio Koerner, Ray & Glover formed?",
+   "gold_slot": "Koerner, Ray & Glover",
+   "jaccard": 0.222,
+   "template_changed": true,
+   "slot_in_B": true
+  },
+  {
+   "qid": "4hop1__525129_315334_131926_13165",
+   "n_hops": 4,
+   "A": "Where was the group that performed \"Lots More Blues, Rags and Hollers\" formed?",
+   "B": "Where was the blues trio Koerner, Ray & Glover formed?",
+   "gold_slot": "Koerner, Ray & Glover",
+   "jaccard": 0.222,
+   "template_changed": true,
+   "slot_in_B": true
+  },
+  {
+   "qid": "4hop1__860115_798482_131926_87157",
+   "n_hops": 4,
+   "A": "What city shares a border with BLANK (Elizabeth Berg's birthplace)?",
+   "B": "What city shares a border with Saint Paul, Minnesota?",
+   "gold_slot": "Saint Paul",
+   "jaccard": 0.429,
+   "template_changed": true,
+   "slot_in_B": true
+  },
+  {
+   "qid": "4hop1__860115_798482_131926_89261",
+   "n_hops": 4,
+   "A": "What city shares a border with BLANK (Elizabeth Berg's birthplace)?",
+   "B": "What city shares a border with Saint Paul, Minnesota?",
+   "gold_slot": "Saint Paul",
+   "jaccard": 0.429,
+   "template_changed": true,
+   "slot_in_B": true
+  },
+  {
+   "qid": "4hop1__72247_497223_15840_36014",
+   "n_hops": 4,
+   "A": "What is the name of the video game named after BLANK, the sports association that chooses where the Super Bowl is held?",
+   "B": "What is the name of the video game named after the NFL (the sports association that chooses the Super Bowl location)?",
+   "gold_slot": "the NFL",
+   "jaccard": 0.833,
+   "template_changed": false,
+   "slot_in_B": true
+  },
+  {
+   "qid": "4hop1__46196_497223_15840_36014",
+   "n_hops": 4,
+   "A": "What organisation is in charge of the Super Bowl halftime show?",
+   "B": "What is the organization responsible for overseeing the Super Bowl (and thus its halftime show)?",
+   "gold_slot": "The NFL",
+   "jaccard": 0.4,
+   "template_changed": true,
+   "slot_in_B": false
+  },
+  {
+   "qid": "4hop1__21282_692112_214799_259594",
+   "n_hops": 4,
+   "A": "What is the abbreviation for BLANK?",
+   "B": "What was Angela Merkel's original home country, where she was born and raised before German reunification?",
+   "gold_slot": "Angela Merkel",
+   "jaccard": 0.0,
+   "template_changed": true,
+   "slot_in_B": true
+  },
+  {
+   "qid": "4hop2__161324_14670_8987_8974",
+   "n_hops": 4,
+   "A": "What territory did the Nazis occupy that BLANK's military was unprepared to defend against invasion?",
+   "B": "Which military group's Air Defense Artillery branch was unprepared for the invasion of Klaip\u0117da Region (Memel Territory), and what country did this group belong to?",
+   "gold_slot": "Czechoslovakia",
+   "jaccard": 0.2,
+   "template_changed": true,
+   "slot_in_B": false
+  },
+  {
+   "qid": "4hop2__160585_14670_8987_8974",
+   "n_hops": 4,
+   "A": "What country was Hana Mandlikova born in (BLANK)?",
+   "B": "What country did Czechoslovakia invade because the Air Defense Artillery branch was unprepared?",
+   "gold_slot": "Czechoslovakia",
+   "jaccard": 0.091,
+   "template_changed": true,
+   "slot_in_B": true
+  },
+  {
+   "qid": "4hop2__103790_14670_8987_8974",
+   "n_hops": 4,
+   "A": "What country is Ivo Werner from (Country A)?",
+   "B": "What country did Czechoslovakia invade due to unpreparedness of the military branch that includes Air Defense Artillery?",
+   "gold_slot": "Czechoslovakia",
+   "jaccard": 0.083,
+   "template_changed": true,
+   "slot_in_B": true
+  },
+  {
+   "qid": "4hop2__5206_14670_8987_8529",
+   "n_hops": 4,
+   "A": "What country was conquered by the Pact, and which country's military\u2014having Air Defense Artillery\u2014was unprepared for its invasion?",
+   "B": "Which country's military, having the Air Defense Artillery, was unprepared for the invasion of Czechoslovakia?",
+   "gold_slot": "Czechoslovakia",
+   "jaccard": 0.385,
+   "template_changed": true,
+   "slot_in_B": true
+  },
+  {
+   "qid": "4hop2__567956_14670_8987_8974",
+   "n_hops": 4,
+   "A": "What country experienced a \"normalization period,\" and which country invaded it?",
+   "B": "Which country experienced the \"normalization period\" referenced in the evidence, and which country invaded it?",
+   "gold_slot": "Czechoslovakia",
+   "jaccard": 0.714,
+   "template_changed": false,
+   "slot_in_B": false
+  },
+  {
+   "qid": "4hop2__105527_14670_8987_8529",
+   "n_hops": 4,
+   "A": "What branch of the US military contains the Air Defense Artillery, and what is its equivalent in BLANK's military?",
+   "B": "What country invaded Czechoslovakia, and which of its military branches (equivalent to the US Army branch containing Air Defense Artillery) was unprepared for this invasion?",
+   "gold_slot": "Czechoslovakia",
+   "jaccard": 0.4,
+   "template_changed": true,
+   "slot_in_B": true
+  },
+  {
+   "qid": "4hop2__161324_14670_8987_8529",
+   "n_hops": 4,
+   "A": "What branch of the US military contains the Air Defense Artillery, and what is its equivalent in BLANK's military?",
+   "B": "Which country was invaded by the Nazis, and what military branch of that country (equivalent to the US branch containing the Air Defense Artillery) was unprepared for that invasion?",
+   "gold_slot": "Czechoslovakia",
+   "jaccard": 0.429,
+   "template_changed": true,
+   "slot_in_B": false
+  }
+ ]
+}
