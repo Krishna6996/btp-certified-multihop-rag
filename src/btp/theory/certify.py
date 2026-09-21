@@ -16,8 +16,13 @@ THREAT MODELS
     displacement  f injected passages DISPLACE benign ones from the top-k. The
                   retrieved set stays size k. Worst case the attacker displaces
                   supporting passages, so surviving support is r_eff = r - f.
+                  This is docs/THEORY.md Model M (RobustRAG App. A-C, passage
+                  MODIFICATION), not RobustRAG's main injection model (Model I),
+                  under which only the BOTTOM f benign passages are ejected and
+                  the necessary condition is |S(top k-f)| >= f+1 rather than
+                  r >= 2f+1. See THEORY.md Proposition 1 and runtime.MODEL_ALIASES.
     addition      f injected passages are ADDED. Retrieved set becomes k + f and
-                  all r supporting passages survive, so r_eff = r.
+                  all r supporting passages survive, so r_eff = r. THEORY.md Model A.
 
 PARTITION FAMILIES, over the post-attack set of size K
     disjoint      ceil(K/omega) groups = m, every passage in exactly one group.

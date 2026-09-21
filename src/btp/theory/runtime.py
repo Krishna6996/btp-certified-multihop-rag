@@ -1,0 +1,172 @@
+"""Runtime (reference-free) stability certificate and composition helpers.
+
+Implements docs/THEORY.md Sections 4 and 5. Read that file first; every
+function here is one of its propositions made executable.
+
+BUDGET MODELS (THEORY.md Section 1)
+    "A"  addition      adversarial passages are added, nothing ejected
+    "I"  injection     RobustRAG Sec. II-B: bottom j benign passages ejected
+    "M"  modification  RobustRAG App. A-C: attacker replaces any j passages
+
+    certify.py calls M "displacement" and A "addition". Use MODEL_ALIASES.
+
+WHAT THE RUNTIME CERTIFICATE SAYS
+    Given the observed vote counts on an ATTACKED retrieval, with winner w,
+    winner count W and runner-up count U, and an attacker budget f:
+
+        Models I, M :  W - U > 2f   =>  the clean system would also output w
+        Model A     :  W - U >  f   =>  the clean system would also output w
+
+    It certifies STABILITY (the output was not moved by the attacker), not
+    CORRECTNESS. Proposition 3 in THEORY.md. Report both columns.
+
+INSERTION-STABLE PARTITIONS
+    For omega > 1 the runtime certificate needs every benign passage's group to
+    be a function of the passage alone, not its rank. `partition_by_hash` is;
+    the contiguous `partition` in decompose/grouped.py is NOT. At omega = 1
+    every rule is trivially insertion-stable.
+"""
+from __future__ import annotations
+
+import hashlib
+from collections import Counter
+from dataclasses import dataclass
+from typing import Dict, Hashable, Iterable, List, Literal, Optional, Sequence
+
+Model = Literal["A", "I", "M"]
+
+MODEL_ALIASES: Dict[str, Model] = {
+    "addition": "A",
+    "injection": "I",
+    "displacement": "M",   # certify.py's name for the modification model
+    "modification": "M",
+    "A": "A", "I": "I", "M": "M",
+}
+
+ABSTAIN = None
+
+
+def required_lead(f: int, model: str) -> int:
+    """Strict lead the observed winner must have for Proposition 2 to apply."""
+    m = MODEL_ALIASES[model]
+    return f if m == "A" else 2 * f
+
+
+@dataclass(frozen=True)
+class RuntimeCert:
+    winner: Optional[Hashable]      # None when all groups abstained
+    W: int                          # observed winner count
+    U: int                          # observed runner-up count
+    lead: int                       # W - U
+    f: int
+    model: Model
+    certified: bool                 # Proposition 2: observed output == clean output
+    offline_robust: bool            # Corollary 2a (Model M only): clean instance is
+                                    # offline-certified at budget f (lead > 4f)
+    tie: bool                       # strict winner absent; conceded to attacker
+
+
+def plurality(labels: Iterable[Optional[Hashable]]) -> Optional[Hashable]:
+    """Strict plurality over non-abstaining labels. None on tie or all-abstain.
+
+    Ties are conceded: a certificate is never issued on one, so no tie-break
+    rule appears anywhere in the theory or the tests.
+    """
+    c = Counter(l for l in labels if l is not ABSTAIN)
+    if not c:
+        return None
+    ranked = c.most_common()
+    if len(ranked) > 1 and ranked[0][1] == ranked[1][1]:
+        return None
+    return ranked[0][0]
+
+
+def runtime_certificate(counts: Dict[Hashable, int], f: int, model: str) -> RuntimeCert:
+    """Proposition 2 applied to observed vote counts (abstentions excluded)."""
+    m = MODEL_ALIASES[model]
+    c = Counter({k: v for k, v in counts.items() if k is not ABSTAIN and v > 0})
+    if not c:
+        return RuntimeCert(None, 0, 0, 0, f, m, False, False, tie=False)
+    ranked = c.most_common()
+    W = ranked[0][1]
+    U = ranked[1][1] if len(ranked) > 1 else 0
+    tie = len(ranked) > 1 and W == U
+    lead = W - U
+    need = required_lead(f, m)
+    certified = (not tie) and lead > need
+    offline_robust = (m == "M") and (not tie) and lead > 4 * f
+    return RuntimeCert(ranked[0][0] if not tie else None, W, U, lead, f, m,
+                       certified, offline_robust, tie)
+
+
+def certificate_from_labels(labels: Sequence[Optional[Hashable]], f: int, model: str) -> RuntimeCert:
+    return runtime_certificate(Counter(l for l in labels if l is not ABSTAIN), f, model)
+
+
+# ---------------------------------------------------------------------------
+# Insertion-stable partition
+# ---------------------------------------------------------------------------
+
+def _bucket(passage_id: str, m: int) -> int:
+    h = hashlib.sha256(passage_id.encode("utf-8")).digest()
+    return int.from_bytes(h[:8], "big") % m
+
+
+def n_groups(k_configured: int, omega: int) -> int:
+    return -(-k_configured // omega)
+
+
+def partition_by_hash(passage_ids: Sequence[str], omega: int,
+                      k_configured: Optional[int] = None) -> List[List[int]]:
+    """Disjoint groups whose membership depends on passage identity only.
+
+    Returns groups as lists of POSITIONS into `passage_ids`, matching the
+    interface of decompose.grouped.partition. The bucket count is
+    m = ceil(k_configured / omega), where k_configured is the retrieval depth
+    the system is configured for; it defaults to len(passage_ids), which is
+    correct under Models I and M (the list stays length k) but under Model A
+    the list grows, so pass k_configured explicitly to keep m fixed. A bucket
+    may hold more or fewer than omega passages; that is the price of
+    insertion stability. Empty buckets are dropped.
+
+    Property (tested): with m fixed, adding or removing passages never changes
+    the bucket of any remaining passage.
+    """
+    n = len(passage_ids)
+    if n == 0:
+        return []
+    m = n_groups(k_configured if k_configured is not None else n, omega)
+    buckets: Dict[int, List[int]] = {}
+    for pos, pid in enumerate(passage_ids):
+        buckets.setdefault(_bucket(pid, m), []).append(pos)
+    return [buckets[b] for b in sorted(buckets)]
+
+
+def bucket_of(passage_id: str, k_configured: int, omega: int) -> int:
+    return _bucket(passage_id, n_groups(k_configured, omega))
+
+
+# ---------------------------------------------------------------------------
+# Offline conditions (Proposition 1), for comparison against enumeration
+# ---------------------------------------------------------------------------
+
+def offline_certified(clean_labels: Sequence[Optional[Hashable]], target: Hashable,
+                      f: int, model: str) -> bool:
+    """Proposition 1's table, omega = 1. `clean_labels` is in RANK order."""
+    m = MODEL_ALIASES[model]
+    if m == "I":
+        pool = list(clean_labels)[: max(0, len(clean_labels) - f)]
+    else:
+        pool = list(clean_labels)
+    c = Counter(l for l in pool if l is not ABSTAIN)
+    n1 = c.get(target, 0)
+    n2 = max((v for k, v in c.items() if k != target), default=0)
+    need = f if m in ("A", "I") else 2 * f
+    return n1 - n2 > need
+
+
+def binomial_certification_probability(r: int, eta: float, f: int, n2: int = 0) -> float:
+    """Proposition 4: P(Bin(r, eta) > 2f + n2), Model M, omega = 1."""
+    from math import comb
+    return sum(comb(r, i) * eta ** i * (1 - eta) ** (r - i)
+               for i in range(2 * f + n2 + 1, r + 1))
