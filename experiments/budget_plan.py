@@ -15,10 +15,10 @@ from btp.cost import estimate, PRICES   # noqa: E402
 # writes actual usage to the ledger; `--from-ledger` replaces them with measured
 # values. The output figure is the risky one: on Opus 5 thinking is on by
 # default and bills as output, so effort=low is assumed throughout.
-TOK_IN_ISOLATED = 200      # instruction + one passage + sub-question
-TOK_OUT_ISOLATED = 20      # a short answer or "I don't know"
+TOK_IN_ISOLATED = 252      # MEASURED, EA0 n=50
+TOK_OUT_ISOLATED = 9       # MEASURED, EA0 n=50 (was assumed 20)
 TOK_IN_DECOMPOSE = 230     # instruction + original question + one passage
-TOK_OUT_DECOMPOSE = 30     # one follow-up question
+TOK_OUT_DECOMPOSE = 12     # MEASURED-ish, EA0 n=50 (was assumed 30)
 
 
 def calls_per_question(k: int, hops: int = 2, probe_decomposition: bool = True) -> int:

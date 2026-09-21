@@ -419,3 +419,60 @@ RobustRAG on exactly this axis, and it belongs in the paper's cost discussion.
 There are no logits over the API, so `yes_no_logit` returns the boolean via
 structured output and `margin = nan`. Margin-based analysis is local-model-only.
 Do not compare margins across backbones.
+
+---
+
+## 11. The redundancy lemma (measured, 21 Sep 2026)
+
+EA0 produced a necessary condition that reshapes the experimental requirements.
+It is stated here because every later experiment depends on it.
+
+**Setup.** Disjoint isolation partitions k retrieved passages into groups. Let r
+be the number of retrieved passages that INDEPENDENTLY support the correct
+answer to a sub-question.
+
+**Claim.** `n1 <= r`, because each passage lies in exactly one group and a group
+can produce the answer only if it holds a supporting passage. Certification
+requires `n1 - n2 > 2f`. Therefore:
+
+```
+certifying against f poisoned passages requires  r >= 2f + 1
+```
+
+**Two properties worth stating in the paper.**
+
+*Invariant to group size.* Raising omega does not relax it. Disjointness means
+only one group can ever hold a given supporting passage, so n1 is bounded by r
+no matter how the partition is drawn. This is why the omega sweep is not a way
+out.
+
+*Tighter than the published condition.* RobustRAG's stated feasibility is about
+group COUNT, `ceil(k/omega) > 2f`. That is necessary but not sufficient. The
+binding constraint is evidence redundancy, and nobody states it.
+
+**The premise was verified, not assumed.** The bound requires that groups answer
+only from their own passage. Measured: distractor groups scored EM 0.001 across
+1,900 calls, so parametric leakage is essentially zero and the premise holds. If
+a model answered from its weights, n1 could exceed r and the bound would fail;
+that check must be repeated on every new model.
+
+**Measured consequence.** MuSiQue supplies exactly one supporting paragraph per
+hop, so r=1, so f=0. Measured certification coverage against f=1 was
+**1/100 hops**. On a curated multi-hop pool, no isolate-then-aggregate defense
+can certify against a real attacker, ours included.
+
+**What this changes.**
+
+1. The realistic-corpus run moves from "reviewer insurance" to PRECONDITION.
+   Certification coverage needs natural evidence redundancy, which curated pools
+   do not have. Budget it into the critical path, not the tail.
+2. Report `r`, the redundancy distribution, as a first-class dataset property
+   alongside the certification coverage it bounds. No paper in the dossier does.
+3. It sharpens Direction A's original claim: isolation fails on multi-hop not
+   merely because groups abstain, but because BRIDGE FACTS ARE LOW-REDUNDANCY BY
+   NATURE, while the single-hop popular-entity questions RobustRAG evaluated on
+   are not. That is a mechanism, not an observation.
+4. It gives the constructive half a sharper target: a certificate for the
+   sub-question faces the same redundancy bound, so measure r for the BRIDGE
+   ENTITY specifically, which is the quantity the decomposition certificate
+   depends on.

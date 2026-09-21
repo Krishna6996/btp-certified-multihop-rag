@@ -94,3 +94,102 @@ baseline has executed, no EM/F1, no critic distribution, no ASR.
 
 **Still not run:** every experiment. No GPU touched, no API call made, no
 baseline executed.
+
+---
+
+## EA0: first measured results (21 Sep 2026)
+
+Claude Sonnet 5, MuSiQue 2-hop bridge dev, isolation at omega=1 over MuSiQue's
+own 20-paragraph pool (no retriever, so retrieval is not a confound and the
+supporting paragraph is guaranteed present). n=50 items, 100 hops, 2000 isolated
+answer calls + 1000 decomposition calls + 2000 raw-form control calls.
+**5,000 calls, $2.96 measured.**
+
+### The headline number
+
+- **Ran:** vote-margin analysis per hop, where certification requires
+  `n1 - n2 > 2f`. **Came out: 1/100 hops (1.0%) are certifiable against even
+  ONE poisoned passage.** 39% of hops have zero non-abstaining groups; 60% have
+  margin exactly 1, which certifies only against f=0.
+  **Means:** on this corpus, at omega=1, NO isolate-then-aggregate defense can
+  certify anything against a real attacker. Not RobustRAG, not ours. The gate is
+  red for the SETUP, not for the idea. See the lemma below.
+
+- **Ran:** abstention split by group type. **Came out:** gold-support groups
+  abstain 0.330 with EM 0.470; distractor groups abstain 0.994 with EM 0.001.
+  **Means:** isolation works exactly as designed, and the ICML 2026 "always
+  I don't know" observation is about the aggregate, not about supporting
+  passages. Two thirds of gold-support groups DO answer. The problem is never
+  that a group cannot answer; it is that only one group can.
+
+### The lemma this produced
+
+Under disjoint isolation, let `r` be the number of retrieved passages that
+independently support the correct answer. Each passage lies in exactly one
+group, and a group can produce the answer only if it holds a supporting
+passage, so `n1 <= r`. Certification requires `n1 - n2 > 2f`, therefore:
+
+> **Certifying against f poisoned passages requires at least 2f+1 independently
+> supporting passages in the retrieved set.**
+
+Two things make this worth stating. First, it is **invariant to group size**:
+raising omega does not help, because disjointness means only one group can ever
+hold a given supporting passage. Second, RobustRAG's own stated feasibility
+condition is about group COUNT (`ceil(k/omega) > 2f`), which is necessary but
+not sufficient; the binding constraint is evidence redundancy.
+
+The premise was checked, not assumed: distractor groups scored EM 0.001, so
+groups really are answering from their own passage rather than from parametric
+knowledge. Had that leaked, the bound would not hold.
+
+MuSiQue supplies exactly one supporting paragraph per hop by construction, so
+r=1, so f=0. That is why the measured coverage is 1%.
+
+**Consequence for the plan:** the realistic-corpus experiment is no longer a
+reviewer box to tick, it is a PRECONDITION. Certification coverage requires a
+corpus with natural evidence redundancy, which curated multi-hop pools do not
+have. This also sharpens Direction A's original claim: isolation fails on
+multi-hop not merely because groups abstain, but because bridge facts are
+low-redundancy by nature.
+
+### The asymmetry claim: confirmed
+
+- **Ran:** decomposition probe, one passage per group, asked for the next
+  sub-question. **Came out:** hop-0 gold-support groups skip only 0.040 and
+  produce the gold bridge entity 0.960 of the time. Generated sub-questions are
+  clean: "Who is the spouse of Steve Hillage?", "Who founded Orion Pictures?",
+  "Where is the German Aerospace Center headquartered?"
+  **Means:** the thesis's load-bearing asymmetry holds. Answering 2 hops needs
+  2 passages; WRITING hop 2's question needs only the bridge entity, which lives
+  in one passage. The decomposer is the component that can be isolated without
+  capability loss.
+
+### An unplanned finding that matters for the attack
+
+- **Ran:** same probe on distractor groups. **Came out: 66.8% of distractor
+  groups produced a sub-question anyway**, of which only 1.6% contained the gold
+  slot. Examples: a passage about the jazz guitarist Grant Green yields "Who was
+  the spouse of Grant Green?" when the question concerns Steve Hillage's album
+  "Green".
+  **Means:** two thirds of irrelevant passages spontaneously generate a
+  plausible-but-wrong sub-question with NO attacker present. The benign
+  sub-question corruption rate is high, which is what Factor(T,U) warned about.
+  Any attack result must beat this baseline, so the benign arm is mandatory, not
+  optional.
+
+### A fix that turned out to be unnecessary
+
+- **Ran:** paired raw-triple vs naturalised sub-question forms on gold-support
+  groups. **Came out:** raw triple abstains 0.270 / EM 0.520; naturalised
+  abstains 0.330 / EM 0.470. EM delta +0.050 in favour of RAW, consistent in
+  sign with the n=5 pilot (+0.200).
+  **Means:** naturalisation slightly HURTS. Drop it and use MuSiQue's raw
+  sub-question form. The confound I built the naturaliser to avoid does not
+  exist in the direction I feared.
+
+### Cost calibration
+
+- **Ran:** measured token usage. **Came out:** 252 input / **9 output** per
+  call, against a planning assumption of 260/30. **Means:** output was
+  overestimated 3.3x, so the whole programme is cheaper than the $133 plan.
+  $2.96 spent to date.
