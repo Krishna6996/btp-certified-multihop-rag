@@ -398,3 +398,98 @@ r~1 as a fact about multi-hop QA: that is the unexamined assumption this step
 just identified.
 
 **Spend.** $0.00 this step. Cumulative **$3.77**.
+
+---
+
+## S7 | 2026-09-21T14:48Z | [EXP] The redundancy wall is a MuSiQue artifact. Pivot.
+
+**Why now.** S6 closed the internal-validity threat, leaving the external one:
+MuSiQue was built by composing single-hop Wikidata relations, so each hop has
+exactly ONE supporting paragraph BY CONSTRUCTION. Every r I had measured came
+from MuSiQue pools. I had been reading a dataset construction choice as a fact
+about the world.
+
+**A distinction I had been eliding, and it matters.**
+
+- **R, corpus redundancy**: how many passages in the corpus assert the fact at
+  all. A property of the corpus.
+- **r, retrievable redundancy**: how many of the top-k retrieved FROM THE
+  SUB-QUESTION ALONE assert it. The quantity that bounds the vote.
+
+r <= R always. MuSiQue has R = 1, so r <= 1 and the wall is guaranteed there.
+
+**Routes tried and ruled out, with evidence.** Before settling on a measurement
+I tried to get r on real Wikipedia three ways:
+
+1. MediaWiki full-text search with question-shaped queries: returned **zero
+   titles for 3 of 8** sampled sub-questions, and largely irrelevant pages
+   otherwise ("Kit Green", "David Holmes (stunt performer)" for "Who is the
+   performer of Green?").
+2. `prop=extracts` to build passage pools: **HTTP 429**, sustained, even at 1
+   req/sec with 5 retries and exponential backoff.
+3. Search snippets as passages: snippets contained the gold answer in **0-1 of
+   10** results despite totalhits of 65-16,678. MediaWiki search does
+   bag-of-words matching, not QA retrieval.
+
+**A bug worth recording.** The first version of `btp/data/wikipedia.py` caught
+every exception and returned None. That turned the HTTP 429 into "this page has
+no text", which would have produced a measured redundancy of zero and the
+conclusion that Wikipedia contains no supporting passages. Rewritten to raise
+`WikiFetchError`, with a disk cache and backoff. **Silent exception swallowing
+in a measurement path is a correctness bug, not a style issue.**
+
+**What ran.** `experiments/s7_corpus_redundancy.py`. One search call per fact
+counting articles co-mentioning the subject and the answer. 25 items, both hops,
+46 successful measurements, 4 API failures. **$0.00** (no model calls).
+Metrics `results/s7/corpus_redundancy_R.json`.
+
+**Result: R is large.**
+
+| quantity | value |
+|---|---|
+| median R, live Wikipedia | **19** |
+| mean R | 47 |
+| min / max | 0 / 581 |
+| frac R >= 1 | 0.98 |
+| frac R >= 3 (cert threshold, keyword agg, f=1) | **0.89** |
+| frac R >= 5 (cert f=2) | 0.87 |
+| hop 0 median / hop 1 median | 8 / **35** |
+
+Against **R = 1 on MuSiQue by construction**.
+
+**PIVOT. The wall is a dataset artifact, not a property of bridge facts.**
+89% of these facts have enough corpus redundancy to clear the certification
+threshold. The corpus is not the obstacle. Every r measured in EA0, S1, S3 and
+S4 is a measurement of MuSiQue's construction, not of the world.
+
+**What this does NOT show.** total_hits counts articles CO-MENTIONING subject
+and answer, which upper-bounds assertion of the relation in an
+isolated-answerable form: a filmography listing co-mentions without stating
+"Besson directed Leon" in a way one passage answers cleanly. So R is an upper
+bound on r, and the gap between R=19 and r=0.75 is currently unattributed
+between (a) retrievers not surfacing redundant passages and (b) co-mentions not
+being answerable in isolation.
+
+**The new hypothesis this generates, and I think it is better than the one it
+replaces.** Retrievers are optimized for relevance and routinely penalize
+redundancy explicitly: MMR, diversity re-ranking, near-duplicate filtering.
+Certification REQUIRES redundancy, r >= 3 independently-supporting passages.
+So **the retriever's objective is misaligned with the defense's requirement**,
+and a defense built on isolate-then-aggregate is fed by a component actively
+suppressing what it needs. That is a mechanism, it is novel as far as the Phase
+R and foundations sweeps reached, and it is testable by comparing standard dense
+retrieval against redundancy-seeking retrieval.
+
+**Decision.** Measuring r on a real corpus now genuinely requires a dense
+passage index, and MediaWiki is ruled out with evidence. **HPC is blocking for
+the first time.** Write and dry-run the cluster jobs now, then continue on
+unblocked work (S5, eta across model tiers) while access is arranged.
+
+**Alternatives rejected.** (a) Keep fighting MediaWiki: three routes tried, all
+ruled out on measured evidence rather than impression. (b) Conclude the thesis
+is dead from the MuSiQue numbers: those numbers are now known to be
+artifactual, and concluding from them would have been the single worst error
+available in this project. (c) Conclude the thesis is SAVED because R=19: R
+upper-bounds r, and the gap is exactly what needs measuring.
+
+**Spend.** $0.00 this step. Cumulative **$3.80** (S7 pilot model calls $0.03).

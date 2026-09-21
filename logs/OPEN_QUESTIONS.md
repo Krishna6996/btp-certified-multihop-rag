@@ -46,7 +46,11 @@ S2 shows redundancy is the binding constraint, so r(k) may have an optimum.
 Every paper in the dossier fixes k. Settled by measuring r(k); S3 does this at
 intermediate scale with BM25, Wikipedia scale needs HPC.
 
-**Q8. Does a Wikipedia-scale corpus supply r >= 2f+1 for bridge facts?**
+**Q8. [REFINED S7] Does a Wikipedia-scale corpus supply r >= 3?**
+CORPUS redundancy R is settled: median 19 on live Wikipedia, 89% of facts at
+R >= 3, versus R = 1 on MuSiQue by construction. So the corpus has the
+redundancy. What remains is whether a RETRIEVER surfaces it (r), which needs a
+dense passage index. Original text follows.
 This is now the single result that could overturn the redundancy finding. S3
 measured r ~ 1 on 15,422 pooled MuSiQue paragraphs with BM25; both the scale and
 the retriever make that a lower bound. Real Wikipedia has many articles mentioning
@@ -73,3 +77,22 @@ reimplementation, not values taken from their paper, and my isolated prompt asks
 for a terse answer so keyword extraction sees less text than theirs likely does.
 Both shift the threshold. Settled by reading their released prompt and threshold
 values and re-running S6. Cheap once the repo is inspected.
+
+
+**Q12. Is the R-to-r gap caused by retrieval or by answerability?**
+R is 19 (median) and r is 0.75 (measured on MuSiQue). Two candidate causes and
+they need separating: (a) retrievers do not surface redundant passages, since
+relevance ranking and diversity re-ranking actively suppress near-duplicates;
+(b) co-mentioning passages do not assert the relation in a form an isolated group
+can answer from, e.g. a filmography listing. Settled by dense retrieval over a
+real index plus isolated generation on what it returns. **Needs HPC.**
+
+**Q13. Are retriever objectives misaligned with certification requirements?**
+New hypothesis from S7 and the most promising thing generated so far.
+Certification needs r >= 3 independently-supporting passages; retrievers maximize
+relevance and explicitly penalize redundancy (MMR, diversity re-ranking,
+near-duplicate filtering). If so, isolate-then-aggregate is fed by a component
+suppressing exactly what it needs, and a redundancy-seeking retriever would raise
+certification coverage at some cost in relevance. Testable: standard dense
+retrieval vs redundancy-seeking retrieval, measuring r and coverage. **Needs HPC**
+for the index; the comparison itself is cheap once it exists.

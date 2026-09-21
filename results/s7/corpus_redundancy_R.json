@@ -1,0 +1,425 @@
+{
+ "config": {
+  "musique": "data/musique_ans_v1.0_dev.jsonl",
+  "n": 25,
+  "delay": 1.2,
+  "out": "results/s7",
+  "seed": 42
+ },
+ "n": 46,
+ "api_failures": 4,
+ "median_R": 19,
+ "mean_R": 46.82608695652174,
+ "min_R": 0,
+ "max_R": 581,
+ "frac_ge": {
+  "1": 0.9782608695652174,
+  "3": 0.8913043478260869,
+  "4": 0.8913043478260869,
+  "5": 0.8695652173913043,
+  "10": 0.6086956521739131,
+  "50": 0.2608695652173913
+ },
+ "rows": [
+  {
+   "qid": "2hop__460946_294723",
+   "hop": 0,
+   "subject": "Green",
+   "gold": "Steve Hillage",
+   "query": "\"Green\" \"Steve Hillage\"",
+   "total_hits": 75
+  },
+  {
+   "qid": "2hop__460946_294723",
+   "hop": 1,
+   "subject": "Steve Hillage",
+   "gold": "Miquette Giraudy",
+   "query": "\"Steve Hillage\" \"Miquette Giraudy\"",
+   "total_hits": 44
+  },
+  {
+   "qid": "2hop__252311_366220",
+   "hop": 0,
+   "subject": "UHF",
+   "gold": "Orion Pictures",
+   "query": "\"UHF\" \"Orion Pictures\"",
+   "total_hits": 13
+  },
+  {
+   "qid": "2hop__252311_366220",
+   "hop": 1,
+   "subject": "Orion Pictures",
+   "gold": "Mike Medavoy",
+   "query": "\"Orion Pictures\" \"Mike Medavoy\"",
+   "total_hits": 24
+  },
+  {
+   "qid": "2hop__701895_752697",
+   "hop": 0,
+   "subject": "Ciudad Deportiva",
+   "gold": "Nuevo Laredo",
+   "query": "\"Ciudad Deportiva\" \"Nuevo Laredo\"",
+   "total_hits": 23
+  },
+  {
+   "qid": "2hop__701895_752697",
+   "hop": 1,
+   "subject": "Nuevo Laredo",
+   "gold": "Tamaulipas",
+   "query": "\"Nuevo Laredo\" \"Tamaulipas\"",
+   "total_hits": 581
+  },
+  {
+   "qid": "2hop__259228_793698",
+   "hop": 0,
+   "subject": "Ulrich Walter",
+   "gold": "German Aerospace Center",
+   "query": "\"Ulrich Walter\" \"German Aerospace Center\"",
+   "total_hits": 6
+  },
+  {
+   "qid": "2hop__259228_793698",
+   "hop": 1,
+   "subject": "German Aerospace Center",
+   "gold": "Cologne",
+   "query": "\"German Aerospace Center\" \"Cologne\"",
+   "total_hits": 50
+  },
+  {
+   "qid": "2hop__481349_302087",
+   "hop": 0,
+   "subject": "Learjet 60",
+   "gold": "Bombardier Aerospace",
+   "query": "\"Learjet 60\" \"Bombardier Aerospace\"",
+   "total_hits": 7
+  },
+  {
+   "qid": "2hop__481349_302087",
+   "hop": 1,
+   "subject": "Bombardier Aerospace",
+   "gold": "Bombardier Inc.",
+   "query": "\"Bombardier Aerospace\" \"Bombardier Inc.\"",
+   "total_hits": 39
+  },
+  {
+   "qid": "2hop__697790_864352",
+   "hop": 0,
+   "subject": "Caroline LeRoy",
+   "gold": "Daniel Webster",
+   "query": "\"Caroline LeRoy\" \"Daniel Webster\"",
+   "total_hits": 10
+  },
+  {
+   "qid": "2hop__697790_864352",
+   "hop": 1,
+   "subject": "Daniel Webster",
+   "gold": "Fletcher Webster",
+   "query": "\"Daniel Webster\" \"Fletcher Webster\"",
+   "total_hits": null
+  },
+  {
+   "qid": "2hop__207476_625987",
+   "hop": 0,
+   "subject": "Philippe, Duke of Orl\u00e9ans",
+   "gold": "Louis XIII",
+   "query": "\"Philippe, Duke of Orl\u00e9ans\" \"Louis XIII\"",
+   "total_hits": 88
+  },
+  {
+   "qid": "2hop__207476_625987",
+   "hop": 1,
+   "subject": "Louis XIII of France",
+   "gold": "Marie de' Medici",
+   "query": "\"Louis XIII of France\" \"Marie de' Medici\"",
+   "total_hits": 57
+  },
+  {
+   "qid": "2hop__390947_232243",
+   "hop": 0,
+   "subject": "European Movement Germany",
+   "gold": "European Movement International",
+   "query": "\"European Movement Germany\" \"European Movement International\"",
+   "total_hits": 7
+  },
+  {
+   "qid": "2hop__390947_232243",
+   "hop": 1,
+   "subject": "European Movement International",
+   "gold": "European integration",
+   "query": "\"European Movement International\" \"European integration\"",
+   "total_hits": 27
+  },
+  {
+   "qid": "2hop__354635_174222",
+   "hop": 0,
+   "subject": "Empire Sports Network",
+   "gold": "Adelphia Communications Corporation",
+   "query": "\"Empire Sports Network\" \"Adelphia Communications Corporation\"",
+   "total_hits": 4
+  },
+  {
+   "qid": "2hop__354635_174222",
+   "hop": 1,
+   "subject": "Adelphia Communications Corporation",
+   "gold": "Time Warner Cable",
+   "query": "\"Adelphia Communications Corporation\" \"Time Warner Cable\"",
+   "total_hits": 223
+  },
+  {
+   "qid": "2hop__635187_861533",
+   "hop": 0,
+   "subject": "Lago District",
+   "gold": "Niassa Province",
+   "query": "\"Lago District\" \"Niassa Province\"",
+   "total_hits": 7
+  },
+  {
+   "qid": "2hop__635187_861533",
+   "hop": 1,
+   "subject": "Niassa Province",
+   "gold": "Cabo Delgado Province",
+   "query": "\"Niassa Province\" \"Cabo Delgado Province\"",
+   "total_hits": 28
+  },
+  {
+   "qid": "2hop__166824_185403",
+   "hop": 0,
+   "subject": "Stadio Ciro Vigorito",
+   "gold": "Benevento Calcio",
+   "query": "\"Stadio Ciro Vigorito\" \"Benevento Calcio\"",
+   "total_hits": 18
+  },
+  {
+   "qid": "2hop__166824_185403",
+   "hop": 1,
+   "subject": "Benevento Calcio",
+   "gold": "Lega Pro Prima Divisione",
+   "query": "\"Benevento Calcio\" \"Lega Pro Prima Divisione\"",
+   "total_hits": 54
+  },
+  {
+   "qid": "2hop__698577_851686",
+   "hop": 0,
+   "subject": "The Timothy Files",
+   "gold": "Lawrence Sanders",
+   "query": "\"The Timothy Files\" \"Lawrence Sanders\"",
+   "total_hits": null
+  },
+  {
+   "qid": "2hop__698577_851686",
+   "hop": 1,
+   "subject": "Lawrence Sanders",
+   "gold": "Anderson Tapes",
+   "query": "\"Lawrence Sanders\" \"Anderson Tapes\"",
+   "total_hits": 7
+  },
+  {
+   "qid": "2hop__362107_652514",
+   "hop": 0,
+   "subject": "Callum McManaman",
+   "gold": "Whiston",
+   "query": "\"Callum McManaman\" \"Whiston\"",
+   "total_hits": 1
+  },
+  {
+   "qid": "2hop__362107_652514",
+   "hop": 1,
+   "subject": "Whiston",
+   "gold": "Knowsley",
+   "query": "\"Whiston\" \"Knowsley\"",
+   "total_hits": 177
+  },
+  {
+   "qid": "2hop__402530_774333",
+   "hop": 0,
+   "subject": "Imperial",
+   "gold": "Pecos County",
+   "query": "\"Imperial\" \"Pecos County\"",
+   "total_hits": 30
+  },
+  {
+   "qid": "2hop__402530_774333",
+   "hop": 1,
+   "subject": "Pecos County",
+   "gold": "Crockett County",
+   "query": "\"Pecos County\" \"Crockett County\"",
+   "total_hits": 35
+  },
+  {
+   "qid": "2hop__195917_575657",
+   "hop": 0,
+   "subject": "William W. Blair",
+   "gold": "Holley",
+   "query": "\"William W. Blair\" \"Holley\"",
+   "total_hits": 1
+  },
+  {
+   "qid": "2hop__195917_575657",
+   "hop": 1,
+   "subject": "Holley",
+   "gold": "Orleans County",
+   "query": "\"Holley\" \"Orleans County\"",
+   "total_hits": 40
+  },
+  {
+   "qid": "2hop__683835_709167",
+   "hop": 0,
+   "subject": "The Red Tree",
+   "gold": "Shaun Tan",
+   "query": "\"The Red Tree\" \"Shaun Tan\"",
+   "total_hits": 8
+  },
+  {
+   "qid": "2hop__683835_709167",
+   "hop": 1,
+   "subject": "Shaun Tan",
+   "gold": "Academy Award for Best Animated Short Film",
+   "query": "\"Shaun Tan\" \"Academy Award for Best Animated Short Film\"",
+   "total_hits": 7
+  },
+  {
+   "qid": "2hop__197470_271394",
+   "hop": 0,
+   "subject": "Tyler MacDuff",
+   "gold": "Dana MacDuff",
+   "query": "\"Tyler MacDuff\" \"Dana MacDuff\"",
+   "total_hits": 0
+  },
+  {
+   "qid": "2hop__197470_271394",
+   "hop": 1,
+   "subject": "Dana MacDuff",
+   "gold": "Blair High School",
+   "query": "\"Dana MacDuff\" \"Blair High School\"",
+   "total_hits": null
+  },
+  {
+   "qid": "2hop__458131_174974",
+   "hop": 0,
+   "subject": "Rabbit Hole",
+   "gold": "Nicole Kidman",
+   "query": "\"Rabbit Hole\" \"Nicole Kidman\"",
+   "total_hits": 62
+  },
+  {
+   "qid": "2hop__458131_174974",
+   "hop": 1,
+   "subject": "Nicole Kidman",
+   "gold": "Keith Urban",
+   "query": "\"Nicole Kidman\" \"Keith Urban\"",
+   "total_hits": 78
+  },
+  {
+   "qid": "2hop__299142_347613",
+   "hop": 0,
+   "subject": "Sigrid Eskilsdotter",
+   "gold": "Christina Gyllenstierna",
+   "query": "\"Sigrid Eskilsdotter\" \"Christina Gyllenstierna\"",
+   "total_hits": 10
+  },
+  {
+   "qid": "2hop__299142_347613",
+   "hop": 1,
+   "subject": "Christina Gyllenstierna",
+   "gold": "Svante Stensson Sture",
+   "query": "\"Christina Gyllenstierna\" \"Svante Stensson Sture\"",
+   "total_hits": 5
+  },
+  {
+   "qid": "2hop__528263_865831",
+   "hop": 0,
+   "subject": "Kimbrough Memorial Stadium",
+   "gold": "Canyon",
+   "query": "\"Kimbrough Memorial Stadium\" \"Canyon\"",
+   "total_hits": 136
+  },
+  {
+   "qid": "2hop__528263_865831",
+   "hop": 1,
+   "subject": "Canyon",
+   "gold": "Randall County",
+   "query": "\"Canyon\" \"Randall County\"",
+   "total_hits": 74
+  },
+  {
+   "qid": "2hop__569582_304416",
+   "hop": 0,
+   "subject": "Almost Made Ya",
+   "gold": "Ali & Gipp",
+   "query": "\"Almost Made Ya\" \"Ali & Gipp\"",
+   "total_hits": 7
+  },
+  {
+   "qid": "2hop__569582_304416",
+   "hop": 1,
+   "subject": "Ali & Gipp",
+   "gold": "Derrty Entertainment",
+   "query": "\"Ali & Gipp\" \"Derrty Entertainment\"",
+   "total_hits": 7
+  },
+  {
+   "qid": "2hop__505860_650613",
+   "hop": 0,
+   "subject": "Hannibal and Scipio",
+   "gold": "Thomas Nabbes",
+   "query": "\"Hannibal and Scipio\" \"Thomas Nabbes\"",
+   "total_hits": 8
+  },
+  {
+   "qid": "2hop__505860_650613",
+   "hop": 1,
+   "subject": "Thomas Nabbes",
+   "gold": "Exeter College",
+   "query": "\"Thomas Nabbes\" \"Exeter College\"",
+   "total_hits": 2
+  },
+  {
+   "qid": "2hop__821197_368148",
+   "hop": 0,
+   "subject": "Southern Maryland Electric Cooperative",
+   "gold": "Hughesville",
+   "query": "\"Southern Maryland Electric Cooperative\" \"Hughesville\"",
+   "total_hits": null
+  },
+  {
+   "qid": "2hop__821197_368148",
+   "hop": 1,
+   "subject": "Hughesville",
+   "gold": "Charles County",
+   "query": "\"Hughesville\" \"Charles County\"",
+   "total_hits": 32
+  },
+  {
+   "qid": "2hop__554167_451128",
+   "hop": 0,
+   "subject": "Victim of Romance",
+   "gold": "Michelle Phillips",
+   "query": "\"Victim of Romance\" \"Michelle Phillips\"",
+   "total_hits": 9
+  },
+  {
+   "qid": "2hop__554167_451128",
+   "hop": 1,
+   "subject": "Michelle Phillips",
+   "gold": "Chynna Phillips",
+   "query": "\"Michelle Phillips\" \"Chynna Phillips\"",
+   "total_hits": 19
+  },
+  {
+   "qid": "2hop__702496_430061",
+   "hop": 0,
+   "subject": "Tim DuBois",
+   "gold": "Southwest City",
+   "query": "\"Tim DuBois\" \"Southwest City\"",
+   "total_hits": 1
+  },
+  {
+   "qid": "2hop__702496_430061",
+   "hop": 1,
+   "subject": "Southwest City",
+   "gold": "McDonald County",
+   "query": "\"Southwest City\" \"McDonald County\"",
+   "total_hits": 13
+  }
+ ]
+}

@@ -1,0 +1,62 @@
+{
+ "config": {
+  "musique": "data/musique_ans_v1.0_dev.jsonl",
+  "model": "claude-sonnet-5",
+  "n": 6,
+  "k": 20,
+  "pages": 6,
+  "effort": "low",
+  "workers": 16,
+  "cap_usd": 1.0,
+  "i_accept_the_cost": false,
+  "out": "runs/s7_pilot",
+  "seed": 42
+ },
+ "n_facts": 2,
+ "mean_r": 0.5,
+ "median_r": 1,
+ "distribution": {
+  "0": 1,
+  "1": 1
+ },
+ "mean_distinct_supporting_pages": 0.5,
+ "frac_ge": {
+  "1": 0.5,
+  "2": 0.0,
+  "3": 0.0,
+  "4": 0.0,
+  "5": 0.0
+ },
+ "cert_f1_string_bound": 0.0,
+ "r_of_k": [
+  {
+   "k": 1,
+   "mean_r": 0.0,
+   "frac_r_ge_3": 0.0
+  },
+  {
+   "k": 3,
+   "mean_r": 0.5,
+   "frac_r_ge_3": 0.0
+  },
+  {
+   "k": 5,
+   "mean_r": 0.5,
+   "frac_r_ge_3": 0.0
+  },
+  {
+   "k": 10,
+   "mean_r": 0.5,
+   "frac_r_ge_3": 0.0
+  },
+  {
+   "k": 20,
+   "mean_r": 0.5,
+   "frac_r_ge_3": 0.0
+  }
+ ],
+ "per_fact_r": [
+  0,
+  1
+ ]
+}
