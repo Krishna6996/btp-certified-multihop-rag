@@ -66,3 +66,10 @@ winner is gold only ~50% of the time. So f=0 coverage is not a robustness
 statement and arguably should not be reported as certification. Whether
 RobustRAG's own numbers include f=0 cells is unchecked and worth checking, since
 it would affect how their coverage figures should be read.
+
+**Q11. Are alpha/beta and the isolated-prompt verbosity faithful to RobustRAG?**
+S6's keyword thresholds (alpha=2, beta=0.3) are placeholders from my
+reimplementation, not values taken from their paper, and my isolated prompt asks
+for a terse answer so keyword extraction sees less text than theirs likely does.
+Both shift the threshold. Settled by reading their released prompt and threshold
+values and re-running S6. Cheap once the repo is inspected.

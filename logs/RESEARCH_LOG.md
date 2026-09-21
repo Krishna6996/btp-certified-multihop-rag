@@ -316,3 +316,85 @@ defense cannot issue certificates on this corpus, so an attack on it would be
 measuring noise.
 
 **Spend.** $0.55 this step. Cumulative **$3.77**.
+
+---
+
+## S6 | 2026-09-21T14:34Z | [EXP] Keyword aggregation: threat to validity, partly real
+
+**Why now.** Every margin measured so far (EA0, S1, S3, S4) voted on whole
+normalized ANSWER STRINGS. RobustRAG does not: it uses keyword aggregation with
+thresholds alpha (min count) and beta (min fraction of live responses). That is a
+strictly weaker agreement requirement, so my wall could have been an artifact of
+my own aggregation choice. Free to test on cached responses, so it ran before
+anything else.
+
+**What ran.** `experiments/s6_keyword_aggregation.py` over cached EA0 and S4
+responses. alpha=2, beta=0.3. Certification condition per gold keyword:
+`c - f >= alpha` and `(c - f)/(L - f) >= beta`, required for EVERY keyword of
+the gold answer. **Zero API calls.** Metrics `results/s6/`.
+
+**Result 1: the wall is robust.** On EA0's natural pool (r=1 by construction),
+certifiable at f=1 is 1/100 under string voting and **0/100** under keyword
+aggregation. Keyword aggregation cannot rescue r=1, and structurally cannot:
+alpha=2 requires at least two live responses sharing the keyword, which r<2
+cannot produce.
+
+**Result 2: above the wall, aggregation rule matters a lot.** On S4's injected
+redundancy at f=1:
+
+| r | string n1 | min gold kw count | cert (string) | cert (keyword) |
+|---|---|---|---|---|
+| 1 | 1.12 | 0.68 | 0.04 | 0.00 |
+| 2 | 1.72 | 1.56 | 0.04 | 0.00 |
+| 3 | 2.36 | 2.32 | 0.08 | **0.72** |
+| 4 | 3.04 | 3.08 | 0.60 | 0.76 |
+| 5 | 3.80 | 3.88 | 0.64 | 0.80 |
+
+**Keyword aggregation moves the f=1 threshold from r=4 down to r=3.** So S4's
+reported thresholds were PESSIMISTIC by one unit of redundancy, because they used
+string voting rather than RobustRAG's actual rule. Corrected: the requirement is
+r >= 3, measured r ~ 1.
+
+**Result 3: the extra coverage is earned, not sloppy.** I suspected keyword
+aggregation might buy coverage by certifying loosely, e.g. a gold keyword
+appearing coincidentally in unrelated responses. Checked
+(`results/s6/accuracy_check.json`):
+
+- the ATTACKER's target keywords certify at **0.00 for every r**
+- gold-only certification equals total gold certification (0.72 / 0.76 / 0.80)
+- coincidental overlap: **0 of 48** non-supporting live responses share a gold
+  keyword
+
+A line printed by the script warning that the extra coverage is "partly unearned"
+is WRONG and is contradicted by its own coincidence check. Recorded here rather
+than silently deleted; the script's verdict text needs fixing.
+
+**What this shows.** The aggregation rule shifts the threshold above the wall but
+not the wall itself. r=1 is uncertifiable under both rules, and under keyword
+aggregation it is uncertifiable for a structural reason (alpha=2 is unreachable).
+All prior coverage numbers stand as lower bounds; the corrected requirement is
+r >= 3 rather than r >= 4.
+
+**What it does NOT show.** alpha and beta were set to the placeholder values in
+my RobustRAG reimplementation, not tuned or taken from their paper. Lower alpha
+would move the threshold again, though alpha=1 would certify on a single response
+and defeat the purpose. My isolated prompt also asks for a terse answer, so
+keyword extraction has less text to work with than RobustRAG's setup likely
+provides. Both are fidelity gaps, filed as Q11.
+
+**Decision.** The internal-validity threat is resolved, so the external one is
+now the only thing that matters: **is r ~ 1 a property of multi-hop QA or an
+artifact of MuSiQue's construction?** MuSiQue was built by composing single-hop
+Wikidata relations, so each hop has exactly one supporting paragraph BY
+CONSTRUCTION. I have been treating a dataset construction choice as a fact about
+the world. Next step (S7) measures r on real Wikipedia via the MediaWiki API,
+chunking fetched articles into passages. That answers Q8 for ~$0.35 and needs no
+HPC, so the 21M-passage dense index moves from blocking to wanted.
+
+**Alternatives rejected.** (a) Tune alpha/beta until coverage looks better:
+explicitly against the rules, and alpha=1 is degenerate. (b) Queue the HPC job
+and wait: the MediaWiki route answers the same question this hour. (c) Accept
+r~1 as a fact about multi-hop QA: that is the unexamined assumption this step
+just identified.
+
+**Spend.** $0.00 this step. Cumulative **$3.77**.

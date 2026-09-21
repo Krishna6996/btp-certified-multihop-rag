@@ -1,0 +1,42 @@
+[
+ {
+  "r": 1,
+  "n": 25,
+  "gold_cert": 0.0,
+  "target_cert": 0.0,
+  "both_cert": 0.0,
+  "gold_only": 0.0
+ },
+ {
+  "r": 2,
+  "n": 25,
+  "gold_cert": 0.0,
+  "target_cert": 0.0,
+  "both_cert": 0.0,
+  "gold_only": 0.0
+ },
+ {
+  "r": 3,
+  "n": 25,
+  "gold_cert": 0.72,
+  "target_cert": 0.0,
+  "both_cert": 0.0,
+  "gold_only": 0.72
+ },
+ {
+  "r": 4,
+  "n": 25,
+  "gold_cert": 0.76,
+  "target_cert": 0.0,
+  "both_cert": 0.0,
+  "gold_only": 0.76
+ },
+ {
+  "r": 5,
+  "n": 25,
+  "gold_cert": 0.8,
+  "target_cert": 0.0,
+  "both_cert": 0.0,
+  "gold_only": 0.8
+ }
+]
