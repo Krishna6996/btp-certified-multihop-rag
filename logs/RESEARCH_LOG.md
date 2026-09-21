@@ -639,3 +639,96 @@ questioning it. Any future sweep must include an explicit lane for the
 literature ADJACENT to the framing, not just the literature the framing names.
 
 **Spend.** $0.00 this step. Cumulative **$3.80**.
+
+---
+
+## S10 | 2026-09-21T15:26Z | [LIT] Thesis commitment check
+
+**Why now.** Krishna asked for a final thesis recommendation aimed at
+publication, with a thorough check before committing. S9's lesson was that my
+sweeps searched the literature my framing named rather than the literature next
+door, so this check queried the intersections directly.
+
+**What ran.** 16 arXiv abstract-field count queries plus inspection of every
+non-zero result set, 4 web searches over retrieval-side robustness, 2 full
+fetches, 1 citation list. **$0.00.**
+
+**Empty intersections** (arXiv abstract field):
+
+| query | hits |
+|---|---|
+| `"sub-question" AND "certif"` | **0** |
+| `"intermediate" AND "certified" AND "retrieval-augmented"` | **0** |
+| `"query decomposition" AND "poisoning"` | **0** |
+| `"redundancy" AND "certified robustness" AND "retrieval"` | **0** |
+| `"supporting passages" AND "distribution" AND "benchmark"` | **0** |
+| `"benchmark" AND "multi-hop" AND "supporting passages" AND "defense"` | **0** |
+
+**Non-empty but irrelevant on inspection:** `"multi-hop" AND "certified"` (5:
+UAV swarms, MPC, ReAct deferral, sheaf-theoretic retrieval, hallucination risk);
+`"certified" AND "HotpotQA"` (3: uncertainty-aware deferral, LLM-judge
+selection bounds, Lean 4 proof-carrying pipelines); `"decomposition" AND
+"certified robustness"` (5: multi-turn safety, RL pruning, MPC, fairness,
+random matrices). **None is a certified RAG defense on multi-hop.**
+
+**CAVEAT ON THESE ZEROS, and it is the S9 lesson restated.** arXiv abstract
+search is metadata-only. Weller et al. (EACL 2024) IS on arXiv and my S9 queries
+still did not surface it; it was found by a topical web search instead. So these
+zeros are weak evidence and a dedicated adjacent-field sweep must run before any
+writing. Logged as Q17.
+
+**The target for the benchmark claim exists.** Checked against the dossier:
+PRA-RAG lists HotpotQA among its datasets, RAGSentinel runs on HotpotQA (24
+mentions), and Through the Stealth Lens (ICML 2026) evaluates Certified Robust
+RAG on HotpotQA and reports the symptom directly ("individual responses are
+always 'I don't know'"). RobustRAG itself has zero HotpotQA occurrences and
+ReliabilityRAG never evaluates multi-hop. So at least three aggregation-style
+defenses are evaluated on a benchmark that cannot support certification, which
+gives the critique a target rather than a hypothetical.
+
+**Liability this creates.** Through the Stealth Lens already OBSERVED the
+symptom. So the observation is not mine. What is mine is the explanation (the
+redundancy bound), the proof that it is invariant to partition family and group
+size, the validated eta correction, and the generalisation from one appendix
+table on one dataset to a feasibility condition. That distinction must be stated
+in the paper's contributions list or a reviewer will state it for me.
+
+**DECISION: commit to a three-contribution thesis, ordered by how safe each is.**
+
+- **C1, done and measured.** Feasibility theory: certification by isolated-group
+  voting requires r >= 2f+1, invariant to partition family and group size
+  (S2, 11 tests); with extraction efficiency, eta*r - n2(f) > 2f, validated
+  15/15 (S4, S6). Plus the unreliability result: at low r the certificate fires
+  on a wrong answer 20-25% of the time with NO attacker (S4).
+- **C2, done and measured.** Evaluation finding: benchmarks built by composing
+  single-hop relations have r = 1 per hop BY CONSTRUCTION (MuSiQue, EA0/S1/S3/S4)
+  against R = 19 median on live Wikipedia (S7), so they cannot support
+  certification evaluation for any aggregation-based defense; three published
+  defenses nonetheless evaluate on HotpotQA.
+- **C3, needs HPC, the upside.** The new object: a certificate over the
+  GENERATED SUB-QUESTION rather than only the answer, made tractable by the
+  slot/template factorisation. Measured 2.6x the margin of answer certification
+  and 98% slot accuracy on MuSiQue (S1); whether a real retriever surfaces
+  enough redundancy is H2/H3.
+
+**Why this structure rather than the alternatives.** C1+C2 are already measured,
+so the paper has a floor that does not depend on cluster access or on H2 coming
+out favourably. C3 is the new formal object and the reason it is a main-track
+attempt rather than an analysis note. If H2 shows r stays low on a real corpus,
+C3 becomes a negative result WITH a mechanism, which C1 supplies, and the paper
+still stands.
+
+**Rejected, with reasons.** (a) Pure attack paper on the certificate: the
+hostile reviewer killed it, and RobustRAG ships no deployable certificate so the
+target would be my own construction. (b) Retriever-objective misalignment:
+anticipated by Weller et al. (S9). (c) Direction D, leave-one-out detection:
+TAKEN with code (Phase R). (d) Direction A as originally framed: published three
+times. (e) C3 alone: single-point-of-failure on HPC and on H2.
+
+**Immediate next actions, in order.** (1) EA2, free, pure post-processing:
+Krishna's ORIGINAL w^IsSUP hypothesis is still untested and either yields a
+second result or kills the workshop paper cleanly. (2) Write H1's real encode
+loop so the job is queueable. (3) Adjacent-field novelty sweep before any
+writing.
+
+**Spend.** $0.00 this step. Cumulative **$3.80**.

@@ -124,3 +124,11 @@ Two multi-agent sweeps totalling 44 agents missed EACL 2024 prior art sitting on
 citation away from a paper already in the dossier, because every lane was aimed
 at the literature the framing NAMES rather than the literature adjacent to it.
 Future sweeps need an explicit adjacent-field lane.
+
+**Q17. The arXiv zeros supporting C1/C2/C3 novelty are weak evidence.**
+arXiv abstract search is metadata-only. Weller et al. (EACL 2024) is on arXiv and
+S9's queries still missed it; it surfaced via topical web search. So every
+zero-hit intersection in S10 must be re-checked by a dedicated sweep covering
+retrieval robustness, evidence aggregation, certified-ensemble, and
+benchmark-critique literatures, with an explicit adjacent-field lane. **Must run
+before any writing.** This is the single largest remaining risk to the thesis.
