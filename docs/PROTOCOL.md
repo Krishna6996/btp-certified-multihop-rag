@@ -355,3 +355,67 @@ measured violation rate. Workshop paper in January rather than discovering the p
 
 Preregistration moves **after** the spike, not before. The main risk is not analytic flexibility. It
 is that the system being attacked cannot be measured at all.
+
+---
+
+## 9. Models and budget
+
+$500 of Claude API credits resolves rejection reason #1 from CLAUDE.md ("need
+3+ models including a modern one, non-negotiable"). The model trio becomes:
+
+| Role | Model | Where | Why it earns a place |
+|---|---|---|---|
+| Small / legacy | flan-t5-xl (3B, 2022) | PADUM GPU | Shows the effect is not an artifact of one scale. Also the only model the existing baseline runs on |
+| Modern open-weights | a current 7-8B | PADUM GPU | The open-weights point; reproducible by reviewers without API credits |
+| Frontier | Claude, via API | Batch API | The recency point, and the honest test of the attack |
+
+**The most important use of the credits is the DECOMPOSER, not the answerer.**
+The decomposer is the component under attack. "A 3B model got confused by a
+poisoned passage" is weak. "A frontier model, reading a poisoned passage,
+faithfully wrote the attacker's sub-question" is the result. And if a frontier
+decomposer turns out NOT to be hijackable, the thesis is much weaker and that
+must surface in week 2, not month 6. So the frontier decomposer runs at the
+gate stage.
+
+### Cost discipline
+
+Run `python experiments/budget_plan.py` before committing to any design. Current
+plan, at k=10 (30 calls per question) and batch pricing:
+
+| Experiment | Model | Calls | Mode | USD |
+|---|---|---|---|---|
+| EA1 gate, n=100 | Sonnet 5 | 3,000 | batch | 0.98 |
+| EA3 template gate, n=100 | Sonnet 5 | 9,000 | batch | 2.92 |
+| Main, 3 arms x 5 conditions x 3 seeds, n=200 | Sonnet 5 | 270,000 | batch | 87.75 |
+| Frontier replication, subset | Opus 5 | 36,000 | batch | 29.25 |
+| Adaptive attacker, iterative | Sonnet 5 | 18,000 | standard | 11.70 |
+| **Total** | | | | **132.60** |
+
+73% reserve. That is deliberate: every experiment gets re-run at least once
+after a bug, and the adaptive-attacker phase is open-ended by nature.
+
+### Three cost facts that are easy to get wrong
+
+**Batch is 50% off and every experiment here is offline.** No user is waiting
+and the prompt set is fixed in advance. Use `btp/batch.py`, not the synchronous
+backbone, for anything above a few hundred calls.
+
+**Thinking tokens bill as output.** On Claude Opus 5 thinking is ON by default.
+These experiments make hundreds of thousands of calls whose useful output is
+about 15 tokens; if adaptive thinking adds 200 thinking tokens per call the
+output bill rises by more than an order of magnitude. The backbone sets
+`effort: low` and the ledger records actual `output_tokens`, so run EA1 at n=20
+first and re-run the planner with the measured figure before committing.
+
+**Prompt caching does not help, and that is a finding rather than an
+oversight.** Isolate-then-aggregate requires each group to see only its own
+passages. A cached prefix holding all retrieved passages would put them all in
+context and destroy the property the certificate rests on. So isolation is
+inherently cache-hostile and pays k-fold inference cost. RAGSentinel criticises
+RobustRAG on exactly this axis, and it belongs in the paper's cost discussion.
+
+### What the API cannot do
+
+There are no logits over the API, so `yes_no_logit` returns the boolean via
+structured output and `margin = nan`. Margin-based analysis is local-model-only.
+Do not compare margins across backbones.

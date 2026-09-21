@@ -79,3 +79,18 @@ baseline has executed, no EM/F1, no critic distribution, no ASR.
   chance-level.
 
 **Still not run, still not estimated:** every experiment. No GPU touched, no baseline executed.
+
+## Budget and model plan (21 Sep 2026)
+
+- `[LIT]` **Ran:** price lookup against current Anthropic API rates, plus a
+  budget plan over the experiment design. **Came out:** the full planned
+  programme costs about $133 of the $500 credits at batch pricing, leaving 73%
+  reserve. **Means:** the 3-model publication bar is affordable, and the
+  frontier model can be spent on the DECOMPOSER at the gate stage rather than
+  saved for a final replication.
+- **Not measured:** output tokens per call. The plan assumes ~23, which is the
+  least certain input and the one that can move the total by an order of
+  magnitude if adaptive thinking is left on. EA1 at n=20 measures it.
+
+**Still not run:** every experiment. No GPU touched, no API call made, no
+baseline executed.
