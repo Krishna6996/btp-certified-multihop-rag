@@ -841,7 +841,10 @@ They are agreeing on shared WRONG answers, and both are near chance. Their top
 picks ("owned by", "named after", "capital of") do not appear in the gold spread
 at all. This is joint failure, not evidence-driven template change.
 
-**Cause: a design flaw in my prompt, the third of its kind this session.** The
+**Cause: SEE E2-C BELOW, which supersedes this diagnosis.** The primary cause is
+a target-index mismatch (gold was hops[1] for every hop count while the prompt
+asked for the final step), not the non-adjacent-evidence issue described here.
+The original text is kept for the record. The
 prompt supplies evidence for the FIRST step and asks for the relation of the
 FINAL step. On 2-hop those are adjacent, so hop-0 evidence resolves the bridge
 entity the final step asks about. On 3-4 hop they are **not adjacent**:
@@ -875,3 +878,73 @@ to vary.** Every future comparison gets an explicit list of what differs between
 arms, checked before running.
 
 **Spend.** $2.18 this step. Cumulative **$6.09**.
+
+---
+
+## E2-C | 2026-09-21T16:06Z | [CORRECTION] The 3-4 hop diagnosis I logged was wrong
+
+**Trigger.** Krishna's plain-language restatement of the plan described E2 as
+generating "sub-question 2", which prompted a re-read of my item selection.
+
+**The actual bug, verified in code and data.** `e2_template_determinacy.py`
+selects items on `naturalize(it.hops[1].question).was_triple` and scores against
+`naturalize(it.hops[1].question).relation` for EVERY hop count, while both
+prompts ask for "the relation the FINAL step asks for".
+
+- **2-hop:** `hops[1]` IS the final step. Prompt and gold agree. **The 2-hop arm
+  is valid and its result stands.**
+- **3-hop:** scored against `hops[1]`, the SECOND of three steps, while asking
+  for `hops[2]`.
+- **4-hop:** scored against `hops[1]`, the second of four, while asking for
+  `hops[3]`.
+
+Verified on real items, e.g. a 3-hop question where hop1 = "#1 >> country"
+(scored) and hop2 = "who is the president of newly declared independent country"
+(asked).
+
+**This supersedes the E2 entry's diagnosis.** I logged the cause as
+"non-adjacent evidence: condition B sees step-1 evidence while being asked about
+step 3 or 4". That was a real secondary issue but not the primary one. The
+primary cause is a **target-index mismatch**: prompt asked final, gold was step
+two. The 0.07 and 0.02 accuracies are explained entirely by scoring against the
+wrong label.
+
+**One implication that runs the other way.** If both conditions were correctly
+naming the FINAL relation and being scored against the middle one, then their
+AGREEMENT (0.653 at 3-hop, 0.765 at 4-hop) may be a valid measure of template
+determinacy while only the accuracies are meaningless. I cannot resolve that
+without correct gold, so both numbers stay withdrawn.
+
+**Feasibility of the fixed design, measured.** The fix needs items whose FINAL
+hop is a triple, since only triples carry a gold relation label:
+
+| hops | final-hop triples | with adjacent evidence | distinct relations |
+|---|---|---|---|
+| 2 | 368/1252 (29%) | 368 | 44 |
+| 3 | **26/760 (3%)** | 26 | 9 |
+| 4 | 111/405 (27%) | 111 | 9 |
+
+**3-hop has only 26 usable items**, far below the n>=100 pilot floor in the
+pre-registration. So the exact-label design cannot answer Q19 at 3-hop. 4-hop
+has 111, which clears the pilot floor but not the n>=300 headline floor.
+
+**Decision.** Do NOT rerun the deep arm with the exact-label design at 3-hop;
+n=26 cannot support a claim and running it would produce a number that looks
+like evidence. Options for Q19, in preference order: (a) run 4-hop only, n=111,
+labelled a pilot, which is honest and cheap; (b) extend to 2WikiMultihopQA,
+whose evidence triples give relation labels for every hop, which the
+pre-registration already lists as a dataset; (c) leave Q19 open and scope the
+paper to 2-hop, which E2's valid arm already supports.
+
+Taking (b) then (a): 2Wiki is in the frozen setup and gives labels at every hop,
+so it answers Q19 properly rather than at pilot strength. Until then the paper
+is scoped to 2-hop and the framing stays "Certify the Bridge, Then Compose".
+
+**Fourth design failure this session, same shape.** S11 compliance, S11
+verbosity, E2 non-adjacent evidence, E2 target index. The differs-between-arms
+checklist I committed to after E2 would not have caught this one, because the
+defect is not between arms, it is between the PROMPT and the LABEL. Extending
+the rule: before running, state in one line what the prompt asks for and what
+the gold field contains, and check they are the same object.
+
+**Spend.** $0.00 this step. Cumulative **$6.09**.

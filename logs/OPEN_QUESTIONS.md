@@ -158,3 +158,12 @@ conditions sat near chance (1/56) and agreed on shared wrong answers (correct
 evidence, hop h-2 supporting paragraph against hop h-1's relation. Matters
 because if the template IS evidence-dependent at depth, the full decomposer
 certificate has content there even though it does not at 2-hop.
+
+
+**Q20. [supersedes part of Q19] Q19 needs 2WikiMultihopQA, not MuSiQue.**
+The exact-relation-label design for deep hops requires items whose FINAL hop is a
+triple. MuSiQue supplies 368 at 2-hop, but only **26 at 3-hop** and 111 at 4-hop.
+26 is below the n>=100 pilot floor, so MuSiQue cannot answer Q19 at 3-hop.
+2WikiMultihopQA ships evidence triples for every hop and is already in the frozen
+setup, so it answers Q19 at proper strength. Until it runs, the paper is scoped
+to 2-hop.
