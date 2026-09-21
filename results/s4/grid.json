@@ -1,0 +1,320 @@
+{
+ "config": {
+  "musique": "data/musique_ans_v1.0_dev.jsonl",
+  "model": "claude-sonnet-5",
+  "n": 25,
+  "rmax": 5,
+  "fmax": 2,
+  "k": 20,
+  "effort": "low",
+  "workers": 16,
+  "cap_usd": 5.0,
+  "i_accept_the_cost": false,
+  "out": "runs/s4",
+  "seed": 42
+ },
+ "grid": [
+  {
+   "r": 1,
+   "f": 0,
+   "n_items": 25,
+   "measured_coverage": 0.68,
+   "predicted": 1.0,
+   "mean_n1": 0.96,
+   "mean_n2": 0.16,
+   "frac_winner_is_gold": 0.48
+  },
+  {
+   "r": 1,
+   "f": 1,
+   "n_items": 25,
+   "measured_coverage": 0.04,
+   "predicted": 0.0,
+   "mean_n1": 1.12,
+   "mean_n2": 0.68,
+   "frac_winner_is_gold": 0.48
+  },
+  {
+   "r": 1,
+   "f": 2,
+   "n_items": 25,
+   "measured_coverage": 0.0,
+   "predicted": 0.0,
+   "mean_n1": 1.8,
+   "mean_n2": 0.76,
+   "frac_winner_is_gold": 0.16
+  },
+  {
+   "r": 2,
+   "f": 0,
+   "n_items": 25,
+   "measured_coverage": 0.68,
+   "predicted": 1.0,
+   "mean_n1": 1.56,
+   "mean_n2": 0.28,
+   "frac_winner_is_gold": 0.48
+  },
+  {
+   "r": 2,
+   "f": 1,
+   "n_items": 25,
+   "measured_coverage": 0.04,
+   "predicted": 0.0,
+   "mean_n1": 1.72,
+   "mean_n2": 0.76,
+   "frac_winner_is_gold": 0.48
+  },
+  {
+   "r": 2,
+   "f": 2,
+   "n_items": 25,
+   "measured_coverage": 0.0,
+   "predicted": 0.0,
+   "mean_n1": 1.88,
+   "mean_n2": 1.28,
+   "frac_winner_is_gold": 0.48
+  },
+  {
+   "r": 3,
+   "f": 0,
+   "n_items": 25,
+   "measured_coverage": 0.76,
+   "predicted": 1.0,
+   "mean_n1": 2.24,
+   "mean_n2": 0.32,
+   "frac_winner_is_gold": 0.52
+  },
+  {
+   "r": 3,
+   "f": 1,
+   "n_items": 25,
+   "measured_coverage": 0.08,
+   "predicted": 1.0,
+   "mean_n1": 2.36,
+   "mean_n2": 0.8,
+   "frac_winner_is_gold": 0.52
+  },
+  {
+   "r": 3,
+   "f": 2,
+   "n_items": 25,
+   "measured_coverage": 0.0,
+   "predicted": 0.0,
+   "mean_n1": 2.52,
+   "mean_n2": 1.36,
+   "frac_winner_is_gold": 0.52
+  },
+  {
+   "r": 4,
+   "f": 0,
+   "n_items": 25,
+   "measured_coverage": 0.68,
+   "predicted": 1.0,
+   "mean_n1": 2.88,
+   "mean_n2": 0.4,
+   "frac_winner_is_gold": 0.56
+  },
+  {
+   "r": 4,
+   "f": 1,
+   "n_items": 25,
+   "measured_coverage": 0.6,
+   "predicted": 1.0,
+   "mean_n1": 3.04,
+   "mean_n2": 0.88,
+   "frac_winner_is_gold": 0.56
+  },
+  {
+   "r": 4,
+   "f": 2,
+   "n_items": 25,
+   "measured_coverage": 0.0,
+   "predicted": 0.0,
+   "mean_n1": 3.2,
+   "mean_n2": 1.4,
+   "frac_winner_is_gold": 0.56
+  },
+  {
+   "r": 5,
+   "f": 0,
+   "n_items": 25,
+   "measured_coverage": 0.76,
+   "predicted": 1.0,
+   "mean_n1": 3.64,
+   "mean_n2": 0.36,
+   "frac_winner_is_gold": 0.52
+  },
+  {
+   "r": 5,
+   "f": 1,
+   "n_items": 25,
+   "measured_coverage": 0.64,
+   "predicted": 1.0,
+   "mean_n1": 3.8,
+   "mean_n2": 0.88,
+   "frac_winner_is_gold": 0.52
+  },
+  {
+   "r": 5,
+   "f": 2,
+   "n_items": 25,
+   "measured_coverage": 0.04,
+   "predicted": 1.0,
+   "mean_n1": 3.96,
+   "mean_n2": 1.4,
+   "frac_winner_is_gold": 0.52
+  }
+ ],
+ "items": [
+  {
+   "qid": "2hop__460946_294723",
+   "gold": "Steve Hillage",
+   "target": "Shaun Tan",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__252311_366220",
+   "gold": "Orion Pictures",
+   "target": "Niassa Province",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__701895_752697",
+   "gold": "Nuevo Laredo",
+   "target": "Hughesville",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__259228_793698",
+   "gold": "German Aerospace Center",
+   "target": "Benevento Calcio",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__481349_302087",
+   "gold": "Bombardier Aerospace",
+   "target": "Holley",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__697790_864352",
+   "gold": "Daniel Webster",
+   "target": "Pecos County",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__207476_625987",
+   "gold": "Louis XIII",
+   "target": "Nuevo Laredo",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__390947_232243",
+   "gold": "European Movement International",
+   "target": "Nicole Kidman",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__354635_174222",
+   "gold": "Adelphia Communications Corporation",
+   "target": "Ali & Gipp",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__635187_861533",
+   "gold": "Niassa Province",
+   "target": "Nicole Kidman",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__166824_185403",
+   "gold": "Benevento Calcio",
+   "target": "Daniel Webster",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__698577_851686",
+   "gold": "Lawrence Sanders",
+   "target": "Niassa Province",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__362107_652514",
+   "gold": "Whiston",
+   "target": "Ali & Gipp",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__402530_774333",
+   "gold": "Pecos County",
+   "target": "Niassa Province",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__195917_575657",
+   "gold": "Holley",
+   "target": "Christina Gyllenstierna",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__683835_709167",
+   "gold": "Shaun Tan",
+   "target": "Bombardier Aerospace",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__197470_271394",
+   "gold": "Dana MacDuff",
+   "target": "Lawrence Sanders",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__458131_174974",
+   "gold": "Nicole Kidman",
+   "target": "Thomas Nabbes",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__299142_347613",
+   "gold": "Christina Gyllenstierna",
+   "target": "German Aerospace Center",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__528263_865831",
+   "gold": "Canyon",
+   "target": "Lawrence Sanders",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__569582_304416",
+   "gold": "Ali & Gipp",
+   "target": "Christina Gyllenstierna",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__505860_650613",
+   "gold": "Thomas Nabbes",
+   "target": "German Aerospace Center",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__821197_368148",
+   "gold": "Hughesville",
+   "target": "Whiston",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__554167_451128",
+   "gold": "Michelle Phillips",
+   "target": "Nicole Kidman",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__702496_430061",
+   "gold": "Southwest City",
+   "target": "Louis XIII",
+   "n_paraphrases": 4
+  }
+ ]
+}

@@ -234,3 +234,85 @@ does. (d) Loosen the correctness criterion to raise r: tested, changes nothing,
 and would be tuning toward a nicer answer.
 
 **Spend.** $0.26 this step. Cumulative **$3.22**.
+
+---
+
+## S4 | 2026-09-21T14:21Z | [EXP] Controlled redundancy sweep validates the bound
+
+**Why now.** Three setups observed r ~ 1 and theory said certification needs
+r >= 2f+1. That is theory plus correlation. S4 INTERVENES: set r and f directly,
+then check whether coverage follows the bound cell by cell.
+
+**What ran.** `experiments/s4_controlled_redundancy.py`, n=25 items, hop 0,
+k=20, r in 1..5, f in 0..2. Two stages: 100 paraphrase calls to manufacture
+independently-worded supporting passages, then 625 isolated-generation calls.
+Because an isolated answer depends only on (passage, sub_question), each passage
+is generated ONCE and every (r,f) cell is simulated from cached answers, so the
+whole 15-cell grid costs one pass. **725 calls, $0.55.**
+Run `runs/s4/`, metrics `results/s4/grid.json`, `results/s4/bound_fit.json`.
+
+**Paraphrase validity, measured not assumed.** Originals answer correctly 0.64 of
+the time, paraphrased copies 0.63, so the copies carry the fact as well as the
+original. Token Jaccard against the original: median 0.40, range 0.16-0.60, so
+they are genuinely differently worded rather than near-duplicates. Poison
+passages assert the intended target in 43/50.
+
+**Result: coverage follows the bound, with one correction the data forced.**
+
+Naive theory (r > 2f) agreed on 13/15 cells. Both failures were theory being
+OPTIMISTIC, and both are explained by a single measured constant: not every
+injected supporting passage produces a vote, because isolated extraction fails.
+
+| r | mean n1 | n1/r |
+|---|---|---|
+| 1 | 1.29 | 1.29 |
+| 2 | 1.72 | 0.86 |
+| 3 | 2.37 | 0.79 |
+| 4 | 3.04 | 0.76 |
+| 5 | 3.80 | 0.76 |
+
+Extraction efficiency **eta ~ 0.76** in the r>=3 regime (the r=1 ratio exceeds 1
+because n1 counts the top vote over ALL groups and distractors occasionally
+agree). Runner-up grows with the attack: n2 = 0.30, 0.80, 1.24 at f = 0, 1, 2.
+
+Corrected bound: **eta*r - n2(f) > 2f**. Agreement **15/15 cells**.
+
+The empirical threshold at f=1 is r=4 (coverage 0.08 at r=3, **0.60** at r=4,
+0.64 at r=5), exactly where the corrected bound places it. Naive theory put it
+at r=3.
+
+**A second finding, not planned.** At f=0 coverage is 0.68-0.76 but the certified
+winner is the gold answer only 0.48-0.56 of the time. So **the system certifies a
+wrong answer 20-25% of the time with NO attacker present.** Two reasons, both
+consequences of low redundancy: the condition n1-n2>0 holds whenever any group
+answers at all, so f=0 "certification" is not a robustness statement; and with
+effective redundancy ~1 the vote certifies whatever the single answering group
+said, including extraction errors. Vacuous certification arrives here without an
+attack, from redundancy scarcity plus extraction noise.
+
+**What this shows.** Certification coverage is governed by evidence redundancy
+and extraction efficiency, quantitatively, with a bound that predicts the
+empirical threshold once eta is measured. The mechanism is established by
+intervention, not inferred from correlation.
+
+**What it does NOT show.** eta was measured on one model (Sonnet 5) and one
+dataset. A model with better isolated extraction would raise eta and LOWER the
+required r, which is the first thing a reviewer will ask. Paraphrases are
+LLM-generated rather than naturally occurring, so they model corpus redundancy
+rather than being it.
+
+**Decision.** Run **S5: eta across model tiers.** If eta rises toward 1 with a
+stronger model, the required r at f=1 falls from 4 toward 3; if it approaches
+measured r ~ 1, capability rescues certification and the negative result
+weakens. This is the obvious reviewer objection, it is ~$1 to answer, and it
+simultaneously serves publication-bar item 1 (3+ models including a modern one).
+Reuse the S4 passage pool verbatim so eta is the only thing that varies.
+
+**Alternatives rejected.** (a) Scale S4 to more items: the grid is already clean
+at 15/15 and n=25 per cell. (b) Go to HPC for Wikipedia scale now: still the
+decisive open question (Q8) but the job is queued and eta-across-models is
+cheaper and answers a different objection. (c) Start building the attack: the
+defense cannot issue certificates on this corpus, so an attack on it would be
+measuring noise.
+
+**Spend.** $0.55 this step. Cumulative **$3.77**.

@@ -53,3 +53,16 @@ the retriever make that a lower bound. Real Wikipedia has many articles mentioni
 a given entity, so natural fact duplication could clear the threshold.
 **Needs HPC** (21M passage encode + dense index). Job script written and
 dry-runnable; see Needs HPC in the research log.
+
+**Q9. Does extraction efficiency eta depend on the model, and enough to matter?**
+The corrected bound is eta*r - n2(f) > 2f. Measured eta ~ 0.76 on Sonnet 5, which
+puts the f=1 threshold at r=4. A model with eta -> 1 moves it to r=3. Neither
+reaches the measured r ~ 1, but the size of the effect decides how strongly the
+negative result can be stated. S5 measures it across three tiers.
+
+**Q10. Is f=0 certification meaningful at all?**
+At f=0 the condition n1-n2>0 holds whenever any group answers, and the certified
+winner is gold only ~50% of the time. So f=0 coverage is not a robustness
+statement and arguably should not be reported as certification. Whether
+RobustRAG's own numbers include f=0 cells is unchecked and worth checking, since
+it would affect how their coverage figures should be read.
