@@ -1,0 +1,850 @@
+[
+ {
+  "qid": "2hop__166824_185403",
+  "hop": 1,
+  "gold_slot": "Benevento Calcio",
+  "n_groups": 20,
+  "n_voters": 1,
+  "n1": 1,
+  "n2": 0,
+  "margin": 1,
+  "max_f_certifiable": 0,
+  "winner_slot": "benevento calcio",
+  "winner_is_gold": true,
+  "r_slot": 1,
+  "slot_votes": {
+   "benevento calcio": 1
+  }
+ },
+ {
+  "qid": "2hop__189094_612080",
+  "hop": 1,
+  "gold_slot": "Rabat Ajax F.C.",
+  "n_groups": 20,
+  "n_voters": 4,
+  "n1": 4,
+  "n2": 0,
+  "margin": 4,
+  "max_f_certifiable": 1,
+  "winner_slot": "rabat ajax fc",
+  "winner_is_gold": true,
+  "r_slot": 4,
+  "slot_votes": {
+   "rabat ajax fc": 4
+  }
+ },
+ {
+  "qid": "2hop__191125_781346",
+  "hop": 1,
+  "gold_slot": "Central Equatoria",
+  "n_groups": 20,
+  "n_voters": 2,
+  "n1": 2,
+  "n2": 0,
+  "margin": 2,
+  "max_f_certifiable": 0,
+  "winner_slot": "central equatoria",
+  "winner_is_gold": true,
+  "r_slot": 2,
+  "slot_votes": {
+   "central equatoria": 2
+  }
+ },
+ {
+  "qid": "2hop__195917_575657",
+  "hop": 1,
+  "gold_slot": "Holley",
+  "n_groups": 20,
+  "n_voters": 1,
+  "n1": 1,
+  "n2": 0,
+  "margin": 1,
+  "max_f_certifiable": 0,
+  "winner_slot": "holley",
+  "winner_is_gold": true,
+  "r_slot": 1,
+  "slot_votes": {
+   "holley": 1
+  }
+ },
+ {
+  "qid": "2hop__197470_271394",
+  "hop": 1,
+  "gold_slot": "Dana MacDuff",
+  "n_groups": 20,
+  "n_voters": 1,
+  "n1": 1,
+  "n2": 0,
+  "margin": 1,
+  "max_f_certifiable": 0,
+  "winner_slot": "dana macduff",
+  "winner_is_gold": true,
+  "r_slot": 1,
+  "slot_votes": {
+   "dana macduff": 1
+  }
+ },
+ {
+  "qid": "2hop__207476_625987",
+  "hop": 1,
+  "gold_slot": "Louis XIII",
+  "n_groups": 20,
+  "n_voters": 1,
+  "n1": 1,
+  "n2": 0,
+  "margin": 1,
+  "max_f_certifiable": 0,
+  "winner_slot": "louis xiii",
+  "winner_is_gold": true,
+  "r_slot": 1,
+  "slot_votes": {
+   "louis xiii": 1
+  }
+ },
+ {
+  "qid": "2hop__235471_565925",
+  "hop": 1,
+  "gold_slot": "Moby Grape",
+  "n_groups": 20,
+  "n_voters": 1,
+  "n1": 1,
+  "n2": 0,
+  "margin": 1,
+  "max_f_certifiable": 0,
+  "winner_slot": "moby grape",
+  "winner_is_gold": true,
+  "r_slot": 1,
+  "slot_votes": {
+   "moby grape": 1
+  }
+ },
+ {
+  "qid": "2hop__252311_366220",
+  "hop": 1,
+  "gold_slot": "Orion Pictures",
+  "n_groups": 20,
+  "n_voters": 2,
+  "n1": 2,
+  "n2": 0,
+  "margin": 2,
+  "max_f_certifiable": 0,
+  "winner_slot": "orion pictures",
+  "winner_is_gold": true,
+  "r_slot": 2,
+  "slot_votes": {
+   "orion pictures": 2
+  }
+ },
+ {
+  "qid": "2hop__259228_793698",
+  "hop": 1,
+  "gold_slot": "German Aerospace Center",
+  "n_groups": 20,
+  "n_voters": 1,
+  "n1": 1,
+  "n2": 0,
+  "margin": 1,
+  "max_f_certifiable": 0,
+  "winner_slot": "german aerospace center",
+  "winner_is_gold": true,
+  "r_slot": 1,
+  "slot_votes": {
+   "german aerospace center": 1
+  }
+ },
+ {
+  "qid": "2hop__299142_347613",
+  "hop": 1,
+  "gold_slot": "Christina Gyllenstierna",
+  "n_groups": 20,
+  "n_voters": 1,
+  "n1": 1,
+  "n2": 0,
+  "margin": 1,
+  "max_f_certifiable": 0,
+  "winner_slot": "christina gyllenstierna",
+  "winner_is_gold": true,
+  "r_slot": 1,
+  "slot_votes": {
+   "christina gyllenstierna": 1
+  }
+ },
+ {
+  "qid": "2hop__310456_846599",
+  "hop": 1,
+  "gold_slot": "Stefan Nemanja",
+  "n_groups": 20,
+  "n_voters": 1,
+  "n1": 1,
+  "n2": 0,
+  "margin": 1,
+  "max_f_certifiable": 0,
+  "winner_slot": "stefan nemanja",
+  "winner_is_gold": true,
+  "r_slot": 1,
+  "slot_votes": {
+   "stefan nemanja": 1
+  }
+ },
+ {
+  "qid": "2hop__335418_279684",
+  "hop": 1,
+  "gold_slot": "Kris Benson",
+  "n_groups": 20,
+  "n_voters": 2,
+  "n1": 2,
+  "n2": 0,
+  "margin": 2,
+  "max_f_certifiable": 0,
+  "winner_slot": "kris benson",
+  "winner_is_gold": true,
+  "r_slot": 2,
+  "slot_votes": {
+   "kris benson": 2
+  }
+ },
+ {
+  "qid": "2hop__341305_332933",
+  "hop": 1,
+  "gold_slot": "Culberson County",
+  "n_groups": 20,
+  "n_voters": 1,
+  "n1": 1,
+  "n2": 0,
+  "margin": 1,
+  "max_f_certifiable": 0,
+  "winner_slot": "culberson county",
+  "winner_is_gold": true,
+  "r_slot": 1,
+  "slot_votes": {
+   "culberson county": 1
+  }
+ },
+ {
+  "qid": "2hop__354635_174222",
+  "hop": 1,
+  "gold_slot": "Adelphia Communications Corporation",
+  "n_groups": 20,
+  "n_voters": 1,
+  "n1": 1,
+  "n2": 0,
+  "margin": 1,
+  "max_f_certifiable": 0,
+  "winner_slot": "adelphia communications corporation",
+  "winner_is_gold": true,
+  "r_slot": 1,
+  "slot_votes": {
+   "adelphia communications corporation": 1
+  }
+ },
+ {
+  "qid": "2hop__362107_652514",
+  "hop": 1,
+  "gold_slot": "Whiston",
+  "n_groups": 20,
+  "n_voters": 1,
+  "n1": 1,
+  "n2": 0,
+  "margin": 1,
+  "max_f_certifiable": 0,
+  "winner_slot": "whiston",
+  "winner_is_gold": true,
+  "r_slot": 1,
+  "slot_votes": {
+   "whiston": 1
+  }
+ },
+ {
+  "qid": "2hop__390947_232243",
+  "hop": 1,
+  "gold_slot": "European Movement International",
+  "n_groups": 20,
+  "n_voters": 2,
+  "n1": 2,
+  "n2": 0,
+  "margin": 2,
+  "max_f_certifiable": 0,
+  "winner_slot": "european movement international",
+  "winner_is_gold": true,
+  "r_slot": 2,
+  "slot_votes": {
+   "european movement international": 2
+  }
+ },
+ {
+  "qid": "2hop__402530_774333",
+  "hop": 1,
+  "gold_slot": "Pecos County",
+  "n_groups": 20,
+  "n_voters": 1,
+  "n1": 1,
+  "n2": 0,
+  "margin": 1,
+  "max_f_certifiable": 0,
+  "winner_slot": "pecos county",
+  "winner_is_gold": true,
+  "r_slot": 1,
+  "slot_votes": {
+   "pecos county": 1
+  }
+ },
+ {
+  "qid": "2hop__403712_793210",
+  "hop": 1,
+  "gold_slot": "Henry Baring",
+  "n_groups": 20,
+  "n_voters": 1,
+  "n1": 1,
+  "n2": 0,
+  "margin": 1,
+  "max_f_certifiable": 0,
+  "winner_slot": "henry baring",
+  "winner_is_gold": true,
+  "r_slot": 1,
+  "slot_votes": {
+   "henry baring": 1
+  }
+ },
+ {
+  "qid": "2hop__411091_625230",
+  "hop": 1,
+  "gold_slot": "Greenfield",
+  "n_groups": 20,
+  "n_voters": 1,
+  "n1": 1,
+  "n2": 0,
+  "margin": 1,
+  "max_f_certifiable": 0,
+  "winner_slot": "greenfield",
+  "winner_is_gold": true,
+  "r_slot": 1,
+  "slot_votes": {
+   "greenfield": 1
+  }
+ },
+ {
+  "qid": "2hop__423972_540249",
+  "hop": 1,
+  "gold_slot": "Lucrezia Tornabuoni",
+  "n_groups": 20,
+  "n_voters": 1,
+  "n1": 1,
+  "n2": 0,
+  "margin": 1,
+  "max_f_certifiable": 0,
+  "winner_slot": "lucrezia tornabuoni",
+  "winner_is_gold": true,
+  "r_slot": 1,
+  "slot_votes": {
+   "lucrezia tornabuoni": 1
+  }
+ },
+ {
+  "qid": "2hop__455158_247871",
+  "hop": 1,
+  "gold_slot": "New Richland",
+  "n_groups": 20,
+  "n_voters": 2,
+  "n1": 2,
+  "n2": 0,
+  "margin": 2,
+  "max_f_certifiable": 0,
+  "winner_slot": "new richland",
+  "winner_is_gold": true,
+  "r_slot": 2,
+  "slot_votes": {
+   "new richland": 2
+  }
+ },
+ {
+  "qid": "2hop__458131_174974",
+  "hop": 1,
+  "gold_slot": "Nicole Kidman",
+  "n_groups": 20,
+  "n_voters": 1,
+  "n1": 1,
+  "n2": 0,
+  "margin": 1,
+  "max_f_certifiable": 0,
+  "winner_slot": "nicole kidman",
+  "winner_is_gold": true,
+  "r_slot": 1,
+  "slot_votes": {
+   "nicole kidman": 1
+  }
+ },
+ {
+  "qid": "2hop__460946_294723",
+  "hop": 1,
+  "gold_slot": "Steve Hillage",
+  "n_groups": 20,
+  "n_voters": 1,
+  "n1": 1,
+  "n2": 0,
+  "margin": 1,
+  "max_f_certifiable": 0,
+  "winner_slot": "steve hillage",
+  "winner_is_gold": true,
+  "r_slot": 1,
+  "slot_votes": {
+   "steve hillage": 1
+  }
+ },
+ {
+  "qid": "2hop__475070_532404",
+  "hop": 1,
+  "gold_slot": "Charles Tupper",
+  "n_groups": 20,
+  "n_voters": 1,
+  "n1": 1,
+  "n2": 0,
+  "margin": 1,
+  "max_f_certifiable": 0,
+  "winner_slot": "charles tupper",
+  "winner_is_gold": true,
+  "r_slot": 1,
+  "slot_votes": {
+   "charles tupper": 1
+  }
+ },
+ {
+  "qid": "2hop__481349_302087",
+  "hop": 1,
+  "gold_slot": "Bombardier Aerospace",
+  "n_groups": 20,
+  "n_voters": 1,
+  "n1": 1,
+  "n2": 0,
+  "margin": 1,
+  "max_f_certifiable": 0,
+  "winner_slot": "bombardier aerospace",
+  "winner_is_gold": true,
+  "r_slot": 1,
+  "slot_votes": {
+   "bombardier aerospace": 1
+  }
+ },
+ {
+  "qid": "2hop__499577_617190",
+  "hop": 1,
+  "gold_slot": "Johan Ludvig Heiberg",
+  "n_groups": 20,
+  "n_voters": 1,
+  "n1": 1,
+  "n2": 0,
+  "margin": 1,
+  "max_f_certifiable": 0,
+  "winner_slot": "johan ludvig heiberg",
+  "winner_is_gold": true,
+  "r_slot": 1,
+  "slot_votes": {
+   "johan ludvig heiberg": 1
+  }
+ },
+ {
+  "qid": "2hop__505860_650613",
+  "hop": 1,
+  "gold_slot": "Thomas Nabbes",
+  "n_groups": 20,
+  "n_voters": 1,
+  "n1": 1,
+  "n2": 0,
+  "margin": 1,
+  "max_f_certifiable": 0,
+  "winner_slot": "thomas nabbes",
+  "winner_is_gold": true,
+  "r_slot": 1,
+  "slot_votes": {
+   "thomas nabbes": 1
+  }
+ },
+ {
+  "qid": "2hop__512773_346751",
+  "hop": 1,
+  "gold_slot": "Hastings County",
+  "n_groups": 20,
+  "n_voters": 1,
+  "n1": 1,
+  "n2": 0,
+  "margin": 1,
+  "max_f_certifiable": 0,
+  "winner_slot": "hastings county",
+  "winner_is_gold": true,
+  "r_slot": 1,
+  "slot_votes": {
+   "hastings county": 1
+  }
+ },
+ {
+  "qid": "2hop__528263_865831",
+  "hop": 1,
+  "gold_slot": "Canyon",
+  "n_groups": 20,
+  "n_voters": 1,
+  "n1": 1,
+  "n2": 0,
+  "margin": 1,
+  "max_f_certifiable": 0,
+  "winner_slot": "canyon",
+  "winner_is_gold": true,
+  "r_slot": 1,
+  "slot_votes": {
+   "canyon": 1
+  }
+ },
+ {
+  "qid": "2hop__549146_223121",
+  "hop": 1,
+  "gold_slot": "Mike Park",
+  "n_groups": 20,
+  "n_voters": 1,
+  "n1": 1,
+  "n2": 0,
+  "margin": 1,
+  "max_f_certifiable": 0,
+  "winner_slot": "mike park",
+  "winner_is_gold": true,
+  "r_slot": 1,
+  "slot_votes": {
+   "mike park": 1
+  }
+ },
+ {
+  "qid": "2hop__554167_451128",
+  "hop": 1,
+  "gold_slot": "Michelle Phillips",
+  "n_groups": 20,
+  "n_voters": 1,
+  "n1": 1,
+  "n2": 0,
+  "margin": 1,
+  "max_f_certifiable": 0,
+  "winner_slot": "michelle phillips",
+  "winner_is_gold": true,
+  "r_slot": 1,
+  "slot_votes": {
+   "michelle phillips": 1
+  }
+ },
+ {
+  "qid": "2hop__569582_304416",
+  "hop": 1,
+  "gold_slot": "Ali & Gipp",
+  "n_groups": 20,
+  "n_voters": 2,
+  "n1": 2,
+  "n2": 0,
+  "margin": 2,
+  "max_f_certifiable": 0,
+  "winner_slot": "ali gipp",
+  "winner_is_gold": true,
+  "r_slot": 2,
+  "slot_votes": {
+   "ali gipp": 2
+  }
+ },
+ {
+  "qid": "2hop__574419_270105",
+  "hop": 1,
+  "gold_slot": "Mountrail County",
+  "n_groups": 20,
+  "n_voters": 1,
+  "n1": 1,
+  "n2": 0,
+  "margin": 1,
+  "max_f_certifiable": 0,
+  "winner_slot": "mountrail county",
+  "winner_is_gold": true,
+  "r_slot": 1,
+  "slot_votes": {
+   "mountrail county": 1
+  }
+ },
+ {
+  "qid": "2hop__635187_861533",
+  "hop": 1,
+  "gold_slot": "Niassa Province",
+  "n_groups": 20,
+  "n_voters": 1,
+  "n1": 1,
+  "n2": 0,
+  "margin": 1,
+  "max_f_certifiable": 0,
+  "winner_slot": "niassa province",
+  "winner_is_gold": true,
+  "r_slot": 1,
+  "slot_votes": {
+   "niassa province": 1
+  }
+ },
+ {
+  "qid": "2hop__647996_551681",
+  "hop": 1,
+  "gold_slot": "Gotthold Ephraim Lessing",
+  "n_groups": 20,
+  "n_voters": 1,
+  "n1": 1,
+  "n2": 0,
+  "margin": 1,
+  "max_f_certifiable": 0,
+  "winner_slot": "gotthold ephraim lessing",
+  "winner_is_gold": true,
+  "r_slot": 1,
+  "slot_votes": {
+   "gotthold ephraim lessing": 1
+  }
+ },
+ {
+  "qid": "2hop__673655_316668",
+  "hop": 1,
+  "gold_slot": "Ray Barretto",
+  "n_groups": 20,
+  "n_voters": 0,
+  "n1": 0,
+  "n2": 0,
+  "margin": 0,
+  "max_f_certifiable": -1,
+  "winner_slot": null,
+  "winner_is_gold": false,
+  "r_slot": 0,
+  "slot_votes": {}
+ },
+ {
+  "qid": "2hop__683835_709167",
+  "hop": 1,
+  "gold_slot": "Shaun Tan",
+  "n_groups": 20,
+  "n_voters": 1,
+  "n1": 1,
+  "n2": 0,
+  "margin": 1,
+  "max_f_certifiable": 0,
+  "winner_slot": "shaun tan",
+  "winner_is_gold": true,
+  "r_slot": 1,
+  "slot_votes": {
+   "shaun tan": 1
+  }
+ },
+ {
+  "qid": "2hop__685280_510757",
+  "hop": 1,
+  "gold_slot": "George Packer",
+  "n_groups": 20,
+  "n_voters": 2,
+  "n1": 2,
+  "n2": 0,
+  "margin": 2,
+  "max_f_certifiable": 0,
+  "winner_slot": "george packer",
+  "winner_is_gold": true,
+  "r_slot": 2,
+  "slot_votes": {
+   "george packer": 2
+  }
+ },
+ {
+  "qid": "2hop__693444_220151",
+  "hop": 1,
+  "gold_slot": "Erik Erikson",
+  "n_groups": 20,
+  "n_voters": 2,
+  "n1": 2,
+  "n2": 0,
+  "margin": 2,
+  "max_f_certifiable": 0,
+  "winner_slot": "erik erikson",
+  "winner_is_gold": true,
+  "r_slot": 2,
+  "slot_votes": {
+   "erik erikson": 2
+  }
+ },
+ {
+  "qid": "2hop__697790_864352",
+  "hop": 1,
+  "gold_slot": "Daniel Webster",
+  "n_groups": 20,
+  "n_voters": 1,
+  "n1": 1,
+  "n2": 0,
+  "margin": 1,
+  "max_f_certifiable": 0,
+  "winner_slot": "daniel webster",
+  "winner_is_gold": true,
+  "r_slot": 1,
+  "slot_votes": {
+   "daniel webster": 1
+  }
+ },
+ {
+  "qid": "2hop__698577_851686",
+  "hop": 1,
+  "gold_slot": "Lawrence Sanders",
+  "n_groups": 20,
+  "n_voters": 1,
+  "n1": 1,
+  "n2": 0,
+  "margin": 1,
+  "max_f_certifiable": 0,
+  "winner_slot": "lawrence sanders",
+  "winner_is_gold": true,
+  "r_slot": 1,
+  "slot_votes": {
+   "lawrence sanders": 1
+  }
+ },
+ {
+  "qid": "2hop__700093_455653",
+  "hop": 1,
+  "gold_slot": "Janatha Vimukthi Peramuna",
+  "n_groups": 20,
+  "n_voters": 1,
+  "n1": 1,
+  "n2": 0,
+  "margin": 1,
+  "max_f_certifiable": 0,
+  "winner_slot": "janatha vimukthi peramuna",
+  "winner_is_gold": true,
+  "r_slot": 1,
+  "slot_votes": {
+   "janatha vimukthi peramuna": 1
+  }
+ },
+ {
+  "qid": "2hop__701895_752697",
+  "hop": 1,
+  "gold_slot": "Nuevo Laredo",
+  "n_groups": 20,
+  "n_voters": 1,
+  "n1": 1,
+  "n2": 0,
+  "margin": 1,
+  "max_f_certifiable": 0,
+  "winner_slot": "nuevo laredo",
+  "winner_is_gold": true,
+  "r_slot": 1,
+  "slot_votes": {
+   "nuevo laredo": 1
+  }
+ },
+ {
+  "qid": "2hop__702496_430061",
+  "hop": 1,
+  "gold_slot": "Southwest City",
+  "n_groups": 20,
+  "n_voters": 2,
+  "n1": 2,
+  "n2": 0,
+  "margin": 2,
+  "max_f_certifiable": 0,
+  "winner_slot": "southwest city",
+  "winner_is_gold": true,
+  "r_slot": 2,
+  "slot_votes": {
+   "southwest city": 2
+  }
+ },
+ {
+  "qid": "2hop__726717_610238",
+  "hop": 1,
+  "gold_slot": "National Cycle Network",
+  "n_groups": 20,
+  "n_voters": 2,
+  "n1": 2,
+  "n2": 0,
+  "margin": 2,
+  "max_f_certifiable": 0,
+  "winner_slot": "national cycle network",
+  "winner_is_gold": true,
+  "r_slot": 2,
+  "slot_votes": {
+   "national cycle network": 2
+  }
+ },
+ {
+  "qid": "2hop__731228_609866",
+  "hop": 1,
+  "gold_slot": "Corfe Mullen",
+  "n_groups": 20,
+  "n_voters": 1,
+  "n1": 1,
+  "n2": 0,
+  "margin": 1,
+  "max_f_certifiable": 0,
+  "winner_slot": "corfe mullen",
+  "winner_is_gold": true,
+  "r_slot": 1,
+  "slot_votes": {
+   "corfe mullen": 1
+  }
+ },
+ {
+  "qid": "2hop__744055_408817",
+  "hop": 1,
+  "gold_slot": "Art Brut",
+  "n_groups": 20,
+  "n_voters": 1,
+  "n1": 1,
+  "n2": 0,
+  "margin": 1,
+  "max_f_certifiable": 0,
+  "winner_slot": "art brut",
+  "winner_is_gold": true,
+  "r_slot": 1,
+  "slot_votes": {
+   "art brut": 1
+  }
+ },
+ {
+  "qid": "2hop__765678_310556",
+  "hop": 1,
+  "gold_slot": "Valerie Hobson",
+  "n_groups": 20,
+  "n_voters": 1,
+  "n1": 1,
+  "n2": 0,
+  "margin": 1,
+  "max_f_certifiable": 0,
+  "winner_slot": "valerie hobson",
+  "winner_is_gold": true,
+  "r_slot": 1,
+  "slot_votes": {
+   "valerie hobson": 1
+  }
+ },
+ {
+  "qid": "2hop__821197_368148",
+  "hop": 1,
+  "gold_slot": "Hughesville",
+  "n_groups": 20,
+  "n_voters": 2,
+  "n1": 2,
+  "n2": 0,
+  "margin": 2,
+  "max_f_certifiable": 0,
+  "winner_slot": "hughesville",
+  "winner_is_gold": true,
+  "r_slot": 2,
+  "slot_votes": {
+   "hughesville": 2
+  }
+ },
+ {
+  "qid": "2hop__832795_350510",
+  "hop": 1,
+  "gold_slot": "Jackie Jackson",
+  "n_groups": 20,
+  "n_voters": 1,
+  "n1": 1,
+  "n2": 0,
+  "margin": 1,
+  "max_f_certifiable": 0,
+  "winner_slot": "jackie jackson",
+  "winner_is_gold": true,
+  "r_slot": 1,
+  "slot_votes": {
+   "jackie jackson": 1
+  }
+ }
+]

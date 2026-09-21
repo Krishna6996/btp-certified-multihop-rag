@@ -1,0 +1,252 @@
+[
+ {
+  "hop": "2hop__166824_185403|1",
+  "answer_margin": 1,
+  "slot_margin": 1
+ },
+ {
+  "hop": "2hop__189094_612080|1",
+  "answer_margin": 1,
+  "slot_margin": 4
+ },
+ {
+  "hop": "2hop__191125_781346|1",
+  "answer_margin": 0,
+  "slot_margin": 2
+ },
+ {
+  "hop": "2hop__195917_575657|1",
+  "answer_margin": 1,
+  "slot_margin": 1
+ },
+ {
+  "hop": "2hop__197470_271394|1",
+  "answer_margin": 0,
+  "slot_margin": 1
+ },
+ {
+  "hop": "2hop__207476_625987|1",
+  "answer_margin": 1,
+  "slot_margin": 1
+ },
+ {
+  "hop": "2hop__235471_565925|1",
+  "answer_margin": 1,
+  "slot_margin": 1
+ },
+ {
+  "hop": "2hop__252311_366220|1",
+  "answer_margin": 1,
+  "slot_margin": 2
+ },
+ {
+  "hop": "2hop__259228_793698|1",
+  "answer_margin": 0,
+  "slot_margin": 1
+ },
+ {
+  "hop": "2hop__299142_347613|1",
+  "answer_margin": 0,
+  "slot_margin": 1
+ },
+ {
+  "hop": "2hop__310456_846599|1",
+  "answer_margin": 0,
+  "slot_margin": 1
+ },
+ {
+  "hop": "2hop__335418_279684|1",
+  "answer_margin": 1,
+  "slot_margin": 2
+ },
+ {
+  "hop": "2hop__341305_332933|1",
+  "answer_margin": 0,
+  "slot_margin": 1
+ },
+ {
+  "hop": "2hop__354635_174222|1",
+  "answer_margin": 0,
+  "slot_margin": 1
+ },
+ {
+  "hop": "2hop__362107_652514|1",
+  "answer_margin": 0,
+  "slot_margin": 1
+ },
+ {
+  "hop": "2hop__390947_232243|1",
+  "answer_margin": 0,
+  "slot_margin": 2
+ },
+ {
+  "hop": "2hop__402530_774333|1",
+  "answer_margin": 0,
+  "slot_margin": 1
+ },
+ {
+  "hop": "2hop__403712_793210|1",
+  "answer_margin": 1,
+  "slot_margin": 1
+ },
+ {
+  "hop": "2hop__411091_625230|1",
+  "answer_margin": 0,
+  "slot_margin": 1
+ },
+ {
+  "hop": "2hop__423972_540249|1",
+  "answer_margin": 1,
+  "slot_margin": 1
+ },
+ {
+  "hop": "2hop__455158_247871|1",
+  "answer_margin": 1,
+  "slot_margin": 2
+ },
+ {
+  "hop": "2hop__458131_174974|1",
+  "answer_margin": 0,
+  "slot_margin": 1
+ },
+ {
+  "hop": "2hop__460946_294723|1",
+  "answer_margin": 1,
+  "slot_margin": 1
+ },
+ {
+  "hop": "2hop__475070_532404|1",
+  "answer_margin": 0,
+  "slot_margin": 1
+ },
+ {
+  "hop": "2hop__481349_302087|1",
+  "answer_margin": 1,
+  "slot_margin": 1
+ },
+ {
+  "hop": "2hop__499577_617190|1",
+  "answer_margin": 1,
+  "slot_margin": 1
+ },
+ {
+  "hop": "2hop__505860_650613|1",
+  "answer_margin": 1,
+  "slot_margin": 1
+ },
+ {
+  "hop": "2hop__512773_346751|1",
+  "answer_margin": 0,
+  "slot_margin": 1
+ },
+ {
+  "hop": "2hop__528263_865831|1",
+  "answer_margin": 1,
+  "slot_margin": 1
+ },
+ {
+  "hop": "2hop__549146_223121|1",
+  "answer_margin": 0,
+  "slot_margin": 1
+ },
+ {
+  "hop": "2hop__554167_451128|1",
+  "answer_margin": 0,
+  "slot_margin": 1
+ },
+ {
+  "hop": "2hop__569582_304416|1",
+  "answer_margin": 1,
+  "slot_margin": 2
+ },
+ {
+  "hop": "2hop__574419_270105|1",
+  "answer_margin": 0,
+  "slot_margin": 1
+ },
+ {
+  "hop": "2hop__635187_861533|1",
+  "answer_margin": 0,
+  "slot_margin": 1
+ },
+ {
+  "hop": "2hop__647996_551681|1",
+  "answer_margin": 0,
+  "slot_margin": 1
+ },
+ {
+  "hop": "2hop__673655_316668|1",
+  "answer_margin": 1,
+  "slot_margin": 0
+ },
+ {
+  "hop": "2hop__683835_709167|1",
+  "answer_margin": 1,
+  "slot_margin": 1
+ },
+ {
+  "hop": "2hop__685280_510757|1",
+  "answer_margin": 0,
+  "slot_margin": 2
+ },
+ {
+  "hop": "2hop__693444_220151|1",
+  "answer_margin": 1,
+  "slot_margin": 2
+ },
+ {
+  "hop": "2hop__697790_864352|1",
+  "answer_margin": 1,
+  "slot_margin": 1
+ },
+ {
+  "hop": "2hop__698577_851686|1",
+  "answer_margin": 0,
+  "slot_margin": 1
+ },
+ {
+  "hop": "2hop__700093_455653|1",
+  "answer_margin": 0,
+  "slot_margin": 1
+ },
+ {
+  "hop": "2hop__701895_752697|1",
+  "answer_margin": 1,
+  "slot_margin": 1
+ },
+ {
+  "hop": "2hop__702496_430061|1",
+  "answer_margin": 0,
+  "slot_margin": 2
+ },
+ {
+  "hop": "2hop__726717_610238|1",
+  "answer_margin": 0,
+  "slot_margin": 2
+ },
+ {
+  "hop": "2hop__731228_609866|1",
+  "answer_margin": 0,
+  "slot_margin": 1
+ },
+ {
+  "hop": "2hop__744055_408817|1",
+  "answer_margin": 0,
+  "slot_margin": 1
+ },
+ {
+  "hop": "2hop__765678_310556|1",
+  "answer_margin": 1,
+  "slot_margin": 1
+ },
+ {
+  "hop": "2hop__821197_368148|1",
+  "answer_margin": 1,
+  "slot_margin": 2
+ },
+ {
+  "hop": "2hop__832795_350510|1",
+  "answer_margin": 1,
+  "slot_margin": 1
+ }
+]

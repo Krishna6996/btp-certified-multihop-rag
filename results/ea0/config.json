@@ -1,0 +1,19 @@
+{
+  "run_id": "ea0_n50",
+  "script": "experiments/ea0_api_gate.py",
+  "model": "claude-sonnet-5",
+  "effort": "low",
+  "max_new_tokens": 64,
+  "n_items": 50,
+  "dataset": "data/musique_ans_v1.0_dev.jsonl",
+  "dataset_sha_note": "HF dgslibisey/MuSiQue, musique_ans_v1.0_dev.jsonl, 30439728 bytes",
+  "n_hops_filter": 2,
+  "comparison_questions": "excluded via btp.decompose.canonical.is_comparison_question",
+  "groups": "MuSiQue's own 20 candidate paragraphs, omega=1, no retriever",
+  "workers": 16,
+  "seed": 42,
+  "threat_model_for_margins": "displacement (n1 - n2 > 2f)",
+  "measured_tokens_per_call": {"input": 252, "output": 9},
+  "measured_spend_usd": 2.96,
+  "n_calls": 5000
+}

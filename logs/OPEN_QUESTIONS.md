@@ -32,3 +32,16 @@ retrieval having succeeded, is unsettled. Affects every ASR number.
 **Q5. Comparison questions are out of scope.** Slot-voting needs a single bridge
 entity. 16/1252 MuSiQue 2-hop items are comparison-shaped and are filtered out.
 Whether the certificate extends to them is unexamined.
+
+**Q6. Does the conservative voting model misrepresent PRA-RAG?**
+S2's bound concedes any group holding a poisoned passage to the attacker. PRA-RAG
+aggregates embeddings in a minimum-radius ball rather than counting votes, so the
+S2 result must not be stated as a refutation of it. Settled by implementing their
+aggregation and re-deriving, or by scoping the claim to vote-based aggregation
+only. Currently scoped.
+
+**Q7. Is retrieval depth k a defender lever the literature has missed?**
+Raising k admits more poison but also raises the chance of redundant support.
+S2 shows redundancy is the binding constraint, so r(k) may have an optimum.
+Every paper in the dossier fixes k. Settled by measuring r(k); S3 does this at
+intermediate scale with BM25, Wikipedia scale needs HPC.
