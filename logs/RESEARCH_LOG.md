@@ -803,3 +803,75 @@ the same Jaccard metric: confound 2 survives any prompt fix, because it is in
 the metric.
 
 **Spend.** $0.11 this step. Cumulative **$3.91**.
+
+---
+
+## E2 | 2026-09-21T15:51Z | [EXP] Template determinacy. 2-hop decisive; 3-4 hop arm invalid.
+
+**Pre-registered before running.** See logs/PREREGISTRATION.md, frozen this
+session. Decision rule: <5% disagreement -> "Certify the Bridge, Then Compose";
+>20% on 3-4 hop -> "Certify the Question".
+
+**What ran.** `experiments/e2_template_determinacy.py`. Supersedes S11, whose
+number was invalid twice (condition-A compliance 0.56; Jaccard counting
+verbosity). This design scores an exact RELATION LABEL via structured output
+over a closed 56-relation inventory, identical for both conditions, so there is
+no verbosity term, no hop-selection ambiguity, and no leakage asymmetry.
+n=150 per hop count, 900 calls, **$2.18**. Metrics
+`results/e2/relation_determinacy.json`.
+
+**Result.**
+
+| hops | n | acc_A (question only) | acc_B (evidence) | agree(A,B) | disagree |
+|---|---|---|---|---|---|
+| 2 | 150 | **0.953** [0.91,0.98] | **0.953** [0.91,0.98] | **0.987** [0.95,1.00] | **0.013** |
+| 3 | 150 | 0.073 [0.04,0.13] | 0.193 [0.14,0.26] | 0.653 [0.57,0.72] | 0.347 |
+| 4 | 149 | 0.020 [0.01,0.06] | 0.067 [0.04,0.12] | 0.765 [0.69,0.83] | 0.235 |
+
+Chance accuracy is 1/56 = 0.018.
+
+**The 2-hop arm is valid and decisive.** acc_A equals acc_B exactly, agreement is
+0.987, and **when A and B agree they are correct 142/148 = 96%**. Identical top
+picks and identical mode share. Evidence adds nothing. **The hop-1 template is
+determined by the original question alone on 2-hop.**
+
+**The 3-4 hop arm is INVALID, and the diagnostic is unambiguous.** When A and B
+agree, they are correct **10/98 = 0.10** at 3-hop and **1/114 = 0.01** at 4-hop.
+They are agreeing on shared WRONG answers, and both are near chance. Their top
+picks ("owned by", "named after", "capital of") do not appear in the gold spread
+at all. This is joint failure, not evidence-driven template change.
+
+**Cause: a design flaw in my prompt, the third of its kind this session.** The
+prompt supplies evidence for the FIRST step and asks for the relation of the
+FINAL step. On 2-hop those are adjacent, so hop-0 evidence resolves the bridge
+entity the final step asks about. On 3-4 hop they are **not adjacent**:
+condition B sees step-1 evidence while being asked about step 3 or 4, which that
+evidence cannot inform. The arm does not test template determinacy.
+
+**DEVIATION FROM THE PRE-REGISTERED RULE, recorded not hidden.** The rule
+">20% disagreement on 3-4 hop -> Certify the Question" **fired** (0.291). I am
+**not** moving the threshold. I am recording that it fired on an arm that is
+invalid for the stated reason above, so the decision rests on the valid 2-hop
+arm. The threshold was badly specified: it should have required that at least
+one condition be accurate, since two near-chance conditions disagree for reasons
+unrelated to the hypothesis. **The paper will say the threshold was badly
+specified rather than report 0.291 as evidence.**
+
+**DECISION, per the 2-hop arm.** Paper framing is **"Certify the Bridge, Then
+Compose"**. C3 is honestly a **slot certificate** plus the composition result.
+Do **not** claim a new intermediate-artifact object, which the pre-registration
+already forbade on other grounds (IBP/CROWN certify intermediate activations).
+H2 is therefore about the SLOT, not the whole sub-question, on 2-hop.
+
+**What this does NOT show.** Whether the template is evidence-dependent at 3+
+hops remains **open**. The fixed design gives ADJACENT evidence: for an h-hop
+question, supply hop h-2's supporting paragraph and ask for hop h-1's relation.
+Cheap, same harness, one field change.
+
+**Process pattern worth naming.** Three measurement designs failed this session
+(S11 compliance, S11 verbosity, E2's non-adjacent arm) and all three failed the
+same way: **the two arms differed in more ways than the one variable I intended
+to vary.** Every future comparison gets an explicit list of what differs between
+arms, checked before running.
+
+**Spend.** $2.18 this step. Cumulative **$6.09**.

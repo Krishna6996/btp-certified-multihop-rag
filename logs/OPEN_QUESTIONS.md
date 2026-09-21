@@ -133,7 +133,13 @@ retrieval robustness, evidence aggregation, certified-ensemble, and
 benchmark-critique literatures, with an explicit adjacent-field lane. **Must run
 before any writing.** This is the single largest remaining risk to the thesis.
 
-**Q18. [OPEN, was S11] Is the sub-question template question-determined?**
+**Q18. [ANSWERED FOR 2-HOP, E2] Is the sub-question template question-determined?**
+YES on 2-hop: 1.3% disagreement, acc_A = acc_B = 0.953, and when the two
+conditions agree they are correct 96% of the time (n=150). Framing is therefore
+'Certify the Bridge, Then Compose'. Open for 3+ hops: E2's deep arm was invalid
+because it gave step-1 evidence while asking about step 3-4, which are
+non-adjacent. Fixed design: supply hop h-2's evidence, ask hop h-1's relation.
+Original text follows.
 The gate on C3. S11 attempted it and produced an invalid number twice over:
 condition-A compliance was 0.56 (the model wrote hop 0 instead of hop 1), and the
 Jaccard predicate metric counts verbosity because condition A writes
@@ -142,3 +148,13 @@ terse pairs points to HIGH determinacy, which would demote C3 from new object to
 asymmetry result. Fixed design: score exact agreement on the gold RELATION label,
 available for the 37.8% of MuSiQue sub-questions written as triples, instead of
 Jaccard over free text. Cheap. **Must run before C3 is claimed.**
+
+
+**Q19. Is the template evidence-dependent at 3+ hops?**
+E2's 2-hop arm showed question-determinacy decisively, but its 3-4 hop arm was
+invalid: evidence for step 1, question about step 3-4, non-adjacent. Both
+conditions sat near chance (1/56) and agreed on shared wrong answers (correct
+10/98 at 3-hop, 1/114 at 4-hop). Fixed design is one field change: adjacent
+evidence, hop h-2 supporting paragraph against hop h-1's relation. Matters
+because if the template IS evidence-dependent at depth, the full decomposer
+certificate has content there even though it does not at 2-hop.

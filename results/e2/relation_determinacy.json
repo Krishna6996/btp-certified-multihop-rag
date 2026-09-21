@@ -1,0 +1,135 @@
+{
+ "config": {
+  "musique": "data/musique_ans_v1.0_dev.jsonl",
+  "model": "claude-sonnet-5",
+  "per_hopcount": 150,
+  "hopcounts": "2,3,4",
+  "effort": "low",
+  "workers": 16,
+  "cap_usd": 4.0,
+  "i_accept_the_cost": false,
+  "out": "runs/e2",
+  "seed": 42
+ },
+ "n_relations": 56,
+ "inventory": [
+  "author",
+  "award received",
+  "capital",
+  "capital of",
+  "cast member",
+  "child",
+  "composer",
+  "contains administrative territorial entity",
+  "continent",
+  "country",
+  "country of citizenship",
+  "creator",
+  "drafted by",
+  "educated at",
+  "employer",
+  "father",
+  "field of work",
+  "followed by",
+  "follows",
+  "founded by",
+  "has part",
+  "headquarters location",
+  "instance of",
+  "instrument",
+  "languages spoken, written or signed",
+  "league",
+  "located in or next to body of water",
+  "located in the administrative territorial entity",
+  "located on terrain feature",
+  "location",
+  "location of formation",
+  "manufacturer",
+  "member of",
+  "member of political party",
+  "member of sports team",
+  "military branch",
+  "mother",
+  "mouth of the watercourse",
+  "movement",
+  "named after",
+  "notable work",
+  "operator",
+  "original language of film or tv show",
+  "owned by",
+  "parent taxon",
+  "part of",
+  "participant in",
+  "performer",
+  "place of birth",
+  "place of death",
+  "platform",
+  "record label",
+  "shares border with",
+  "sibling",
+  "spouse",
+  "work location"
+ ],
+ "summary": [
+  {
+   "n_hops": 2,
+   "n": 150,
+   "acc_A": 0.9533333333333334,
+   "acc_A_ci": [
+    0.9068124260764263,
+    0.9772137410981221
+   ],
+   "acc_B": 0.9533333333333334,
+   "acc_B_ci": [
+    0.9068124260764263,
+    0.9772137410981221
+   ],
+   "agree": 0.9866666666666667,
+   "agree_ci": [
+    0.9526921436197238,
+    0.9963359476117768
+   ],
+   "disagree": 0.013333333333333308
+  },
+  {
+   "n_hops": 3,
+   "n": 150,
+   "acc_A": 0.07333333333333333,
+   "acc_A_ci": [
+    0.04143838680502927,
+    0.12653698526598406
+   ],
+   "acc_B": 0.19333333333333333,
+   "acc_B_ci": [
+    0.13811802293025152,
+    0.2638642757457893
+   ],
+   "agree": 0.6533333333333333,
+   "agree_ci": [
+    0.5742027248462458,
+    0.7248061258157337
+   ],
+   "disagree": 0.3466666666666667
+  },
+  {
+   "n_hops": 4,
+   "n": 149,
+   "acc_A": 0.020134228187919462,
+   "acc_A_ci": [
+    0.006870586746020212,
+    0.0575202597250976
+   ],
+   "acc_B": 0.06711409395973154,
+   "acc_B_ci": [
+    0.03685994200127166,
+    0.11912900341672975
+   ],
+   "agree": 0.7651006711409396,
+   "agree_ci": [
+    0.6908977670088364,
+    0.8259772199057208
+   ],
+   "disagree": 0.2348993288590604
+  }
+ ]
+}
