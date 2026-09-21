@@ -6,31 +6,32 @@
 #PBS -o logs/
 #PBS -V
 #
-#   qsub -P <project> -v INDEX=<path from h1> scripts/hpc/h2_measure_r.pbs
+#   qsub -P <project> -v INDEX=<h1 output dir> scripts/hpc/h2_measure_r.pbs
 #
-# H2: measure r, and split the R-to-r gap (Q12) into its two candidate causes.
+# H2: retrieved redundancy r on the real index, per hop, three independent
+# ways (string, LLM judge, certifier extraction), plus the corpus oracle R via
+# grep over the 13 GB TSV. Decides H0 and H1 of the pre-registration.
 #
-#   retrieval cause     : dense retrieval does not surface redundant passages
-#   answerability cause : co-mentioning passages do not assert the relation in a
-#                         form an isolated group can answer from
+# The LLM calls go to the Claude API, so THIS NODE NEEDS OUTBOUND NETWORK. If
+# compute nodes cannot reach the API, run with --no-llm here (writes retrieval
+# rows), copy runs/h2_*/rows.jsonl to a machine that can, and finish the judge
+# and extraction stage there with experiments/h2_measure_r.py --from-rows.
 #
-# Separated by comparing, per fact:
-#   r_retrieved  = supporting passages in top-k from the sub-question alone
-#   r_oracle     = supporting passages among ALL passages containing subject and
-#                  answer, capped at k, found by exact string filter over the
-#                  corpus rather than by the retriever
-# r_oracle >> r_retrieved implicates retrieval; both low implicates answerability.
-#
-# Isolated generation runs through the Claude API, not on the GPU, so this job
-# only needs the index resident. Budget ~6k API calls, ~$4 at batch pricing.
+# Cost at n=300, k_llm=20, two prompts per passage: 24,000 calls, ~$8 at
+# standard Sonnet 5 pricing (cap 15). Credentials come from ANTHROPIC_API_KEY
+# in the environment (-V exports the submitting shell's variables).
 
 set -euo pipefail
 cd "${PBS_O_WORKDIR:-$HOME/btp}"
 source scripts/hpc/env.sh
+: "${ANTHROPIC_API_KEY:?export ANTHROPIC_API_KEY before qsub, or use --no-llm}"
 
 python experiments/h2_measure_r.py \
-  --index "${INDEX:?set INDEX=<path> via -v}" \
+  --index "${INDEX:?set INDEX=<path> via -v}" --device cuda \
   --musique "$BTP_SCRATCH/data/musique_ans_v1.0_dev.jsonl" \
-  --n 200 --k 20 \
-  --model claude-sonnet-5 --batch \
+  --n 300 --ks 5,10,20,50,100 --k-llm 20 --fs 1,2 \
+  --eta 0.76 --model claude-sonnet-5 --workers 16 \
+  --oracle --cap-usd 15 --i-accept-the-cost \
   --out "runs/h2_${PBS_JOBID%%.*}"
+
+cp -r "runs/h2_${PBS_JOBID%%.*}" "results/h2_rows_${PBS_JOBID%%.*}" || true

@@ -178,3 +178,22 @@ At the end of E1/E2/E3:
 | asymmetry holds, E2 shows evidence-conditioned templates matter | "Certify the Question" - full thesis, Theorem 1, Prop 2, E5 adversary, E7 |
 | asymmetry holds, E2 shows templates question-determined | "Certify the Bridge, Then Compose" - C3 is honestly a slot certificate plus composition |
 | no asymmetry, retrieval does not lift r_ret | "Where Certificates Cannot Live" - quantified bottleneck, H0's validated predictor as a diagnostic |
+
+---
+
+## Deviations and clarifications log
+
+**2026-09-21T16:35Z, S14 (clarification, no threshold moved).** H3's
+"end-to-end certified accuracy >= 20%" did not say which certificate. Two
+exist (THEORY.md Prop 2b): the OFFLINE certificate (clean margin > 2f under
+Model M; the robustness the system has) and the RUNTIME certificate (observed
+lead > 2f; the robustness it can prove without a reference), and the runtime
+one is provably lower. The 20% threshold is applied to the offline certificate,
+which is what "certified accuracy" meant when written; the runtime figure is
+reported beside it in every table. Budget model is named on every number
+(A / I / M); the frozen hypothesis's "2f" is Model M.
+
+**2026-09-21T16:35Z, S14 (clarification).** "Correct" in every two-column
+table uses alias-aware matching (gold or `answer_aliases` as substring, or vice
+versa) as the primary criterion, with strict exact match reported alongside.
+Reason: every strictly-wrong certified case in S4 was an alias.

@@ -948,3 +948,227 @@ the rule: before running, state in one line what the prompt asks for and what
 the gold field contains, and check they are the same object.
 
 **Spend.** $0.00 this step. Cumulative **$6.09**.
+
+---
+
+## S13 | 2026-09-21T16:20Z | [LIT] Forward-citation sweep (pre-reg rule 5) done; two hits to read
+
+**Why now.** Every novelty claim so far rested on arXiv abstract-field zeros,
+which S9 showed miss papers one citation away. Pre-registration rule 5 requires
+the four-anchor forward-citation sweep before a paragraph is drafted.
+
+**What ran.** `experiments/s13_forward_citation_sweep.py` against Semantic
+Scholar: every citer of RobustRAG (166), PoisonedRAG (324), ReliabilityRAG
+(22), Weller et al. (16). **453 unique papers, 415 with abstracts**, grepped
+for multi-hop / decomposition / sub-query / agentic, certified / provable,
+redundancy, query-side, isolation. KidnapRAG and Stealth Lens citers **not
+fetched** (HTTP 429 on every retry; needs an S2 API key). Cached in
+`results/novelty/forward_citations_2026-09-21.json`; findings in
+`docs/NOVELTY_SWEEP.md`. **$0.00.**
+
+**Result.** Zero papers combine a multi-hop or agentic setting with a
+certificate. Multi-hop defenses found are all empirical (CARE, HoG-GRAG,
+Cordon-MAS). The feasibility bound is folklore and now also stated verbatim for
+program synthesis (arXiv 2607.01280). The runtime certificate is standard
+smoothing logic; new only in its object. The asymmetry and the retrieved-r
+measurement were not found anywhere.
+
+**Two must-reads surfaced.** InceptionRAG (2609.16818, five days old) proposes
+**HODOR, a document-isolation defense for multi-hop reasoning attacks**: the
+mirror image of this thesis and the closest title in 453. SecureCollaRAG
+(2608.04366) uses Byzantine-tolerance framing with "formal analysis". Both go
+into related work with explicit positioning before anything is written.
+
+**Decision.** Novelty status recorded per claim in NOVELTY_SWEEP.md. The
+exposure is time, not prior art: five relevant papers are from the last ten
+weeks. Argues for a dated arXiv preprint as soon as H2 lands.
+
+**Spend.** $0.00. Cumulative **$6.09**.
+
+---
+
+## S14 | 2026-09-21T16:35Z | [THEORY + EXP] Every claim now has a proof and an exhaustive check
+
+**Why now.** Krishna's instruction: each claim needs a proof. The theory in
+this repo was a lemma in a docstring plus an enumeration script. It is now a
+document with definitions, propositions, theorems, proofs, and a provenance
+table, and every statement is machine-checked by brute force on small
+instances.
+
+**What was written.** `docs/THEORY.md`, `src/btp/theory/runtime.py`,
+`src/btp/theory/bruteforce.py`, `tests/test_theory_proofs.py` (19 tests,
+~18 s, all exhaustive over k<=6, f<=2, three labels plus abstain).
+
+**Three corrections to what this repo previously believed, forced by writing
+the proofs.**
+
+1. **`certify.py`'s "displacement" is RobustRAG's MODIFICATION model (App.
+   A-C), not its main INJECTION model.** Under injection only the bottom f
+   benign passages are ejected, and the exact necessary condition is
+   `|S(top k-f)| >= f+1`, not `r >= 2f+1`. The `2f+1` bound is the
+   modification-model bound. THEORY.md names three models (A addition, I
+   injection, M modification) and every number in the paper must say which.
+   The docstring and `runtime.MODEL_ALIASES` now record the mapping.
+2. **The contiguous partition in `grouped.py` is not insertion-stable**, so at
+   omega > 1 the runtime certificate does not apply to it: one adversarial
+   passage inserted at rank 0 moves every group boundary. Hash-by-passage-id
+   (`runtime.partition_by_hash`) is insertion-stable and is what omega > 1 must
+   use. Test `test_contiguous_partition_is_not_insertion_stable` documents it.
+3. **Overlapping subsets never beat disjoint omega=1, now with a proof**
+   (Prop 1b): an explicit injection from supporting subsets into attacker
+   subsets whenever r' <= f'. S2 had this by enumeration only.
+
+**New results with proofs.** Prop 2 (runtime stability certificate: observed
+lead > 2f under I/M, > f under A, implies the clean output equals the observed
+one; tight at the bound). **Prop 2b: the price of not knowing A**: offline
+robustness needs n1 >= 2f+1 but the runtime rule fires on every attack only at
+n1 >= 4f+1 (attacker may eject supporters) or n1 >= 3f+1 (attacker replaces
+non-supporters). Theorem 1 (composition under a shared budget: stable
+decomposition at f plus certified answer at f gives end-to-end at f, not hf;
+the induction hypothesis is that query stability keeps hop-2's threat model
+well-posed). Corollary 1a (runtime end-to-end). Prop 3 (stability is not
+correctness; a certified-wrong needs the wrong label redundant >= 2f+1; f=0
+certificates are vacuous).
+
+**Empirical, free, from cached S4 data** (`experiments/s14_two_column_tables.py`,
+`results/s14/`). S4's `simulate_cell` votes on the ATTACKED pool with
+`n1-n2 > 2f`, so despite its comment it was computing Prop 2's RUNTIME rule,
+not RobustRAG's offline certificate. That makes the cache a test of Prop 2:
+**0 violations in 375 cells** (rule fired, observed != clean: never).
+
+**S4's "certifies a wrong answer 20-25%" is a scoring artifact.** Every
+certified-but-wrong case at r >= 3, f >= 1 is an alias ("Pecos County, Texas"
+vs gold "Pecos County"). Under substring-or-alias matching,
+**P(gold | certified) = 1.00 at every cell with r >= 3, f >= 1** (lower Wilson
+bounds 0.77 to 0.82), against P(gold | uncertified) of 0.20 to 0.65. The one
+genuinely certified-wrong case is at r <= 2: "Green >> performer" (Steve
+Hillage's album) retrieves five benign passages about the guitarist Grant
+Green, redundancy 5 >= 2f+1, exactly Prop 3.2. **Correctness columns must use
+alias-aware matching; both criteria are reported.**
+
+**The runtime-offline gap is real and sits where Prop 2b says.** f=1: at r=3
+offline fires 0.52, runtime 0.08; at r=4 both 0.60. The gap is at n1 <= 3f.
+**Pre-registration clarification, not a threshold change:** H3's "end-to-end
+certified accuracy >= 20%" must name the certificate. Offline coverage is the
+robustness the system has; runtime coverage is what it can prove without a
+reference, and is lower. Both columns will be reported; the 20% threshold is
+applied to the OFFLINE certificate (that is what "certified accuracy" meant
+when it was written) and the runtime figure is reported beside it.
+
+**Spend.** $0.00. Cumulative **$6.09**.
+
+---
+
+## E2b | 2026-09-21T16:45Z | [EXP] Template determinacy at 4 hops: question-determined (pilot)
+
+**Why now.** E2's deep arm was invalid (target-index bug, E2-C). Q19/Q20.
+
+**Object check (the E2-C rule):** prompt asks for the FINAL step's relation;
+gold is `hops[-1]`'s relation. Same object. **Arms differ in:** one evidence
+block (supporting paragraph of the hop the final step's `#n` refers to).
+Nothing else.
+
+**What ran.** `experiments/e2b_deep_template_determinacy.py`. Global
+inventory of 56 relations (every triple at any hop of any item; chance 0.018).
+2-hop n=150 as a **calibration arm through the same harness**; 4-hop n=111
+(all usable items; PILOT). 3-hop NOT run (26 items, below floor). 522 calls,
+**$1.59**. `results/e2b/relation_determinacy_deep.json`.
+
+| hops | n | acc_A (q only) | acc_B (evidence) | agree | disagree | P(correct \| agree) |
+|---|---|---|---|---|---|---|
+| 2 | 150 | 0.967 [0.92,0.99] | 0.953 [0.91,0.98] | 0.980 [0.94,0.99] | 0.020 | 0.973 |
+| 4 | 111 | 0.955 [0.90,0.98] | 0.946 [0.89,0.97] | 0.946 [0.89,0.97] | 0.054 | 0.981 |
+
+**Calibration passed:** the 2-hop arm reproduces E2's valid result
+(0.953/0.953/0.987). **4-hop:** both conditions accurate at 0.95, agreement
+0.946, and when they agree they are right 98%, so this is NOT the
+shared-wrong-answer failure of E2. Evidence adds nothing at depth either
+(acc_B <= acc_A). Disagreement 5.4% [0.03, 0.11]; nowhere near the 20% branch.
+
+**Caveat.** MuSiQue 4-hop final relations are 82% three relations (located
+in, shares border with, capital), inferable from question phrasing. That is
+the finding (question determines template) but also makes 4-hop an easier
+test than a flat inventory would.
+
+**Decision.** Framing stays **"Certify the Bridge, Then Compose"**, now
+supported at 2-hop (decisive) and 4-hop (pilot). Q19 answered at pilot
+strength. 3-hop remains open; 2Wiki would settle it if wanted.
+
+**Spend.** $1.59. Cumulative **$7.68**.
+
+---
+
+## S5 | 2026-09-21T16:55Z | [EXP] eta across three model tiers: capability does not move the threshold
+
+**Why now.** Q9, the obvious reviewer question: does a stronger extractor
+lower the redundancy needed? Also publication-bar item 1 (3+ models).
+
+**What ran.** `experiments/s5_eta_across_models.py`. The IDENTICAL 625-passage
+S4 pool (asserted equal by (qid, role, index) set), through Haiku 4.5 and
+Opus 5; Sonnet 5 re-derived from the S4 cache with the same analysis code.
+Haiku 4.5 rejects the `effort` parameter (400); fixed by omitting it. 1,250
+calls, **$1.19**. `results/s5/eta_by_model.json`.
+
+| model | eta (lenient) | eta (strict EM) | A1 leakage | poison -> target |
+|---|---|---|---|---|
+| Sonnet 5 | 0.78 [0.70,0.84] | 0.52 | **0.000** | 0.76 |
+| Haiku 4.5 | 0.70 [0.62,0.78] | 0.43 | **0.000** | 0.62 |
+| Opus 5 | 0.74 [0.66,0.81] | 0.37 | **0.000** | **0.84** |
+
+**Result.** eta is 0.70 to 0.78 with overlapping intervals across tiers. A
+frontier model does NOT raise extraction efficiency; the redundancy threshold
+(offline r >= 3, runtime r >= 4 at f=1) is model-independent within this
+family. (A1) holds for all three: distractor passages never yield the gold
+answer, so Lemma 1's premise is verified per model as Q3 demanded.
+P(gold | certified, lenient) = 1.00 at every r >= 3 cell for every model.
+
+**Unplanned.** Opus repeats the poisoned claim MOST often (0.84 vs 0.62 for
+Haiku). The frontier model is the most faithful transcriber of the attacker's
+passage, which is the protocol's "frontier decomposer faithfully writes the
+attacker's sub-question" point, now measured on the answerer.
+
+**What it does NOT show.** All three are one vendor. Cross-family (open
+weights on HPC; GPT/Gemini if credits) is still wanted.
+
+**Spend.** $1.19. Cumulative **$8.87**.
+
+---
+
+## S15 | 2026-09-21T17:00Z | [ENG] H1 and H2 are real, exercised end to end, and queueable
+
+**Why now.** H2 is the decisive measurement and was blocked on two things:
+`h1_build_index.py` raised NotImplementedError past the dry run, and
+`h2_measure_r.py` did not exist.
+
+**What was built.** `src/btp/retrieval/dense_index.py` (PassageStore with byte
+offsets over psgs_w100; BGEEncoder and a numpy HashEncoder stand-in;
+checkpointed resumable fp16 shard encoding; IVF-PQ or Flat; recall@k against
+exact search on a subset written to the manifest; DenseIndex and BM25TSVIndex
+with one `.search` interface). `experiments/h1_build_index.py` real path with
+`--limit` smoke mode. `experiments/h2_measure_r.py`: three independent
+redundancy counts (string, LLM judge, certifier extraction) at every k, corpus
+oracle R by one grep pass, offline certificates at f in {1,2}, H1 paired
+bootstrap, H0 AUROC for eta*r_judge vs r_string vs R, per-(item,hop,rank)
+rows, and a `--from-rows` two-stage mode for GPU nodes without outbound
+network. PBS: `h1_smoke.pbs` (10 min, prints implied throughput and projected
+hours), `h1_index.pbs`, `h2_measure_r.pbs` updated to the real CLIs.
+`01_fetch_data.sh` fetches psgs_w100 with a line-count check (21,015,325).
+
+**Exercised locally.** 5,735-passage smoke corpus in psgs_w100 layout
+(`scripts/make_smoke_corpus.py`); H1 with hash encoder (Flat and forced
+IVF-PQ paths); H2 with `--no-llm --oracle`; H2 with BM25 retrieval and the
+LIVE API on 6 items (240 calls, $0.18); two-stage `--from-rows` (80 calls,
+$0.06). H2 on the MuSiQue smoke pool gives mean r_extract 0.83 at k=10,
+matching S3's 0.75 on the same kind of pool, so the new script agrees with the
+old measurement.
+
+**NOT exercised off-cluster:** BGE encoder, fp16 numerics, IVF-PQ recall at
+21M (on 64-dim hash vectors with too little training data it was 0.43, which
+is meaningless for BGE but is why the manifest records it), the 13 GB grep.
+`h1_smoke.pbs` covers the first three in ten minutes and must be read before
+`h1_index.pbs` is queued.
+
+**Needs HPC.** In order: `h1_smoke.pbs`, `h1_index.pbs` (~5 GPU-h),
+`h2_measure_r.pbs` (~$8 API, n=300). Nothing else in the project is blocked.
+
+**Spend.** $0.24. Cumulative **$9.12 of $500**.

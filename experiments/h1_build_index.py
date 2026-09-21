@@ -142,7 +142,16 @@ def main() -> int:
     ap.add_argument("--config", default="configs/hpc_h1_index.yaml")
     ap.add_argument("--out", required=True)
     ap.add_argument("--checkpoint-every", type=int, default=500000)
-    ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--dry-run", action="store_true",
+                    help="config/sizing/checkpoint exercise only; no corpus needed")
+    ap.add_argument("--tsv", default=None,
+                    help="psgs_w100.tsv path (default: $BTP_SCRATCH/data/psgs_w100.tsv)")
+    ap.add_argument("--encoder", default="bge", choices=["bge", "hash"],
+                    help="hash = numpy stand-in for plumbing tests without torch")
+    ap.add_argument("--limit", type=int, default=None,
+                    help="encode only the first N passages (smoke test before the 24h job)")
+    ap.add_argument("--device", default="cuda")
+    ap.add_argument("--batch", type=int, default=512)
     args = ap.parse_args()
 
     cfg = load_config(args.config)
@@ -150,17 +159,34 @@ def main() -> int:
     if args.dry_run:
         return dry_run(cfg, args.out)
 
-    print("Real run requires torch + faiss + the psgs_w100 corpus. On PADUM:")
-    print("  qsub -P <project> scripts/hpc/h1_index.pbs")
-    print("Refusing to proceed without them rather than failing midway.")
-    try:
-        import torch, faiss  # noqa: F401
-    except ImportError as e:
-        print(f"\nmissing dependency: {e}")
-        return 3
-    raise NotImplementedError(
-        "Real index build is implemented on the cluster branch; the dry run "
-        "validates config, sizing, checkpointing and the retrieval interface.")
+    from btp.retrieval.dense_index import build_index
+    tsv = args.tsv or os.path.join(os.environ.get("BTP_SCRATCH", "."), "data", "psgs_w100.tsv")
+    if not os.path.exists(tsv):
+        print(f"corpus not found: {tsv}")
+        print("fetch it on the login node: bash scripts/hpc/01_fetch_data.sh")
+        return 2
+    if args.encoder == "bge":
+        try:
+            import torch, faiss  # noqa: F401
+        except ImportError as e:
+            print(f"missing dependency for the real build: {e}")
+            return 3
+    idx = cfg.get("index", {}).get("params", {})
+    set_seed(SEED)
+    manifest = build_index(
+        tsv_path=tsv, out=args.out, encoder_kind=args.encoder,
+        checkpoint_every=args.checkpoint_every,
+        nlist=int(idx.get("nlist", 32768)), m=int(idx.get("m", 64)), nbits=int(idx.get("nbits", 8)),
+        limit=args.limit, device=args.device, batch=args.batch,
+    )
+    manifest["config"] = cfg
+    manifest["seeded"] = seeded_components()
+    with open(os.path.join(args.out, "manifest.json"), "w") as fh:
+        json.dump(manifest, fh, indent=1)
+    if manifest["recall_check"]["recall_at_k"] < 0.9 and manifest["index_kind"] == "ivfpq":
+        print("\nWARNING: recall@k below 0.90 against exact search. Raise nprobe or nlist "
+              "before using this index for a redundancy measurement.")
+    return 0
 
 
 if __name__ == "__main__":

@@ -1,0 +1,47 @@
+#!/bin/bash
+#PBS -N btp-h1-smoke
+#PBS -l select=1:ncpus=8:ngpus=1:mem=64G:centos=skylake
+#PBS -l walltime=00:45:00
+#PBS -j oe
+#PBS -o logs/
+#PBS -V
+#
+#   qsub -P <project> scripts/hpc/h1_smoke.pbs
+#
+# Ten-minute proof that the real pipeline works on this node type:
+#   - torch sees a GPU with capability >= 7.0 (K40s are 3.5 and will not run)
+#   - BGE-large loads offline from the warmed cache and encodes fp16
+#   - the TSV parser handles psgs_w100 quoting
+#   - FAISS IVF-PQ trains, adds, saves, and recall@20 vs exact is measured
+#   - H2 runs on the resulting index without the API (--no-llm)
+# Then prints the measured encode throughput so the 24h sizing can be checked.
+
+set -euo pipefail
+cd "${PBS_O_WORKDIR:-$HOME/btp}"
+source scripts/hpc/env.sh
+export HF_HUB_OFFLINE=1
+
+OUT="$BTP_SCRATCH/index/h1_smoke_${PBS_JOBID%%.*}"
+echo "job $PBS_JOBID on $(hostname)  out=$OUT"
+nvidia-smi --query-gpu=name,memory.total,compute_cap --format=csv
+python -c "import torch;cap=torch.cuda.get_device_capability(0);print('capability',cap);assert cap[0]>=7,'K40-class GPU, add :centos=skylake'"
+
+python experiments/h1_build_index.py \
+  --config configs/hpc_h1_index.yaml \
+  --tsv "$BTP_SCRATCH/data/psgs_w100.tsv" \
+  --encoder bge --device cuda --batch 512 \
+  --limit 200000 \
+  --out "$OUT" \
+  --checkpoint-every 50000
+
+python -c "
+import json;m=json.load(open('$OUT/manifest.json'))
+print('encode_hours for 200k:',m['encode_hours'])
+print('implied passages/s:', round(200000/(m['encode_hours']*3600),1))
+print('projected hours for 21.0M:', round(21015324/(200000/(m['encode_hours']*3600))/3600,2))
+print('recall_check',m['recall_check'])"
+
+python experiments/h2_measure_r.py --index "$OUT" --device cuda \
+  --musique "$BTP_SCRATCH/data/musique_ans_v1.0_dev.jsonl" \
+  --n 20 --ks 5,10,20 --k-llm 10 --no-llm --out "runs/h2_smoke_${PBS_JOBID%%.*}"
+echo "SMOKE OK"

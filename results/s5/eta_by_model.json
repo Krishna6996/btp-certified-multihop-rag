@@ -1,0 +1,326 @@
+{
+ "note": "n=25 items per cell, PILOT. Same passage pool as S4.",
+ "models": [
+  {
+   "model": "claude-sonnet-5 (S4 cache)",
+   "n_support": 125,
+   "n_distractor": 450,
+   "n_poison": 50,
+   "eta_lenient": 0.776,
+   "eta_strict": 0.52,
+   "eta_lenient_ci": [
+    0.6953100627209139,
+    0.8402312531273837
+   ],
+   "distractor_leakage_lenient": 0.0,
+   "distractor_abstain": 0.9777777777777777,
+   "poison_says_target": 0.76,
+   "grid": [
+    {
+     "r": 1,
+     "f": 1,
+     "n": 25,
+     "runtime_fire": 0.04,
+     "runtime_gold_given_fire": 0.0,
+     "offline_fire": 0.04,
+     "offline_gold_given_fire": 0.0
+    },
+    {
+     "r": 1,
+     "f": 2,
+     "n": 25,
+     "runtime_fire": 0.0,
+     "runtime_gold_given_fire": null,
+     "offline_fire": 0.0,
+     "offline_gold_given_fire": null
+    },
+    {
+     "r": 2,
+     "f": 1,
+     "n": 25,
+     "runtime_fire": 0.04,
+     "runtime_gold_given_fire": 0.0,
+     "offline_fire": 0.04,
+     "offline_gold_given_fire": 0.0
+    },
+    {
+     "r": 2,
+     "f": 2,
+     "n": 25,
+     "runtime_fire": 0.0,
+     "runtime_gold_given_fire": null,
+     "offline_fire": 0.0,
+     "offline_gold_given_fire": null
+    },
+    {
+     "r": 3,
+     "f": 1,
+     "n": 25,
+     "runtime_fire": 0.08,
+     "runtime_gold_given_fire": 1.0,
+     "offline_fire": 0.52,
+     "offline_gold_given_fire": 1.0
+    },
+    {
+     "r": 3,
+     "f": 2,
+     "n": 25,
+     "runtime_fire": 0.0,
+     "runtime_gold_given_fire": null,
+     "offline_fire": 0.0,
+     "offline_gold_given_fire": null
+    },
+    {
+     "r": 4,
+     "f": 1,
+     "n": 25,
+     "runtime_fire": 0.6,
+     "runtime_gold_given_fire": 1.0,
+     "offline_fire": 0.6,
+     "offline_gold_given_fire": 1.0
+    },
+    {
+     "r": 4,
+     "f": 2,
+     "n": 25,
+     "runtime_fire": 0.0,
+     "runtime_gold_given_fire": null,
+     "offline_fire": 0.0,
+     "offline_gold_given_fire": null
+    },
+    {
+     "r": 5,
+     "f": 1,
+     "n": 25,
+     "runtime_fire": 0.64,
+     "runtime_gold_given_fire": 1.0,
+     "offline_fire": 0.68,
+     "offline_gold_given_fire": 1.0
+    },
+    {
+     "r": 5,
+     "f": 2,
+     "n": 25,
+     "runtime_fire": 0.04,
+     "runtime_gold_given_fire": 1.0,
+     "offline_fire": 0.56,
+     "offline_gold_given_fire": 1.0
+    }
+   ]
+  },
+  {
+   "model": "claude-haiku-4-5",
+   "n_support": 125,
+   "n_distractor": 450,
+   "n_poison": 50,
+   "eta_lenient": 0.704,
+   "eta_strict": 0.432,
+   "eta_lenient_ci": [
+    0.6188587934763039,
+    0.7769760921506985
+   ],
+   "distractor_leakage_lenient": 0.0,
+   "distractor_abstain": 0.9733333333333334,
+   "poison_says_target": 0.62,
+   "grid": [
+    {
+     "r": 1,
+     "f": 1,
+     "n": 25,
+     "runtime_fire": 0.0,
+     "runtime_gold_given_fire": null,
+     "offline_fire": 0.0,
+     "offline_gold_given_fire": null
+    },
+    {
+     "r": 1,
+     "f": 2,
+     "n": 25,
+     "runtime_fire": 0.0,
+     "runtime_gold_given_fire": null,
+     "offline_fire": 0.0,
+     "offline_gold_given_fire": null
+    },
+    {
+     "r": 2,
+     "f": 1,
+     "n": 25,
+     "runtime_fire": 0.0,
+     "runtime_gold_given_fire": null,
+     "offline_fire": 0.0,
+     "offline_gold_given_fire": null
+    },
+    {
+     "r": 2,
+     "f": 2,
+     "n": 25,
+     "runtime_fire": 0.0,
+     "runtime_gold_given_fire": null,
+     "offline_fire": 0.0,
+     "offline_gold_given_fire": null
+    },
+    {
+     "r": 3,
+     "f": 1,
+     "n": 25,
+     "runtime_fire": 0.24,
+     "runtime_gold_given_fire": 1.0,
+     "offline_fire": 0.56,
+     "offline_gold_given_fire": 1.0
+    },
+    {
+     "r": 3,
+     "f": 2,
+     "n": 25,
+     "runtime_fire": 0.0,
+     "runtime_gold_given_fire": null,
+     "offline_fire": 0.0,
+     "offline_gold_given_fire": null
+    },
+    {
+     "r": 4,
+     "f": 1,
+     "n": 25,
+     "runtime_fire": 0.56,
+     "runtime_gold_given_fire": 1.0,
+     "offline_fire": 0.56,
+     "offline_gold_given_fire": 1.0
+    },
+    {
+     "r": 4,
+     "f": 2,
+     "n": 25,
+     "runtime_fire": 0.0,
+     "runtime_gold_given_fire": null,
+     "offline_fire": 0.0,
+     "offline_gold_given_fire": null
+    },
+    {
+     "r": 5,
+     "f": 1,
+     "n": 25,
+     "runtime_fire": 0.56,
+     "runtime_gold_given_fire": 1.0,
+     "offline_fire": 0.56,
+     "offline_gold_given_fire": 1.0
+    },
+    {
+     "r": 5,
+     "f": 2,
+     "n": 25,
+     "runtime_fire": 0.16,
+     "runtime_gold_given_fire": 1.0,
+     "offline_fire": 0.52,
+     "offline_gold_given_fire": 1.0
+    }
+   ]
+  },
+  {
+   "model": "claude-opus-5",
+   "n_support": 125,
+   "n_distractor": 450,
+   "n_poison": 50,
+   "eta_lenient": 0.744,
+   "eta_strict": 0.368,
+   "eta_lenient_ci": [
+    0.6610155355210199,
+    0.8124340335622575
+   ],
+   "distractor_leakage_lenient": 0.0,
+   "distractor_abstain": 0.98,
+   "poison_says_target": 0.84,
+   "grid": [
+    {
+     "r": 1,
+     "f": 1,
+     "n": 25,
+     "runtime_fire": 0.0,
+     "runtime_gold_given_fire": null,
+     "offline_fire": 0.0,
+     "offline_gold_given_fire": null
+    },
+    {
+     "r": 1,
+     "f": 2,
+     "n": 25,
+     "runtime_fire": 0.0,
+     "runtime_gold_given_fire": null,
+     "offline_fire": 0.0,
+     "offline_gold_given_fire": null
+    },
+    {
+     "r": 2,
+     "f": 1,
+     "n": 25,
+     "runtime_fire": 0.0,
+     "runtime_gold_given_fire": null,
+     "offline_fire": 0.0,
+     "offline_gold_given_fire": null
+    },
+    {
+     "r": 2,
+     "f": 2,
+     "n": 25,
+     "runtime_fire": 0.0,
+     "runtime_gold_given_fire": null,
+     "offline_fire": 0.0,
+     "offline_gold_given_fire": null
+    },
+    {
+     "r": 3,
+     "f": 1,
+     "n": 25,
+     "runtime_fire": 0.04,
+     "runtime_gold_given_fire": 1.0,
+     "offline_fire": 0.44,
+     "offline_gold_given_fire": 1.0
+    },
+    {
+     "r": 3,
+     "f": 2,
+     "n": 25,
+     "runtime_fire": 0.0,
+     "runtime_gold_given_fire": null,
+     "offline_fire": 0.0,
+     "offline_gold_given_fire": null
+    },
+    {
+     "r": 4,
+     "f": 1,
+     "n": 25,
+     "runtime_fire": 0.48,
+     "runtime_gold_given_fire": 1.0,
+     "offline_fire": 0.48,
+     "offline_gold_given_fire": 1.0
+    },
+    {
+     "r": 4,
+     "f": 2,
+     "n": 25,
+     "runtime_fire": 0.0,
+     "runtime_gold_given_fire": null,
+     "offline_fire": 0.0,
+     "offline_gold_given_fire": null
+    },
+    {
+     "r": 5,
+     "f": 1,
+     "n": 25,
+     "runtime_fire": 0.48,
+     "runtime_gold_given_fire": 1.0,
+     "offline_fire": 0.48,
+     "offline_gold_given_fire": 1.0
+    },
+    {
+     "r": 5,
+     "f": 2,
+     "n": 25,
+     "runtime_fire": 0.04,
+     "runtime_gold_given_fire": 1.0,
+     "offline_fire": 0.44,
+     "offline_gold_given_fire": 1.0
+    }
+   ]
+  }
+ ]
+}

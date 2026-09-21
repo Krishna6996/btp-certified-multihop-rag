@@ -18,3 +18,4 @@ slurm-*.out
 .env.*
 !.env.example
 .venv-api/
+data/smoke_psgs.tsv*

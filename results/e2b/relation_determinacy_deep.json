@@ -1,0 +1,390 @@
+{
+ "config": {
+  "musique": "data/musique_ans_v1.0_dev.jsonl",
+  "model": "claude-sonnet-5",
+  "hopcounts": "2,4",
+  "cap_per_hopcount": 150,
+  "effort": "low",
+  "workers": 16,
+  "cap_usd": 4.0,
+  "i_accept_the_cost": true,
+  "out": "runs/e2b",
+  "seed": 42
+ },
+ "n_relations": 79,
+ "inventory": [
+  "author",
+  "award received",
+  "based on",
+  "capital",
+  "capital of",
+  "cast member",
+  "child",
+  "composer",
+  "conflict",
+  "contains administrative territorial entity",
+  "continent",
+  "country",
+  "country of citizenship",
+  "country of origin",
+  "creator",
+  "crosses",
+  "developer",
+  "director",
+  "distributed by",
+  "drafted by",
+  "educated at",
+  "employer",
+  "father",
+  "field of work",
+  "followed by",
+  "follows",
+  "founded by",
+  "has part",
+  "headquarters location",
+  "instance of",
+  "instrument",
+  "languages spoken, written or signed",
+  "league",
+  "licensed to broadcast to",
+  "located in or next to body of water",
+  "located in the administrative territorial entity",
+  "located on terrain feature",
+  "location",
+  "location of formation",
+  "main subject",
+  "manufacturer",
+  "member of",
+  "member of political party",
+  "member of sports team",
+  "military branch",
+  "mother",
+  "mouth of the watercourse",
+  "movement",
+  "named after",
+  "notable work",
+  "occupant",
+  "operator",
+  "original broadcaster",
+  "original language of film or tv show",
+  "owned by",
+  "parent taxon",
+  "part of",
+  "part of the series",
+  "participant",
+  "participant in",
+  "performer",
+  "place of birth",
+  "place of death",
+  "place served by transport hub",
+  "platform",
+  "position held",
+  "present in work",
+  "producer",
+  "production company",
+  "publisher",
+  "record label",
+  "religion",
+  "residence",
+  "screenwriter",
+  "shares border with",
+  "sibling",
+  "spouse",
+  "winner",
+  "work location"
+ ],
+ "summary": [
+  {
+   "n_hops": 2,
+   "n": 150,
+   "pilot": true,
+   "acc_A": 0.9666666666666667,
+   "acc_A_ci": [
+    0.9243471574929044,
+    0.9856797793044249
+   ],
+   "acc_B": 0.9533333333333334,
+   "acc_B_ci": [
+    0.9068124260764263,
+    0.9772137410981221
+   ],
+   "agree": 0.98,
+   "agree_ci": [
+    0.9428523341357583,
+    0.9931753722843516
+   ],
+   "disagree": 0.020000000000000018,
+   "p_correct_given_agree": 0.9727891156462585,
+   "gold_spread": [
+    [
+     "located in the administrative territorial entity",
+     21
+    ],
+    [
+     "spouse",
+     20
+    ],
+    [
+     "child",
+     14
+    ],
+    [
+     "record label",
+     11
+    ],
+    [
+     "sibling",
+     8
+    ],
+    [
+     "educated at",
+     7
+    ],
+    [
+     "place of birth",
+     7
+    ],
+    [
+     "shares border with",
+     6
+    ],
+    [
+     "mother",
+     4
+    ],
+    [
+     "father",
+     4
+    ],
+    [
+     "employer",
+     4
+    ],
+    [
+     "founded by",
+     3
+    ],
+    [
+     "headquarters location",
+     3
+    ],
+    [
+     "league",
+     3
+    ],
+    [
+     "award received",
+     3
+    ],
+    [
+     "capital",
+     3
+    ],
+    [
+     "instance of",
+     3
+    ],
+    [
+     "member of political party",
+     3
+    ],
+    [
+     "movement",
+     2
+    ],
+    [
+     "notable work",
+     2
+    ],
+    [
+     "member of",
+     2
+    ],
+    [
+     "has part",
+     2
+    ],
+    [
+     "mouth of the watercourse",
+     2
+    ],
+    [
+     "part of",
+     2
+    ],
+    [
+     "owned by",
+     1
+    ],
+    [
+     "followed by",
+     1
+    ],
+    [
+     "instrument",
+     1
+    ],
+    [
+     "member of sports team",
+     1
+    ],
+    [
+     "located on terrain feature",
+     1
+    ],
+    [
+     "located in or next to body of water",
+     1
+    ],
+    [
+     "creator",
+     1
+    ],
+    [
+     "drafted by",
+     1
+    ],
+    [
+     "follows",
+     1
+    ],
+    [
+     "country",
+     1
+    ],
+    [
+     "contains administrative territorial entity",
+     1
+    ]
+   ],
+   "B_spread": [
+    [
+     "spouse",
+     20
+    ],
+    [
+     "located in the administrative territorial entity",
+     19
+    ],
+    [
+     "child",
+     12
+    ],
+    [
+     "record label",
+     10
+    ],
+    [
+     "sibling",
+     9
+    ],
+    [
+     "educated at",
+     7
+    ],
+    [
+     "place of birth",
+     7
+    ],
+    [
+     "shares border with",
+     6
+    ]
+   ]
+  },
+  {
+   "n_hops": 4,
+   "n": 111,
+   "pilot": true,
+   "acc_A": 0.954954954954955,
+   "acc_A_ci": [
+    0.8988637210991925,
+    0.980608525891445
+   ],
+   "acc_B": 0.9459459459459459,
+   "acc_B_ci": [
+    0.887062928365998,
+    0.9749940266050229
+   ],
+   "agree": 0.9459459459459459,
+   "agree_ci": [
+    0.887062928365998,
+    0.9749940266050229
+   ],
+   "disagree": 0.05405405405405406,
+   "p_correct_given_agree": 0.9809523809523809,
+   "gold_spread": [
+    [
+     "located in the administrative territorial entity",
+     38
+    ],
+    [
+     "shares border with",
+     32
+    ],
+    [
+     "capital",
+     21
+    ],
+    [
+     "child",
+     11
+    ],
+    [
+     "headquarters location",
+     3
+    ],
+    [
+     "spouse",
+     2
+    ],
+    [
+     "movement",
+     2
+    ],
+    [
+     "country",
+     1
+    ],
+    [
+     "creator",
+     1
+    ]
+   ],
+   "B_spread": [
+    [
+     "located in the administrative territorial entity",
+     37
+    ],
+    [
+     "shares border with",
+     32
+    ],
+    [
+     "capital",
+     17
+    ],
+    [
+     "child",
+     11
+    ],
+    [
+     "capital of",
+     4
+    ],
+    [
+     "headquarters location",
+     3
+    ],
+    [
+     "spouse",
+     2
+    ],
+    [
+     "movement",
+     2
+    ]
+   ]
+  }
+ ]
+}

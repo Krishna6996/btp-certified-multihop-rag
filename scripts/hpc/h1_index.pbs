@@ -8,24 +8,32 @@
 #
 #   qsub -P <project> scripts/hpc/h1_index.pbs
 #
-# Sizing, from the S7 config and measured throughput assumptions:
-#   encode  21.0M passages, BGE-large fp16, batch 512
-#           ~1,200 passages/sec on a V100 -> ~4.9 GPU-hours
-#   index   IVF-PQ train on a 1M sample, then add 21M vectors: ~2 CPU-hours
-#   disk    raw dump ~13 GB, fp16 vectors ~43 GB, IVF-PQ index ~8 GB
-#           budget 120 GB on scratch
-# Walltime is 24h because the encode is checkpointed every 500k passages and a
-# restart must be able to finish inside one job.
+# Builds the BGE-large IVF-PQ index over psgs_w100 (21.0M passages).
+# Sizing: ~1,200 passages/s fp16 on V100 -> ~4.9 GPU-hours; fp16 shards 43 GB;
+# IVF-PQ index ~1.5 GB. Encoding is checkpointed every 500k passages into
+# $OUT/vectors_*.npy and RESUMES: a requeued job skips finished shards.
+#
+# RUN scripts/hpc/h1_smoke.pbs FIRST. It builds on the first 200k passages in
+# ~10 minutes and proves torch, faiss, the encoder, the TSV parser and the
+# recall check all work on this node type before 24 hours are requested.
 
 set -euo pipefail
 cd "${PBS_O_WORKDIR:-$HOME/btp}"
 source scripts/hpc/env.sh
 export HF_HUB_OFFLINE=1
 
-echo "job $PBS_JOBID on $(hostname)"
+OUT="${OUT:-$BTP_SCRATCH/index/h1_wiki_bge}"
+echo "job $PBS_JOBID on $(hostname)  out=$OUT"
 nvidia-smi --query-gpu=name,memory.total,compute_cap --format=csv
 
 python experiments/h1_build_index.py \
   --config configs/hpc_h1_index.yaml \
-  --out "$BTP_SCRATCH/index/h1_${PBS_JOBID%%.*}" \
+  --tsv "$BTP_SCRATCH/data/psgs_w100.tsv" \
+  --encoder bge --device cuda --batch 512 \
+  --out "$OUT" \
   --checkpoint-every 500000
+
+# The manifest has recall@20 of IVF-PQ against exact search on a 2M subset.
+# Below 0.90 the script prints a WARNING; do not run H2 on such an index.
+python -c "import json;m=json.load(open('$OUT/manifest.json'));print('recall_check',m['recall_check'])"
+cp "$OUT/manifest.json" "results/h1_manifest_${PBS_JOBID%%.*}.json"

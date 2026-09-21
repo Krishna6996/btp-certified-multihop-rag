@@ -193,3 +193,38 @@ low-redundancy by nature.
   call, against a planning assumption of 260/30. **Means:** output was
   overestimated 3.3x, so the whole programme is cheaper than the $133 plan.
   $2.96 spent to date.
+
+## S13 to S15, E2b, S5 (21 Sep 2026, second autonomous session)
+
+- `[LIT]` **Ran:** 453-paper forward-citation sweep of RobustRAG, PoisonedRAG,
+  ReliabilityRAG, Weller (S13). **Came out:** zero certified multi-hop or
+  agentic RAG defenses; feasibility bound is folklore (also arXiv 2607.01280);
+  runtime certificate is smoothing logic on a new object; asymmetry and
+  retrieved-r measurement not found. Must-reads: InceptionRAG/HODOR,
+  SecureCollaRAG. **Means:** the narrow core is open as of today; exposure is
+  time.
+- **Ran:** theory with proofs and 19 exhaustive tests (S14). **Came out:**
+  Lemma 1, Prop 1 (three budget models), Prop 1b (overlapping, injection
+  proof), Prop 2 (runtime stability), Prop 2b (runtime-offline gap), Thm 1 and
+  Cor 1a (composition under a shared budget), Prop 3, Prop 4, Prop 5. **Means:**
+  every claim the paper will make has a proof and a machine check.
+- **Ran:** Prop 2 on cached S4 data, 375 cells (S14). **Came out:** 0
+  violations. **Means:** the runtime rule never certified a moved output.
+- **Ran:** two-column tables (S14). **Came out:** strict-EM "certified wrong
+  20-25%" is aliases; alias-aware P(gold | certified) = 1.00 at every r >= 3,
+  f >= 1 cell (n=15-17), vs 0.20-0.65 uncertified; one true certified-wrong
+  ("Green >> performer", Grant Green x5) with wrong-redundancy 5 >= 2f+1.
+  **Means:** the certificate is informative; correctness must be alias-aware.
+- **Ran:** E2b, 2-hop calibration n=150 + 4-hop n=111. **Came out:** 2-hop
+  reproduces E2 (0.967/0.953/0.980); 4-hop acc 0.955/0.946, agree 0.946,
+  P(correct | agree) 0.981. **Means:** template question-determined at 4 hops
+  too (pilot). Framing "Certify the Bridge, Then Compose" holds.
+- **Ran:** S5, eta on the identical 625 passages, three tiers. **Came out:**
+  0.78 / 0.70 / 0.74, CIs overlap; A1 leakage 0.000 x3; Opus repeats poison
+  most (0.84). **Means:** capability does not move the redundancy threshold.
+- `[ENG]` **Ran:** H1 real build path, H2 script, PBS jobs, smoke corpus,
+  two-stage API path, all exercised locally (S15). **Came out:** works; H2 on
+  the smoke pool reproduces S3. **Means:** H1/H2 are queueable; blocked only on
+  cluster access.
+
+**Spend:** $9.12 of $500.

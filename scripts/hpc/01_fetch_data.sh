@@ -22,6 +22,29 @@ else
 fi
 
 echo
+echo "=== psgs_w100 (DPR Wikipedia split, Dec 2018, 21,015,324 passages) ==="
+# The standard corpus in this literature (RobustRAG, PoisonedRAG, Stealth Lens).
+# 4.7 GB gzipped, 13 GB unpacked. Verified by LINE COUNT, because a truncated
+# download would look like a smaller corpus and silently lower every r.
+if [[ ! -f psgs_w100.tsv ]]; then
+  if [[ ! -f psgs_w100.tsv.gz ]]; then
+    wget -c https://dl.fbaipublicfiles.com/dpr/wikipedia_split/psgs_w100.tsv.gz
+  fi
+  gunzip -k psgs_w100.tsv.gz
+fi
+LINES=$(wc -l < psgs_w100.tsv)
+echo "psgs_w100.tsv lines: $LINES (expect 21015325 = 21,015,324 passages + header)"
+if [[ "$LINES" -ne 21015325 ]]; then
+  echo "LINE COUNT MISMATCH. Do not build the index on this file." >&2
+  exit 1
+fi
+# Byte offsets for one-seek passage access; ~170 MB, built once.
+python -c "
+import sys; sys.path.insert(0,'$BTP_ROOT/src')
+from btp.retrieval.dense_index import PassageStore
+s=PassageStore('psgs_w100.tsv'); print('offsets built:', len(s)); print('passage 0:', s.get(0)[2], '|', s.get(0)[1][:80])"
+
+echo
 echo "=== Models ==="
 python - <<'PY'
 from huggingface_hub import snapshot_download

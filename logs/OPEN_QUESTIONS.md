@@ -167,3 +167,50 @@ triple. MuSiQue supplies 368 at 2-hop, but only **26 at 3-hop** and 111 at 4-hop
 2WikiMultihopQA ships evidence triples for every hop and is already in the frozen
 setup, so it answers Q19 at proper strength. Until it runs, the paper is scoped
 to 2-hop.
+
+**Q3. [ANSWERED S5 for three tiers] `n1 <= r` premise (A1).** Distractor
+leakage 0.000 on Sonnet 5, Haiku 4.5, Opus 5 over the same 450 distractor
+passages. Still to re-check on every open-weight model used on HPC.
+
+**Q9. [ANSWERED S5, within one vendor] eta across tiers.** 0.78 / 0.70 / 0.74
+(Sonnet / Haiku / Opus), overlapping CIs. Capability does not move the
+threshold. Cross-family check still wanted.
+
+**Q10. [ANSWERED S14] f=0 certification.** Vacuous by THEORY.md Prop 3.3; all
+tables mark f=0 rows as such and thresholds apply to f >= 1.
+
+**Q17. [LARGELY ANSWERED S13] arXiv zeros.** Replaced by the 453-paper
+forward-citation sweep (docs/NOVELTY_SWEEP.md). Remaining gaps: KidnapRAG and
+Stealth Lens citers (429), papers citing none of the anchors, OpenReview.
+
+**Q19. [ANSWERED AT PILOT STRENGTH, E2b] Template at 4 hops:**
+question-determined (agree 0.946, both arms accurate 0.95, n=111). 3-hop open.
+
+**Q21. Which budget model does each published number use?** THEORY.md Sec. 1
+distinguishes A (addition), I (injection, bottom-f ejected), M (modification,
+any f replaced). This repo's earlier "displacement" = M. RobustRAG's main
+results are I. Before comparing any coverage number to theirs, state the
+model; under I the necessary condition is |S(top k-f)| >= f+1, not r >= 2f+1.
+
+**Q22. Insertion-stable partitions at omega > 1.** The runtime certificate
+(Prop 2) needs group membership to depend on passage identity, not rank.
+`grouped.partition` is contiguous and fails this; `runtime.partition_by_hash`
+passes. Any omega > 1 experiment must switch, and the clean-accuracy cost of
+hash grouping versus contiguous grouping is unmeasured.
+
+**Q23. Runtime versus offline coverage gap (Prop 2b).** Offline robustness at
+n1 >= 2f+1; runtime completeness only at n1 >= 3f+1 (replace non-supporters)
+or 4f+1 (eject supporters). Measured gap at r=3, f=1: 0.52 vs 0.08. Is there a
+tighter runtime rule that uses more than (W, U), e.g. the full observed
+histogram, without a reference? Unexplored.
+
+**Q24. Ambiguity as the certified-wrong mechanism.** The one genuine
+certified-wrong case ("Green >> performer", Grant Green x5) is an
+underspecified sub-question whose wrong answer is MORE redundant than the right
+one. How often do MuSiQue triple-form sub-questions retrieve a more-redundant
+wrong entity on a real corpus? H2's rows can answer this (plurality != GOLD
+with n1 >= 3).
+
+**Q25. HODOR (InceptionRAG, 2609.16818).** A document-isolation defense for
+multi-hop reasoning attacks, five days old. Must be read and positioned before
+writing. Does it certify anything? Does it decompose?

@@ -24,9 +24,13 @@ landing on one will either refuse to run or run in fp32 at unusable speed.
 `00_setup.sh` prints the capability and shouts if it is below 7.0. Run it first
 and read the output. If you get K40s, `:centos=skylake` is not optional.
 
-## Order of operations
+## Order of operations (H1 -> H2, the decisive measurement)
 
 ```bash
+# 0. get the repo and MuSiQue onto the cluster
+git clone <repo> ~/btp && cd ~/btp
+mkdir -p $SCRATCH/btp/data && cp data/musique_ans_v1.0_dev.jsonl $SCRATCH/btp/data/
+
 # 1. interactive node
 PROJECT=<your-project> bash scripts/hpc/interactive.sh
 
@@ -34,11 +38,32 @@ PROJECT=<your-project> bash scripts/hpc/interactive.sh
 bash scripts/hpc/00_setup.sh          # venv, deps, and the GPU capability check
 
 # 3. on the LOGIN node (compute nodes may have no outbound network)
-bash scripts/hpc/01_fetch_data.sh     # warms model caches, checks MuSiQue schema
+bash scripts/hpc/01_fetch_data.sh     # psgs_w100 (13 GB, line-count verified), models, MuSiQue schema
 
-# 4. the week-1 gate
-qsub -P <your-project> scripts/hpc/ea1.pbs
+# 4. ten-minute smoke: proves the real pipeline on this node type. READ ITS OUTPUT.
+qsub -P <project> scripts/hpc/h1_smoke.pbs
+#    -> prints implied passages/s and projected hours for 21M; recall@20 vs exact
+
+# 5. the index (~5 GPU-hours encode, checkpointed and resumable; 24h walltime)
+qsub -P <project> scripts/hpc/h1_index.pbs
+#    -> $SCRATCH/btp/index/h1_wiki_bge/{index.faiss,manifest.json,vectors_*.npy}
+
+# 6. the measurement (H0, H1). Needs ANTHROPIC_API_KEY exported before qsub.
+export ANTHROPIC_API_KEY=...
+qsub -P <project> -v INDEX=$SCRATCH/btp/index/h1_wiki_bge scripts/hpc/h2_measure_r.pbs
+#    If GPU nodes have no outbound network: edit the job to add --no-llm, then run
+#    the API stage from anywhere with:
+#    python experiments/h2_measure_r.py --from-rows runs/h2_<jobid>/rows.jsonl --oracle ... 
+
+# 7. copy results back (scratch auto-deletes)
+cp runs/h2_*/rows.jsonl results/  &&  git add results/ && git commit
 ```
+
+Every script above was exercised end to end on a laptop with a stand-in
+encoder and a 5,735-passage smoke corpus (`scripts/make_smoke_corpus.py`),
+including the two-stage `--from-rows` path against the live API. What was NOT
+exercised off-cluster: the BGE encoder, fp16 numerics, IVF-PQ recall at 21M,
+and the 13 GB grep. `h1_smoke.pbs` covers the first three in ten minutes.
 
 MuSiQue is not downloaded automatically. The release URL has moved before and a
 silent 404 looks exactly like an empty dataset, which would make EA1 report a
