@@ -1,0 +1,15 @@
+{
+ "tsv": "/Users/krishnagoel/Documents/btp/data/smoke_psgs.tsv.gz",
+ "db": "/Users/krishnagoel/Documents/btp/data/smoke_fts5.db",
+ "n_passages": 5735,
+ "encoder": "bm25-fts5",
+ "index_kind": "fts5",
+ "limit": null,
+ "recall_check": {
+  "recall_at_k": 1.0,
+  "k": null,
+  "note": "exact BM25, no approximation"
+ },
+ "build_minutes": 0.0,
+ "built_at": "2026-09-21T18:13:36Z"
+}
