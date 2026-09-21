@@ -493,3 +493,62 @@ available in this project. (c) Conclude the thesis is SAVED because R=19: R
 upper-bounds r, and the gap is exactly what needs measuring.
 
 **Spend.** $0.00 this step. Cumulative **$3.80** (S7 pilot model calls $0.03).
+
+---
+
+## S8 | 2026-09-21T14:50Z | [ENG] HPC jobs written and dry-run
+
+**What ran.** `experiments/h1_build_index.py --dry-run`, plus three PBS scripts
+and one config. Dry run exercised config parsing (with a YAML-subset reader so it
+needs no pyyaml), sizing arithmetic, checkpoint shard round-trip, and the
+retrieval interface against a numpy random-projection stand-in encoder. One bug
+found and fixed: a self-referential dict initialiser in the fallback config
+reader.
+
+**Explicitly NOT validated by the dry run**, and stated in its own output so it
+cannot be mistaken for a passing test: FAISS IVF-PQ train/add and its recall
+against a flat index; real BGE-large throughput and fp16 numerics; psgs_w100
+download integrity and passage count.
+
+**Sizing, computed not guessed.**
+
+| quantity | value |
+|---|---|
+| passages (psgs_w100, Dec 2018 dump) | 21,015,324 |
+| encode time, BGE-large fp16 at ~1,200 passages/sec | **4.9 GPU-hours** |
+| vectors, fp16 | 43.0 GB |
+| IVF-PQ index (m=64, nbits=8) | 1.5 GB |
+| flat fp16 index (exact, fallback) | 43.0 GB |
+| scratch budget | **~78 GB** |
+
+**Needs HPC.** Three jobs, in dependency order:
+
+1. `h1_index.pbs` - build the index. 1 GPU, 16 cpus, 192 GB, 24h walltime
+   (the encode is checkpointed every 500k passages so a restart finishes inside
+   one job). Blocks H2 and H3, nothing else.
+2. `h2_measure_r.pbs` - measure r, and split the R-to-r gap (Q12) into its two
+   candidate causes by comparing r_retrieved (top-k from the sub-question alone)
+   against r_oracle (supporting passages found by exact string filter over the
+   corpus, capped at k). r_oracle >> r_retrieved implicates retrieval; both low
+   implicates answerability. 1 GPU, 8h. ~6k API calls, ~$4 at batch pricing.
+3. `h3_redundancy_seeking.pbs` - test Q13. Four strategies over one index:
+   plain top-k, MMR, near-duplicate filtered, and a deliberately
+   redundancy-seeking strategy that fills k from the largest answer-bearing
+   cluster. Prediction if Q13 holds: coverage orders redundancy > plain > dedup
+   > mmr while relevance orders the opposite way, giving an explicit frontier. A
+   null result refutes Q13 and is equally reportable.
+
+**Decision.** HPC access is now the one thing blocking the decisive measurement,
+so it is being requested. Everything else continues unblocked: next is S5, eta
+across model tiers, which needs only the API.
+
+**Wants more compute/credits.** Recording rather than blocking:
+
+| experiment | what it needs | est. cost | what it adds |
+|---|---|---|---|
+| eta across larger open models | Qwen3-32B / Llama-3.3-70B on 2x80GB | GPU only | eta is the constant in the corrected bound; if it is model-dependent the required r moves. Currently measured on one API model. |
+| frontier replication of S4 grid | Opus 5, 36k calls, batch | ~$27 of existing credits | the 3-model publication bar, and tests whether a stronger model's extraction rescues certification |
+| adaptive attacker vs H3 strategies | iterative, non-batch | ~$40 of existing credits | reject-on-sight item; needs H1 first |
+| non-Anthropic provider for cross-family check | GPT/Gemini tier equivalent | ~$30 external credits | guards against the eta result being an Anthropic-family artifact. Worth asking the professor for. |
+
+**Spend.** $0.00 this step. Cumulative **$3.80**.

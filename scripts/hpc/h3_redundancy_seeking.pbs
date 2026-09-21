@@ -1,0 +1,36 @@
+#!/bin/bash
+#PBS -N btp-h3-redundancy-seeking
+#PBS -l select=1:ncpus=8:ngpus=1:mem=96G:centos=skylake
+#PBS -l walltime=08:00:00
+#PBS -j oe
+#PBS -o logs/
+#PBS -V
+#
+#   qsub -P <project> -v INDEX=<path from h1> scripts/hpc/h3_redundancy_seeking.pbs
+#
+# H3: test Q13, whether retriever objectives are misaligned with certification.
+#
+# Four retrieval strategies over the same index, same k, same questions:
+#   plain         top-k by score
+#   mmr           maximal marginal relevance, the standard diversity re-ranker
+#   dedup         near-duplicate filtered, as deployed pipelines do
+#   redundancy    DELIBERATELY seeks confirming passages: cluster the top-4k by
+#                 answer-bearing similarity and fill k from the largest cluster
+#
+# Prediction if Q13 holds: certification coverage orders
+#   redundancy > plain > dedup > mmr
+# and relevance-based utility orders the opposite way, giving an explicit
+# frontier between retrieval quality and certifiability. A null result here
+# refutes Q13 and is equally reportable.
+
+set -euo pipefail
+cd "${PBS_O_WORKDIR:-$HOME/btp}"
+source scripts/hpc/env.sh
+
+python experiments/h3_redundancy_seeking.py \
+  --index "${INDEX:?set INDEX=<path> via -v}" \
+  --musique "$BTP_SCRATCH/data/musique_ans_v1.0_dev.jsonl" \
+  --strategies plain,mmr,dedup,redundancy \
+  --n 200 --k 20 \
+  --model claude-sonnet-5 --batch \
+  --out "runs/h3_${PBS_JOBID%%.*}"

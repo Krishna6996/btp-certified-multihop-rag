@@ -1,0 +1,31 @@
+#!/bin/bash
+#PBS -N btp-h1-index
+#PBS -l select=1:ncpus=16:ngpus=1:mem=192G:centos=skylake
+#PBS -l walltime=24:00:00
+#PBS -j oe
+#PBS -o logs/
+#PBS -V
+#
+#   qsub -P <project> scripts/hpc/h1_index.pbs
+#
+# Sizing, from the S7 config and measured throughput assumptions:
+#   encode  21.0M passages, BGE-large fp16, batch 512
+#           ~1,200 passages/sec on a V100 -> ~4.9 GPU-hours
+#   index   IVF-PQ train on a 1M sample, then add 21M vectors: ~2 CPU-hours
+#   disk    raw dump ~13 GB, fp16 vectors ~43 GB, IVF-PQ index ~8 GB
+#           budget 120 GB on scratch
+# Walltime is 24h because the encode is checkpointed every 500k passages and a
+# restart must be able to finish inside one job.
+
+set -euo pipefail
+cd "${PBS_O_WORKDIR:-$HOME/btp}"
+source scripts/hpc/env.sh
+export HF_HUB_OFFLINE=1
+
+echo "job $PBS_JOBID on $(hostname)"
+nvidia-smi --query-gpu=name,memory.total,compute_cap --format=csv
+
+python experiments/h1_build_index.py \
+  --config configs/hpc_h1_index.yaml \
+  --out "$BTP_SCRATCH/index/h1_${PBS_JOBID%%.*}" \
+  --checkpoint-every 500000

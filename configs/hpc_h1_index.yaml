@@ -1,0 +1,30 @@
+# H1: build a dense passage index over a real Wikipedia corpus.
+# Prerequisite for H2 and H3. Nothing else in the project is blocked by it.
+run_id: h1_wiki_index
+purpose: >
+  Measure r, retrievable redundancy, on a real corpus. S7 settled that CORPUS
+  redundancy R is large (median 19 on live Wikipedia, 89% of facts at R >= 3)
+  while every r measured so far came from MuSiQue pools where R = 1 by
+  construction. The gap between R=19 and r=0.75 is the open question.
+corpus:
+  source: psgs_w100          # Dec 2018 Wikipedia dump, 100-word passages
+  n_passages: 21015324
+  note: >
+    The standard corpus in this literature. Using it rather than live Wikipedia
+    keeps numbers comparable to RobustRAG, PoisonedRAG and the rest.
+embedder:
+  name: BAAI/bge-large-en-v1.5
+  dim: 1024
+  query_prefix: "Represent this sentence for searching relevant passages: "
+  batch_size: 512
+  precision: fp16
+index:
+  primary: IVF-PQ           # ~8 GB, fits a normal node
+  params: {nlist: 32768, m: 64, nbits: 8, nprobe: 64}
+  fallback: flat_fp16       # ~43 GB, needs a high-memory node; exact recall
+  note: >
+    IVF-PQ is approximate. Recall@k must be reported against a flat index on a
+    10k-query sample, because a redundancy measurement that silently loses
+    duplicate passages to quantisation would be wrong in exactly the direction
+    that matters.
+seed: 42
