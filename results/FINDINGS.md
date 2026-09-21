@@ -228,3 +228,14 @@ low-redundancy by nature.
   cluster access.
 
 **Spend:** $9.12 of $500.
+- **Ran:** E5-C, decomposer attack on the S4 pool, four attacker arms, vanilla
+  vs isolated, n=25 (pilot). **Came out:** weak attackers (type-incoherent
+  targets) hijack vanilla 0-16%; protocol-compliant adaptive attacker hijacks
+  vanilla **24-56%**; isolated hijack 0.04 at r>=3; **0 hijacks on certified
+  queries across 1,800 evaluations**; isolation worse than vanilla at r<2f+1
+  (0.64 vs 0.56); adaptive poison denies runtime certification (0.76 -> 0.32 at
+  r=3,f=1) without touching offline robustness. **Means:** H2 confirmed in the
+  regime the bound predicts; certificate denial is the attacker's realistic
+  objective; attack numbers before the typed arm are lower bounds.
+
+**Spend:** $16.70 of $500.

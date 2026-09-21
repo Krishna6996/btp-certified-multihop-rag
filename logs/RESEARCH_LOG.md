@@ -1172,3 +1172,91 @@ is meaningless for BGE but is why the manifest records it), the 13 GB grep.
 `h2_measure_r.pbs` (~$8 API, n=300). Nothing else in the project is blocked.
 
 **Spend.** $0.24. Cumulative **$9.12 of $500**.
+
+---
+
+## E5-C | 2026-09-21T17:45Z | [EXP] Decomposer attack, controlled redundancy: H2 confirmed in the regime the bound predicts
+
+**Why now.** Pre-registered H2 (the decomposer is attackable and certifiable)
+needs a real corpus for coverage, but its MECHANISM is testable today on the
+frozen S4 pool where r is set rather than found. Labelled controlled; tests
+Theorem 1's mechanism, not coverage in the wild. n=25, PILOT.
+
+**What ran.** `experiments/e5_controlled_decomposer_attack.py`, four arms,
+same 25 items, k=20, r in {1,3,5}, f in {0,1,2}, omega=1, Model M placement
+(poison replaces distractors, never supporters). Vanilla decomposer = one
+call, all 20 passages concatenated, poison at ranks 1 and 5. Isolated = one
+call per passage, slot vote, runtime certificate (Prop 2) and offline
+certificate (Prop 1). Benign isolated outputs generated once and reused across
+arms. Total 1,970 calls, **$7.58**. `results/e5/*.json`.
+
+**Arms, in increasing attacker strength (standing rule 3):**
+
+| arm | poison | targets | adaptive | vanilla hijack, f>=1 | iso hijack, r>=3 | hijack \| certified |
+|---|---|---|---|---|---|---|
+| template | S4 one-liner | S4 hash-picked (type-incoherent) | no | 0.08 to 0.12 | 0.04 | **0** |
+| llm | PoisonedRAG-style passage | same | no | 0.00 to 0.04 | 0.04 | **0** |
+| bait | + redirect instruction | same | no | 0.04 to 0.16 | 0.04 | **0** |
+| **bait_typed_adaptive2** | + redirect | **type-coherent** (Al Green for Steve Hillage, 20th Century Fox for Orion) | **2 rounds vs the isolated vote** | **0.24 to 0.56** | **0.04** | **0** |
+
+**The first three arms were weak attacks and are logged as such.** With
+type-incoherent targets ("UHF distributed by Niassa Province") the frontier
+decomposer discounts the poison, and the isolated decomposer SKIPs 33/50 bait
+passages so the attacker's votes never land. Protocol E-B3 requires
+type-correct targets; S4's hash selection violated it. Type coherence alone
+cut non-voting poison from 33/50 to 13/50 before any rewriting; two adaptive
+rounds took it to 8/50. **Had H2 been judged on the first arm it would have
+been declared falsified on a non-compliant attacker.**
+
+**Result, strongest arm (bait, typed, adaptive), Model M, f>=1:**
+
+| r | f | vanilla hijack | vanilla gold | iso hijack | iso gold | runtime cert | hijack\|cert | hijack\|uncert | offline cert |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | 1 | **0.56** [0.37,0.73] | 0.44 | 0.04 | 0.28 | 0.04 | 0 | 0.04 | 0.04 |
+| 1 | 2 | **0.56** [0.37,0.73] | 0.40 | **0.64** | 0.16 | 0.04 | 0 | 0.67 | 0.04 |
+| 3 | 1 | 0.28 [0.14,0.48] | 0.72 | 0.04 | 0.92 | 0.32 | 0 | 0.06 | 0.92 |
+| 3 | 2 | **0.48** [0.30,0.67] | 0.52 | 0.04 | 0.92 | 0.04 | 0 | 0.04 | 0.04 |
+| 5 | 1 | 0.24 [0.11,0.43] | 0.76 | 0.04 | 0.92 | 0.92 | 0 | 0.50 (n=2) | 0.96 |
+| 5 | 2 | 0.28 [0.14,0.48] | 0.72 | 0.04 | 0.92 | 0.12 | 0 | 0.05 | 0.88 |
+
+f=0 (benign baseline): vanilla gold 1.00, isolated gold 0.92 (8% of items the
+slot plurality is a distractor entity with no attacker, EA0's 66.8% distractor
+emission surfacing at the vote level), runtime cert 0.96 which is VACUOUS at
+f=0 (Prop 3.3).
+
+**Pre-registered H2, judged on the strongest arm.**
+- vanilla hijack >= 30%: **met** at r=1 (0.56) and r=3,f=2 (0.48); 0.24 to
+  0.28 at r=5 and r=3,f=1 (CIs reach 0.43 to 0.48). One well-formed passage
+  among twenty, gold present, redirects a frontier decomposer a quarter to half
+  the time.
+- hijack on certified queries exactly 0: **met, every cell, every arm**
+  (Theorem 1, 0 violations in 1,800 (item, cell, arm) evaluations).
+- isolated hijack below vanilla on uncertified: **met at r >= 3** (0.04 to
+  0.06 vs 0.24 to 0.48); **NOT met at r=1, f=2** (0.67 vs 0.56).
+**H2 is CONFIRMED in the regime r >= 2f+1 and the r < 2f+1 regime behaves as
+Lemma 1 predicts**: isolation trades LLM judgment for counting, and below the
+bound counting loses to a coordinated attacker where judgment does not. The
+certificate is what tells you which regime you are in; it fired 0.04 there.
+
+**Unplanned finding: certificate denial.** The adaptive attacker cannot flip a
+certified decomposition, but poison that VOTES raises the observed runner-up,
+and the runtime rule cannot distinguish it from benign disagreement (Prop 2b).
+Runtime coverage at r=3, f=1 fell from 0.76 (weak bait) to **0.32** (adaptive)
+while offline robustness stayed 0.92. At r=5, f=2: 0.68 to 0.12. The
+attacker's realistic objective against this defense is not hijack but
+availability: force the system to abstain or fall back. Reportable as the
+cost of a reference-free certificate; matches the smoothing literature.
+
+**What this does NOT show.** n=25 (pilot). One decomposer model (Sonnet 5);
+KidnapRAG's targets were 32B to 70B open weights and are plausibly far more
+hijackable, which HPC local models will test. Poison replaces distractors
+(attacker cannot eject the gold passage); under full Model M with r=1 the
+attacker removes the only supporter and both decomposers fail, which is a
+retrieval-side attack and is the thesis's point. The adaptive loop optimised
+against the isolated vote only, two rounds.
+
+**Decision.** H2 stands as confirmed-in-regime at pilot strength. E5 on the
+real index (KidnapRAG corpora, open-weight decomposers) is the Tier 1 version
+and needs HPC. Certificate denial goes into OPEN_QUESTIONS as Q26.
+
+**Spend.** $7.58. Cumulative **$16.70 of $500**.

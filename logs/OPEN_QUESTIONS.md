@@ -214,3 +214,21 @@ with n1 >= 3).
 **Q25. HODOR (InceptionRAG, 2609.16818).** A document-isolation defense for
 multi-hop reasoning attacks, five days old. Must be read and positioned before
 writing. Does it certify anything? Does it decompose?
+
+**Q26. Certificate denial (E5-C).** An adaptive attacker whose poison votes
+cannot hijack a certified decomposition but can push the observed runner-up up
+and deny runtime certification (r=3, f=1: 0.76 -> 0.32) without touching
+offline robustness (0.92). What is the availability cost of the defense under
+a denial-optimising attacker, and is there a reference-free rule tighter than
+(W, U) that resists it? Related to Q23.
+
+**Q27. Are open-weight decomposers more hijackable than Sonnet 5?** E5-C's
+24 to 56% vanilla hijack is on a frontier model. KidnapRAG's ASR was on
+Llama-3-70B, Qwen2.5-32B, QwQ. If open models are hijacked at 80%+, the
+certificate's value is larger there and the 3-model bar is met on the decomposer
+side. Needs HPC local models; same script, different backbone.
+
+**Q28. Type-incoherent targets understate every attack.** S4/E5's first arms
+used hash-picked targets of the wrong type, and the frontier model discounted
+them. Any attack number in this repo produced before E5-C's typed arm is a
+lower bound on attack strength and must not be cited as a defense result.
