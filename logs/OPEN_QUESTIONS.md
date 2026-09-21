@@ -96,3 +96,31 @@ suppressing exactly what it needs, and a redundancy-seeking retriever would rais
 certification coverage at some cost in relevance. Testable: standard dense
 retrieval vs redundancy-seeking retrieval, measuring r and coverage. **Needs HPC**
 for the index; the comparison itself is cheap once it exists.
+
+**Q13. [LARGELY ANSWERED, NEGATIVE, S9] Retriever-objective misalignment.**
+Substantially anticipated by Weller et al., EACL 2024 (arXiv 2212.10002), whose
+query augmentation seeks a diverse set of answering passages and whose CAR metric
+scores answer redundancy, explicitly premised on "redundant information often
+exists in large corpora". Demoted from contribution to cited extension.
+
+**Q14. Is redundancy stated anywhere as a NECESSARY condition for a certified
+RAG bound?** The surviving version of the contribution. Weller et al. use
+redundancy for a soft confidence score, not as a feasibility precondition for a
+provable bound. `abs:"redundancy" AND abs:"certified robustness" AND
+abs:"retrieval"` returns 0 on arXiv, but that is a metadata-only index, so the
+zero is weak evidence. Settled by a dedicated sweep of the certified-robustness
+and retrieval-robustness literatures, which has never been run for this project.
+
+**Q15. Can multi-hop benchmarks support certification evaluation at all?**
+MuSiQue and HotpotQA-style datasets have R = 1 per hop by construction, so no
+aggregation-based defense can be certified on them. Papers nonetheless evaluate
+aggregation defenses on HotpotQA. If this holds it is a methodological finding
+about the evaluation literature. `abs:"benchmark" AND abs:"multi-hop" AND
+abs:"supporting passages" AND abs:"defense"` returns 0. Needs the same dedicated
+sweep as Q14.
+
+**Q16. [PROCESS] Sweeps inherited my framing.**
+Two multi-agent sweeps totalling 44 agents missed EACL 2024 prior art sitting one
+citation away from a paper already in the dossier, because every lane was aimed
+at the literature the framing NAMES rather than the literature adjacent to it.
+Future sweeps need an explicit adjacent-field lane.

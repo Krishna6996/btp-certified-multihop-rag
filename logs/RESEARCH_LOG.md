@@ -552,3 +552,90 @@ across model tiers, which needs only the API.
 | non-Anthropic provider for cross-family check | GPT/Gemini tier equivalent | ~$30 external credits | guards against the eta result being an Anthropic-family artifact. Worth asking the professor for. |
 
 **Spend.** $0.00 this step. Cumulative **$3.80**.
+
+---
+
+## S9 | 2026-09-21T15:14Z | [LIT] Novelty audit of the S7 hypothesis. I over-claimed.
+
+**Why now.** Krishna challenged the S7 hypothesis ("retriever objectives are
+misaligned with certification requirements") on the grounds that the
+retrieval-side safety literature had never been searched. **He was right.**
+Phase R and the foundations sweep were pointed at certified RAG defenses and
+decomposition attacks. Neither searched retrieval robustness, retrieval
+diversity, or evidence aggregation. Calling the hypothesis novel "as far as the
+sweeps reached" was hedged but practically misleading, because the sweeps were
+never aimed there.
+
+**What ran.** Four web searches over the retrieval-side literature, six arXiv
+abstract-field count queries, two full fetches, and the Semantic Scholar
+citation list for the closest hit. **$0.00.**
+
+**The decisive prior art, and it is close.**
+
+**Weller, Khan, Weir, Lawrie, Van Durme. "Defending Against Disinformation
+Attacks in Open-Domain Question Answering." EACL 2024. arXiv 2212.10002.**
+
+- Two components: **query augmentation** to "search for a diverse set of
+  passages that could answer the original question", and **Confidence from
+  Answer Redundancy (CAR)**.
+- Explicitly premised on the claim S7 spent a step measuring: "redundant
+  information often exists in large corpora."
+- ~20% exact-match improvement across poisoning levels.
+- 16 citing papers, including Through the Stealth Lens, which is already in this
+  project's dossier. So it sits inside a literature I had already touched and I
+  missed it.
+
+**What this costs me.** Three things I had treated as mine are not:
+
+1. "Answer redundancy across passages defends against poisoning" is published,
+   named (CAR), and two years old.
+2. "Redundancy exists in large corpora" is their stated premise, so S7's median
+   R = 19 measurement confirms someone else's assumption rather than
+   discovering something.
+3. Redundancy-SEEKING retrieval is substantially what their query augmentation
+   does. My H3 strategy is closer to a re-run of their idea under a different
+   metric than to a new mechanism.
+
+Also found: **C-RAG (ICML 2024, arXiv 2402.03181)** certifies conformal
+generation risk for RAG and proves RAG beats a single LLM "when the quality of
+the retrieval model and transformer is non-trivial", i.e. retrieval quality
+already appears as a sufficient condition inside a certified-RAG result. Not the
+same object as a passage-count bound, but a reviewer would raise it.
+
+**What survives, stated narrowly and still needing verification.**
+
+- **Redundancy as a NECESSARY condition for a certifiable bound**, quantified as
+  r >= 2f+1 under displacement, invariant to partition family and group size
+  (S2), with the extraction-efficiency correction eta*r - n2(f) > 2f validated
+  on 15/15 cells (S4, S6). Weller et al. use redundancy for a soft CONFIDENCE
+  score; nothing found states it as a feasibility precondition for a provable
+  bound. `abs:"redundancy" AND abs:"certified robustness" AND abs:"retrieval"`
+  returns **0** on arXiv.
+- **The evaluation-methodology claim**: multi-hop QA benchmarks built by
+  composing single-hop relations have R = 1 per hop by construction, so they
+  cannot support certification evaluation for any aggregation-based defense.
+  `abs:"benchmark" AND abs:"multi-hop" AND abs:"supporting passages" AND
+  abs:"defense"` returns **0**. This is checkable and useful, because papers do
+  evaluate aggregation defenses on HotpotQA.
+
+**Decision.** Do NOT present the retriever-misalignment framing as a
+contribution. Demote it to a cited extension of Weller et al. Re-centre on the
+two surviving claims, both of which are about certification feasibility rather
+than about defense performance. Before either is written up, run a proper
+novelty sweep of the retrieval-robustness literature, which has never been done
+for this project and is now a known blind spot.
+
+**Alternatives rejected.** (a) Keep the misalignment framing with Weller et al.
+as related work: their query augmentation IS diversity-seeking retrieval for
+poisoning defense, so the framing would be a restatement. (b) Drop the
+redundancy line entirely: the necessary-condition and benchmark-validity claims
+survive and are narrower but checkable. (c) Assert the surviving claims now:
+they rest on zero-result arXiv abstract queries, which is absence of evidence
+through a metadata-only index, exactly the weakness flagged in Phase R.
+
+**Process failure to fix.** Two multi-agent sweeps, 44 agents, and neither
+covered retrieval-side robustness. The sweeps inherited my framing instead of
+questioning it. Any future sweep must include an explicit lane for the
+literature ADJACENT to the framing, not just the literature the framing names.
+
+**Spend.** $0.00 this step. Cumulative **$3.80**.
