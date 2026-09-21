@@ -1,0 +1,29 @@
+#!/bin/bash
+#PBS -N btp-ea1
+#PBS -l select=1:ncpus=8:ngpus=1:mem=48G:centos=skylake
+#PBS -l walltime=06:00:00
+#PBS -j oe
+#PBS -o logs/
+#PBS -V
+#
+# SET YOUR PROJECT CODE. PADUM requires -P and the job will be rejected without it.
+#   qsub -P <project> scripts/hpc/ea1.pbs
+# Add -q high if you have a funded-project allocation.
+#
+# centos=skylake requests phase-2 nodes. Drop it only if you have confirmed the
+# GPU you get is compute capability 7.0 or above; K40 nodes will not run this.
+
+cd "${PBS_O_WORKDIR:-$HOME/btp}"
+source scripts/hpc/env.sh
+export HF_HUB_OFFLINE=1
+
+echo "job $PBS_JOBID on $(hostname)"
+nvidia-smi --query-gpu=name,memory.total,compute_cap --format=csv
+
+python experiments/ea1_abstention_probe.py \
+  --musique "$BTP_SCRATCH/data/musique_ans_v1.0_dev.jsonl" \
+  --model "${MODEL:-google/flan-t5-xl}" \
+  --n "${N:-100}" \
+  --k "${K:-10}" \
+  --probe-decomposition \
+  --out "runs/ea1_${PBS_JOBID%%.*}"

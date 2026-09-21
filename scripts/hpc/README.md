@@ -1,36 +1,59 @@
-# HPC notes
+# IITD PADUM notes
 
-Run these in order on first login.
+PADUM uses **PBS (qsub), not SLURM**. Earlier scripts in this repo were SLURM
+and were wrong; they have been replaced.
 
-1. `bash scripts/hpc/setup_env.sh` (interactive node, not the login node if the
-   cluster forbids heavy work there).
-2. Download MuSiQue to scratch and **check the schema before anything else**:
-   ```
-   python -m btp.data.musique --check $SCRATCH/data/musique_ans_v1.0_dev.jsonl
-   ```
-   If `has paragraph_support_idx: False`, stop. That field is the per-hop
-   annotation the whole project depends on, and the loader assumes it exists.
-3. `sbatch scripts/hpc/ea1.slurm`
+## Facts that shape every job
 
-## Things that bite on shared clusters
+| Thing | Value | Consequence |
+|---|---|---|
+| Scheduler | PBS Pro | `qsub`, `#PBS` directives, `$PBS_O_WORKDIR` |
+| Project code | **required** | `qsub -P <project>` or the job is rejected |
+| `$HOME` | 30 GB | HuggingFace caches will blow it. Everything goes to scratch |
+| `$SCRATCH` | 200 TB, **auto-deletes** | models must be re-downloadable, results copied back |
+| Queues | default, plus `-q high` | `high` needs a funded-project allocation |
+| GPU request | `-l select=1:ncpus=8:ngpus=1:mem=48G` | |
+| Phase-2 nodes | add `:centos=skylake` | |
 
-- **Home quota.** HuggingFace caches default to `~/.cache` and model downloads
-  are tens of GB. `setup_env.sh` redirects to `$SCRATCH`. Check `$SCRATCH` is
-  actually set on your cluster; some sites use `$SCRATCH_DIR` or similar.
-- **No internet on compute nodes** is common. If so, download models on the
-  login node first (`huggingface-cli download google/flan-t5-xl`) and set
-  `HF_HUB_OFFLINE=1` in the job.
-- **Small jobs get deprioritized.** Every job here is single-GPU. Expect queue
-  time and use `--time` honestly; over-requesting walltime delays scheduling.
-- **Checkpoint.** Any run longer than the walltime limit must resume. EA1 at
-  n=100 will not need it; the n=1000 baseline will.
+## The GPU question, which you must settle before anything else
 
-## Sizing, as of 2026-09-19
+PADUM has K40 nodes as well as newer ones. **K40 is compute capability 3.5.**
+Modern PyTorch does not support it and it has no fp16 tensor cores, so a job
+landing on one will either refuse to run or run in fp32 at unusable speed.
 
-- flan-t5-xl fp16: ~6GB. Fits anywhere.
-- A modern 7-8B open model fp16: ~16GB weights plus KV cache, so 24GB minimum
-  and 40GB comfortable.
-- The realistic-corpus experiment (21M passages) is a separate sizing problem:
-  a flat FAISS index at 1024 dims is ~86GB, so either a high-memory node or an
-  IVF-PQ index at ~8GB with a recall cost. Do not attempt before the week-1
-  gates pass.
+`00_setup.sh` prints the capability and shouts if it is below 7.0. Run it first
+and read the output. If you get K40s, `:centos=skylake` is not optional.
+
+## Order of operations
+
+```bash
+# 1. interactive node
+PROJECT=<your-project> bash scripts/hpc/interactive.sh
+
+# 2. once, on that node
+bash scripts/hpc/00_setup.sh          # venv, deps, and the GPU capability check
+
+# 3. on the LOGIN node (compute nodes may have no outbound network)
+bash scripts/hpc/01_fetch_data.sh     # warms model caches, checks MuSiQue schema
+
+# 4. the week-1 gate
+qsub -P <your-project> scripts/hpc/ea1.pbs
+```
+
+MuSiQue is not downloaded automatically. The release URL has moved before and a
+silent 404 looks exactly like an empty dataset, which would make EA1 report a
+green gate on zero questions. Fetch it by hand from
+`github.com/StonyBrookNLP/musique`, drop it in `$SCRATCH/btp/data/`, and run the
+schema check, which verifies `paragraph_support_idx` exists. That field is the
+per-hop annotation the whole project depends on.
+
+## Other things that bite
+
+- **No internet on compute nodes.** `01_fetch_data.sh` warms the caches; jobs
+  then set `HF_HUB_OFFLINE=1`.
+- **Small jobs get deprioritised.** Every job here is single-GPU. Request
+  walltime honestly; over-requesting delays scheduling.
+- **Scratch auto-deletes.** Copy anything you care about back into the repo.
+  `runs/` is gitignored, so promote real results into `results/`.
+- **Checkpoint long runs.** EA1 at n=100 will not need it. The n=1000 baseline
+  will.
