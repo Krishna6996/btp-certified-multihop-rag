@@ -126,7 +126,10 @@ def main():
         print(f"PROBE MODE: running only {len(jobs)} of them to measure real cost")
 
     import anthropic
-    client = anthropic.Anthropic()
+    # timeout/max_retries: a laptop sleep kills in-flight sockets and the
+    # default client then blocks a worker thread forever (observed
+    # 2026-09-22: run hung 2h at 0% CPU after a maintenance sleep).
+    client = anthropic.Anthropic(timeout=120.0, max_retries=5)
     ledger = Ledger(os.path.join(args.out, "spend.jsonl"))
     extra = {} if "haiku" in args.model else {"output_config": {"effort": args.effort}}
     est = estimate(args.model, len(jobs), 320, 10, batch=False)
