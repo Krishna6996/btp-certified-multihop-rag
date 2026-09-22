@@ -1472,3 +1472,135 @@ does not test Weller-style multi-query augmentation, which is H4's lever and a
 different intervention: augmentation adds queries rather than rewording one.
 
 **Spend.** $0.00. Cumulative **$16.70** plus the judge pass in flight.
+
+---
+
+## H2-judge | 2026-09-22T10:37Z | [EXP] H0 CONFIRMED. H1 FALSIFIED. Tier 0 decision rule fires.
+
+**What ran.** `experiments/h2_measure_r.py --from-rows runs/h2_fts5_n300/rows.jsonl
+--n 300 --k-llm 20 --judge-model claude-opus-5 --model claude-sonnet-5`.
+24,000 calls, **$43.20** (judge $34.76 on Opus 5, certifier $8.43 on Sonnet 5).
+Judge is a DIFFERENT MODEL as well as a different prompt from the certifier, so
+r_judge shares neither votes nor correlated errors with r_extract.
+Then `experiments/h2_analysis.py`. Corpus R merged from
+`results/h2/oracle_R_fts5.json`. **n=300 per hop, 600 rows.**
+
+**Three independent counts at k=20, medians as well as means:**
+
+| hop | | median | mean | frac >= 3 | Wilson 95% |
+|---|---|---|---|---|---|
+| bridge | r_string | 2 | 3.33 | 0.443 | [0.388, 0.500] |
+| bridge | r_judge | 2 | 2.42 | 0.337 | [0.286, 0.392] |
+| bridge | r_extract | 1 | 1.86 | 0.253 | [0.207, 0.305] |
+| final | r_string | 2 | 3.94 | 0.457 | [0.401, 0.513] |
+| final | r_judge | **1** | 2.59 | 0.330 | [0.279, 0.385] |
+| final | r_extract | 1 | 2.22 | 0.277 | [0.229, 0.330] |
+
+r_string > r_judge > r_extract at every hop, as the chain
+string-match -> actual support -> actual extraction requires. The judge is
+doing real work: it removes roughly a quarter of string hits as non-supporting,
+which is the name-collision worry the handover flagged, now quantified.
+
+### H0: CONFIRMED
+
+| predictor | AUROC |
+|---|---|
+| eta * r_judge | **0.9160** |
+| r_judge | 0.9160 |
+| r_string | 0.8748 |
+| corpus R | **0.5399** |
+| log corpus R | 0.5399 |
+
+Base rate certified 141/600 = 0.235. Pre-reg: CONFIRMED at >= 0.90, and R must
+predict worse. **0.9160 >= 0.90, and R at 0.540 is near chance against r_judge's
+0.916.** Both conditions met. This is the non-circular version: r_judge comes
+from a different model answering a different question, and it predicts the
+certifier's own output.
+
+**And the necessary condition now has a mechanism, not just a gap.** R counts
+string co-mention, so it tracks entity popularity rather than whether a passage
+states the relation. It SHOULD be near chance, and it is.
+
+### Correction to the pre-registration's wording, threshold NOT moved
+
+**AUROC(eta * r_judge) = AUROC(r_judge) exactly (verified, difference < 1e-12).**
+AUROC is rank-based, so multiplying every score by a positive constant cannot
+change it. H0 as written therefore tests r_judge's RANKING only; eta is
+decorative in this metric and matters solely inside a threshold rule. The
+threshold stays at 0.90. The paper must not present eta as validated by H0.
+
+### H1: FALSIFIED
+
+| | certifiable fraction (f=1, k=20) | Wilson 95% |
+|---|---|---|
+| bridge (hop 0) | 67/300 = 0.223 | [0.180, 0.274] |
+| final (hop 1) | 74/300 = 0.247 | [0.201, 0.298] |
+
+Ratio bridge/final = **0.905**, CI95 0.68 to 1.19. Pre-reg: CONFIRMED at >= 1.5
+with CI excluding 1; FALSIFIED if the CI includes 1. It includes 1, **and the
+point estimate is below 1, so the direction is opposite to the hypothesis.**
+FALSIFIED, not inconclusive.
+
+### Why H1 failed, and this is the paper-relevant part
+
+H1 assumed multi-hop chains run popular -> obscure, so bridge entities should be
+retrieved more redundantly than final answers.
+
+**The corpus data CONFIRMS the premise.** Bridge answers ARE more
+corpus-popular: median R 412 versus 324.
+
+**Retrieval does not follow it.** Measured on the same 600 rows:
+
+| | bridge | final |
+|---|---|---|
+| median max-IDF of query terms | 7.94 | **8.33** |
+| median corpus R (answer popularity) | **412** | 324 |
+
+| Spearman with r_judge@20 (n=600) | rho |
+|---|---|
+| query max-IDF | **+0.229** |
+| corpus R | +0.072 |
+| log corpus R | +0.072 |
+
+So retrieved redundancy tracks **query specificity** about three times more
+strongly than **answer popularity**, and the FINAL hop has the more specific
+query, because its sub-question contains the resolved bridge entity as a search
+term ("Steve Hillage spouse") while the bridge sub-question contains only the
+subject, often a low-IDF common word ("Green performer").
+
+**H1 was right about the corpus and wrong about what determines retrieval.**
+
+**Honest limit on that mechanism: both correlations are WEAK.** rho +0.229 and
++0.072 explain little variance individually. What the data supports is the
+ORDERING (specificity matters more than popularity), which is enough to explain
+the direction reversal. It does not support calling query specificity the driver
+of r_ret.
+
+### What H1's death costs, and what survives
+
+The framing "Certify the Bridge, Then Compose" rested on two legs: E2's template
+determinacy (2-hop decisive, 4-hop pilot) and H1's asymmetry. **Leg two is
+gone.** So the motivation can no longer be "the bridge is cheaper to certify".
+
+**Theorem 1 survives, because its content was never the asymmetry.** Its content
+is that query stability is what keeps hop 2's threat model well posed; without
+it, "clean" is relative to a question the attacker chose. That argument is
+independent of which hop is easier to certify. The reframed motivation is
+necessity, not economy.
+
+### Pre-registered Tier 0 decision rule FIRES
+
+The rule: "If E1 shows median r_ret < 3 at k=10 on both hops with no asymmetry,
+skip directly to E7. Retrieval becomes the only story."
+
+Median r_judge at k=20 is 2 (bridge) and 1 (final), so below 3 at k=10 a
+fortiori, and there is no asymmetry. **Both conditions hold. E7 is now the
+critical path.**
+
+**But the third paper option is NOT yet selected.** "Where Certificates Cannot
+Live" is conditioned on "retrieval does not lift r_ret", which is UNMEASURED:
+r_judge was capped at k_llm=20. r_string does keep rising (bridge 0.443 -> 0.583,
+final 0.457 -> 0.713 from k=20 to k=100), so depth lifts the STRING count. Whether
+it lifts judged support is the next measurement and it is not HPC-bound.
+
+**Spend.** $43.20 this step. Cumulative **$59.90 of $500**.
