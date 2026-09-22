@@ -1747,3 +1747,126 @@ third candidate paper was supposed to produce.
 | H4, retrieval is the lever | depth: bounded lever, +10pp and +22pp, saturates k=75. Augmentation: running |
 
 **Spend.** $0.00 this step. Cumulative **$82.99 plus E7 in flight**.
+
+---
+
+## H3-diag | 2026-09-22T11:34Z | [ANALYSIS] Why H3 fails: coverage, not contest. And the depth ceiling.
+
+**Why now.** H3 is the pre-registered headline and it is FALSIFIED. "Failed" is
+not a finding. The paper needs the mechanism, and the mechanism decides which
+lever is worth any further compute. Three analyses, **all on saved data, $0.00**.
+
+### 1. Failure decomposition (`experiments/h3_failure_modes.py`, n=300)
+
+Every failure of `n1 - n2 > 2f` is exactly one of three, and the boundaries are
+arithmetic, not empirical:
+
+- **STARVED** `n1 = 0`: nothing supporting was extracted at all.
+- **THIN** `1 <= n1 <= 2f`: fails for ANY `n2`, even `n2 = 0`, because the
+  margin cannot exceed `n1`.
+- **CONTESTED** `n1 >= 2f+1` but `n1 - n2 <= 2f`: support is sufficient in
+  principle, competing votes eat the margin. Requires `n2 >= 1`.
+
+| f | k | hop | certified | STARVED | THIN | CONTESTED |
+|---|---|---|---|---|---|---|
+| 1 | 10 | 0 | 0.167 | 139 (56%) | 107 (43%) | 4 (**1.6%**) |
+| 1 | 10 | 1 | 0.173 | 152 (61%) | 85 (34%) | 11 (**4.4%**) |
+| 1 | 20 | 0 | 0.223 | 133 (57%) | 91 (39%) | 9 (**4.0%**) |
+| 1 | 20 | 1 | 0.247 | 129 (51%) | 115 (45%) | 10 (**3.9%**) |
+| 2 | 20 | 0 | 0.100 | 133 (49%) | 135 (50%) | 2 (**0.7%**) |
+| 2 | 20 | 1 | 0.153 | 129 (51%) | 115 (45%) | 10 (**3.9%**) |
+
+**Coverage is 96.0-99.3% of every failure. Contest is 0.7-4.4%.** The
+aggregation rule is not what is failing. `n2 = 0` on 141/300 to 204/300 queries
+depending on k: for roughly half the items there is no competing answer at all
+and the certificate still does not fire, purely because `n1 <= 2f`.
+
+**Counterfactuals, each an optimistic upper bound on one lever** (f=1, k=20,
+end-to-end both hops):
+
+| | end-to-end |
+|---|---|
+| as measured | 0.070 [0.046, 0.105] |
+| + perfect aggregation (`n2 -> 0`) | 0.100 [0.071, 0.139] |
+| + perfect extraction (`n1 -> r_judge`) | 0.093 [0.065, 0.132] |
+| + **both** | **0.113 [0.082, 0.154]** |
+
+An oracle certifier, given every judged-supporting passage as a gold vote and
+facing zero competing answers, still reaches only 0.113 at k=20. **That is
+below the 0.20 confirmation line.** H3's failure at k<=20 is not attributable
+to the certifier at all.
+
+### 2. Depth ceiling (`experiments/h3_depth_ceiling.py`)
+
+`ceiling(f,k) = frac of items with r_judge@k >= 2f+1 on BOTH hops`. Necessary
+for the certificate, not sufficient (assumes eta=1 and n2=0), so the true rate
+is strictly below it. Reusing H2 ranks 0-19 and H4a ranks 20-99.
+
+| k | f=1 hop0 | f=1 hop1 | f=1 BOTH | f=2 BOTH |
+|---|---|---|---|---|
+| 10 | 0.260 | 0.280 | 0.080 | 0.000 |
+| 20 | 0.340 | 0.400 | 0.180 | 0.020 |
+| 50 | 0.400 | 0.580 | 0.280 | 0.080 |
+| **75** | **0.440** | **0.620** | **0.340** | **0.140** |
+| 100 | 0.440 | 0.620 | 0.340 | 0.160 |
+
+**k=75 and k=100 are identical at f=1 (22/50, 31/50, 17/50).** BM25 depth
+saturates: past rank 75 it contributes nothing to the conjunction. That is a
+hard ceiling for this retriever, not a budget choice. **f=2 is hopeless at every
+depth**: ceiling 0.160 at k=100.
+
+### 3. The slice is not random (`experiments/h3_subsample_skew.py`)
+
+H2 selects with `items[:n]` and H4a with `qids[:50]`, both in MuSiQue **file
+order with no shuffle**. So the depth curve above is the first 50 items, not a
+random subsample. Tested against the other 250 on quantities measured for all
+300 at k=20 (Mann-Whitney for counts, Fisher exact for fractions):
+
+| quantity | first 50 | rest 250 | p |
+|---|---|---|---|
+| hop0 frac r_judge@20 >= 3 | 0.340 | 0.336 | 1.000 |
+| hop1 frac r_judge@20 >= 3 | 0.400 | 0.316 | 0.253 |
+| hop0 mean r_judge@20 | 2.10 | 2.48 | 0.837 |
+| hop1 mean n2@20 | 0.78 | 0.75 | 0.811 |
+| **ceiling both hops f=1** | **0.180** | **0.100** | 0.139 |
+| **measured cert both hops f=1** | **0.120** | **0.060** | 0.134 |
+
+**Every marginal matches. The conjunction runs ~1.8-2x.** Nothing is
+significant at n=50, but the pattern is specific: marginals agree while the
+conjunction inflates, which means **hop certificates are more correlated in
+this slice**, and the conjunction is exactly what the ceiling measures. So the
+0.340 ceiling at k=75 is an over-estimate of the full-sample value by an
+unknown factor around 1.8.
+
+### What this chain implies, and why it is not enough
+
+Composing the corrections: ceiling 0.340 at k=75, divide by the ~1.8 slice
+inflation, multiply by the measured certificate-to-ceiling ratio
+(0.070/0.113 = 0.62) gives a **predicted end-to-end ~0.12** at k=75 on a full
+sample. That lands in the pre-registered INCONCLUSIVE band (0.10-0.20), from
+two multiplicative corrections on n=50. **A prediction of that provenance
+cannot settle the headline.** So it is being measured directly instead:
+`experiments/h3_deep_extract.py`, the actual offline certificate at k up to 75
+on all 300 items, extract-only (the certificate needs no judge, since n1 and n2
+are both the extractor's own votes), 33,000 new calls, priced from a 20-call
+probe at **$22.66**. Running.
+
+**Decision.** Do not spend anything further on aggregation-side work
+(weighted voting, better abstention, tuned `mu`). The measurement says it can
+buy at most 0.070 -> 0.100 end-to-end. Spend on the coverage side, which is
+what H4 tests.
+
+**Alternatives rejected.** (a) Re-running H2 with a larger `k_llm` and the judge
+on: $162, and the judge is not needed for the certificate. (b) Declaring H3
+inconclusive at depth on the strength of the ceiling: the slice is not random
+and the ceiling is optimistic by two measured factors. (c) Re-drawing a random
+300 and re-running everything: the fix for a non-random slice is to measure the
+full sample I already have, which is what the deep run does.
+
+**What this does NOT show.** It does not rescue H3. The pre-registered setting
+was f=1, k=10 and the verdict there stands at 0.027 [0.014, 0.052]. It does not
+show BM25 is the wrong retriever, only that depth is exhausted for BM25; dense
+retrievers and fusion are untested (HPC, and E7).
+
+**Spend.** $0.00 for all three analyses. Cumulative **$82.99 + $22.66 in
+flight + E7 in flight**.
