@@ -54,7 +54,13 @@ Why the two f's: the attacker's f votes may hide in the winner's pile (clean
 winner as low as `W - f`), and the f displaced honest passages may all have
 voted runner-up (clean runner-up as high as `U + f`).
 
-**Status:** must survive the four-anchor forward-citation sweep. Not yet run.
+**Status:** sweep RUN (S13, 2026-09-21, docs/NOVELTY_SWEEP.md): RobustRAG 166
+citers, PoisonedRAG 324, ReliabilityRAG 22, Weller et al. 16. Survives. Extended
+2026-09-22 (S21) against three newer candidates, none anticipating it.
+**Caveat now attached (Q29):** a coordinated adversary can seize the whole top-k
+(arXiv 2608.16044: 10/10 with m=10 documents), making f = k and every
+certificate at f < k vacuous. M1 is a statement about a budget-limited
+adversary.
 
 ### M2. Composition under a shared corpus budget **[MINE-CANDIDATE]**
 
@@ -69,9 +75,13 @@ Two parts I believe are mine:
   may appear in either hop's top-k, so each hop faces at most f and certifying
   each AT f is sound. Splitting into `f_1 + f_2 = f` would be **unsound**.
 
-**Status:** `abs:"sub-question" AND abs:"certif"` returns 0 on arXiv, as does
-`abs:"query decomposition" AND abs:"poisoning"`. Weak evidence (metadata-only
-index, and it is exactly how I missed P5). Sweep required.
+**Status:** sweep run, survives. **But the precondition is now measured and it
+is rarely satisfiable.** H3: both hops certified at f=1, k=10 is 8/300 = 0.027
+[0.014, 0.052] against a 0.10 falsification line; 21/300 = 0.070 at k=20. The
+theorem is not wrong, its antecedent is usually false on this benchmark with
+this retriever. **The honest framing is that Theorem 1 is the reason the
+measured quantity is the right one, not a contribution that delivers a
+guarantee.**
 
 ### M3. The certificate / predictor separation **[MINE-CANDIDATE, modest]**
 
@@ -83,14 +93,19 @@ certificate silently replaces a worst-case bound with a statement about
 Probably a paragraph rather than a contribution, but it is what makes H0
 non-circular and it is the reason my own "validated 15/15" had to be withdrawn.
 
-### M4. The bridge-vs-answer asymmetry **[MINE-CANDIDATE, UNMEASURED]**
+### M4. The bridge-vs-answer asymmetry **[MEASURED, FALSIFIED. NOT A CONTRIBUTION]**
 
 Bridge entities are retrieved more redundantly than final answers, so certifying
 the decomposition is systematically easier than certifying the answer.
 
-**Status: pilot only.** 2.6x vote-margin ratio at n=50 on MuSiQue's curated
-context, which is the wrong corpus for the claim. Properly measured only by E1
-on an open corpus. This is H1 and it is the load-bearing empirical claim.
+**Status: FALSIFIED.** Measured properly by E1/H2 on the open 21M-passage
+corpus with an independent judge, n=300: bridge 0.223 [0.180, 0.274], final
+0.247 [0.201, 0.298], **ratio 0.905, bootstrap CI [0.68, 1.19]**, which contains
+1 and points the WRONG WAY. The 2.6x pilot was an artifact of MuSiQue's curated
+context. Independently corroborated by a different statistic: the per-hop
+support deficit is 1.46 (bridge) vs 1.47 (final), essentially identical.
+**This was the load-bearing empirical claim and it is dead.** Its death is what
+triggers the Tier 0 rule and selects the measurement paper.
 
 ### M5. Template determinacy at 2-hop **[MINE-MEASURED]**
 
@@ -102,14 +117,18 @@ reported. So at 2-hop an attacker can corrupt the SLOT but not the TEMPLATE.
 Then Compose"). Open at 3+ hops; needs 2WikiMultihopQA because MuSiQue has only
 26 items whose FINAL hop carries a relation label.
 
-### M6. eta as a reported quantity **[MINE-MEASURED, but not yet the real eta]**
+### M6. eta as a reported quantity **[MINE-MEASURED, now the real eta]**
 
 Roughly 20-24% of genuinely supporting retrieved passages fail to yield a vote
 under isolated generation. Nobody reports this, and it is the gap between what
 retrieval delivers and what a certificate can consume.
 
-**Status:** measured on MuSiQue only, and `r_ret` was NOT independently judged,
-so this is not yet the real eta. E1 fixes that.
+**Status:** now the real eta. H2 judged all 12,000 top-20 passages with an
+independent judge (claude-opus-5) that is NOT the extractor, so `r_judge` is
+independent of the votes. S5 measured 0.78 / 0.70 / 0.74 across three tiers with
+overlapping CIs. **Separately, eta turned out to be decorative in H0's metric:**
+AUROC is rank-based, so `AUROC(eta * r_judge) == AUROC(r_judge)` exactly, which
+the analysis verifies rather than assumes.
 
 ### M7. Stability is not correctness, quantified **[MINE-CANDIDATE, needs redefinition]**
 
@@ -121,6 +140,53 @@ to MY runtime certificate, where stability and correctness are different
 properties BY DESIGN and the number is therefore expected. The reportable
 statistic is `P(correct | certified)` against `P(correct | uncertified)` against
 vanilla accuracy, with Wilson intervals.
+
+### M8. Certificates fail from starvation, not from contest **[MINE-MEASURED]**
+
+Every failure of `n1 - n2 > 2f` is exactly one of STARVED (`n1 = 0`), THIN
+(`1 <= n1 <= 2f`, fails for any `n2`) or CONTESTED (`n1 >= 2f+1`, margin eaten).
+Measured n=300: **coverage is 96.0-99.3% of all failures** at every `(f, k)`;
+contest is 0.7-4.4%; `n2 = 0` on roughly half the queries and the certificate
+still does not fire. An oracle certifier given every judged-supporting passage
+as a gold vote AND zero competing answers reaches only **0.113 [0.082, 0.154]**
+end-to-end at f=1, k=20.
+
+**Why it matters:** it excludes the entire aggregation-side design space
+(weighted voting, better abstention, tuned keyword thresholds) with a
+measurement rather than an argument. Nobody reports this decomposition.
+
+### M9. Per-hop retrieval gains do not compound on a conjunction **[MINE-MEASURED]**
+
+End-to-end certification requires BOTH hops, so an intervention whose per-hop
+benefits are **uncorrelated across hops** has its benefit multiplied down, not
+added. E7 measured augmentation plus RRF lifting bridge 0.340 -> 0.380
+(p=0.002, zero items worse) and final 0.400 -> 0.480 (p=0.049), while the
+conjunction moved 9/50 -> 10/50 (exact McNemar **p=1.0000**). Mechanism
+quantified: fusion improved hop 0 on 10 items and hop 1 on 13, but **both on
+only 3, against 2.60 expected under independence**; two items crossed 2f+1 on
+hop 0, four on hop 1, **none on both**.
+
+**Why it matters:** it says per-hop retrieval metrics systematically overstate
+what an intervention does for multi-hop certification, which is a claim about
+evaluation practice, not just about this defense. Not anticipated by S21's
+candidates (2608.22872 is ASR-noise amplification, a different mechanism).
+
+### M10. The corpus is answer-rich and support-poor **[MINE-MEASURED]**
+
+Median corpus occurrences of the gold answer: **412** (bridge), **324** (final)
+over 21,015,324 passages. Items **provably** beyond any retriever (`R < 2f+1`,
+sound because support <= R): only **16/300 = 5.3%** [3.3, 8.5]. Yet median
+retrieved support at k=10 is **1**, and `2f+1 = 3`.
+
+So the scarce object is not the answer, it is a passage that **supports the
+sub-question** rather than mentioning the answer. This is what makes depth
+saturation coherent: precision(support | string hit) falls 0.736 -> 0.401 with
+depth, so depth buys mentions, not support, and the ceiling is identical at
+k=75 and k=100.
+
+**Deliberately one-sided:** `R >= 2f+1` is NOT evidence that retrieval is at
+fault, because R counts the string anywhere. The claim is a lower bound on
+corpus limitation, nothing more.
 
 ---
 
@@ -240,6 +306,56 @@ block.
 0.96, n=150. 3-4 hop invalid: target-index bug.
 
 ---
+
+### H2-judge. r_string / r_judge / r_extract on 21M passages, n=300. 24,000 calls, $43.20
+
+FTS5 BM25 over 21,015,324 passages. Judge `claude-opus-5` (NOT the extractor),
+extractor `claude-sonnet-5` effort low. Two traps fixed before the run: judge
+and extractor only ran on the top `k_llm`, so `r_judge@k` for `k > k_llm` is a
+TRUNCATION and is left unset rather than reported; and R-AUROC is self-describing
+when no oracle R is merged. **H0 CONFIRMED** (AUROC 0.916 r_judge, 0.875
+r_string, 0.540 corpus R). **H1 FALSIFIED** (ratio 0.905, CI [0.68, 1.19]).
+
+### H4a. Depth curve, ranks 20-99 on 50 items. 8,000 judge calls
+
+Reuses H2's ranks 0-19. Bridge frac r_judge>=3 rises 0.340 -> 0.440, final
+0.400 -> 0.620, **saturating at k=75**. Marginal yield collapses: fraction of
+passages supporting falls 0.1185 -> 0.025, precision(support | string hit)
+0.736 -> 0.401.
+
+### E7. Augmentation + RRF at matched k. 196 calls, $0.36
+
+5 rewrites per query, reciprocal rank fusion (constant 60), **matched k=20** so
+augmentation is isolated from depth. 1,904 of 2,000 fused slots reused from H2
+and H4a. Per hop significant (p=0.002, p=0.049); **conjunction 9/50 -> 10/50,
+exact McNemar p=1.0000**. Gains uncorrelated across hops (3 both-hop
+improvements vs 2.60 expected).
+
+### H3 analyses. 0 calls, $0
+
+Failure decomposition, depth ceiling, subsample skew, retriever requirement,
+corpus-vs-retrieval, free-diagnostic. All from saved rows. Produced M8, M9, M10
+and caught a **circular predictor** (`margin` at AUROC 0.999 is the certificate
+condition minus one clause; verified 600/600 agreement, zero discordance).
+
+### H3-deep. Offline certificate at k<=75, all 300 items, extract-only
+
+The certificate needs no judge: `n1` and `n2` are both the extractor's own
+votes. Ranks 0-19 reused, 33,000 new calls, priced from a 20-call probe at
+$22.66. **Fidelity gate:** re-derives `extract_label` for all 12,000 saved
+ranks from their saved `extract_answer` and aborts unless every one reproduces.
+It did, 12,000/12,000 exact, which proves the deep arm differs from H2 in
+exactly one variable.
+
+### H3-prompt-fidelity. RobustRAG's released prompt as a paired arm. ~12,000 calls
+
+Arm A is H2's extracts (reused, $0); arm B is RobustRAG's `QA_PROMPT_TMPL_GPT`
+fetched at run time, pinned by sha256 `3f94a4d7...`, extracted by
+`ast.literal_eval` (their repo declares no license, so it is not vendored).
+Passage rendering held identical in both arms on purpose. Exact McNemar on
+discordant per-query certification. Pre-registered directional prediction
+recorded in docs/PROMPT_FIDELITY.md **before** running.
+
 
 ## 5. Prompt templates, verbatim
 
