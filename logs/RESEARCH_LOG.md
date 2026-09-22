@@ -2472,3 +2472,61 @@ arm-B values at these depths are unmeasured and would be higher. Whether they
 would clear 0.20 at k=75 is not established by anything here.
 
 **Spend.** $22.88. Cumulative **$116.08 settled** plus ~$10.4 in flight.
+
+---
+
+## H3-starved | 2026-09-22T12:40Z | [ANALYSIS] What a question the certificate can never reach looks like
+
+**Why now.** H3-deep found **206 of 600 queries with `n1 = 0` across seventy-five
+isolated passages**: the certifier produced zero gold votes from 75 retrieved
+passages. The paper is titled around where certificates cannot live, so those
+need a characterization, not a count. Compared against the 188 CERTIFIED queries
+on quantities measured **independently of the certifier**. `$0.00`.
+
+| quantity | STARVED (median) | CERTIFIED (median) | Mann-Whitney p |
+|---|---|---|---|
+| `r_judge@20` (independent judge) | **0** | **4** | 0.0000 |
+| `r_string@20` (gold string in title+text) | **0** | **6** | 0.0000 |
+| `R` (corpus occurrences, 21M passages) | 287 | 464 | 0.0118 |
+| gold answer length, chars | 13 | 13 | 0.983 |
+| number of gold aliases | 1 | 1 | 0.035 |
+
+**Of the 206 starved queries:**
+
+- **136 (66%) had ZERO judged-supporting passages in their top 20.**
+- **113 (55%) did not contain the gold string anywhere in their top 20.**
+- only **14 (6.8%)** are soundly corpus-limited (`R < 3`)
+- only **25 (12%)** face a confident wrong consensus (`n2 >= 3`)
+
+**The characterization is unambiguous, and it is the paper's central sentence.**
+A question the certificate cannot reach is **not** one whose answer is missing
+from the corpus (median R is 287, and 93% have R >= 3), **not** one whose answer
+is long or has an awkward surface form (gold length is identical, p=0.983), and
+**not usually** one where a wrong answer has taken over (12%). It is a question
+whose **supporting passages are simply not in the top-k**: two thirds have zero
+supporting passages retrieved, and more than half do not retrieve a passage
+containing the answer string at all.
+
+Note the effect sizes. `r_judge` and `r_string` separate the groups at
+p = 0.0000 with medians of 0 against 4 and 6. `R` separates them at p = 0.0118
+with medians of 287 against 464, which is **statistically real and practically
+irrelevant**: both groups have hundreds of corpus occurrences. Corpus abundance
+carries almost no information about certifiability, which is the same conclusion
+H0 reached from a different direction (AUROC 0.540 for corpus R against 0.916
+for retrieved support).
+
+**Why this matters for what to do next.** It rules out the two cheap remedies.
+Enriching the corpus will not help, because the answers are already there.
+Better answer normalisation or alias handling will not help, because surface
+form does not separate the groups. The only lever left is **retrieval that puts
+supporting passages in the top-k**, which is what E7 tried at matched k and what
+the dense-retriever arm tests on HPC.
+
+**What this does NOT show.** `r_judge@20` and `r_string@20` are measured at
+k=20 while STARVED is defined at k=75, so the "66% have zero support" figure
+describes the top 20 of a query that failed at 75; it is a statement about where
+support sits, not a claim that no support exists anywhere in the 75. And this
+is arm A's prompt, which understates certification, so some STARVED queries
+here would be PARTIAL under arm B. The arm B depth run will say how many.
+
+**Spend.** $0.00.
