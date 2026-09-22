@@ -75,6 +75,41 @@ which is corpus ambiguity rather than a defect.
    hops) is **identical at k=75 and k=100** (22/50, 31/50, 17/50 at f=1). BM25
    contributes nothing past rank 75. f=2 is out of reach at every depth (0.160).
 
+### H3 at depth, measured on all 300 items (not a ceiling)
+
+`$22.88`, 33,000 extract calls, **zero API failures**, fidelity gate
+12,000/12,000 before spending. No judge needed: `n1` and `n2` are both the
+extractor's own votes.
+
+| k | hop0 | hop1 | **BOTH (H3)** |
+|---|---|---|---|
+| **10** | 0.167 | 0.173 | **0.027** [0.014, 0.052] <- pre-registered setting |
+| 20 | 0.223 | 0.247 | 0.070 [0.046, 0.105] |
+| 50 | 0.267 | 0.290 | 0.090 [0.063, 0.128] |
+| **75** | 0.277 | 0.350 | **0.110** [0.079, 0.150] |
+
+f=2 at k=75 is 0.047 [0.028, 0.077]. **A 3.75x increase in retrieval depth buys
++4 percentage points end-to-end** and lands inside the pre-registered
+inconclusive band, never approaching 0.20. Coverage is still **89-92% of
+failures** at k=75, and **115 (bridge) and 91 (final) items have `n1 = 0`
+across seventy-five isolated passages**.
+
+### Prompt fidelity: my numbers are UNDERSTATED, and the conclusions survive
+
+The isolated prompt is mine, not RobustRAG's. Measured as a paired arm
+(n=600, 12,000 calls, $9.84), against a **pre-registered directional
+prediction that was violated and has been retracted**:
+
+| | A (mine) | B (RobustRAG's) | exact McNemar |
+|---|---|---|---|
+| certified, f=1, k=20 | 0.235 [0.203, 0.271] | **0.292** [0.257, 0.329] | p=0.0000 |
+| end-to-end, f=1, k=10 | 0.027 | **0.070** | p=0.0002 |
+
+Driver is the **abstention rate** (mine 0.824, theirs 0.771), not answer length,
+raising `n1` by +0.69 against `n2` by +0.19. **H3 is FALSIFIED on both prompts**
+at the pre-registered setting (0.070 < 0.10), and coverage is still **91.5-96.7%**
+of failures under theirs. Every arm-A rate is a lower bound and is labelled so.
+
 ### What the pre-registration decided
 
 The **Tier 0 rule** (frozen before E1/E2/E3 ran) fires: median r_ret < 3 at
@@ -95,12 +130,15 @@ asymmetry, which is falsified.
   abstains **less**. Being measured as a paired arm.
 - H2's attack numbers are a **pilot at n=25**, and numbers before the typed
   adaptive arm are lower bounds.
-- H3 at the saturation depth k=75 on all 300 items is **running**, not
-  reported. No number for it appears here until it lands.
+- Arm B's depth curve (RobustRAG's prompt at k>20) is **running**, not
+  reported. Arm A at k=75 is 0.110 and arm B runs 1.38x arm A at k=20, but
+  that ratio is not assumed: it is being measured.
+- Arm A extended to k=100 is **running**. The k=75 curve is still rising, and
+  `k_max=75` was chosen on a ceiling from the non-random 50-item slice.
 
 ### Spend
 
-**$82.99 of $500 settled**, plus $22.66 (H3 at depth) and E7 in flight.
+**$116.08 of $500 settled.** In flight: ~$10.4 (arm A to k=100) and ~$27 (arm B to k=75).
 
 ---
 
