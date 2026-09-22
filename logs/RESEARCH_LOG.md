@@ -1679,3 +1679,71 @@ at k=20, then stops, while the cost of the lever is a collapsing precision on
 the cheap proxy.
 
 **Spend.** $23.09 this step. Cumulative **$82.99 of $500**.
+
+---
+
+## H3-prelim | 2026-09-22T11:15Z | [EXP] The headline hypothesis is FALSIFIED at the pre-registered setting
+
+**Why now.** H3 is the pre-registered headline: "end-to-end certified accuracy on
+2-hop questions at f=1, k=10 is >= 20%; FALSIFIED if under 10%". Theorem 1
+requires BOTH hops certified at the SAME budget, and H2 already produced per-hop
+offline certificate labels for all 300 items. So H3 has a free preliminary read
+with **no new experiment and $0.00**.
+
+**What ran.** Both-hops-certified conjunction over
+`runs/h2_judge_n300/summary_rows.jsonl`. Offline certificate, model M
+(modification), computed from r_extract, which is H3's quantity per S14's
+clarification that the 20% threshold applies to the OFFLINE certificate.
+`results/h2/h3_preliminary.json`.
+
+| f | k | n | hop 0 | hop 1 | **BOTH** | Wilson 95% | independence predicts |
+|---|---|---|---|---|---|---|---|
+| 1 | 5 | 300 | 0.093 | 0.110 | 0.017 | [0.007, 0.038] | 0.010 |
+| 1 | **10** | 300 | 0.167 | 0.173 | **0.027** | [0.014, 0.052] | 0.029 |
+| 1 | 20 | 300 | 0.223 | 0.247 | **0.070** | [0.046, 0.105] | 0.055 |
+| 2 | 10 | 300 | 0.060 | 0.090 | 0.007 | [0.002, 0.024] | 0.005 |
+| 2 | 20 | 300 | 0.100 | 0.153 | 0.023 | [0.011, 0.047] | 0.015 |
+
+**At the pre-registered setting (f=1, k=10): 8/300 = 0.027 [0.014, 0.052].**
+The falsification line is 0.10. **H3 is FALSIFIED**, and not marginally: the
+upper confidence bound is 0.052, half the line. Read at k=20, which is strictly
+more favourable, it is still 0.070 [0.046, 0.105], so the failure is not an
+artifact of the specific k.
+
+**Hop certificates are slightly POSITIVELY correlated**, so the conjunction is
+not as brutal as independence would make it: observed 0.070 against an
+independence prediction of 0.055, phi = +0.083. Contingency at f=1, k=20:
+both 21, only hop 0 46, only hop 1 53, neither 180. Some items are simply
+well-covered by the corpus and some are not, which is the same story r_judge
+tells.
+
+**What this does NOT show, and it matters.** The pre-registration fixed k=10
+BEFORE H4a established that depth is a lever. H4a measured per-hop
+frac r_judge>=3 rising to 0.44 (bridge) and 0.62 (final) at k=100. If per-hop
+offline certification tracked that, independence would predict roughly
+0.44 x 0.62 = 0.27, which would CONFIRM H3. **That configuration is untested**:
+r_extract, and therefore the offline certificate, was capped at k_llm=20. So the
+honest statement is that H3 is falsified as pre-registered, and the deep-k
+version is a different configuration the pre-registration did not specify.
+**Threshold not moved; the gap is recorded rather than exploited.**
+
+**And the precise statement of what retrieval would need to deliver.** For
+end-to-end >= 20% at f=1 under approximate independence, per-hop certification
+must reach about sqrt(0.20) = **0.447**. Measured per-hop at k=20 is 0.223 and
+0.247. H4a's r_judge frac>=3 at k=100 is 0.44 and 0.62, i.e. right at that
+threshold, but bought with a marginal yield that collapses from 0.118 to 0.025
+supporting and a string-match precision that falls from 0.736 to 0.401. That is
+a quantitative requirement on a retriever, which is exactly the deliverable the
+third candidate paper was supposed to produce.
+
+**Standing so far, pre-registered:**
+
+| hypothesis | verdict |
+|---|---|
+| H0, the governing variable | **CONFIRMED** (AUROC 0.916, R at 0.540) |
+| H1, the asymmetry | **FALSIFIED** (ratio 0.905, CI includes 1, direction reversed) |
+| H2, decomposer attackable and certifiable | **CONFIRMED in regime r >= 2f+1**, pilot n=25 |
+| H3, composition headline | **FALSIFIED** at f=1, k=10 (0.027, line 0.10) |
+| H4, retrieval is the lever | depth: bounded lever, +10pp and +22pp, saturates k=75. Augmentation: running |
+
+**Spend.** $0.00 this step. Cumulative **$82.99 plus E7 in flight**.
