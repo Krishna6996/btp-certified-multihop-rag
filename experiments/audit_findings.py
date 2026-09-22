@@ -62,6 +62,21 @@ if cv:
     b = cv["buckets"]["f1"]
     check("soundly corpus-limited f=1", 0.053, b["corpus_limited"] / b["n"])
 
+b = J("results/h2/h3_armB_deep.json")
+if b:
+    for k, qa, qb in ((10, 0.027, 0.070), (20, 0.070, 0.097),
+                      (50, 0.090, 0.137), (75, 0.110, 0.153)):
+        e = b.get(f"f1_k{k}")
+        check(f"armA H3 f=1 k={k}", qa, e["A"] / e["n"] if e else None)
+        check(f"armB H3 f=1 k={k}", qb, e["B"] / e["n"] if e else None)
+    e = b.get("f2_k75")
+    check("armB H3 f=2 k=75", 0.103, e["B"] / e["n"] if e else None)
+
+m9 = J("results/h2/m9_coincidence_law.json")
+if m9:
+    r = m9.get("depth 20->75 (n=300, measured)")
+    check("M9 rule of thumb, depth 20->75 observed", 0.040, r["obs"] if r else None)
+
 print(f"PASS {len(ok)}")
 for x in ok: print("  ok  ", x)
 print(f"\nFAIL {len(bad)}")
