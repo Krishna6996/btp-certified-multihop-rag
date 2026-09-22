@@ -2630,3 +2630,68 @@ exit, and the process never exited. A watcher for an unattended job should
 alert on **stalled progress**, not only on termination.
 
 **Spend.** $0.00. The restart pays only for the 18,692 calls never made.
+
+---
+
+## M9-quant | 2026-09-22T15:14Z | [ANALYSIS] How large a per-hop gain must be to move a conjunction
+
+**Why now.** M9 ("per-hop gains do not compound") is now supported by two
+interventions, but as stated it is an observation. A retrieval paper needs a
+number it can be held to. `$0.00`.
+
+**First-order approximation.** With `S_h` the set certified on hop `h`,
+`p_h = |S_h|/n`, and an intervention adding `D_h`, if membership in `D_0`, `D_1`
+is independent of `S_1`, `S_0`:
+
+```
+dE  ~=  p_1 * dp_0  +  p_0 * dp_1  +  dp_0 * dp_1
+```
+
+**Checked against every intervention measured**, using real per-item sets:
+
+| intervention | p0 | p1 | dp0 | dp1 | predicted dE | observed dE |
+|---|---|---|---|---|---|---|
+| E7 augmentation (n=50, ceiling) | 0.340 | 0.400 | +0.040 | +0.080 | 0.046 | **0.020** |
+| depth 10 -> 20 (n=300, measured) | 0.167 | 0.173 | +0.057 | +0.073 | 0.026 | **0.043** |
+| depth 20 -> 75 (n=300, measured) | 0.223 | 0.247 | +0.053 | +0.103 | 0.042 | **0.040** |
+| depth 75 -> 100 (n=300, measured) | 0.277 | 0.350 | +0.007 | +0.013 | 0.006 | **0.000** |
+
+**It is a rule of thumb, not a law, and is logged as one.** It is accurate on
+depth 20->75 (0.042 vs 0.040) and on 75->100, but over-predicts E7 by 2.3x
+(gains were anti-coincident there) and under-predicts depth 10->20 by 1.7x
+(gains coincided more than independence). Errors run in **both** directions, so
+it scopes an intervention, it does not score one. Any real claim still needs
+the measured conjunction.
+
+**The requirement it implies, which is the usable part.** Solving `dE = 0.20`
+for equal per-hop gains:
+
+| per-hop certification p | per-hop gain needed for +0.20 end to end |
+|---|---|
+| 0.20 | **+0.50** |
+| 0.25 | **+0.40** |
+| 0.30 | +0.33 |
+| 0.45 | +0.22 |
+
+At the measured per-hop rates (0.277 and 0.350 at k=75, end-to-end 0.110),
+clearing the pre-registered 0.20 line needs **per-hop certification to rise from
+about 0.31 to about 0.46**. That agrees with the independent estimate from the
+other direction, `sqrt(0.20) = 0.447`, which is reassuring because the two
+derivations share no arithmetic.
+
+**Why this is the sentence a retrieval paper should carry.** Because a
+conjunction discounts per-hop gains by roughly `2p`, and `p` here is about 0.3,
+**an intervention must deliver per-hop improvements roughly three to four times
+the end-to-end improvement it is being sold on.** Reporting a +8pp per-hop lift
+as progress toward multi-hop certification is, at these rates, reporting about
++2.5pp. That is exactly what E7 did (+4pp and +8pp per hop, +2pp end to end)
+and what depth 75->100 did (+0.7pp and +1.3pp per hop, **+0.0pp** end to end).
+
+**What this does NOT show.** The independence assumption is the whole content
+and it is violated in both directions in the data. It says nothing about
+interventions designed to produce **correlated** per-hop gains, which is Q30 and
+is precisely the untested direction: redundancy-seeking retrieval optimises the
+quantity the certificate consumes, and if it lifts both hops of the same
+question the discount does not apply.
+
+**Spend.** $0.00.
