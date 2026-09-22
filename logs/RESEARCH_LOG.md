@@ -1365,3 +1365,110 @@ PoisonedRAG, ReliabilityRAG in S13; Weller in S13; Stealth Lens here).
 KidnapRAG outstanding. Rule 5 is NOT yet satisfied.
 
 **Spend.** $0.00.
+
+---
+
+## S18 | 2026-09-22T10:07Z | [ENG] Corpus R via FTS5, not grep. ~1000x, and the grep was gating the deliverable.
+
+**Why now.** The 300-item judge pass was launched with `--oracle`, which
+computes R by `gzip -dc psgs_w100.tsv.gz | grep -F -i -f patterns`. After 15
+minutes I checked whether it was progressing rather than assuming: **grep at
+100% CPU with 14:38 CPU time, gzip blocked at 0.43s**, so grep was the
+bottleneck (428 case-insensitive fixed patterns over ~13 GB uncompressed under
+BSD grep). It was also gating the judge pass behind itself in the same script.
+
+**What I did.** Verified 0 API calls had been made (empty ledger), killed it,
+relaunched the judge pass WITHOUT `--oracle`, and wrote
+`experiments/h2_oracle_fts5.py`: the corpus is already indexed, so R is an
+indexed FTS5 phrase lookup rather than a linear scan.
+
+**Measured: 600 (item,hop) pairs, 428 distinct strings, 33.3 s**, i.e. 78 ms per
+distinct string. Roughly three orders of magnitude faster than the scan.
+
+**Result, corpus redundancy R on the December 2018 dump, n=300 per hop:**
+
+| | median R | mean R | min | max | frac R>=3 |
+|---|---|---|---|---|---|
+| bridge (hop 0) | **412** | 9,960 | 4 | 272,417 | **1.000** |
+| final (hop 1) | **324** | 34,327 | 0 | 1,183,471 | **0.947** |
+
+**Report the MEDIAN, never the mean.** The mean is 24x to 100x the median
+because some gold answers are common strings; the max of 1,183,471 is 5.6% of
+the entire corpus. That is a gold answer which is a frequent common word, not a
+fact stated a million times.
+
+**The central empirical contrast of the thesis is now on one line.** Corpus
+redundancy median ~400. Retrieved string redundancy at k=10, mean 2.24. The
+retriever surfaces well under 1% of the redundancy the corpus holds.
+
+**Why this makes R a GOOD negative control, mechanistically and not just
+empirically.** R counts string co-mention, so it is dominated by entity
+popularity rather than by whether a passage states the relation. That is exactly
+why it should predict certifiability badly, and it is a better argument for the
+pre-registered "R must predict worse" condition than an unexplained AUROC gap
+would be.
+
+**Definitional caveat that must appear in the paper.** `grep -F -i` is
+case-insensitive SUBSTRING; FTS5 is stemmed-token PHRASE match (porter
+unicode61). Not the same predicate, and the numbers are not interchangeable.
+For proper nouns the token-phrase reading is the more principled one, but the
+paper must say which was used.
+
+**Spend.** $0.00.
+
+---
+
+## S19 | 2026-09-22T10:07Z | [EXP] Query form does not change BM25's delivered redundancy. NULL.
+
+**Why now.** I flagged a confound: H2 used MuSiQue's RAW sub-question form,
+which for 29-42% of items is a relation triple ("Green >> performer"). That
+looks like a bad search query, so low r_string could be a query-form artifact
+rather than a property of retrieval. Flagging it was not enough; it needed
+measuring.
+
+**First, why term-set reasoning alone was insufficient.**
+`FTS5Index._terms` drops a stoplist containing every question word, so "Who is
+the performer of Green?" and "Green >> performer" reduce to the same two terms.
+Measured: **499/600 = 0.832 of sub-questions have IDENTICAL term sets**
+(`results/h2/query_form_check.json`). The 101 that differ do so by inflection
+("owned" vs "owns", "birth"/"place" vs "born") and the index tokenizer is
+porter-stemming, which collapses those at match time. That is an argument that
+predicts no effect, so I measured it instead of asserting it.
+
+**Object check.** Arms differ in the query string ONLY. Same index, same k, same
+gold strings, same counting code, same items.
+
+**What ran.** `experiments/h2_query_form.py`, k=20, the 101 differing pairs
+re-retrieved both ways plus 10 identical pairs as a spot check. $0.00, local.
+
+**Spot check passed: 10/10 identical-term pairs returned identical rankings**,
+which verifies the stoplist reasoning empirically rather than by inspection.
+
+**Result on the 101 pairs whose terms actually differ:**
+
+| quantity | value |
+|---|---|
+| mean r_string, raw form | 3.06 |
+| mean r_string, naturalized | 3.05 |
+| mean delta (nat - raw) | **-0.01** |
+| naturalized better / worse / tie | 17 / 13 / 71 |
+| exact paired sign test | **p = 0.585** (n_discordant = 30) |
+| mean top-k overlap between arms | **0.631** |
+
+**NULL, and the interesting part is the overlap.** Query reformulation changes
+WHICH passages come back (37% of the top-20 is different) but not HOW MANY
+contain the gold string. BM25's delivered redundancy is invariant to this
+reformulation even though its ranking is not. So low r_string is a property of
+retrieval at this depth, not an artifact of MuSiQue's triple notation.
+
+**Consequence: the flag is retracted for BM25 and MOVED, not dropped.** A dense
+retriever encodes the full surface form, so a triple and a question embed
+differently and the confound is live on the dense arm. It becomes a required
+control on the HPC dense runs rather than a resolved issue.
+
+**What this does NOT show.** It tests ONE reformulation (my naturalizer) against
+the raw form. It does not test a query that a real system would issue, and it
+does not test Weller-style multi-query augmentation, which is H4's lever and a
+different intervention: augmentation adds queries rather than rewording one.
+
+**Spend.** $0.00. Cumulative **$16.70** plus the judge pass in flight.

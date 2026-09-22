@@ -1,0 +1,10 @@
+{
+ "n": 600,
+ "identical": 499,
+ "different": 101,
+ "frac_identical": 0.8316666666666667,
+ "diff_by_hop": {
+  "0": 58,
+  "1": 43
+ }
+}
