@@ -172,6 +172,13 @@ quantified: fusion improved hop 0 on 10 items and hop 1 on 13, but **both on
 only 3, against 2.60 expected under independence**; two items crossed 2f+1 on
 hop 0, four on hop 1, **none on both**.
 
+**REPLICATED on a second intervention and a 6x larger sample.** H3-deep-100
+(n=300, the measured certificate, not a ceiling) went from k=75 to k=100 and
+gained **+2 items on hop 0, +4 on hop 1, and +0 on the conjunction**: 33/300
+before and 33/300 after. Six per-hop gains, zero end-to-end gain. E7 found this
+with query augmentation at n=50; depth finds it at n=300. Two different
+interventions, two different samples, one mechanism.
+
 **Why it matters:** it says per-hop retrieval metrics systematically overstate
 what an intervention does for multi-hop certification, which is a claim about
 evaluation practice, not just about this defense. Not anticipated by S21's
