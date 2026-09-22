@@ -2695,3 +2695,63 @@ quantity the certificate consumes, and if it lifts both hops of the same
 question the discount does not apply.
 
 **Spend.** $0.00.
+
+---
+
+## H3-armB-deep | 2026-09-22T15:52Z | [EXP] H3 under RobustRAG's own prompt, at every depth
+
+**Why now.** H3 was falsified on MY prompt, and the fidelity arm then showed my
+prompt **understates** certification (0.292 vs 0.235 per-hop at f=1, k=20). So
+arm A's depth curve is a lower bound, and the headline's last open question is
+whether the faithful prompt clears 0.20 at the best depth. Predicting it was not
+acceptable: the directional prediction about **this exact prompt pair** was
+already violated once today.
+
+33,000 calls, **$26.77**. Arm B ranks 0-19 reused from the fidelity run, arm A
+ranks 0-74 from the deep run. Same items, passages, model, effort, seed, label
+rule and `offline_certified(model M)`; only the instruction wrapper differs.
+
+**f=1, end-to-end (both hops), n=300:**
+
+| k | A (mine) | B (RobustRAG's) | verdict on B |
+|---|---|---|---|
+| **10** | 0.027 [0.014, 0.052] | **0.070** [0.046, 0.105] | **FALSIFIED** <- pre-registered |
+| 20 | 0.070 [0.046, 0.105] | 0.097 [0.068, 0.135] | FALSIFIED |
+| 30 | 0.073 [0.049, 0.109] | 0.117 [0.085, 0.158] | inconclusive |
+| 50 | 0.090 [0.063, 0.128] | 0.137 [0.102, 0.180] | inconclusive |
+| 75 | 0.110 [0.079, 0.150] | **0.153** [0.117, 0.198] | inconclusive |
+
+**f=2 at k=75: A 0.047, B 0.103** [0.074, 0.143], inconclusive.
+
+**The precise statement, and it is not "falsified everywhere".**
+
+- **At the pre-registered setting (f=1, k=10), H3 is FALSIFIED on BOTH prompts**:
+  0.027 on mine, **0.070 on RobustRAG's**, against a 0.10 line. That is the
+  pre-registered question and it is settled.
+- **At the most favourable configuration measured** (f=1, k=75, faithful
+  prompt), the value is **0.153 with an upper confidence bound of 0.198**. That
+  sits in the pre-registered **INCONCLUSIVE** band and **must not be reported as
+  falsified**. The interval comes within 0.002 of the confirmation line without
+  reaching it, and saying so plainly is the honest reading.
+
+**Arm B is uniformly higher and the gap widens with depth.** Ratio B/A runs
+2.59x at k=10, 1.38x at k=20, 1.52x at k=50, 1.39x at k=75 for f=1, and up to
+3.0x at f=2. Every certification number previously reported from arm A is a
+**lower bound**, as the R8 retraction already recorded.
+
+**One loophole, being closed the same way arm A's was.** Arm B is **still
+rising at k=75** (0.137 -> 0.153), whereas arm A had saturated by then
+(33/300 at both k=75 and k=100). Stopping a curve where it still climbs is
+exactly the objection I spent $10.40 removing for arm A, and consistency
+requires removing it here. **Extended to k=100**: 15,000 further calls,
+**~$11.70**, running. If arm B reaches 0.20 at k=100 the honest conclusion
+changes from "never confirmed at any depth" to "confirmed only at 10x the
+pre-registered depth with a prompt the pre-registration did not specify", and
+that distinction is worth $12.
+
+**What this does NOT show.** BM25 only. And arm B abstains less than arm A
+(0.771 vs 0.824), which raises `n1` and `n2` together; the **adversarial**
+consequence of that is untested here, since E5-C ran entirely on arm A. That is
+Q33 and Q34, and it is the reason "arm B is better" is not a claim I am making.
+
+**Spend.** $26.77. Cumulative **~$153.3 settled** plus ~$11.70 in flight.
