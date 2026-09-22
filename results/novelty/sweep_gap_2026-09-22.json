@@ -1,0 +1,13 @@
+{
+ "fetched_at": "2026-09-22",
+ "anchors": {
+  "KidnapRAG": "arXiv:2607.00422",
+  "StealthLens": "arXiv:2506.04390"
+ },
+ "counts": {
+  "KidnapRAG": 0,
+  "StealthLens": 4
+ },
+ "n_unique": 4,
+ "cert_and_multihop": []
+}

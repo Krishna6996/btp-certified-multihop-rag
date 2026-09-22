@@ -1325,3 +1325,38 @@ size of their benign drop is uncited. And the S13 sweep gap stands: citers of
 KidnapRAG and Stealth Lens were never fetched (HTTP 429). Both remain open.
 
 **Spend.** $0.00. Cumulative **$16.70** plus the judge pass now running.
+
+---
+
+## S17 | 2026-09-22T09:32Z | [LIT] S13 sweep gap: half closed, half still rate-limited
+
+**Why now.** S13 could not fetch citers of KidnapRAG or Stealth Lens (HTTP 429).
+Pre-registration rule 5 wants the four-anchor sweep complete before drafting,
+and those two are the anchors closest to this thesis.
+
+**What ran.** Semantic Scholar citations endpoint with exponential backoff,
+paginated. Triaged on a certificate term AND a multi-hop/decomposition term
+appearing together in title or abstract.
+`results/novelty/sweep_gap_2026-09-22.json`. **$0.00.**
+
+**Result.**
+
+| anchor | citers fetched | cert AND multi-hop |
+|---|---|---|
+| Stealth Lens (2506.04390) | 4 | **0** |
+| KidnapRAG (2607.00422) | **0, not fetched** | n/a |
+
+Stealth Lens is clean: no citer combines a certificate term with a
+multi-hop or decomposition term.
+
+**KidnapRAG returned an empty data list rather than an HTTP error after three
+429 backoffs, so "0 citers" is ambiguous** between genuinely uncited (it is a
+July 2026 paper, two months old) and not indexed. A follow-up query to resolve
+the paper record itself was still running when this was logged. **Do not record
+KidnapRAG's sweep as complete.** It needs an S2 API key or a later retry.
+
+**Status of pre-reg rule 5:** three of four anchors swept (RobustRAG,
+PoisonedRAG, ReliabilityRAG in S13; Weller in S13; Stealth Lens here).
+KidnapRAG outstanding. Rule 5 is NOT yet satisfied.
+
+**Spend.** $0.00.
