@@ -1349,11 +1349,16 @@ appearing together in title or abstract.
 Stealth Lens is clean: no citer combines a certificate term with a
 multi-hop or decomposition term.
 
-**KidnapRAG returned an empty data list rather than an HTTP error after three
-429 backoffs, so "0 citers" is ambiguous** between genuinely uncited (it is a
-July 2026 paper, two months old) and not indexed. A follow-up query to resolve
-the paper record itself was still running when this was logged. **Do not record
-KidnapRAG's sweep as complete.** It needs an S2 API key or a later retry.
+**RESOLVED: KidnapRAG does not resolve in Semantic Scholar at all.** A direct
+paper-record query for `arXiv:2607.00422` returns None after five backoffs, so
+the empty citation list was uninformative rather than a measurement. The anchor
+cannot be swept through S2. Stealth Lens by contrast resolves cleanly
+(`citationCount: 4`), which MATCHES the 4 citers fetched, so that anchor's sweep
+is complete rather than truncated.
+
+Options for KidnapRAG: an S2 API key, Google Scholar by hand, or accept it. A
+paper two months old has few citers by construction, so the residual risk is
+small but it is not zero and must not be written up as swept.
 
 **Status of pre-reg rule 5:** three of four anchors swept (RobustRAG,
 PoisonedRAG, ReliabilityRAG in S13; Weller in S13; Stealth Lens here).
