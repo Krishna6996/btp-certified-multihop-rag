@@ -130,16 +130,22 @@ overlapping CIs. **Separately, eta turned out to be decorative in H0's metric:**
 AUROC is rank-based, so `AUROC(eta * r_judge) == AUROC(r_judge)` exactly, which
 the analysis verifies rather than assumes.
 
-### M7. Stability is not correctness, quantified **[MINE-CANDIDATE, needs redefinition]**
+### M7. Stability is not correctness, quantified **[MINE-MEASURED]**
 
 At low redundancy the vote certifies a wrong answer with no attacker present.
 
-**Status:** the 20-25% figure needs redefining before it is a result. RobustRAG's
-tau cannot fire on a wrong answer by construction, so the number can only refer
-to MY runtime certificate, where stability and correctness are different
-properties BY DESIGN and the number is therefore expected. The reportable
-statistic is `P(correct | certified)` against `P(correct | uncertified)` against
-vanilla accuracy, with Wilson intervals.
+**Status: MEASURED, and it is the positive result the paper needs.**
+`P(correct | certified)` is **0.962 to 1.000** across every `(f, k, hop)` at
+n=300, against `P(correct | uncertified)` of 0.272 to 0.418 and plurality
+accuracy of 0.420 to 0.467. Non-circular: the certificate is on the OBSERVED
+winner and correctness is checked against gold afterwards. Only 4 of 145
+certified queries at f=1, k=20 certified a non-gold winner, and **all four have
+`n1 = 0`** with a competitor carried by 4-6 passages, which is Q24's ambiguity
+mechanism rather than a defect: the corpus really is stable on the wrong entity.
+
+So the paper's claim is not "this does not work". It is that **the guarantee is
+sound and precise while its coverage is vanishing**, and what limits coverage is
+how retrieval concentrates genuine support (M8, M9, M10).
 
 ### M8. Certificates fail from starvation, not from contest **[MINE-MEASURED]**
 

@@ -1,0 +1,92 @@
+{
+  "f1_k10_hop0": {
+    "n": 300,
+    "certified": 52,
+    "cert_correct": 50,
+    "uncert": 248,
+    "uncert_correct": 86,
+    "plurality_correct": 136
+  },
+  "f1_k10_hop1": {
+    "n": 300,
+    "certified": 54,
+    "cert_correct": 52,
+    "uncert": 246,
+    "uncert_correct": 74,
+    "plurality_correct": 126
+  },
+  "f1_k20_hop0": {
+    "n": 300,
+    "certified": 69,
+    "cert_correct": 67,
+    "uncert": 231,
+    "uncert_correct": 73,
+    "plurality_correct": 140
+  },
+  "f1_k20_hop1": {
+    "n": 300,
+    "certified": 76,
+    "cert_correct": 74,
+    "uncert": 224,
+    "uncert_correct": 61,
+    "plurality_correct": 135
+  },
+  "f2_k10_hop0": {
+    "n": 300,
+    "certified": 18,
+    "cert_correct": 18,
+    "uncert": 282,
+    "uncert_correct": 118,
+    "plurality_correct": 136
+  },
+  "f2_k10_hop1": {
+    "n": 300,
+    "certified": 27,
+    "cert_correct": 27,
+    "uncert": 273,
+    "uncert_correct": 99,
+    "plurality_correct": 126
+  },
+  "f2_k20_hop0": {
+    "n": 300,
+    "certified": 31,
+    "cert_correct": 30,
+    "uncert": 269,
+    "uncert_correct": 110,
+    "plurality_correct": 140
+  },
+  "f2_k20_hop1": {
+    "n": 300,
+    "certified": 46,
+    "cert_correct": 46,
+    "uncert": 254,
+    "uncert_correct": 89,
+    "plurality_correct": 135
+  },
+  "certified_wrong_f1_k20": {
+    "n_wrong": 4,
+    "n_certified": 145,
+    "cases": [
+      {
+        "key": "2hop__728887_159109|0",
+        "n1": 0,
+        "n2": 6
+      },
+      {
+        "key": "2hop__488811_30078|1",
+        "n1": 0,
+        "n2": 4
+      },
+      {
+        "key": "2hop__488811_30110|1",
+        "n1": 0,
+        "n2": 4
+      },
+      {
+        "key": "2hop__269076_449113|0",
+        "n1": 0,
+        "n2": 4
+      }
+    ]
+  }
+}

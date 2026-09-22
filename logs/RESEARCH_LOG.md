@@ -2264,3 +2264,70 @@ dated 2026-09-21 and still current. It does not close KidnapRAG or Stealth Lens
 citers, which remain unfetched for want of an S2 key.
 
 **Spend.** $0.00.
+
+---
+
+## M7 | 2026-09-22T12:06Z | [ANALYSIS] The certificate is precise where it fires. It just rarely fires.
+
+**Why now.** The ledger marks M7 **[needs redefinition]**: the old "20-25%
+certified wrong" was a scoring artifact, and its status note names the statistic
+that is actually reportable. Everything measured today has been negative, and
+an honest account needs the positive side measured to the same standard.
+`$0.00`, `experiments/m7_certified_correct.py`.
+
+**Non-circular by construction.** The certificate is on the **observed plurality
+winner** (`offline_cert_f{f}@{k}`, which certifies whatever won), not on gold
+(`offline_cert_gold_f{f}@{k}`). Correctness is checked against gold afterwards.
+The certificate never sees the gold label, so this is not the "15/15" failure.
+
+| f | k | hop | P(correct \| certified) | P(correct \| uncertified) | plurality accuracy |
+|---|---|---|---|---|---|
+| 1 | 10 | bridge | **0.962** [0.870, 0.989] (50/52) | 0.347 [0.290, 0.408] | 0.453 |
+| 1 | 10 | final | **0.963** [0.875, 0.990] (52/54) | 0.301 [0.247, 0.361] | 0.420 |
+| 1 | 20 | bridge | **0.971** [0.900, 0.992] (67/69) | 0.316 [0.259, 0.379] | 0.467 |
+| 1 | 20 | final | **0.974** [0.909, 0.993] (74/76) | 0.272 [0.218, 0.334] | 0.450 |
+| 2 | 20 | bridge | **0.968** [0.838, 0.994] (30/31) | 0.409 [0.352, 0.469] | 0.467 |
+| 2 | 20 | final | **1.000** [0.923, 1.000] (46/46) | 0.350 [0.294, 0.411] | 0.450 |
+
+**When the certificate fires it is right 96-100% of the time. When it does not,
+the system is right about a third of the time.** Against a plurality accuracy of
+0.42-0.47, certification roughly **doubles** precision, and the intervals do not
+come close to overlapping. This is without an attacker, and it is consistent
+with E5-C's **0 hijacks on certified queries across 1,800 evaluations**.
+
+**The four certified-wrong cases at f=1, k=20** (4 of 145 certified queries,
+2.8%) are diagnostic, not noise. **All four have `n1 = 0`**: zero gold votes,
+with a single competing answer carried by 4 to 6 passages. Three of the four
+also have `r_judge <= 1`, so the judge found essentially no supporting passage
+for the gold answer either. One is `r_judge = 3` with `n1 = 0`, which is an
+extraction failure (eta) sitting underneath a confident wrong consensus. This
+is Q24's ambiguity mechanism: an underspecified sub-question whose **wrong
+answer is genuinely more redundant than the right one**. The certificate is
+behaving correctly; it certifies stability, and the corpus really is stable on
+the wrong entity.
+
+**This reframes the paper and it is the reason it is publishable.** Every other
+result today is negative: H1 falsified, H3 falsified, coverage is the
+bottleneck, depth saturates, fusion does not compound. Taken alone they say
+"this does not work". With M7 the statement is sharper and more useful:
+
+> **The guarantee is sound and precise. Its coverage is vanishing, and the
+> thing that limits coverage is how retrieval concentrates genuine support,
+> not the certificate, the corpus, or the aggregation rule.**
+
+A defense that is right 97% of the time on 7% of questions is a different object
+from a broken defense, and it argues for work on the retrieval side rather than
+abandonment.
+
+**What this does NOT show.** No attacker is present in these numbers; the
+adversarial version is E5-C, a pilot at n=25. `plurality_gold` is alias-aware
+but is still exact-ish string matching, so a semantically correct answer in an
+unlisted surface form scores wrong. And high `P(correct | certified)` is partly
+selection: queries with enough redundancy to certify are easier queries. The
+comparison against `P(correct | uncertified)` is therefore descriptive of a
+deployment decision, not a causal claim about certification.
+
+**Status change: M7 moves from [MINE-CANDIDATE, needs redefinition] to
+[MINE-MEASURED].**
+
+**Spend.** $0.00.
