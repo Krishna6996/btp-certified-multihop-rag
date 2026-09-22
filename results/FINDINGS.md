@@ -13,6 +13,74 @@
 
 # FINDINGS
 
+## CURRENT SCOREBOARD (2026-09-22)
+
+**This section is authoritative and current. Build slides from HERE, not from
+the dated entries below.** Every number is measured, with n and a 95% interval.
+Nothing here is estimated or extrapolated.
+
+### Pre-registered hypotheses, scored against thresholds frozen 2026-09-21
+
+| | hypothesis | verdict | headline number |
+|---|---|---|---|
+| **H0** | retrieved redundancy governs certification | **CONFIRMED** | AUROC **0.916** (r_judge), n=600 |
+| **H1** | bridge hop is harder than final hop | **FALSIFIED** | ratio **0.905**, CI [0.68, 1.19], direction reversed |
+| **H2** | decomposer attackable, certifiable in regime | **CONFIRMED in regime**, pilot n=25 | **0 hijacks on certified queries / 1,800 evals** |
+| **H3** | end-to-end composition (**the headline**) | **FALSIFIED** | **0.027** [0.014, 0.052] at f=1, k=10 vs a 0.10 line |
+| **H4** | retrieval is the lever | depth: **bounded lever** | +10pp bridge, +22pp final, **saturates k=75** |
+
+### The four numbers the paper turns on
+
+1. **The certificate is starved, not contested.** Decomposing every failure of
+   `n1 - n2 > 2f` into STARVED (`n1=0`), THIN (`n1 <= 2f`, fails for any `n2`)
+   and CONTESTED (`n1 >= 2f+1`, margin eaten): **coverage is 96.0-99.3% of all
+   failures** at every `(f,k)` measured. Contest is 0.7-4.4%. On roughly half
+   the queries `n2 = 0` outright and the certificate still does not fire.
+
+2. **An oracle certifier does not fix it.** Given every judged-supporting
+   passage as a gold vote AND zero competing answers, end-to-end certification
+   at f=1, k=20 reaches **0.113 [0.082, 0.154]**, n=300. Still under the 0.20
+   confirmation line. The aggregation rule is not the binding constraint.
+
+3. **The median item cannot certify at the smallest budget.** Median r_ret at
+   k=10 is **1.0** (bridge) and **1.0** (final) by judge, 1.0 and 0.0 by the
+   extractor, 2.0 and 1.0 by raw string match. `2f+1 = 3` at f=1. Every
+   definition, both hops, below the threshold.
+
+4. **Depth is exhausted.** The optimistic ceiling (`r_judge >= 2f+1` on both
+   hops) is **identical at k=75 and k=100** (22/50, 31/50, 17/50 at f=1). BM25
+   contributes nothing past rank 75. f=2 is out of reach at every depth (0.160).
+
+### What the pre-registration decided
+
+The **Tier 0 rule** (frozen before E1/E2/E3 ran) fires: median r_ret < 3 at
+k=10 on both hops **and** no asymmetry. Its frozen table therefore selects
+**"Where Certificates Cannot Live"**: the quantified bottleneck, with H0's
+validated predictor as the diagnostic. The two alternative papers both required
+asymmetry, which is falsified.
+
+### Caveats that travel with these numbers
+
+- H4a's depth curve is the **first 50 items in MuSiQue file order, not a random
+  sample** (`items[:n]`, no shuffle). Every marginal matches the other 250
+  (p 0.25-1.00) but the **conjunction runs 1.8-2x** (0.180 vs 0.100, p=0.139),
+  so the k=75 ceiling is an over-estimate by an unknown factor near 1.8.
+- The isolated prompt is **not** RobustRAG's. Diffed against their release
+  (docs/PROMPT_FIDELITY.md): on the API path both are zero-shot, but theirs
+  adds an extractive constraint mine lacks. A 12-call probe shows theirs
+  abstains **less**. Being measured as a paired arm.
+- H2's attack numbers are a **pilot at n=25**, and numbers before the typed
+  adaptive arm are lower bounds.
+- H3 at the saturation depth k=75 on all 300 items is **running**, not
+  reported. No number for it appears here until it lands.
+
+### Spend
+
+**$82.99 of $500 settled**, plus $22.66 (H3 at depth) and E7 in flight.
+
+---
+
+
 One line per experiment: what ran, what came out, what it means. Slides are built from this file.
 
 **No number in this file is estimated, extrapolated, or placeholder.** If an experiment has not
