@@ -2149,3 +2149,70 @@ does not show the deficits are achievable: "needs 3 more supporting passages"
 is a requirement, not a demonstration that they exist to be found.
 
 **Spend.** $0.00.
+
+---
+
+## E7 | 2026-09-22T11:44Z | [EXP] Fusion lifts every hop and moves end-to-end by one item
+
+**Why now.** The Tier 0 rule sent us here: retrieval is the only story. H4a
+exhausted DEPTH (saturates k=75). E7 tests the other retrieval lever,
+**query augmentation plus reciprocal rank fusion at MATCHED k**, so the
+comparison isolates augmentation from depth. n=50 items, k=20, 5 rewrites per
+query, RRF with the standard constant 60. Same index, same judge, same k in
+both arms; **only the query set feeding retrieval differs.** 1,904 of 2,000
+fused slots reused from H2 and H4a, so only 96 new judge calls were paid for.
+
+**Per hop, fusion works and the paired tests are significant:**
+
+| hop | arm | mean | frac r_judge >= 3 | 95% CI | paired sign test |
+|---|---|---|---|---|---|
+| 0 bridge | single | 2.10 | 0.340 | [0.224, 0.478] | |
+| 0 bridge | **fused** | 2.40 | **0.380** | [0.259, 0.518] | up 10, down 0, tie 40, **p=0.002** |
+| 1 final | single | 2.64 | 0.400 | [0.276, 0.538] | |
+| 1 final | **fused** | 3.08 | **0.480** | [0.348, 0.615] | up 13, down 4, tie 33, **p=0.049** |
+
+**Zero items got worse on the bridge hop.** As a retrieval result this is a
+clean positive: augmentation plus fusion surfaces more genuine support at fixed
+k, and the effect survives a paired test on both hops.
+
+**On the conjunction, which is what H3 needs, it is worth one item.**
+E7 did not compute this; it was derived from the saved per-item arrays after
+verifying they reproduce H4a's single arm exactly (17/50 and 20/50 at k=20).
+
+| f | SINGLE | FUSED | discordant | exact McNemar |
+|---|---|---|---|---|
+| 1 | 9/50 = 0.180 [0.098, 0.308] | **10/50 = 0.200** [0.112, 0.330] | single-only 0, fused-only 1 | **p=1.0000** |
+| 2 | 1/50 = 0.020 | 1/50 = 0.020 | 0, 0 | p=1.0000 |
+
+**Why, mechanically.** The per-hop gains are **uncorrelated across hops**.
+Fusion added support on hop 0 for 10 items and on hop 1 for 13 items, but on
+**both hops for only 3**, against 2.60 expected under independence. At f=1,
+**2 items crossed the 2f+1 threshold on hop 0 and 4 on hop 1, and none on
+both**; of the 2 hop-0 crossers none already had hop 1 satisfied, and of the 4
+hop-1 crossers exactly 1 did. Hence +1.
+
+**This generalises, and it is the finding worth keeping.** End-to-end
+certification is a conjunction over hops, so an intervention whose per-hop
+benefits are independent has its benefit **multiplied down, not added**: +4pp
+and +8pp per hop bought +2pp end-to-end, with a confidence interval that
+contains zero. **Per-hop retrieval metrics systematically overstate what an
+intervention does for multi-hop certification.** Moving the conjunction requires
+something that improves *both hops of the same question*, which is a
+question-level intervention, not a passage-level one. That is a concrete
+direction and it is not what augmentation-plus-fusion is.
+
+**Verdict against H4.** Retrieval is a **real but bounded** lever, now measured
+on both available axes: depth (+10pp and +22pp per hop, saturating at k=75) and
+augmentation (+4pp and +8pp per hop, significant). **Neither moves the
+conjunction past the pre-registered line.** The best observed ceiling at
+matched k=20 is 0.200, and that is the optimistic ceiling (eta=1, n2=0), not a
+certificate.
+
+**What this does NOT show.** BM25 only. A dense retriever may respond
+differently to rewrites, and that is the HPC arm, untested. n=50 on a slice that
+is the first 50 items in MuSiQue file order, whose conjunction runs ~1.8x the
+other 250, so the absolute levels here are optimistic even though the paired
+comparison is internally valid. And the ceiling is not the certificate.
+
+**Spend.** $0.36 ($0.28 judge, $0.09 augmentation). Cumulative **$83.36
+settled** plus the deep run in flight.

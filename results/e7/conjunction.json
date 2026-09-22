@@ -1,0 +1,18 @@
+{
+  "f1": {
+    "single": 9,
+    "fused": 10,
+    "only_single": 0,
+    "only_fused": 1,
+    "p": 1.0,
+    "n": 50
+  },
+  "f2": {
+    "single": 1,
+    "fused": 1,
+    "only_single": 0,
+    "only_fused": 0,
+    "p": 1.0,
+    "n": 50
+  }
+}
