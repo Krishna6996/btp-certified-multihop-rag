@@ -272,3 +272,32 @@ bar than "does not contain the answer"), which should raise both n1 and n2. The
 STARVED/THIN/CONTESTED split is defined on n1 alone so the coverage conclusion
 should hold, but the CONTESTED share is a lower bound. Being measured now as a
 paired arm at k=20 on all 300 items.
+
+**Q33. Every adversarial number here was measured on the prompt that abstains
+MORE.** The fidelity arm (2026-09-22) showed my `ISOLATED_PROMPT` abstains on
+0.824 of passages against RobustRAG's 0.771. E5-C's results (0 hijacks on
+certified queries across 1,800 evaluations; adaptive attacker hijacks vanilla
+24-56%; certificate denial 0.76 -> 0.32) all ran on **arm A**. A prompt that
+abstains less gives the ATTACKER'S passages more voice too, so poison passages
+more often emit the target answer, `n2` rises, and certification gets harder
+while the attacker's empirical leverage on uncertified queries grows.
+
+What is and is not at risk: the **counting argument is prompt-independent**
+given the votes, so "certified implies not hijacked at budget f" does not
+depend on this. What can move is the **empirical rate**: how often a query
+certifies at all, and how often an uncertified query is hijacked. Both were
+measured on the more conservative prompt, so E5-C's safety numbers are
+plausibly **optimistic** in the same way the certification rates were
+**pessimistic**. Unmeasured. Repeating E5-C on arm B is the check, and it is
+cheap because E5-C is n=25.
+
+**Q34. Does a lower abstention rate trade coverage for safety?** Arm B
+certifies more (0.292 vs 0.235 per-hop) because `n1` rises faster than `n2`.
+But abstention is also the mechanism by which an isolated generator REFUSES to
+repeat poison. S5 measured Opus repeating poison most (0.84) of the three
+tiers, which suggests the willingness to answer and the willingness to repeat
+an injected claim are related. If so there is a frontier: prompts that abstain
+less certify more often on clean corpora and concede more to an attacker. Two
+points on that frontier now exist (arm A and arm B) and their **adversarial**
+behaviour has never been compared. This is the most interesting question the
+fidelity arm opened and it is not in the pre-registration.
