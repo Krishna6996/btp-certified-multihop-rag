@@ -2530,3 +2530,59 @@ is arm A's prompt, which understates certification, so some STARVED queries
 here would be PARTIAL under arm B. The arm B depth run will say how many.
 
 **Spend.** $0.00.
+
+---
+
+## H3-deep-100 | 2026-09-22T12:51Z | [EXP] The conjunction saturates at k=75. Loophole closed.
+
+**Why now.** H3-deep stopped at k=75 because the `r_judge` ceiling was flat from
+75 to 100 on H4a's **non-random** 50-item slice. But the measured certificate on
+all 300 items was **still rising** at k=75 (0.090 -> 0.110 from k=50). Stopping
+where a curve climbs is the first thing a reviewer should attack, so it was
+extended rather than argued. 15,000 further calls (ranks 75-99), **~$10.4**.
+
+**f=1, measured offline certificate, n=300:**
+
+| k | hop0 | hop1 | **BOTH (H3)** |
+|---|---|---|---|
+| 50 | 0.267 | 0.290 | 0.090 [0.063, 0.128] |
+| 75 | 0.277 | 0.350 | **0.110** [0.079, 0.150] |
+| **100** | 0.283 | 0.363 | **0.110** [0.079, 0.150] |
+
+**k=75 and k=100 give the identical 33/300.** The conjunction saturates, and it
+saturates at exactly the depth the `r_judge` ceiling did, now confirmed on the
+full sample rather than the slice. f=2 creeps 0.047 -> 0.057 and stays far out
+of reach.
+
+**H3 is FALSIFIED at the pre-registered f=1, k=10 (0.027) and NEVER reaches the
+0.20 confirmation line at ANY depth BM25 can deliver.** Its ceiling under this
+retriever is 0.110 [0.079, 0.150].
+
+**The saturation independently replicates M9, which is the better finding.**
+Going 75 -> 100 gained **+2 items on hop 0 and +4 on hop 1, and +0 on the
+conjunction.** Six per-hop gains produced zero end-to-end gain, because they
+landed on different questions. E7 found this with augmentation on n=50; this
+finds it with **depth** on **n=300**. Two different interventions, two different
+samples, same mechanism: **on a conjunction, per-hop retrieval gains that do not
+coincide are worth nothing.** M9 is no longer a single-experiment claim.
+
+**Failure decomposition at k=100:**
+
+| f | hop | certified | STARVED | THIN | CONTESTED |
+|---|---|---|---|---|---|
+| 1 | 0 | 85 | 109 (51%) | 84 (39%) | 22 (**10%**) |
+| 1 | 1 | 109 | 80 (42%) | 86 (45%) | 25 (**13%**) |
+| 2 | 0 | 55 | 109 (44%) | 132 (54%) | 4 (2%) |
+| 2 | 1 | 80 | 80 (36%) | 126 (57%) | 14 (6%) |
+
+Coverage is **87-90%** of failures at five times the pre-registered depth.
+Contest grows monotonically with depth exactly as predicted (more passages,
+more competing answers) and never approaches binding. **109 and 80 questions
+still have `n1 = 0` across one hundred isolated passages.**
+
+**What this does NOT show.** BM25 only, arm A's prompt only. The fidelity arm
+showed arm A understates the conjunction by up to 2.6x, so arm B's depth curve
+is the remaining unknown and is running. Saturation of arm A at k=75 does not
+imply arm B saturates there.
+
+**Spend.** ~$10.4. Cumulative **~$126.5 settled** plus arm B in flight.

@@ -86,13 +86,35 @@ extractor's own votes.
 | **10** | 0.167 | 0.173 | **0.027** [0.014, 0.052] <- pre-registered setting |
 | 20 | 0.223 | 0.247 | 0.070 [0.046, 0.105] |
 | 50 | 0.267 | 0.290 | 0.090 [0.063, 0.128] |
-| **75** | 0.277 | 0.350 | **0.110** [0.079, 0.150] |
+| 75 | 0.277 | 0.350 | **0.110** [0.079, 0.150] |
+| **100** | 0.283 | 0.363 | **0.110** [0.079, 0.150] |
 
-f=2 at k=75 is 0.047 [0.028, 0.077]. **A 3.75x increase in retrieval depth buys
-+4 percentage points end-to-end** and lands inside the pre-registered
-inconclusive band, never approaching 0.20. Coverage is still **89-92% of
-failures** at k=75, and **115 (bridge) and 91 (final) items have `n1 = 0`
-across seventy-five isolated passages**.
+**k=75 and k=100 give the identical 33/300: the conjunction SATURATES.** H3 is
+falsified at the pre-registered setting and **never reaches 0.20 at any depth
+BM25 can deliver**. f=2 at k=100 is 0.057 [0.036, 0.089].
+
+Going 75 -> 100 gained +2 items on hop 0 and +4 on hop 1 and **+0 on the
+conjunction**, which independently replicates the E7 finding on a different
+intervention and a 6x larger sample. Coverage is still **87-90% of failures**
+at k=100, and **109 (bridge) and 80 (final) questions have `n1 = 0` across one
+hundred isolated passages**.
+
+### What a question the certificate cannot reach looks like
+
+Of the 206 queries with `n1 = 0` at k=75, compared against the 188 certified:
+
+| quantity | STARVED | CERTIFIED | p |
+|---|---|---|---|
+| `r_judge@20` | median **0** | median **4** | 0.0000 |
+| `r_string@20` | median **0** | median **6** | 0.0000 |
+| corpus `R` | median 287 | median 464 | 0.0118 |
+| gold answer length | median 13 | median 13 | 0.983 |
+
+**66% had zero judged-supporting passages in their top 20** and 55% had zero
+gold string matches. Only 6.8% are soundly corpus-limited; only 12% face a
+confident wrong consensus. So it is not corpus absence, not surface form, and
+not usually a wrong answer taking over. **The supporting passages are simply not
+in the top-k.** That rules out corpus enrichment and alias handling as remedies.
 
 ### Prompt fidelity: my numbers are UNDERSTATED, and the conclusions survive
 
@@ -133,12 +155,12 @@ asymmetry, which is falsified.
 - Arm B's depth curve (RobustRAG's prompt at k>20) is **running**, not
   reported. Arm A at k=75 is 0.110 and arm B runs 1.38x arm A at k=20, but
   that ratio is not assumed: it is being measured.
-- Arm A extended to k=100 is **running**. The k=75 curve is still rising, and
-  `k_max=75` was chosen on a ceiling from the non-random 50-item slice.
+- Arm A is now measured to k=100 and the conjunction saturates at k=75, so the
+  "stopped where it was still rising" objection is closed.
 
 ### Spend
 
-**$116.08 of $500 settled.** In flight: ~$10.4 (arm A to k=100) and ~$27 (arm B to k=75).
+**~$126.5 of $500 settled.** In flight: ~$27 (arm B, RobustRAG's prompt, to k=75).
 
 ---
 
