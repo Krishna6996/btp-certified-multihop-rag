@@ -232,3 +232,43 @@ side. Needs HPC local models; same script, different backbone.
 used hash-picked targets of the wrong type, and the frontier model discounted
 them. Any attack number in this repo produced before E5-C's typed arm is a
 lower bound on attack strength and must not be cited as a defense result.
+
+**Q29. The strongest adversary makes f = k.** Pathak and Sharma
+(arXiv 2608.16044, 17 Aug 2026) show a coordinated adversary seizing the whole
+top-k for a targeted query: m=10 documents take 10/10 on BGE-large/BEIR, 9.9/10
+on a live HNSW index, 88% end-to-end hijack against 0% clean. The counting
+argument assumes at most f of k groups are corrupted, so an adversary who owns
+every slot makes every certificate at f < k vacuous. **Every f=1 and f=2 number
+in this repo therefore describes a budget-limited adversary.** This does not
+weaken the negative results, but it bounds what a positive one would have
+meant. Open: is there a retrieval-time signal (their escape is "query demand")
+that bounds f at retrieval time, which is exactly the input the certificate
+needs and currently assumes?
+
+**Q30. Do per-hop gains ever correlate across hops?** E7 measured fusion
+improving hop 0 on 10 items and hop 1 on 13, but both on only 3 against 2.60
+expected under independence, so end-to-end moved by one item. If independence
+is the general case, every passage-level retrieval intervention is multiplied
+down on a conjunction and per-hop metrics systematically overstate it. What
+class of intervention produces CORRELATED per-hop gains? Candidates: retrieving
+for the question rather than the sub-question, shared-entity expansion across
+hops, and joint re-ranking over hop pairs. Untested, and it is the only
+direction E7's result leaves open for lifting the conjunction.
+
+**Q31. Answer-rich, support-poor: is this MuSiQue or is it general?** Median
+corpus R is 412 (bridge) and 324 (final) while median retrieved support at k=10
+is 1, and only 5.3% of items are soundly corpus-limited. So the scarce object
+is a passage that SUPPORTS the sub-question, not one that mentions the answer,
+and depth buys mentions (precision(support | string hit) 0.736 -> 0.401), not
+support. Does the same gap hold on 2WikiMultihopQA and HotpotQA, whose
+supporting paragraphs are constructed differently? If it is general it is the
+paper's central measurement; if it is MuSiQue-specific it is a dataset finding.
+Needs the other two corpora, which is HPC-adjacent (index build).
+
+**Q32. Is the certificate's failure mode stable under a faithful prompt?**
+The isolated prompt is mine, not RobustRAG's (docs/PROMPT_FIDELITY.md). A
+12-call probe showed theirs abstains LESS ("no relevant information" is a looser
+bar than "does not contain the answer"), which should raise both n1 and n2. The
+STARVED/THIN/CONTESTED split is defined on n1 alone so the coverage conclusion
+should hold, but the CONTESTED share is a lower bound. Being measured now as a
+paired arm at k=20 on all 300 items.
