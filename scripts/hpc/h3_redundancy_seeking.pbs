@@ -8,7 +8,15 @@
 #
 #   qsub -P <project> -v INDEX=<path from h1> scripts/hpc/h3_redundancy_seeking.pbs
 #
-# H3: test Q13, whether retriever objectives are misaligned with certification.
+# H4-retrieval: four retrieval strategies, scored on the CONJUNCTION.
+#
+# FRAMING CORRECTION (2026-09-22). The earlier header said this tests "whether
+# retriever objectives are misaligned with certification" and treated that as
+# the contribution. **That claim is RETRACTED and must not be revived.** S9
+# found Weller et al. (EACL 2024) anticipating it: their CAR metric is
+# ">5 unique passages containing the answer out of 100", which is r > 2f+1 at
+# f=2. The comparison below is still worth running; it is simply not novel as a
+# claim about objectives, and any writeup cites Weller et al. for the framing.
 #
 # Four retrieval strategies over the same index, same k, same questions:
 #   plain         top-k by score
@@ -17,12 +25,22 @@
 #   redundancy    DELIBERATELY seeks confirming passages: cluster the top-4k by
 #                 answer-bearing similarity and fill k from the largest cluster
 #
-# Prediction if Q13 holds: certification coverage orders
-#   redundancy > plain > dedup > mmr
-# and relevance-based utility orders the opposite way, giving an explicit
-# frontier between retrieval quality and certifiability. A null result here
-# refutes Q13 and is equally reportable.
-
+# SCORE THE CONJUNCTION, NOT THE PER-HOP MARGINAL. E7 measured augmentation
+# lifting bridge 0.340->0.380 (p=0.002) and final 0.400->0.480 (p=0.049) while
+# the end-to-end conjunction moved 9/50 -> 10/50, exact McNemar p=1.0000,
+# because the per-hop gains were uncorrelated across hops (both-hop
+# improvements 3, independence predicts 2.60). A per-hop ordering here would
+# therefore say almost nothing about certification. Report:
+#   - both hops certified at the same f (this is what Theorem 1 requires)
+#   - exact McNemar against the plain arm
+#   - the both-hop improvement count against its independence prediction
+#
+# What would make this interesting: `redundancy` is the one arm of the four
+# that could plausibly produce CORRELATED per-hop gains, since it optimises for
+# the quantity the certificate consumes rather than for relevance. That is
+# Q30, and it is the only open direction E7 left for lifting the conjunction.
+# A null result refutes Q30 for this family and is equally reportable.
+#
 set -euo pipefail
 cd "${PBS_O_WORKDIR:-$HOME/btp}"
 source scripts/hpc/env.sh
