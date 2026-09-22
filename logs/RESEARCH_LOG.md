@@ -1260,3 +1260,68 @@ real index (KidnapRAG corpora, open-weight decomposers) is the Tier 1 version
 and needs HPC. Certificate denial goes into OPEN_QUESTIONS as Q26.
 
 **Spend.** $7.58. Cumulative **$16.70 of $500**.
+
+---
+
+## H2-string | 2026-09-22T08:09Z | [EXP] Retrieved string-redundancy on psgs_w100, BM25
+
+**Why now.** Every earlier r was measured inside MuSiQue's own paragraphs. The pre-registration's decisive quantity is retrieved redundancy on an open corpus. The FTS5 index over the December 2018 Wikipedia dump (21,015,324 passages) was already built. This pass is the string count only.
+
+**What ran.** `experiments/h2_measure_r.py --retriever fts5 --n 300 --no-llm`. 300 MuSiQue 2-hop bridge items, 600 sub-questions, top 100. Gold string (or final-answer alias) counted in title plus text. No judge, no extractor, no oracle grep. $0. 29 minutes. `results/h2/h2_fts5_n300.json`, rows in `runs/h2_fts5_n300/`.
+
+**Result, n=300 per hop.** Fraction with r_string >= 3, Wilson 95%:
+
+| k | bridge mean | bridge frac >= 3 | final mean | final frac >= 3 |
+|---|---|---|---|---|
+| 10 | 2.24 | 102/300 = 0.340 [0.289, 0.395] | 2.27 | 111/300 = 0.370 [0.317, 0.426] |
+| 20 | 3.33 | 133/300 = 0.443 [0.388, 0.500] | 3.94 | 137/300 = 0.457 [0.401, 0.513] |
+| 100 | 8.20 | 175/300 = 0.583 [0.527, 0.638] | 12.24 | 214/300 = 0.713 [0.660, 0.762] |
+
+**What this shows.** On real Wikipedia, BM25 does retrieve the answer string more than once. At k=10 the mean is about 2.2 on both hops, and only about a third of hops reach 3. Deeper retrieval keeps raising the count through k=100, which is the opposite of the retracted S3 curve on the MuSiQue pool.
+
+**What it does NOT show.** r_string is not r_ret. A passage can contain the name without stating the relation, and a supporting passage can use an alias this match misses. It is not a certificate, and it does not decide H0 or H1. The final hop's string count is higher than the bridge hop's at every k, but that can be an artifact of shorter or more common answer strings. The judge pass is still required. BM25 is the weak retriever, so this is a floor only if the judge agrees the passages support the answer. If many string hits are name collisions, the floor is lower than these numbers.
+
+**Spend.** $0. Cumulative **$16.70 of $500**.
+
+---
+
+## S16 | 2026-09-22T09:29Z | [LIT] InceptionRAG / HODOR read. Not a scoop; a third confirmation.
+
+**Why now.** S13's forward-citation sweep flagged it as the closest title in 453
+papers and a must-read before writing. arXiv 2609.16818, ACM CCS 2026.
+
+**What HODOR is**, from Section 5.8 verbatim: "LLM processes each document
+independently and produces an isolated answer. These individual outputs are then
+aggregated, and the final response is determined by majority vote."
+
+**Four questions answered:**
+
+| question | answer |
+|---|---|
+| majority vote over isolated documents? | **yes**, explicitly |
+| provable guarantee or certificate? | **no. empirical only**, ASR reduction across datasets |
+| decomposes the multi-hop question? | **neither.** isolates passages for the UNDECOMPOSED question |
+| HotpotQA benign cost? | concedes it: "notably degrades benign performance on multi-hop reasoning tasks ... document isolation prevents effective information aggregation and leads to a marked accuracy drop" (exact numbers in their Figure 8, Appendix D, not quoted in 5.8) |
+
+**Assessment: not a scoop, and it helps.** HODOR is precisely the configuration
+Lemma 1 plus the failure of Assumption 2 predicts will not work, applied to the
+undecomposed question, and the paper concedes the failure in its own text. It
+issues no certificate, so nothing in Prop 1, Prop 2, Prop 2b or Theorem 1 is
+anticipated, and because it does not decompose, neither the KidnapRAG-style
+decomposer attack nor E5-C's certificate denial applies to it.
+
+**It is the THIRD independent confirmation of the premise**, after RobustRAG's
+own Discussion and Stealth Lens Section 5.2, and the first from a defense paper
+proposing the failing configuration rather than critiquing it.
+
+**Positioning sentence for related work.** The most recent defense in this family
+(HODOR, CCS 2026) applies isolation to the undecomposed multi-hop question and
+reports a marked benign accuracy drop. We explain why (Lemma 1: at most r_ret
+groups can vote, and for an undecomposed multi-hop question Assumption 2 fails so
+r_ret is 0), and change what is isolated rather than how the votes are counted.
+
+**What this does NOT resolve.** Their Figure 8 numbers were not extracted, so the
+size of their benign drop is uncited. And the S13 sweep gap stands: citers of
+KidnapRAG and Stealth Lens were never fetched (HTTP 429). Both remain open.
+
+**Spend.** $0.00. Cumulative **$16.70** plus the judge pass now running.

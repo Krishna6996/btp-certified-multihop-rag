@@ -41,6 +41,7 @@ import subprocess
 import sys
 import tempfile
 import threading
+import time
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 
@@ -162,7 +163,13 @@ def main() -> int:
     ap.add_argument("--k-llm", type=int, default=20, help="passages per query sent to judge/extractor")
     ap.add_argument("--fs", default="1,2")
     ap.add_argument("--eta", type=float, default=0.76, help="extraction efficiency from S5, for H0")
-    ap.add_argument("--model", default="claude-sonnet-5")
+    ap.add_argument("--model", default="claude-sonnet-5",
+                    help="the CERTIFIER/extractor: runs ISOLATED_PROMPT, produces r_extract")
+    ap.add_argument("--judge-model", default="claude-opus-5",
+                    help="the JUDGE: runs JUDGE_PROMPT, produces r_judge. Pre-registration "
+                         "requires r_ret never come from the certifier's own votes; using a "
+                         "DIFFERENT model as well as a different prompt also removes correlated "
+                         "errors between the two measurements.")
     ap.add_argument("--effort", default="low")
     ap.add_argument("--workers", type=int, default=16)
     ap.add_argument("--no-llm", action="store_true")
@@ -223,13 +230,36 @@ def main() -> int:
         print(f"index: {index.manifest['n_passages']:,} passages, encoder={index.manifest['encoder']}, "
               f"kind={index.manifest['index_kind']}, "
               f"recall_check={index.manifest['recall_check']['recall_at_k']:.3f}")
-        print(f"retrieving top-{K} for {len(queries)} sub-questions", flush=True)
-        hits = []
-        B = 64
-        for s in range(0, len(queries), B):
-            hits.extend(index.search([q["sub_q"] for q in queries[s:s + B]], K))
-        for q, h in zip(queries, hits):
-            q["hits"] = h
+        ckpt_path = os.path.join(args.out, "hits_ckpt.jsonl")
+        done = {}
+        if os.path.exists(ckpt_path):
+            with open(ckpt_path) as fh:
+                for line in fh:
+                    if not line.strip():
+                        continue
+                    rec = json.loads(line)
+                    done[rec["key"]] = rec
+        print(f"retrieving top-{K} for {len(queries)} sub-questions "
+              f"({len(done)} already checkpointed)", flush=True)
+        t_retrieve = time.time()
+        n_done = 0
+        with open(ckpt_path, "a") as ckpt:
+            for q in queries:
+                if q["key"] in done:
+                    q["hits"] = [Hit(p["row"], p["score"], p["pid"], p["title"], p["text"])
+                                 for p in done[q["key"]]["passages"]][:K]
+                else:
+                    q["hits"] = index.search([q["sub_q"]], K)[0]
+                    ckpt.write(json.dumps({
+                        "key": q["key"],
+                        "passages": [{"row": h.row, "score": h.score, "pid": h.pid,
+                                      "title": h.title, "text": h.text} for h in q["hits"]],
+                    }) + "\n")
+                    ckpt.flush()
+                n_done += 1
+                if n_done % 25 == 0 or n_done == len(queries):
+                    print(f"  retrieved {n_done}/{len(queries)} "
+                          f"in {time.time() - t_retrieve:.0f}s", flush=True)
     for q in queries:
         q["string_hit"] = [any(g in normalize_answer(x.title + " " + x.text) for g in q["gold"])
                            for x in q["hits"]]
@@ -248,7 +278,12 @@ def main() -> int:
         import anthropic
         client = anthropic.Anthropic()
         ledger = Ledger(os.path.join(args.out, "spend.jsonl"))
-        extra = {} if "haiku" in args.model else {"output_config": {"effort": args.effort}}
+        # Haiku 4.5 rejects `effort` (400); S5 found this. Applied per role because
+        # judge and certifier may be different models.
+        def _extra(model):
+            return {} if "haiku" in model else {"output_config": {"effort": args.effort}}
+        extra_ex = _extra(args.model)
+        extra_ju = _extra(args.judge_model)
         jobs = []
         for q in queries:
             for rank, h in enumerate(q["hits"][: args.k_llm]):
@@ -257,23 +292,36 @@ def main() -> int:
                                                            passage=h.chunk())})
                 jobs.append({"key": q["key"], "rank": rank, "kind": "extract",
                              "prompt": ISOLATED_PROMPT.format(passage=h.chunk(), question=q["sub_q"])})
-        est = estimate(args.model, len(jobs), 320, 10, batch=False)
-        preflight(est, args.cap_usd, override=args.i_accept_the_cost)
+        n_judge = sum(1 for j in jobs if j["kind"] == "judge")
+        n_ext = len(jobs) - n_judge
+        est_ju = estimate(args.judge_model, n_judge, 320, 10, batch=False)
+        est_ex = estimate(args.model, n_ext, 320, 10, batch=False)
+        print(f"judge  ({args.judge_model}):")
+        print(est_ju.pretty())
+        print(f"certifier ({args.model}):")
+        print(est_ex.pretty())
+        combined = est_ju
+        combined.total_usd = est_ju.total_usd + est_ex.total_usd
+        combined.input_usd = est_ju.input_usd + est_ex.input_usd
+        combined.output_usd = est_ju.output_usd + est_ex.output_usd
+        combined.n_calls = len(jobs)
+        combined.model = f"{args.judge_model} + {args.model}"
+        preflight(combined, args.cap_usd, override=args.i_accept_the_cost)
 
         def do(j):
             if j["kind"] == "judge":
                 fmt = {"format": {"type": "json_schema", "schema": JUDGE_SCHEMA}}
-                oc = {"output_config": {**extra.get("output_config", {}), **fmt}}
-                resp = client.messages.create(model=args.model, max_tokens=32, **oc,
+                oc = {"output_config": {**extra_ju.get("output_config", {}), **fmt}}
+                resp = client.messages.create(model=args.judge_model, max_tokens=32, **oc,
                                               messages=[{"role": "user", "content": j["prompt"]}])
-                ledger.record(args.model, resp.usage, tag="h2_judge", batch=False)
+                ledger.record(args.judge_model, resp.usage, tag="h2_judge", batch=False)
                 txt = next((b.text for b in resp.content if b.type == "text"), "{}")
                 try:
                     val = bool(json.loads(txt).get("supports", False))
                 except json.JSONDecodeError:
                     val = False
                 return {"key": j["key"], "rank": j["rank"], "kind": "judge", "supports": val}
-            resp = client.messages.create(model=args.model, max_tokens=64, **extra,
+            resp = client.messages.create(model=args.model, max_tokens=64, **extra_ex,
                                           messages=[{"role": "user", "content": j["prompt"]}])
             ledger.record(args.model, resp.usage, tag="h2_extract", batch=False)
             txt = "" if resp.stop_reason == "refusal" else \
@@ -313,10 +361,13 @@ def main() -> int:
         srow = {"key": q["key"], "qid": q["qid"], "hop": q["hop"], "R_oracle": R.get(q["key"])}
         for k in ks:
             srow[f"r_string@{k}"] = sum(p["string_hit"] for p in per_rank[:k])
-            if judge:
-                srow[f"r_judge@{k}"] = sum(bool(p["judge"]) for p in per_rank[:min(k, args.k_llm)])
-            if extract:
-                labs = [p["extract_label"] for p in per_rank[:min(k, args.k_llm)]]
+            # Judge and extractor only ran on the top k_llm, so r_judge@k for
+            # k > k_llm is a TRUNCATION, not a measurement. Leave it unset so it
+            # cannot be read as a saturating curve.
+            if judge and k <= args.k_llm:
+                srow[f"r_judge@{k}"] = sum(bool(p["judge"]) for p in per_rank[:k])
+            if extract and k <= args.k_llm:
+                labs = [p["extract_label"] for p in per_rank[:k]]
                 srow[f"r_extract@{k}"] = sum(1 for l in labs if l == "GOLD")
                 c = collections.Counter(l for l in labs if l is not ABSTAIN)
                 n1 = c.get("GOLD", 0)
@@ -399,9 +450,16 @@ def main() -> int:
         h0 = {}
         if judge:
             h0["auroc_eta_r_judge"] = auroc([args.eta * s[f"r_judge@{k}"] for s in summary_rows], labels)
+            h0["n_with_R_oracle"] = sum(1 for s in summary_rows if s.get("R_oracle") is not None)
         h0["auroc_r_string"] = auroc([s[f"r_string@{k}"] for s in summary_rows], labels)
         if R:
-            h0["auroc_R_oracle"] = auroc([s["R_oracle"] or 0 for s in summary_rows], labels)
+            _nR = sum(1 for s_ in summary_rows if s_.get("R_oracle") is not None)
+            if _nR == 0:
+                h0["auroc_R_oracle"] = None
+                h0["auroc_R_oracle_note"] = ("R was NOT measured (no --oracle); a constant "
+                    "scores 0.5 by convention, which must NOT be read as R predicting worse")
+            else:
+               h0["auroc_R_oracle"] = auroc([s["R_oracle"] or 0 for s in summary_rows], labels)
         out["H0_prediction"] = h0
         print(f"\n=== H0 predictors of offline certification (f=1, k={k}): {h0} ===")
         print("  pre-reg: CONFIRMED at AUROC >= 0.90 for eta*r_judge; FALSIFIED < 0.75; R must be worse.")
