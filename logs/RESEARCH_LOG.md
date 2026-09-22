@@ -2216,3 +2216,51 @@ comparison is internally valid. And the ceiling is not the certificate.
 
 **Spend.** $0.36 ($0.28 judge, $0.09 augmentation). Cumulative **$83.36
 settled** plus the deep run in flight.
+
+---
+
+## S21 | 2026-09-22T11:49Z | [SWEEP] Novelty re-check on the two claims today's results created
+
+**Why now.** Standing rule 5 is already **satisfied**: docs/NOVELTY_SWEEP.md ran
+the four-anchor forward-citation sweep on 2026-09-21 (RobustRAG 166 citers,
+PoisonedRAG 324, ReliabilityRAG 22, Weller et al. 16). KidnapRAG and Stealth
+Lens citers remain unfetched, but **those are not among the four anchors**, so
+rule 5 is not blocked on them. What IS new is that the sweep was aimed at the
+old thesis. Today produced two claims it never tested:
+
+- **C-new-1:** per-hop retrieval improvements do not compound into end-to-end
+  certification, because the gains are uncorrelated across hops (E7).
+- **C-new-2:** the corpus is answer-rich and support-poor; only 5.3% of items
+  are provably corpus-limited while median retrieved support at k=10 is 1.
+
+**Three candidates surfaced and were verified by fetching, not by snippet.**
+
+| paper | what it is | scoop? |
+|---|---|---|
+| arXiv 2608.22872, "Better Retrieval, Worse Robustness" (Bao, 24 Aug 2026) | entity-graph linking and iterative reformulation **amplify upstream ASR errors** in speech RAG; F1 gap 36-67% larger; HotpotQA / 2Wiki / MuSiQue | **No.** No certificates, no poisoning, no conjunction. Degradation under noise, not failure of independent per-hop gains to compound. Cite as related work on a different mechanism. |
+| arXiv 2608.16044, "Coverage Is Not Containment" (Pathak, Sharma, 17 Aug 2026) | proves an impossibility for the **entire class of ingestion-time statistics**; best classifier catches 4.2% at 1% FPR; escape is a retrieval-time detector observing query demand | **No.** Different defense class (admission-time filtering), not certification, not voting, not multi-hop. But see the threat-model caveat below. |
+| arXiv 2609.21573, "Micro-Collaborative Poisoning" (Pereira, Maia, Praça, 18 Sep 2026) | distributes a false claim across several locally plausible documents; weaker poisoning signatures; HotpotQA | **No.** Explicitly does not evaluate certified, voting or redundancy-based defenses and reports no f. Cite as an attack whose distributed form is the natural adaptive threat to counting defenses. |
+
+**Both new claims survive. Neither is anticipated.**
+
+**A material threat-model caveat, taken from 2608.16044 and worth more than the
+novelty answer.** They demonstrate a coordinated adversary seizing the **entire
+top-k** on a targeted query: m=10 documents take **10/10** on BGE-large/BEIR and
+9.9/10 on a live HNSW index, end-to-end hijack 88% vs 0% clean. If an adversary
+can own every retrieved slot for a targeted query, then effectively **f = k**,
+and no certificate at f < k survives, because the counting argument assumes at
+most f of the k groups are corrupted.
+
+**Consequence for this paper, stated plainly.** Results at f=1 and f=2 are
+statements about a **budget-limited** adversary, not about the strongest
+adversary in the literature. This does not change any measured number and does
+not weaken the negative result (a defense that fails against a weak adversary
+fails against a strong one), but it does bound what a positive result would
+have meant, and it must appear in the threat model rather than in a footnote.
+Added to OPEN_QUESTIONS.
+
+**What this does NOT do.** It does not re-run the four-anchor sweep, which is
+dated 2026-09-21 and still current. It does not close KidnapRAG or Stealth Lens
+citers, which remain unfetched for want of an S2 key.
+
+**Spend.** $0.00.
