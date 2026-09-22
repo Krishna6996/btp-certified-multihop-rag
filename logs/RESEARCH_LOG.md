@@ -2331,3 +2331,71 @@ deployment decision, not a causal claim about certification.
 [MINE-MEASURED].**
 
 **Spend.** $0.00.
+
+---
+
+## H3-fidelity | 2026-09-22T12:15Z | [EXP] RobustRAG's own prompt certifies MORE. Prediction violated, argument retracted.
+
+**Why now.** Every certificate in this repo is computed from votes produced by a
+prompt I wrote. S20 diffed it against RobustRAG's release and made a
+**pre-registered directional prediction**. This measures it: arm A is H2's
+extracts (reused, $0), arm B is their `QA_PROMPT_TMPL_GPT` on the same items,
+hops, passages, model, effort and seed, with passage rendering held identical so
+only the instruction wrapper varies. 12,000 calls, **$9.84**. Their file is
+fetched at run time and pinned by sha256 (their repo declares no license, so it
+is not vendored).
+
+| quantity | A (mine) | B (theirs) | predicted |
+|---|---|---|---|
+| mean answer length, chars | 15.3 | 14.4 | B shorter: **held**, barely |
+| abstention rate over passages | 0.824 | **0.771** | no prediction made |
+| mean `n1` per query | 2.04 | **2.73** | no prediction made |
+| mean `n2` per query | 0.67 | 0.86 | B higher: **held** |
+| mean distinct non-gold labels | 1.19 | **1.38** | B lower: **VIOLATED** |
+| certified, f=1, k=20 | 0.235 [0.203, 0.271] | **0.292** [0.257, 0.329] | B <= A: **VIOLATED**, p=0.0000 |
+| certified, f=2, k=20 | 0.127 [0.102, 0.156] | **0.192** [0.162, 0.225] | B <= A: **VIOLATED**, p=0.0000 |
+
+Discordance is one-sided: at f=1 it is A-only 10 against B-only 44.
+
+**The prediction was violated, so the argument is retracted, not reinterpreted.**
+docs/PROMPT_FIDELITY.md now carries a retraction banner and the ledger carries
+R8. **My certification rates are understated, not overstated.**
+
+**Where the reasoning failed, because this is the reusable part.** I argued from
+answer **length**: unconstrained answers should fragment non-gold labels and
+push `n2` toward 1. Lengths are nearly identical (15.3 vs 14.4) and
+fragmentation went the **other way** (1.19 vs 1.38). The real driver is the
+**abstention threshold**: "the passage does not contain the answer" (mine) is a
+stricter bar than "no relevant information found in the context" (theirs), so
+mine abstains on 0.824 of passages and theirs on 0.771. Less abstention raises
+BOTH counts, but `n1` by **+0.69** against `n2` by **+0.19**, so the margin
+widens. **I had seen this in the 12-call probe** (theirs answered "Tom Green"
+and "Christopher Green" where mine abstained), flagged it, and still left a
+prediction built on the second-order effect. The rule: analyse a prompt
+difference at the **abstention rate first**, because it gates every count
+downstream.
+
+**The two things that had to be re-checked, and were.**
+
+1. **H3 is FALSIFIED on BOTH prompts** at the pre-registered f=1, k=10:
+   **0.027** [0.014, 0.052] on mine, **0.070** [0.046, 0.105] on theirs, against
+   a 0.10 falsification line. B-only discordance 13, A-only 0, p=0.0002. The
+   headline's falsification is robust to the largest methodological caveat this
+   project had.
+2. **M8 survives.** Coverage (STARVED + THIN) is **91.5-96.7%** of all failures
+   under their prompt against 96.0-99.3% under mine. Contest rises from 0.7-4.4%
+   to 3-8% and still does not come close to binding. The claim that certificates
+   fail from starvation rather than contest does not depend on whose prompt runs.
+
+**Consequence for every number already reported.** Arm A understates per-hop
+certification by about **1.24x** and the conjunction by up to **2.6x**
+(f=2, k=20: 7/300 vs 19/300). Any rate quoted from arm A must say it is arm A.
+The qualitative conclusions are unaffected and were verified, not assumed.
+
+**What this does NOT show.** Not that arm B reproduces RobustRAG's published
+numbers: different model, dataset and retriever. Not that theirs is "better":
+it abstains less, which raises `n1` and `n2` together, and the safety
+consequence of a lower abstention rate under an actual attacker is untested
+here (E5-C is the adversarial arm and ran on arm A).
+
+**Spend.** $9.84. Cumulative **$93.20 settled** plus the deep run in flight.
