@@ -1870,3 +1870,68 @@ retrievers and fusion are untested (HPC, and E7).
 
 **Spend.** $0.00 for all three analyses. Cumulative **$82.99 + $22.66 in
 flight + E7 in flight**.
+
+---
+
+## S20 | 2026-09-22T11:35Z | [SWEEP] ISOLATED_PROMPT diffed against RobustRAG's release
+
+**Why now.** The handover flagged it as live: every certificate in this project
+is computed from votes produced by a prompt I wrote, never compared against the
+baseline it claims to implement. Abstention rates move with wording, so this is
+load-bearing.
+
+**What ran.** Fetched `inspire-group/RobustRAG` `src/prompt_template.py`
+(sha256 3f94a4d7..., last commit 92304d015ee5, 2024-07-26), `src/models.py`,
+`src/defense.py`. Traced the isolated path: `defense.py:142` calls
+`wrap_prompt(..., seperate=True)`; `models.py:186` fills the SAME mode-'qa'
+template once per passage; the per-family dicts resolve `'qa'` differently.
+Full writeup in **docs/PROMPT_FIDELITY.md**.
+
+**Correction to my own first reading.** I read `QA_PROMPT_TMPL` and concluded
+mine was zero-shot against their 4-shot, one exemplar being an "I don't know"
+case. **That is wrong for the path I run.** Llama and Mistral get the 4-shot
+template; API models get `QA_PROMPT_TMPL_GPT`, which is **also zero-shot**. The
+few-shot abstention exemplar is an open-weight-path property and does not apply.
+
+**The surviving diff, API path.** Theirs adds an extractive constraint (answer
+"as short as possible", "only use words found in the context"); mine constrains
+neither length nor vocabulary. Their abstention trigger is "no relevant
+information found in the context"; mine is "the passage does not contain the
+answer".
+
+**Direction argument, pre-registered in docs/PROMPT_FIDELITY.md before
+measuring.** Unconstrained answers should fragment non-gold labels, lowering
+`n2` (the max count of any SINGLE non-gold label) toward 1, which makes
+`n1 - n2 > 2f` easier. So my rates should be optimistic and H3's falsification
+robust a fortiori. **And the mechanism claim is immune either way**: STARVED and
+THIN are defined on `n1` alone and are 96-99% of failures, so the
+coverage-limited conclusion cannot be moved by how `n2` fragments. The measured
+CONTESTED share is therefore a **lower bound**.
+
+**A 12-call probe already dents the prediction.** On one query, theirs answered
+where mine abstained (rank 10 "Tom Green", rank 7 "Christopher Green" vs "I
+don't know."), and mean answer length was **identical** (12.9 vs 12.6 chars).
+So the dominant difference is the **abstention threshold**, not answer length:
+"no relevant information" is a looser bar than "does not contain the answer".
+Less abstention means MORE non-gold votes, which predicts the opposite sign for
+distinct-label fragmentation. Prediction (ii) is left standing to be judged
+rather than rewritten.
+
+**Decision.** Run it as a proper paired arm: `experiments/h3_prompt_fidelity.py`,
+their exact template at matched k=20, items, hops, passages, model, effort and
+seed, varying only the instruction wrapper. Passage rendering held identical in
+both arms on purpose, because their `context_str` formatting is a separate
+variable and varying two at once is this project's named recurring failure.
+12,000 calls, ~$8.2. Queued behind the deep run to keep rate limits off the
+more important measurement. Exact McNemar on discordant per-query certification.
+
+**Fidelity of the fidelity check.** Their repo declares **no license**, so their
+file is not vendored. The script fetches it at run time, pins the sha256, and
+extracts the single assignment with `ast.literal_eval`; a hash mismatch aborts,
+because it means their file changed and docs/PROMPT_FIDELITY.md is stale.
+
+**What this does NOT show.** Not that my prompt reproduces their reported
+numbers: different model, dataset and retriever. EA0's 0.33 gold-abstention rate
+remains a property of my prompt, not of RobustRAG.
+
+**Spend.** $0.01 (12-call probe).
