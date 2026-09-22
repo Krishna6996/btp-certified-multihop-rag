@@ -376,3 +376,55 @@ def test_contiguous_partition_is_not_insertion_stable():
     g2 = partition([99] + base, omega=2)
     # passage 1 was grouped with 0; after insertion it is grouped with 99
     assert [0, 1] in g1 and [99, 0] in g2 and [1, 2] in g2
+
+
+# ---------------------------------------------------------------------------
+# docs/THEORY.md section 2a: the three budget models.
+#
+# These pin the CLAIMS THE DOC MAKES, because the doc previously said I and M
+# share the condition `W - U > 2f`, which is false: I truncates the pool to the
+# top k-f by rank before counting. The error was found by testing the doc
+# against the code, so it is a test now.
+# ---------------------------------------------------------------------------
+
+def test_model_A_uses_f_not_2f():
+    """A adds without displacing, so only the +f applies."""
+    labs = ["GOLD", "GOLD", "GOLD", "x"]          # margin 2
+    assert offline_certified(labs, "GOLD", 1, "A") is True    # 2 > 1
+    assert offline_certified(labs, "GOLD", 1, "M") is False   # 2 > 2 is false
+
+
+def test_model_I_truncates_the_pool_and_M_does_not():
+    """The documented disagreement. I ejects the bottom f BEFORE counting."""
+    labs = ["GOLD", "GOLD", "GOLD", "x"]
+    # I counts over the top 3, so the trailing competitor is ejected: 3 - 0 > 2
+    assert offline_certified(labs, "GOLD", 1, "I") is True
+    # M counts over all 4: 3 - 1 > 2 is false
+    assert offline_certified(labs, "GOLD", 1, "M") is False
+
+
+def test_model_I_is_rank_dependent():
+    """I depends on WHERE the competitors sit; M cannot, by construction."""
+    tail = ["GOLD", "GOLD", "GOLD", "x", "x"]     # competitors at the tail
+    head = ["x", "x", "GOLD", "GOLD", "GOLD"]     # competitors at the head
+    assert offline_certified(tail, "GOLD", 1, "I") != \
+           offline_certified(head, "GOLD", 1, "I")
+    # M gives the same answer for both, since order carries no information
+    assert offline_certified(tail, "GOLD", 1, "M") == \
+           offline_certified(head, "GOLD", 1, "M")
+
+
+def test_aliases_resolve_to_the_documented_letters():
+    from btp.theory.runtime import MODEL_ALIASES
+    assert MODEL_ALIASES["modification"] == "M"
+    assert MODEL_ALIASES["displacement"] == "M"   # certify.py's name
+    assert MODEL_ALIASES["addition"] == "A"
+    assert MODEL_ALIASES["injection"] == "I"
+
+
+def test_every_repo_number_is_model_M():
+    """Guards the claim in THEORY.md 2a. If this ever needs changing, the
+    pre-registration's frozen `2f` has to be revisited, not this test."""
+    labs = ["GOLD"] * 3 + ["x"]
+    # the frozen condition is n1 - n2 > 2f, which is exactly model M
+    assert offline_certified(labs, "GOLD", 1, "M") == ((3 - 1) > 2 * 1)
