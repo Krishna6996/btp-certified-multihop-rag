@@ -29,6 +29,30 @@ Nothing here is estimated or extrapolated.
 | **H3** | end-to-end composition (**the headline**) | **FALSIFIED** | **0.027** [0.014, 0.052] at f=1, k=10 vs a 0.10 line |
 | **H4** | retrieval is the lever | depth: **bounded lever** | +10pp bridge, +22pp final, **saturates k=75** |
 
+### The result that makes this a paper rather than a null
+
+**When the certificate fires it is right 96-100% of the time.**
+`P(correct | certified)` at n=300, non-circular (the certificate is on the
+observed plurality winner; correctness is checked against gold afterwards):
+
+| f | k | hop | P(correct \| certified) | P(correct \| uncertified) | plurality acc |
+|---|---|---|---|---|---|
+| 1 | 20 | bridge | **0.971** [0.900, 0.992] | 0.316 [0.259, 0.379] | 0.467 |
+| 1 | 20 | final | **0.974** [0.909, 0.993] | 0.272 [0.218, 0.334] | 0.450 |
+| 2 | 20 | final | **1.000** [0.923, 1.000] | 0.350 [0.294, 0.411] | 0.450 |
+
+Certification roughly doubles precision over the base rate, with intervals
+nowhere near overlapping, and E5-C saw **0 hijacks on certified queries across
+1,800 evaluations**. Only 4 of 145 certified queries certified a non-gold
+winner, and all four have `n1 = 0` with one competitor carried by 4-6 passages,
+which is corpus ambiguity rather than a defect.
+
+**So the headline is not "this does not work".** It is:
+
+> The guarantee is **sound and precise**. Its **coverage is vanishing**, and
+> what limits coverage is how retrieval concentrates genuine support, not the
+> certificate, not the corpus, and not the aggregation rule.
+
 ### The four numbers the paper turns on
 
 1. **The certificate is starved, not contested.** Decomposing every failure of
