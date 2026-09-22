@@ -2586,3 +2586,47 @@ is the remaining unknown and is running. Saturation of arm A at k=75 does not
 imply arm B saturates there.
 
 **Spend.** ~$10.4. Cumulative **~$126.5 settled** plus arm B in flight.
+
+---
+
+## INCIDENT | 2026-09-22T15:12Z | [PROCESS] A long API run hung silently for two hours
+
+**What happened.** The arm B depth run stalled at **14,308 of 33,000** calls.
+The process was **alive** but at **0.0% CPU**, with 1:04 of CPU time over 2:31
+elapsed and no checkpoint write for two hours. Nothing in the log: no
+traceback, no error, no 429.
+
+**Diagnosis, from `pmset -g log` rather than guessed.** The Mac entered
+repeated **maintenance sleeps** from 19:32 on battery at 29% charge, with
+`E_CONNECTION_LOSS` on wifi at 20:02. In-flight HTTPS sockets were torn down
+while worker threads sat blocked on reads. `anthropic.Anthropic()` was
+constructed with no explicit timeout, so those threads blocked forever and the
+`ThreadPoolExecutor` never completed. **Not a code bug: the environment slept.**
+
+**Why it cost nothing.** Both deep scripts checkpoint **per call** and filter
+the job list against the checkpoint on startup. The restart resumed at exactly
+26,308 held answers (12,000 from ranks 0-19 plus the 14,308 new) with 18,692
+remaining. **No work lost, no double spend.** Writing the checkpoint per call
+with an explicit `flush()` was worth it.
+
+**Fixes applied.**
+1. `anthropic.Anthropic(timeout=120.0, max_retries=5)` in both deep-extract
+   scripts, so a dead socket raises and retries instead of blocking a worker.
+2. Requested the host stay awake for the rest of the session.
+
+**The process lesson, added to the named list.** This project already names
+"the two arms differed in more ways than the one variable I intended to vary"
+and "state what the prompt asks for and what the gold field contains, and check
+they are the same object". The third:
+
+> **A long unattended job needs a liveness signal, not just a progress counter.**
+> A progress counter that stops looks identical to a job that is merely slow.
+> The tell was **CPU time against elapsed time**, and it was only checked
+> because a count failed to move between two polls. Poll the checkpoint's
+> mtime, not the log.
+
+Worth noting the watcher did **not** catch this either: it waited on process
+exit, and the process never exited. A watcher for an unattended job should
+alert on **stalled progress**, not only on termination.
+
+**Spend.** $0.00. The restart pays only for the 18,692 calls never made.
