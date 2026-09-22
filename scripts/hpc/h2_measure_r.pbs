@@ -1,5 +1,5 @@
 #!/bin/bash
-#PBS -N btp-h2-measure-r
+#PBS -N btp-h2-dense
 #PBS -l select=1:ncpus=8:ngpus=1:mem=96G:centos=skylake
 #PBS -l walltime=08:00:00
 #PBS -j oe
@@ -8,18 +8,35 @@
 #
 #   qsub -P <project> -v INDEX=<h1 output dir> scripts/hpc/h2_measure_r.pbs
 #
-# H2: retrieved redundancy r on the real index, per hop, three independent
-# ways (string, LLM judge, certifier extraction), plus the corpus oracle R via
-# grep over the 13 GB TSV. Decides H0 and H1 of the pre-registration.
+# WHAT THIS IS FOR, AS OF 2026-09-22. The BM25 arm of H2 is DONE on the laptop
+# (n=300, 21,015,324 passages, FTS5): H0 CONFIRMED at AUROC 0.916, H1 FALSIFIED
+# at ratio 0.905, H3 FALSIFIED at 0.027. Do NOT re-run BM25 here.
+#
+# The open question this job exists to answer is Q31/H4: BM25 is answer-rich and
+# support-poor (median corpus R 412/324, median retrieved support at k=10 = 1)
+# and its depth saturates at k=75. Does a DENSE retriever concentrate genuine
+# support where BM25 does not? That is the only remaining way the bottleneck
+# could be a BM25 artifact rather than a property of multi-hop support.
+#
+# THREE CORRECTIONS TO THE EARLIER VERSION OF THIS SCRIPT, each of which would
+# have wasted walltime:
+#
+#  1. --oracle is REMOVED. It greps the 13 GB TSV and was measured at 100% CPU
+#     for 14:38 of CPU time before being killed. It is replaced by
+#     experiments/h2_oracle_fts5.py (indexed FTS5 phrase lookup, 428 distinct
+#     strings in 33.3s, ~1000x faster). R is ALREADY COMPUTED for all 300 items
+#     in results/h2/oracle_R_fts5.json and is corpus-level, so it does not
+#     change with the retriever. Merge it, do not recompute it.
+#  2. The cost comment said "~$8". The real H2 run cost $43.20: the judge is
+#     claude-opus-5 at $0.002897/call and the extractor claude-sonnet-5 at
+#     $0.000703/call, 12,000 calls each. The cap below reflects that.
+#  3. --retriever is now explicit. The whole point of this job is the dense arm.
 #
 # The LLM calls go to the Claude API, so THIS NODE NEEDS OUTBOUND NETWORK. If
 # compute nodes cannot reach the API, run with --no-llm here (writes retrieval
-# rows), copy runs/h2_*/rows.jsonl to a machine that can, and finish the judge
-# and extraction stage there with experiments/h2_measure_r.py --from-rows.
-#
-# Cost at n=300, k_llm=20, two prompts per passage: 24,000 calls, ~$8 at
-# standard Sonnet 5 pricing (cap 15). Credentials come from ANTHROPIC_API_KEY
-# in the environment (-V exports the submitting shell's variables).
+# rows only), copy runs/h2_*/rows.jsonl to a machine that can, and finish the
+# judge and extraction stage there with experiments/h2_measure_r.py --from-rows.
+# --from-rows is the tested path: H4a, E7 and the H3 deep run all used it.
 
 set -euo pipefail
 cd "${PBS_O_WORKDIR:-$HOME/btp}"
@@ -27,11 +44,20 @@ source scripts/hpc/env.sh
 : "${ANTHROPIC_API_KEY:?export ANTHROPIC_API_KEY before qsub, or use --no-llm}"
 
 python experiments/h2_measure_r.py \
-  --index "${INDEX:?set INDEX=<path> via -v}" --device cuda \
+  --index "${INDEX:?set INDEX=<path> via -v}" \
+  --retriever "${RETRIEVER:-dense}" --device cuda \
   --musique "$BTP_SCRATCH/data/musique_ans_v1.0_dev.jsonl" \
   --n 300 --ks 5,10,20,50,100 --k-llm 20 --fs 1,2 \
-  --eta 0.76 --model claude-sonnet-5 --workers 16 \
-  --oracle --cap-usd 15 --i-accept-the-cost \
-  --out "runs/h2_${PBS_JOBID%%.*}"
+  --model claude-sonnet-5 --judge-model claude-opus-5 \
+  --workers 16 --cap-usd 50 --i-accept-the-cost \
+  --out "runs/h2_${RETRIEVER:-dense}_${PBS_JOBID%%.*}"
 
-cp -r "runs/h2_${PBS_JOBID%%.*}" "results/h2_rows_${PBS_JOBID%%.*}" || true
+cp -r "runs/h2_${RETRIEVER:-dense}_${PBS_JOBID%%.*}" \
+      "results/h2_rows_${RETRIEVER:-dense}_${PBS_JOBID%%.*}" || true
+
+# After this lands, the comparison that matters is NOT the per-hop marginal.
+# E7 showed per-hop gains that are uncorrelated across hops move the
+# conjunction by one item in fifty. Score the CONJUNCTION (both hops at the
+# same f) and report exact McNemar against the BM25 arm:
+#   python experiments/h3_failure_modes.py     # coverage vs contest
+#   python experiments/h3_depth_ceiling.py     # ceiling, and whether it saturates
