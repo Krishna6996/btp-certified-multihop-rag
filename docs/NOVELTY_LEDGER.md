@@ -179,6 +179,17 @@ before and 33/300 after. Six per-hop gains, zero end-to-end gain. E7 found this
 with query augmentation at n=50; depth finds it at n=300. Two different
 interventions, two different samples, one mechanism.
 
+**Quantified into a requirement.** To first order under independence,
+`dE ~= p_1*dp_0 + p_0*dp_1`, so a conjunction discounts per-hop gains by about
+`2p`. Checked against all four measured interventions: accurate on depth
+20->75 (0.042 predicted, 0.040 observed) and 75->100, over-predicting E7 by
+2.3x and under-predicting depth 10->20 by 1.7x, so it is a **scoping rule of
+thumb, not a law**. The usable consequence: at the measured `p ~= 0.3`,
+**an intervention must deliver per-hop gains three to four times the
+end-to-end gain it is sold on**, and clearing the pre-registered 0.20 line
+needs per-hop certification to rise from about **0.31 to about 0.46**
+(agreeing with `sqrt(0.20) = 0.447` derived independently).
+
 **Why it matters:** it says per-hop retrieval metrics systematically overstate
 what an intervention does for multi-hop certification, which is a claim about
 evaluation practice, not just about this defense. Not anticipated by S21's
