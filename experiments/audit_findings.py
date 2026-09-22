@@ -69,6 +69,10 @@ if b:
         e = b.get(f"f1_k{k}")
         check(f"armA H3 f=1 k={k}", qa, e["A"] / e["n"] if e else None)
         check(f"armB H3 f=1 k={k}", qb, e["B"] / e["n"] if e else None)
+    e = b.get("f1_k100")
+    check("armA H3 f=1 k=100", 0.110, e["A"] / e["n"] if e else None)
+    check("armB H3 f=1 k=100", 0.163, e["B"] / e["n"] if e else None)
+    e = b.get("f2_k100"); check("armB H3 f=2 k=100", 0.110, e["B"] / e["n"] if e else None)
     e = b.get("f2_k75")
     check("armB H3 f=2 k=75", 0.103, e["B"] / e["n"] if e else None)
 

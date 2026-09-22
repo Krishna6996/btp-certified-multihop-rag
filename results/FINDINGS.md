@@ -75,29 +75,58 @@ which is corpus ambiguity rather than a defect.
    hops) is **identical at k=75 and k=100** (22/50, 31/50, 17/50 at f=1). BM25
    contributes nothing past rank 75. f=2 is out of reach at every depth (0.160).
 
-### H3 at depth, measured on all 300 items (not a ceiling)
+### H3 at depth, both prompts, all 300 items (measured, not a ceiling)
 
-`$22.88`, 33,000 extract calls, **zero API failures**, fidelity gate
-12,000/12,000 before spending. No judge needed: `n1` and `n2` are both the
-extractor's own votes.
+96,000 extract calls across two prompts and six depths. No judge needed: `n1`
+and `n2` are both the extractor's own votes. Fidelity gate 12,000/12,000 before
+spending. k=100 is the hard limit (saved retrieval holds exactly 100 passages
+per query).
 
-| k | hop0 | hop1 | **BOTH (H3)** |
+| k | A (my prompt) | B (RobustRAG's prompt) | verdict on B |
 |---|---|---|---|
-| **10** | 0.167 | 0.173 | **0.027** [0.014, 0.052] <- pre-registered setting |
-| 20 | 0.223 | 0.247 | 0.070 [0.046, 0.105] |
-| 50 | 0.267 | 0.290 | 0.090 [0.063, 0.128] |
-| 75 | 0.277 | 0.350 | **0.110** [0.079, 0.150] |
-| **100** | 0.283 | 0.363 | **0.110** [0.079, 0.150] |
+| **10** | 0.027 [0.014, 0.052] | **0.070** [0.046, 0.105] | **FALSIFIED** <- pre-registered |
+| 20 | 0.070 [0.046, 0.105] | 0.097 [0.068, 0.135] | FALSIFIED |
+| 50 | 0.090 [0.063, 0.128] | 0.137 [0.102, 0.180] | inconclusive |
+| 75 | 0.110 [0.079, 0.150] | 0.153 [0.117, 0.198] | inconclusive |
+| **100** | **0.110** [0.079, 0.150] | **0.163** [0.126, **0.209**] | inconclusive |
 
-**k=75 and k=100 give the identical 33/300: the conjunction SATURATES.** H3 is
-falsified at the pre-registered setting and **never reaches 0.20 at any depth
-BM25 can deliver**. f=2 at k=100 is 0.057 [0.036, 0.089].
+f=2 at k=100: A 0.057 [0.036, 0.089], B 0.110 [0.079, 0.150].
 
-Going 75 -> 100 gained +2 items on hop 0 and +4 on hop 1 and **+0 on the
-conjunction**, which independently replicates the E7 finding on a different
-intervention and a 6x larger sample. Coverage is still **87-90% of failures**
-at k=100, and **109 (bridge) and 80 (final) questions have `n1 = 0` across one
-hundred isolated passages**.
+**Say all three of these, not just the first:**
+
+1. **At the pre-registered setting H3 is FALSIFIED on both prompts.**
+2. **H3 is never CONFIRMED at any configuration measured.** The largest point
+   estimate anywhere is 0.163.
+3. **At the most favourable configuration** (faithful prompt, f=1, k=100) the
+   interval is [0.126, **0.209**] and its upper bound crosses 0.20. The data
+   **cannot exclude** confirmation there. Do not round this away.
+
+**"BM25 depth saturates" must not be written unqualified.** Arm A saturates
+(identical 33/300 at k=75 and k=100); arm B does not (0.153 -> 0.163) and had
+not saturated when the available depth ran out. **Saturation is prompt
+dependent.**
+
+### The failure is starvation, not contest, in all 16 configurations
+
+Across 2 prompts x 2 budgets x 2 depths x 2 hops, coverage (STARVED + THIN)
+carries **83.9% to 99.3%** of every certificate failure. The weakest cell is the
+one theory predicts (arm B, k=75, f=1, hop 1) and even there 28 of 174 failures
+are contested against 146 from starvation. Contest quadruples under the obvious
+objection (a less-abstaining prompt at 4x depth) and still carries a sixth of
+the problem. **This is what licenses the main negative claim:** the
+aggregation-side design space acts on contest, and contest is at most 16% of
+the problem where it is strongest.
+
+### How large a per-hop gain has to be (M9, quantified)
+
+A conjunction discounts per-hop gains by about `2p`. Checked against all four
+measured interventions; accurate on depth 20->75 (0.042 predicted, 0.040
+observed), over-predicting E7 by 2.3x and under-predicting depth 10->20 by 1.7x,
+so it **scopes an intervention, it does not score one**. At the measured
+`p ~= 0.3`, **an intervention must deliver per-hop gains three to four times the
+end-to-end gain it is sold on**, and clearing 0.20 needs per-hop certification
+to rise from about **0.31 to about 0.46** (agreeing with `sqrt(0.20) = 0.447`
+derived independently).
 
 ### What a question the certificate cannot reach looks like
 
@@ -152,15 +181,14 @@ asymmetry, which is falsified.
   abstains **less**. Being measured as a paired arm.
 - H2's attack numbers are a **pilot at n=25**, and numbers before the typed
   adaptive arm are lower bounds.
-- Arm B's depth curve (RobustRAG's prompt at k>20) is **running**, not
-  reported. Arm A at k=75 is 0.110 and arm B runs 1.38x arm A at k=20, but
-  that ratio is not assumed: it is being measured.
-- Arm A is now measured to k=100 and the conjunction saturates at k=75, so the
-  "stopped where it was still rising" objection is closed.
+- Both prompts are now measured to k=100 on all 300 items. Arm B's curve had
+  **not saturated** when the available retrieval depth ran out, so a deeper or
+  denser retriever could plausibly carry it past 0.20. Nothing here excludes
+  that, and it is exactly what the HPC dense arm tests.
 
 ### Spend
 
-**~$126.5 of $500 settled.** In flight: ~$27 (arm B, RobustRAG's prompt, to k=75).
+**$167.36 of $500**, 152,433 API calls. Nothing in flight.
 
 ---
 
