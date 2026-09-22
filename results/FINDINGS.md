@@ -1,3 +1,16 @@
+> **STALE ABOVE THE S13 SECTION. DO NOT CITE FROM THIS FILE.**
+>
+> Everything in this file predating the S13 entry was written before the
+> retraction pass and contains claims that were later withdrawn: the "redundancy
+> bound is new", the "15/15 validation" (circular), "k is not a lever" (wrong
+> corpus and depth), "benchmarks cannot support certification evaluation" (aimed
+> at a setting Stealth Lens did not use), and the 20-25% certified-wrong figure
+> (a scoring artifact; alias-aware P(gold | certified) = 1.00 at r>=3, f>=1).
+>
+> **The authoritative record is `logs/RESEARCH_LOG.md`**, with retractions
+> catalogued in `docs/NOVELTY_LEDGER.md` section 3 and frozen thresholds in
+> `logs/PREREGISTRATION.md`.
+
 # FINDINGS
 
 One line per experiment: what ran, what came out, what it means. Slides are built from this file.
