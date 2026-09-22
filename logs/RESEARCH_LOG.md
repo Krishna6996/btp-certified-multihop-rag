@@ -2399,3 +2399,76 @@ consequence of a lower abstention rate under an actual attacker is untested
 here (E5-C is the adversarial arm and ran on arm A).
 
 **Spend.** $9.84. Cumulative **$93.20 settled** plus the deep run in flight.
+
+---
+
+## H3-deep | 2026-09-22T12:26Z | [EXP] H3 measured at depth on all 300 items. Still not confirmed at any depth.
+
+**Why now.** H3 was falsified at k<=20, and the depth question rested on a
+CEILING computed from H4a's **non-random** 50-item slice plus two multiplicative
+corrections. That is not evidence. This measures the **actual offline
+certificate** at k up to 75 on all 300 items.
+
+**Why it was affordable.** The certificate is `n1 - n2 > 2f` and **both counts
+are the extractor's own votes**, so no judge is needed. Ranks 0-19 were reused
+from H2; only 33,000 new extract calls were bought. **$22.88**, priced first
+from a 20-call probe at $22.66. **0 unlabelled ranks: no API failures.**
+
+**Fidelity gate before spending.** The script re-derives `extract_label` for all
+12,000 saved ranks from their saved `extract_answer` and aborts unless every one
+reproduces. **12,000/12,000 exact**, which proves the deep arm differs from H2
+in exactly one variable: rank depth.
+
+**f=1, measured offline certificate, n=300:**
+
+| k | hop0 | hop1 | **BOTH (H3)** |
+|---|---|---|---|
+| 5 | 0.093 | 0.110 | 0.017 [0.007, 0.038] |
+| **10** | 0.167 | 0.173 | **0.027** [0.014, 0.052] <- pre-registered |
+| 20 | 0.223 | 0.247 | 0.070 [0.046, 0.105] |
+| 30 | 0.237 | 0.250 | 0.073 [0.049, 0.109] |
+| 50 | 0.267 | 0.290 | 0.090 [0.063, 0.128] |
+| **75** | 0.277 | 0.350 | **0.110** [0.079, 0.150] |
+
+**f=2 at k=75: 14/300 = 0.047** [0.028, 0.077]. Out of reach at every depth.
+
+**H3 is FALSIFIED at the pre-registered setting and NEVER CONFIRMED at any
+depth measured.** Going from k=20 to k=75, a 3.75x increase in retrieval and
+2.75x in certifier cost, buys **+4 percentage points** end-to-end, landing at
+0.110, inside the pre-registered INCONCLUSIVE band (0.10-0.20) and never
+approaching the 0.20 confirmation line.
+
+**Calibration check on my own reasoning.** The H3-diag entry predicted ~0.12 at
+k=75 by chaining the ceiling (0.340), the slice inflation (~1.8) and the
+measured certificate-to-ceiling ratio (0.62). **Measured: 0.110.** The
+correction factors were sound, which is worth recording because the prediction
+was explicitly labelled too weak to settle the headline and was measured
+instead.
+
+**Failure decomposition at k=75** (arm A prompt):
+
+| hop | certified | STARVED | THIN | CONTESTED |
+|---|---|---|---|---|
+| 0 | 83 | 115 (53%) | 84 (39%) | 18 (**8%**) |
+| 1 | 105 | 91 (47%) | 83 (43%) | 21 (**11%**) |
+
+**Coverage is still 89-92% of failures at 3.75x the depth.** Contest grows with
+depth exactly as predicted (more passages, more competing answers) and still
+does not bind. **115 and 91 items have `n1 = 0` across 75 isolated passages**:
+for roughly a third of questions the certifier produces **zero** gold votes from
+seventy-five retrieved passages.
+
+**One loophole, and it is being closed rather than argued away.** The measured
+certificate is **still rising at k=75** (0.090 -> 0.110 from k=50), whereas the
+`r_judge` ceiling was flat from k=75 to k=100. Those are different samples (300
+vs 50) and different quantities, and `k_max = 75` was chosen on the ceiling's
+saturation, which came from the non-random slice. Stopping where a curve still
+climbs is exactly what a reviewer should attack. **Extended to k=100**: 15,000
+further calls (ranks 75-99), ~$10.4, running.
+
+**What this does NOT show.** BM25 only. Arm A's prompt, which the fidelity arm
+showed **understates** certification by up to 2.6x on the conjunction, so the
+arm-B values at these depths are unmeasured and would be higher. Whether they
+would clear 0.20 at k=75 is not established by anything here.
+
+**Spend.** $22.88. Cumulative **$116.08 settled** plus ~$10.4 in flight.
