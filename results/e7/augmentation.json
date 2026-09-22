@@ -1,0 +1,74 @@
+{
+ "config": {
+  "rows": "runs/h2_judge_n300/rows.jsonl",
+  "h4a": "runs/h4a_depth/judgments.jsonl",
+  "db": "data/wiki/psgs_fts5.db",
+  "n_items": 50,
+  "k": 20,
+  "n_aug": 5,
+  "retrieve_k": 50,
+  "aug_model": "claude-sonnet-5",
+  "judge_model": "claude-opus-5",
+  "workers": 16,
+  "cap_usd": 20.0,
+  "i_accept_the_cost": false,
+  "out": "runs/e7_aug",
+  "seed": 42
+ },
+ "per_hop": {
+  "0": {
+   "single": {
+    "n": 50,
+    "median": 2,
+    "mean": 2.1,
+    "frac_ge3": 0.34,
+    "ci": [
+     0.2243676963506106,
+     0.47846431458517147
+    ]
+   },
+   "fused": {
+    "n": 50,
+    "median": 2,
+    "mean": 2.4,
+    "frac_ge3": 0.38,
+    "ci": [
+     0.2586259584257722,
+     0.5184980497760643
+    ]
+   },
+   "sign_test": {
+    "up": 10,
+    "down": 0,
+    "p": 0.001953125
+   }
+  },
+  "1": {
+   "single": {
+    "n": 50,
+    "median": 2,
+    "mean": 2.64,
+    "frac_ge3": 0.4,
+    "ci": [
+     0.2760818978624575,
+     0.5381881089724063
+    ]
+   },
+   "fused": {
+    "n": 50,
+    "median": 2,
+    "mean": 3.08,
+    "frac_ge3": 0.48,
+    "ci": [
+     0.3479691239550571,
+     0.6148848774119157
+    ]
+   },
+   "sign_test": {
+    "up": 13,
+    "down": 4,
+    "p": 0.049041748046875
+   }
+  }
+ }
+}

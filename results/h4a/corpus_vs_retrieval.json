@@ -1,0 +1,19 @@
+{
+  "n": 300,
+  "buckets": {
+    "f1": {
+      "n": 300,
+      "corpus_limited": 16,
+      "short_at_k100": 33,
+      "short_corpus_limited": 1,
+      "n_deep": 50
+    },
+    "f2": {
+      "n": 300,
+      "corpus_limited": 19,
+      "short_at_k100": 42,
+      "short_corpus_limited": 2,
+      "n_deep": 50
+    }
+  }
+}

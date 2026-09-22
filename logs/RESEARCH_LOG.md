@@ -2070,3 +2070,82 @@ at t=2 is on 21 positives: the Wilson interval on a 21/21 recall is
 [0.839, 1.000], so "loses none" is bounded by the sample, not exact.
 
 **Spend.** $0.00.
+
+---
+
+## H4-req | 2026-09-22T11:42Z | [ANALYSIS] What a retriever would have to deliver, and where the gap actually is
+
+**Why now.** "Retrieval is the bottleneck" is not useful to a reader without a
+number, and it is not even the right claim until corpus scarcity is ruled out.
+Two analyses, **$0.00**, `h4_retriever_requirement.py` and
+`h4_corpus_vs_retrieval.py`.
+
+### 1. The support deficit per item
+
+`deficit(item, hop) = max(0, (2f+1) - r_judge@k)`, summed over both hops. A
+deficit of 0 does NOT mean the item certifies, only that the necessary support
+condition is met and the rest is down to eta and contest. It is a **lower
+bound** on what retrieval must supply.
+
+| f | k | n | at deficit 0 | total extra passages needed | median per item | max |
+|---|---|---|---|---|---|---|
+| 1 | 20 | 300 | 34 (0.113) | **879** | **3.0** | 6 |
+| 1 | 100 | 50 | 17 (0.340) | 87 | 1.0 | 6 |
+| 2 | 20 | 300 | 13 (0.043) | 1827 | 6.0 | 10 |
+| 2 | 100 | 50 | 8 (0.160) | 210 | 4.0 | 10 |
+
+**To make f=1 certification arithmetically possible on the median question, a
+retriever must surface three more genuinely supporting passages in the top 20
+than BM25 does.** Per-hop the requirement is almost exactly symmetric, bridge
+1.46 and final 1.47, which is an independent corroboration of H1's
+falsification from a different statistic.
+
+**What depth alone fixes**, on the 50 items judged to rank 99: going k=20 ->
+k=100 rescues **8** items at f=1 and 7 at f=2, and leaves **33/50 (66%)** still
+short at f=1, **42/50 (84%)** at f=2.
+
+### 2. Is the support missing from the corpus, or present and unretrieved?
+
+Different claims, different remedies, and the evidence is **not symmetric**:
+
+- `R < 2f+1` is **sound** evidence of corpus limitation. A supporting passage
+  must contain the answer, so support <= R. Nothing fixes such an item.
+- `R >= 2f+1` is **not** evidence of retrieval limitation. R counts the answer
+  string anywhere in 21M passages, and most matches are irrelevant to the
+  sub-question. H4a measured precision(support | string hit) falling 0.736 ->
+  0.401 with depth among retrieved passages; corpus-wide it is far lower. This
+  bucket is recorded as INCONCLUSIVE, not as retrieval's fault.
+
+| f | soundly corpus-limited | of the items still short at k=100 |
+|---|---|---|
+| 1 | **16/300 = 0.053** [0.033, 0.085] | 1 of 33 corpus-limited, 32 inconclusive |
+| 2 | 19/300 = 0.063 [0.041, 0.097] | 2 of 42 corpus-limited, 40 inconclusive |
+
+**R distribution: median 412 (bridge) and 324 (final); p10 is 52 and 9.**
+
+**The corpus is answer-rich and support-poor.** The median question's answer
+appears in several hundred corpus passages, only 5.3% of items are provably
+beyond any retriever, and yet the median retrieved support at k=10 is 1. The
+scarce thing is not the answer, it is a passage that **supports the
+sub-question** rather than merely mentioning the answer, and those are not
+concentrated at the top of a BM25 ranking.
+
+**This is what makes the depth saturation coherent.** Going deeper adds
+answer-string matches whose support precision collapses (0.736 -> 0.401), so
+the curve flattens at k=75 while R stays in the hundreds. Depth buys mentions,
+not support.
+
+**Paper-level consequence.** The bottleneck is neither the corpus nor the
+aggregation rule, both of which are now measured and excluded. It is the
+**concentration of genuine support in the ranking**. That is a statement about
+the nature of multi-hop evidence, and it is the claim "Where Certificates
+Cannot Live" should be built on.
+
+**What this does NOT show.** It does not show a better retriever would close
+the 284 inconclusive items: R is a weak upper bound on support and the analysis
+is explicitly one-sided. Settling that needs a retriever that actually surfaces
+support, which is the dense-encoder work on HPC and E7's fusion arm. It also
+does not show the deficits are achievable: "needs 3 more supporting passages"
+is a requirement, not a demonstration that they exist to be found.
+
+**Spend.** $0.00.
