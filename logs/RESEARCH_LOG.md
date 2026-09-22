@@ -1935,3 +1935,62 @@ numbers: different model, dataset and retriever. EA0's 0.33 gold-abstention rate
 remains a property of my prompt, not of RobustRAG.
 
 **Spend.** $0.01 (12-call probe).
+
+---
+
+## TIER0 | 2026-09-22T11:36Z | [DECISION] The frozen Tier 0 rule fires. Paper selected by pre-registration.
+
+**Why now.** E1/E2/E3 are done. logs/PREREGISTRATION.md froze a decision rule
+on 2026-09-21T15:46Z, before any of them ran, and it is time to execute it
+rather than choose a paper after seeing the results.
+
+**The rule, verbatim from the frozen file:** "If E1 shows **median r_ret < 3 at
+k=10 on both hops with no asymmetry**, skip directly to E7. Retrieval becomes
+the only story."
+
+**Trigger check, n=300, measured:**
+
+| hop | median r_judge@10 | median r_extract@10 | median r_string@10 |
+|---|---|---|---|
+| 0 (bridge) | 1.0 | 1.0 | 2.0 |
+| 1 (final) | 1.0 | 0.0 | 1.0 |
+
+**Every definition of r_ret has median < 3 at k=10 on both hops**, including
+r_string, which is the most generous and counts the gold string anywhere in
+title+text. And 3 is exactly 2f+1 at f=1, so **the median item cannot certify
+at the smallest non-trivial budget on any reading of the data.** Asymmetry:
+H1 FALSIFIED, ratio 0.905, bootstrap CI includes 1, direction reversed.
+
+**The rule fires. Both clauses are satisfied. Retrieval is the only story.**
+
+**Paper selected by the frozen table:** "no asymmetry, retrieval does not lift
+r_ret" -> **"Where Certificates Cannot Live": quantified bottleneck, H0's
+validated predictor as a diagnostic.** The two surviving alternatives, "Certify
+the Question" and "Certify the Bridge, Then Compose", both required asymmetry
+to hold, and it does not.
+
+**A branch the frozen table does not cover, recorded not fixed.** The table
+offers "retrieval does not lift r_ret" and, implicitly, that it does. Neither
+matches what H4a measured: depth **does** lift r_judge (bridge 0.340 -> 0.440,
+final 0.400 -> 0.620) but **saturates at k=75** (k=75 and k=100 give identical
+counts) and the lift is insufficient to clear 2f+1 on the median item. So the
+true state is a third branch: **retrieval is a real but bounded lever.** Per
+standing rule 6 the threshold and the table are not moved; this is logged as a
+badly specified branch, the same treatment E2-C's ">20% on 3-4 hop" rule got.
+The paper selection is unaffected, because both clauses of the firing rule are
+satisfied on the measured data and the alternatives are excluded by H1.
+
+**What E7 still decides.** H4a exhausted DEPTH. E7 tests the other retrieval
+lever, query augmentation plus reciprocal rank fusion at matched k, which is
+not depth and is not saturated by H4a's result. If E7 lifts the conjunction the
+paper keeps its bottleneck framing and gains a partial remedy; if it does not,
+the bottleneck is shown to survive the two cheapest interventions available
+without a new retriever. Running.
+
+**What this does NOT do.** It does not retire Theorem 1 or Prop 2. Composition
+remains correct as stated; what falsified is the claim that its precondition is
+commonly satisfiable on this benchmark with this retriever, which is an
+empirical claim about coverage, not a flaw in the argument. The theory keeps its
+place in the paper as the reason the measured quantity is the right one.
+
+**Spend.** $0.00.
