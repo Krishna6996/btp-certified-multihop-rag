@@ -1994,3 +1994,79 @@ empirical claim about coverage, not a flaw in the argument. The theory keeps its
 place in the paper as the reason the measured quantity is the right one.
 
 **Spend.** $0.00.
+
+---
+
+## H0-diag | 2026-09-22T11:40Z | [ANALYSIS] A near-miss circularity, and the screen that survives it
+
+**Why now.** The Tier 0 rule selects "Where Certificates Cannot Live", whose
+stated contribution is "H0's validated predictor as a diagnostic". H0 is
+CONFIRMED at AUROC 0.916, but `r_judge` costs an LLM call per passage: nobody
+pays for a judge to decide whether to pay for a certifier. So the question is
+whether anything cheaper works. `$0.00`, `experiments/h0_free_diagnostic.py`.
+
+**AUROC for the offline certificate at f=1, k=20:**
+
+| feature | needs gold? | needs LLM? | hop0 | hop1 | item (both) |
+|---|---|---|---|---|---|
+| r_string@20 | yes | no | 0.863 | 0.884 | **0.945** |
+| r_judge@20 | yes | judge | 0.898 | 0.929 | 0.969 |
+| plurality | no | extractor | 0.980 | 0.992 | 0.988 |
+| **margin** | no | extractor | 0.996 | 0.999 | **0.999** |
+| n_answers | no | extractor | 0.886 | 0.876 | 0.922 |
+| n_distinct | no | extractor | 0.412 | 0.457 | 0.478 |
+
+**`margin` at 0.999 is circular and is NOT a result.** Checked rather than
+assumed: `margin > 2f AND top block is GOLD` versus the actual certificate over
+all 600 queries gives **600 agree, 0 discordant either way. They are the same
+predicate.** `margin` is the certificate condition with one clause deleted.
+`plurality` at 0.988 is the same problem one step weaker, since `plurality >= 2f+1`
+is necessary for `n1 >= 2f+1` whenever the gold block leads.
+
+**This is the retracted "15/15 validation" failure recurring**, and it got as far
+as a printed table before the check caught it. The rule that would have caught it
+earlier, now explicit: *any feature computed from the certifier's own vote counts
+is a restatement of the certificate until proven otherwise, and the proof is a
+discordance count, not an AUROC.* Standing rule 1 already says r_ret must never
+come from the certifier's votes; it now extends to every predictor of the
+certificate, not just r_ret.
+
+**What survives.**
+
+1. **`n_distinct` is at chance (0.478 item-level).** A clean null: how many
+   *different* answers the isolated passages produce carries no signal about
+   certifiability. Only how many say the *same* thing matters. Worth one line in
+   the paper because it is the intuitive feature a reader would reach for.
+
+2. **`n_answers >= 2f+1` is a structural necessary condition, gold-free and
+   cheap.** `n1 <= n_answers` always, so a query whose top-k yields fewer than
+   `2f+1` non-abstentions cannot certify, whatever the answers are. It rules
+   queries OUT validly. It is not a predictor and is not reported as one.
+
+3. **`r_string` is non-circular and the operating points are useful.** It is a
+   corpus and string property, computed from the passages and the gold answer,
+   never from the certifier's votes. It needs the gold answer, so it is an
+   analysis instrument, not a runtime screen. Item-level screen, keep items with
+   `min over both hops >= t`, n=300, base rate 21/300 = 0.070:
+
+| t | kept | certifiable kept | recall | precision | certifiable lost |
+|---|---|---|---|---|---|
+| 1 | 168/300 | 21 | 1.000 | 0.125 | 0 |
+| **2** | **103/300** | **21** | **1.000** | **0.204** | **0** |
+| 3 | 62/300 | 20 | 0.952 | 0.323 | 1 |
+| 4 | 43/300 | 17 | 0.810 | 0.395 | 4 |
+
+**Every certifiable item in the sample has `r_string >= 2` on both hops.** At
+t=2 the screen discards 197/300 items and loses **none** of the 21 certifiable
+ones, raising precision 0.070 -> 0.204, a 2.9x enrichment at zero cost in
+recall. For analysis that means the in-scope subset is about a third of the
+benchmark and the other two thirds can be excluded before any spend.
+
+**What this does NOT claim.** Not that the benchmark "cannot support
+certification evaluation": that phrasing was retracted earlier and is not being
+revived. This is a scoping instrument for analysis, not a verdict on MuSiQue.
+Not a runtime screen either, since it needs the gold answer. And `recall = 1.000`
+at t=2 is on 21 positives: the Wilson interval on a 21/21 recall is
+[0.839, 1.000], so "loses none" is bounded by the sample, not exact.
+
+**Spend.** $0.00.
