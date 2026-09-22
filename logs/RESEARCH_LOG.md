@@ -2755,3 +2755,53 @@ consequence of that is untested here, since E5-C ran entirely on arm A. That is
 Q33 and Q34, and it is the reason "arm B is better" is not a claim I am making.
 
 **Spend.** $26.77. Cumulative **~$153.3 settled** plus ~$11.70 in flight.
+
+---
+
+## M8-robust | 2026-09-22T15:53Z | [ANALYSIS] The mechanism claim, stress-tested at its weakest point
+
+**Why now.** M8 ("certificates fail from starvation, not contest") is the
+paper's central mechanism claim and everything else rests on it. Contest is
+known to grow in two directions: **with depth** (more passages, more competing
+answers) and **with a less-abstaining prompt** (arm B abstains on 0.771 against
+arm A's 0.824, so more passages emit an answer at all). The claim should
+therefore be tested where both push hardest, not only where it was first
+measured. All 16 cells: 2 prompts x 2 budgets x 2 depths x 2 hops. `$0.00`.
+
+**Coverage share of all certificate failures (STARVED + THIN):**
+
+| arm | f | k | hop | certified | contested | **coverage** |
+|---|---|---|---|---|---|---|
+| A | 2 | 20 | 0 | 30 | 2 (1%) | **99.3%** |
+| A | 1 | 20 | 0 | 67 | 9 (4%) | 96.1% |
+| A | 1 | 75 | 1 | 105 | 21 (11%) | 89.2% |
+| B | 1 | 20 | 1 | 88 | 18 (8%) | 91.5% |
+| B | 1 | 75 | 0 | 102 | 18 (9%) | 90.9% |
+| **B** | **1** | **75** | **1** | 126 | **28 (16%)** | **83.9%** |
+
+**Across all 16 cells coverage runs 83.9% to 99.3%.** The weakest cell is
+exactly the one theory predicts: **arm B** (least abstention), **k=75**
+(deepest), **f=1** (smallest budget, so the margin is easiest to contest),
+**hop 1** (most competing answers). Even there, **28 of 174 failures are
+contested and 146 are starvation**.
+
+**So M8 is not an artifact of my prompt or my depth.** It was first measured on
+arm A at k=20, where contest is 4%, and the obvious objection is that a more
+willing extractor at greater depth would flip it. It does not: contest
+quadruples from 4% to 16% and coverage still carries five sixths of every
+failure.
+
+**This is what licenses the paper's main negative claim.** The aggregation-side
+design space (weighted voting, tuned abstention, better keyword thresholds,
+different `omega`) acts on contest. Contest is at most 16% of the problem in
+the configuration most favourable to it, and typically under 10%. **No
+aggregation rule can recover more than a small fraction of the failures**, which
+is a measurement over 16 configurations rather than an argument.
+
+**What this does NOT show.** Two prompts and one retriever. Contest does grow
+monotonically in both directions tested, so a still-less-abstaining prompt at
+still-greater depth would push further; nothing here bounds that extrapolation.
+And STARVED and THIN are defined on `n1` alone, so this is a statement about
+where failures come from, not about how a defense should be built.
+
+**Spend.** $0.00.
