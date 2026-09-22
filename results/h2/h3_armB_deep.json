@@ -29,6 +29,12 @@
     "B": 46,
     "verdict_B": "inconclusive"
   },
+  "f1_k100": {
+    "n": 300,
+    "A": 33,
+    "B": 49,
+    "verdict_B": "inconclusive"
+  },
   "f2_k10": {
     "n": 300,
     "A": 2,
@@ -57,6 +63,12 @@
     "n": 300,
     "A": 14,
     "B": 31,
+    "verdict_B": "inconclusive"
+  },
+  "f2_k100": {
+    "n": 300,
+    "A": 17,
+    "B": 33,
     "verdict_B": "inconclusive"
   }
 }

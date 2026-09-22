@@ -2805,3 +2805,59 @@ And STARVED and THIN are defined on `n1` alone, so this is a statement about
 where failures come from, not about how a defense should be built.
 
 **Spend.** $0.00.
+
+---
+
+## H3-FINAL | 2026-09-22T16:18Z | [EXP] The last depth. H3 never confirmed, and a claim of mine needs scoping.
+
+**Why now.** Arm B was still rising at k=75, the same loophole I paid $10.40 to
+close for arm A. Extended to k=100, which is the **hard limit**: `rows.jsonl`
+holds exactly 100 retrieved passages per query, so no greater depth exists
+without new retrieval. 15,000 further calls; arm B deep totals **$38.92**.
+
+**f=1, end-to-end, n=300, complete:**
+
+| k | A (mine) | B (RobustRAG's) | verdict on B |
+|---|---|---|---|
+| **10** | 0.027 [0.014, 0.052] | **0.070** [0.046, 0.105] | **FALSIFIED** <- pre-registered |
+| 20 | 0.070 | 0.097 [0.068, 0.135] | FALSIFIED |
+| 50 | 0.090 | 0.137 [0.102, 0.180] | inconclusive |
+| 75 | 0.110 | 0.153 [0.117, 0.198] | inconclusive |
+| **100** | **0.110** | **0.163** [0.126, **0.209**] | inconclusive |
+
+f=2 at k=100: A 0.057, **B 0.110** [0.079, 0.150], inconclusive.
+
+**The complete and precise verdict on the pre-registered headline:**
+
+1. **At the pre-registered setting (f=1, k=10), H3 is FALSIFIED on both
+   prompts**: 0.027 on mine, 0.070 on RobustRAG's, against a 0.10 line.
+2. **H3 is never CONFIRMED at any configuration measured.** The largest point
+   estimate anywhere, across two prompts and six depths, is **0.163**.
+3. **At the single most favourable configuration** (faithful prompt, f=1,
+   k=100), the interval is [0.126, **0.209**] and its upper bound **crosses
+   0.20 for the first time**. The data therefore **cannot exclude** a true rate
+   at or just above the confirmation line in that one configuration. That is
+   stated rather than rounded away.
+
+**A claim of mine needs scoping, and this is the correction.** The H3-deep-100
+entry reported "**the conjunction saturates at k=75**" on the strength of arm A
+giving an identical 33/300 at k=75 and k=100. **That is true of arm A and not
+of arm B**, which gains 0.153 -> 0.163 over the same interval and **had not
+saturated when the available depth ran out**. So saturation is **prompt
+dependent**, not a property of the conjunction: the more willing extractor keeps
+finding usable support in ranks 75-99 where the more abstaining one has stopped.
+The earlier sentence is not retracted, it is scoped to arm A, and "BM25 depth
+saturates" must not be written unqualified.
+
+**What the whole H3 programme cost and produced.** 96,000 extract calls across
+two prompts and six depths on 300 items, plus the reused judge. The
+pre-registered question is answered decisively; the exploratory extension is
+answered honestly as inconclusive-at-the-edge rather than pushed into either
+band.
+
+**What this does NOT show.** BM25 only, k=100 only because the corpus of saved
+passages ends there, and arm B's curve was still climbing. A deeper retrieval,
+or a dense retriever, could plausibly carry arm B past 0.20; nothing here
+excludes that, and it is precisely what the HPC dense arm tests.
+
+**Spend.** $12.15 this step. **Cumulative $167.36 of $500**, 152,433 calls.
