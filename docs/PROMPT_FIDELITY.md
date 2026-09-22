@@ -1,5 +1,51 @@
 # Isolated-prompt fidelity against RobustRAG's release
 
+> ## RETRACTED, 2026-09-22: the direction argument below is WRONG.
+>
+> The paired arm ran (n=600 queries, 12,000 calls, $9.84) and **violated the
+> pre-registered prediction in the section "Why difference 1 biases my numbers,
+> and in which direction"**. That section argued my certification rates would be
+> **optimistic**. They are **pessimistic**. RobustRAG's own prompt certifies
+> MORE than mine, everywhere:
+>
+> | | A (mine) | B (theirs) | exact McNemar |
+> |---|---|---|---|
+> | per-query certified, f=1, k=20 | 0.235 [0.203, 0.271] | **0.292** [0.257, 0.329] | p=0.0000 |
+> | per-query certified, f=2, k=20 | 0.127 [0.102, 0.156] | **0.192** [0.162, 0.225] | p=0.0000 |
+> | end-to-end, f=1, k=10 | 0.027 | **0.070** | p=0.0002 |
+>
+> **Where the reasoning failed.** I argued from answer LENGTH: unconstrained
+> answers fragment non-gold labels, lowering `n2`. Lengths turned out nearly
+> identical (15.3 vs 14.4 chars) and fragmentation went the OTHER way (1.19 vs
+> 1.38 distinct non-gold labels). The dominant mechanism is the **abstention
+> threshold**, which I noticed in the 12-call probe and did not promote to the
+> prediction. Mine abstains on 0.824 of passages, theirs on 0.771, because
+> "the passage does not contain the answer" is a stricter bar than "no relevant
+> information found". Less abstention raises **both** counts, but raises `n1`
+> far more in absolute terms (+0.69, from 2.04 to 2.73) than `n2` (+0.19, from
+> 0.67 to 0.86), so the margin `n1 - n2` widens.
+>
+> **The lesson, which is the reusable part.** I reasoned about a second-order
+> effect (label fragmentation) while a first-order one (how often the model
+> answers at all) sat in the probe output I had already looked at. A prompt
+> difference should be analysed at the **abstention rate** first, because that
+> gates every count downstream.
+>
+> **What survives, checked rather than assumed:**
+> - **H3 is FALSIFIED on BOTH prompts** at the pre-registered f=1, k=10:
+>   0.027 [0.014, 0.052] on mine, **0.070 [0.046, 0.105] on theirs**, against a
+>   0.10 falsification line.
+> - **M8 survives**: coverage (STARVED + THIN) is **91.5-96.7%** of all failures
+>   under their prompt, against 96.0-99.3% under mine. Contest rises from
+>   0.7-4.4% to 3-8% and still does not come close to binding.
+> - Every absolute certification rate reported from arm A is **understated**,
+>   by roughly 1.24x per-hop and up to 2.6x on the conjunction. Rates quoted
+>   from arm A must say so.
+>
+> The analysis below is kept unedited as the record of what was predicted
+> before the measurement.
+
+
 Status: **diffed against source, 2026-09-22.** This closes the live gap flagged
 in the handover ("the isolated prompt in src/btp/defenses/robustrag.py has not
 been diffed against RobustRAG's released prompt").

@@ -198,6 +198,17 @@ corpus limitation, nothing more.
 
 ## 3. RETRACTED. Claimed, then withdrawn.
 
+### R8. "My isolated prompt makes certification LOOK EASIER than RobustRAG's"
+**Retracted 2026-09-22 by direct measurement.** docs/PROMPT_FIDELITY.md argued
+that unconstrained answer length fragments `n2` and therefore inflates my
+certification rates. The paired arm (n=600, $9.84) shows the opposite at
+p=0.0000: their prompt certifies 0.292 vs my 0.235 at f=1, k=20. The driver is
+the **abstention rate** (mine 0.824, theirs 0.771), not answer length, and it
+raises `n1` by +0.69 against `n2` by +0.19. **All arm-A certification rates in
+this repo are understated.** The qualitative conclusions (H3 falsified, M8
+coverage-limited) survive on both prompts and were re-checked, not assumed.
+
+
 | claim | why withdrawn |
 |---|---|
 | "The redundancy bound is new" | It is P1, classical. I had even listed the DPA lineage in my own reading list as superset risk and then presented it as a contribution anyway |
