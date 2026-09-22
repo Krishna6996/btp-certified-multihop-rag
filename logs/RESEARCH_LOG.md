@@ -1604,3 +1604,78 @@ final 0.457 -> 0.713 from k=20 to k=100), so depth lifts the STRING count. Wheth
 it lifts judged support is the next measurement and it is not HPC-bound.
 
 **Spend.** $43.20 this step. Cumulative **$59.90 of $500**.
+
+---
+
+## H4a | 2026-09-22T11:05Z | [EXP] Depth lifts judged support, but adds collisions faster than evidence
+
+**Why now.** The Tier 0 rule fired, making E7 the critical path, but the
+candidate paper "Where Certificates Cannot Live" is conditioned on "retrieval
+does not lift r_ret" and that was UNMEASURED: H2 capped the judge at k_llm=20.
+Only r_string was known past 20, and r_string is a proxy.
+
+**What ran.** `experiments/h4a_depth_lifts_r_judge.py`. Judged ranks 20..99 for
+the FIRST 50 items in H2's filter and order, **reusing** H2's rank 0..19
+judgments so no passage is judged twice and the curve is continuous. Judge held
+at **claude-opus-5**, identical to H2, or the two halves of the curve would not
+be comparable. 8,000 calls, 0 errors, **$23.09**.
+`results/h4a/depth_curve.json`. **Arms differ in k only.**
+
+**Result: depth lifts r_judge, asymmetrically, and saturates by k=75.**
+
+| hop | k=20 | k=30 | k=50 | k=75 | k=100 |
+|---|---|---|---|---|---|
+| bridge, frac r_judge>=3 | 0.340 | 0.360 | 0.400 | **0.440** | 0.440 |
+| bridge, median | 2 | 2 | 2 | 2 | 2 |
+| final, frac r_judge>=3 | 0.400 | 0.520 | 0.580 | **0.620** | 0.620 |
+| final, median | 2 | 3 | 3 | 4 | 5 |
+
+n=50 per hop. Wilson CIs are wide, e.g. bridge k=100 is [0.312, 0.577] and
+final k=100 is [0.482, 0.741]. **Depth is a real but BOUNDED lever**: +10 pp on
+the bridge hop and +22 pp on the final hop from k=20 to k=100, flat after k=75.
+
+**The marginal-yield result, and this is the sharpest finding of the session.**
+
+| rank band | n | judged supporting | string-hit | precision(support given string-hit) |
+|---|---|---|---|---|
+| 0-19 (from H2) | 2,000 | 0.118 | 0.161 | **0.736** |
+| 20-99 (new) | 8,000 | 0.025 | 0.064 | **0.401** |
+
+Deep ranks are 4.7x less likely to support, and when they DO contain the gold
+string they are much more likely to be a **name collision**: precision of
+string-match as a support proxy nearly halves, 0.736 -> 0.401.
+
+**Consequence: r_string is an increasingly BAD proxy for r_ret as k grows.** At
+k=100 a string-based count overstates support by roughly 1/0.401 = 2.5x. Any
+redundancy number reported at large k without a judge is inflated, and the size
+of the inflation grows with depth. This retroactively justifies the judge pass
+as necessary rather than merely careful, and it is a methodological point for
+the paper: the cheap proxy fails precisely in the regime where you would reach
+for it.
+
+**Mechanistic corroboration of the H1 diagnosis.** H2 attributed the H1
+direction reversal to retrieved redundancy tracking QUERY SPECIFICITY rather
+than answer popularity, with the final hop's sub-question carrying the resolved
+bridge entity as a high-IDF term. That predicts depth should help the FINAL hop
+more, and it does: +22 pp versus +10 pp. This is a prediction made before the
+measurement and borne out, not a post-hoc story.
+
+**Sampling caveat, and it cuts against the final-hop curve.** At k=20 the n=50
+subsample gives bridge 0.340 versus the full n=300 run's 0.337, consistent; but
+final 0.400 versus the full run's 0.330, which is NOT. **The subsample's final
+hop is more certifiable than the full set**, so the final-hop depth curve is
+plausibly optimistic. The bridge curve is trustworthy at this n; the final curve
+needs the full 300 before any number from it is quoted.
+
+**What this does NOT show.** n=50 per hop, so the apparent reverse asymmetry at
+depth (final 0.62 versus bridge 0.44 at k=100) has OVERLAPPING CIs and is not
+significant. Direction is consistent across every k and matches the mechanism,
+which is suggestive and underpowered. BM25 only.
+
+**Paper selection: NOT "Where Certificates Cannot Live".** That title required
+retrieval not to lift r_ret, and it does. The honest framing is a lever with a
+ceiling: certifiable fraction rises to 0.44 and 0.62 at k=100 from 0.34 and 0.40
+at k=20, then stops, while the cost of the lever is a collapsing precision on
+the cheap proxy.
+
+**Spend.** $23.09 this step. Cumulative **$82.99 of $500**.
