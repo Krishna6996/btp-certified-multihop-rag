@@ -50,6 +50,51 @@ remove up to `f` benign supporting passages.
 > benign passage is lost) every bound below loses a factor of two. State which
 > model you use. Reviewers check this.
 
+### 2a. The three budget models, named
+
+`src/btp/theory/runtime.py` implements three and dispatches on them via
+`MODEL_ALIASES`. This document previously named only "addition" in passing while
+the code attributed the full triple to "Proposition 3 in THEORY.md", so the
+definitions are stated here and every result in the repo says which one it uses.
+
+| alias | name | what the attacker does | condition, and over WHICH passages |
+|---|---|---|---|
+| `A` | **addition** | the retrieved set grows to `k+f`; **no benign passage is lost** | `W - U > f`, counted over **all `k`** |
+| `I` | **injection** | `f` documents enter the top-k; the **bottom `f` benign passages are ejected** (RobustRAG Sec. II-B) | `W - U > 2f`, counted over the **top `k-f` only** |
+| `M` | **modification** | the attacker **replaces any `f`** of the `k` retrieved passages (RobustRAG App. A-C) | `W - U > 2f`, counted over **all `k`** |
+
+The factor of two in `I` and `M` is Assumption 1: the attacker both **adds** up
+to `f` votes for a competitor and **removes** up to `f` benign supporting
+passages, so the clean winner can be as low as `W - f` and the clean runner-up
+as high as `U + f`. Under `A` nothing is removed, so only the `+f` applies.
+
+**`I` and `M` do NOT share a condition, despite both showing `2f`.** `I`
+truncates the pool to the top `k-f` by rank BEFORE counting, because the
+ejected passages are exactly the bottom `f`. `M` lets the attacker choose which
+`f` to replace, so nothing can be assumed about rank and the count runs over
+all `k`. The two therefore disagree, and `I` is the weaker requirement whenever
+the competing votes sit at the tail:
+
+```
+labels = [GOLD, GOLD, GOLD, x]   (rank order),  f = 1
+  A : counts over all 4    -> 3 - 1 = 2 >  1   CERTIFIES
+  I : counts over top 3    -> 3 - 0 = 3 >  2   CERTIFIES   (the x was ejected)
+  M : counts over all 4    -> 3 - 1 = 2 >  2   FAILS
+```
+
+Verified against `offline_certified` rather than asserted; `I` is also
+rank-dependent, giving different answers for `[x, x, GOLD, GOLD, GOLD]` and
+`[GOLD, GOLD, GOLD, x, x]`. `M` is the conservative default and is what every
+number here uses.
+
+> **EVERY NUMBER IN THIS REPOSITORY USES MODEL `M`.** The frozen `2f` in the
+> pre-registration is modification. `offline_certified(labels, target, f, "M")`
+> is the call behind H2, H3, H4a, E7 and the deep run. Where a number would
+> differ under `A`, that is stated at the number, not here.
+
+`certify.py` calls `M` "displacement" and `A` "addition"; use `MODEL_ALIASES`
+rather than the raw strings.
+
 ---
 
 ## 3. The certificate, derived twice
