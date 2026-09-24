@@ -23,17 +23,27 @@ K = 10; OUT = "runs/n5_undecomposed"; os.makedirs(OUT, exist_ok=True)
 items = [it for it in musique.load("data/musique_ans_v1.0_dev.jsonl", n_hops=2, limit=None)
          if not is_comparison_question(it.question) and it.supporting_paragraph(0) and it.supporting_paragraph(1)][:300]
 rows_p = os.path.join(OUT, "rows.jsonl")
+def _search(chunk):
+    # each worker opens its own read-only connection; identical search to the main runs
+    idx = FTS5Index("data/wiki/psgs_fts5.db"); res = []
+    for qid, q in chunk:
+        res.append((qid, [(h.row, h.title, h.text) for h in idx.search([q], 20)[0]]))
+    return res
 if not os.path.exists(rows_p):
-    idx = FTS5Index("data/wiki/psgs_fts5.db"); out = []
-    for i, it in enumerate(items):
-        hits = idx.search([it.question], 20)[0]
+    import multiprocessing as mp
+    work = [(it.qid, it.question) for it in items]
+    chunks = [work[i::8] for i in range(8)]
+    with mp.get_context("fork").Pool(8) as pool:   # fork: workers run only _search
+        got = dict(x for part in pool.map(_search, chunks) for x in part)
+    out = []
+    for it in items:
         out.append({"key": f"{it.qid}|U", "qid": it.qid, "hop": 0, "sub_q": it.question,
                     "gold": [it.hops[1].answer] + list(it.aliases),
-                    "passages": [{"rank": r, "row": h.row, "title": h.title, "text": h.text, "extract_answer": None, "judge": None}
-                                 for r, h in enumerate(hits)]})
-        if (i + 1) % 50 == 0: print(f"  retrieved {i+1}/300", flush=True)
+                    "passages": [{"rank": r, "row": row, "title": t, "text": tx, "extract_answer": None, "judge": None}
+                                 for r, (row, t, tx) in enumerate(got[it.qid])]})
     with open(rows_p, "w") as fh:
         for r in out: fh.write(json.dumps(r) + "\n")
+    print(f"retrieved {len(out)} questions", flush=True)
 rows = [json.loads(l) for l in open(rows_p)]
 their, _ = fetch_their_prompt()
 client = anthropic.Anthropic(timeout=120.0, max_retries=5); ledger = Ledger(os.path.join(OUT, "spend.jsonl"))

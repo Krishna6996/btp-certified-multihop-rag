@@ -3060,3 +3060,45 @@ Cannot Live" overstates it; the defensible claim is that certification is rare
 at standard retrieval depth and limited by retrieved support.
 
 **Spend.** $7.05 this review. Cumulative **$211.14**.
+
+---
+
+## REVIEW-1 | 2026-09-24T06:53Z | [REVIEW] Reviewer-style audit: two verdicts corrected, one hypothesis restated, four new measurements
+
+**Why now.** The user asked for every experiment to be rechecked as a reviewer
+would, with failures explained by formulas. Full audit in `docs/REVIEW.md`.
+
+**Verdicts re-scored against the pre-registered rules.**
+- **H1** was stated backwards on the midterm slides ("hop 1 is harder"). The
+  registered H1 is that the BRIDGE hop has MORE support. Verdict unchanged:
+  falsified (ratio 0.905, CI 0.68-1.19).
+- **H2 is INCONCLUSIVE, not falsified.** Its only falsification condition is
+  undefended hijack < 10%; measured 23-43%. Confirmation fails on the
+  "exactly 0 when certified" clause (8 cases, all pre-existing) and on
+  iso < vanilla at r = 1, f = 2.
+- **H4 is CONFIRMED.** Certification rises monotonically by more than 5 points
+  (2.7% -> 11.0%, model M, our prompt, k = 10 -> 100) and plurality accuracy
+  RISES with depth (43.7% -> 53.0%; RobustRAG prompt 50.3% -> 56.3%), so the
+  accuracy-cost clause holds.
+- Scoreboard is 2 confirmed, 2 falsified, 1 inconclusive.
+
+**New measurements.**
+- RobustRAG's faithful keyword certificate: **15.7% at k = 20, 20.7% at k = 50**
+  (8.3% at k = 10). Per hop at k = 50: 128/300 and 137/300. $1.00 incremental.
+- Semantic answer matching (`n7`, $0.11): string matching missed 45 of 80
+  sampled correct answers; relabelling 67 answers across 48 hops raises
+  injection end-to-end to 14.3% (k = 10) and 17.7% (k = 20).
+- Judge recall on MuSiQue gold paragraphs: 376/469 = 80.2%. Precision unmeasured.
+- Binomial model: `p ~= sum_r pi(r) P[Bin(r, eta) >= 2f+1]` predicts 0.169 vs
+  measured 0.170 per hop at k = 10 (0.240 vs 0.235 at k = 20), eta = 0.72.
+  Ceilings with eta = 1: both hops r >= 3 for 7.3% of questions at k = 10
+  (model M), both r >= 2 for 17.7% (injection).
+- A real example corrected: for "Steve Hillage >> spouse", 5 of the top 10
+  passages name Miquette Giraudy as his "longtime partner" or "songwriting
+  partner"; none says "spouse". The judge counts no support.
+
+**Pending:** RobustRAG on the undecomposed question (H3's required baseline),
+running as `n5`.
+
+**Also:** the midterm deck rebuilt as a research-style talk (`slides/`), every
+number recomputed from raw runs by `slides/extract_numbers_v2.py`.

@@ -1,0 +1,112 @@
+{
+ "isolate": {
+  "path": "eq/isolate.png",
+  "w": 9.036,
+  "h": 0.416
+ },
+ "m_bounds": {
+  "path": "eq/m_bounds.png",
+  "w": 5.232,
+  "h": 0.344
+ },
+ "m_cert": {
+  "path": "eq/m_cert.png",
+  "w": 2.62,
+  "h": 0.344
+ },
+ "i_cert": {
+  "path": "eq/i_cert.png",
+  "w": 3.92,
+  "h": 0.444
+ },
+ "runtime": {
+  "path": "eq/runtime.png",
+  "w": 5.808,
+  "h": 0.336
+ },
+ "kw_tau": {
+  "path": "eq/kw_tau.png",
+  "w": 4.424,
+  "h": 0.344
+ },
+ "kw_sets": {
+  "path": "eq/kw_sets.png",
+  "w": 9.928,
+  "h": 0.404
+ },
+ "kw_cert": {
+  "path": "eq/kw_cert.png",
+  "w": 5.628,
+  "h": 0.344
+ },
+ "lemma": {
+  "path": "eq/lemma.png",
+  "w": 1.436,
+  "h": 0.344
+ },
+ "corollary": {
+  "path": "eq/corollary.png",
+  "w": 6.092,
+  "h": 0.336
+ },
+ "multihop": {
+  "path": "eq/multihop.png",
+  "w": 3.592,
+  "h": 0.356
+ },
+ "decomp": {
+  "path": "eq/decomp.png",
+  "w": 4.412,
+  "h": 0.344
+ },
+ "theorem": {
+  "path": "eq/theorem.png",
+  "w": 6.784,
+  "h": 0.4
+ },
+ "proof": {
+  "path": "eq/proof.png",
+  "w": 10.208,
+  "h": 0.4
+ },
+ "binom_p": {
+  "path": "eq/binom_p.png",
+  "w": 4.576,
+  "h": 0.592
+ },
+ "binom_def": {
+  "path": "eq/binom_def.png",
+  "w": 4.84,
+  "h": 0.812
+ },
+ "e2e": {
+  "path": "eq/e2e.png",
+  "w": 4.78,
+  "h": 0.344
+ },
+ "need": {
+  "path": "eq/need.png",
+  "w": 3.852,
+  "h": 0.416
+ },
+ "ceiling": {
+  "path": "eq/ceiling.png",
+  "w": 5.36,
+  "h": 0.344
+ },
+ "dE": {
+  "path": "eq/dE.png",
+  "w": 2.872,
+  "h": 0.336
+ },
+ "h2": {
+  "path": "eq/h2.png",
+  "w": 8.724,
+  "h": 0.344
+ },
+ "h1": {
+  "path": "eq/h1.png",
+  "w": 1.976,
+  "h": 0.356
+ }
+}
