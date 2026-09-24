@@ -22,7 +22,7 @@ Claims 1 and 2 hold. Claim 3 holds in direction but the headline number was
 the most pessimistic of several defensible configurations: 2.7% under the
 strictest attacker model with our stricter prompt, against 14.3% under
 RobustRAG's own attacker model with its prompt and correct answer matching,
-and 25% at deep retrieval. Two hypotheses were mis-scored against our own
+20.7% with RobustRAG's own certificate at k = 50, and 25% at deep retrieval. Two hypotheses were mis-scored against our own
 rules, one was stated backwards on the slides, and the baseline that H3's
 confirmation rule requires was never run until this review.
 
@@ -52,7 +52,7 @@ keywords appearing in at least `tau = min(beta, alpha * L)` isolated answers
 (`beta = 3`, `alpha = 0.3`, `L` = non-abstaining answers), answers from them,
 and certifies if every keyword set an attacker could force still gives a
 correct answer. Reimplemented from their released code (`n3`): **8.3% end to
-end at k = 10, 15.7% at k = 20**. Our earlier approximation of it (S6) was not
+end at k = 10, 15.7% at k = 20, 20.7% at k = 50**. Our earlier approximation of it (S6) was not
 their rule: it required both an absolute count of 2 and a 0.3 fraction.
 
 **E3. String matching threw away correct answers.** Of extractor answers on

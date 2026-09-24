@@ -22,11 +22,12 @@ under fairer setups:
 | configuration, f = 1 | k = 10 | k = 100 |
 |---|---|---|
 | our prompt, model M (headline below) | 2.7% | 11.0% |
-| **RobustRAG's actual keyword certificate**, reimplemented from their code | **8.3%** | not run |
+| **RobustRAG's actual keyword certificate**, reimplemented from their code | **8.3%** | 20.7% at k = 50 |
 | RobustRAG's prompt, majority vote, injection (their threat model) | 11.7% | **25.3%** |
 
 H3 still fails at k = 10 under every configuration, including RobustRAG's own
-method. But "never above 16.3%" is only true under model M, and the missing-
+method. Re-scored against the registered rules (docs/REVIEW.md): H0 confirmed, H1 falsified,
+H2 inconclusive (not falsified), H3 falsified, H4 confirmed. But "never above 16.3%" is only true under model M, and the missing-
 evidence share of failures is ~91% at k = 10 but ~72% at k = 100 under
 injection. Also measured: MuSiQue's gold evidence is present in the corpus for
 86.7% of hops, and natural-language sub-questions did not help. Details:
