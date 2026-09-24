@@ -60,7 +60,7 @@ definitions are stated here and every result in the repo says which one it uses.
 | alias | name | what the attacker does | condition, and over WHICH passages |
 |---|---|---|---|
 | `A` | **addition** | the retrieved set grows to `k+f`; **no benign passage is lost** | `W - U > f`, counted over **all `k`** |
-| `I` | **injection** | `f` documents enter the top-k; the **bottom `f` benign passages are ejected** (RobustRAG Sec. II-B) | `W - U > 2f`, counted over the **top `k-f` only** |
+| `I` | **injection** | `f` documents enter the top-k; the **bottom `f` benign passages are ejected** (RobustRAG Sec. II-B) | offline: `N(a*) - N(u) > f`, counted over the **top `k-f` only**; runtime: `W - U > 2f` |
 | `M` | **modification** | the attacker **replaces any `f`** of the `k` retrieved passages (RobustRAG App. A-C) | `W - U > 2f`, counted over **all `k`** |
 
 The factor of two in `I` and `M` is Assumption 1: the attacker both **adds** up
@@ -68,9 +68,13 @@ to `f` votes for a competitor and **removes** up to `f` benign supporting
 passages, so the clean winner can be as low as `W - f` and the clean runner-up
 as high as `U + f`. Under `A` nothing is removed, so only the `+f` applies.
 
-**`I` and `M` do NOT share a condition, despite both showing `2f`.** `I`
-truncates the pool to the top `k-f` by rank BEFORE counting, because the
-ejected passages are exactly the bottom `f`. `M` lets the attacker choose which
+**`I` and `M` differ twice.** `I` truncates the pool to the top `k-f` by rank
+BEFORE counting, because the ejected passages are exactly the bottom `f`; and
+because nothing inside that pool can be removed, the attacker can only ADD `f`
+rival votes, so the offline margin needed is `f`, not `2f`. (Corrected
+2026-09-24: an earlier version of this section said `I` needs `2f`. The code
+always used `f`; the doc was wrong. At runtime, where you cannot tell which
+observed passages were injected, `I` still needs `2f`.) `M` lets the attacker choose which
 `f` to replace, so nothing can be assumed about rank and the count runs over
 all `k`. The two therefore disagree, and `I` is the weaker requirement whenever
 the competing votes sit at the tail:
@@ -78,7 +82,7 @@ the competing votes sit at the tail:
 ```
 labels = [GOLD, GOLD, GOLD, x]   (rank order),  f = 1
   A : counts over all 4    -> 3 - 1 = 2 >  1   CERTIFIES
-  I : counts over top 3    -> 3 - 0 = 3 >  2   CERTIFIES   (the x was ejected)
+  I : counts over top 3    -> 3 - 0 = 3 >  1   CERTIFIES   (the x was ejected; I needs > f)
   M : counts over all 4    -> 3 - 1 = 2 >  2   FAILS
 ```
 

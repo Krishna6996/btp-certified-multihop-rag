@@ -2957,3 +2957,45 @@ before it finished. Renamed to `..._n300.json`, note corrected, pilot restored
 from `results/e5/pilot_n25/`.
 
 **Spend.** $29.45 (E5) + $6.78 (S4 pool).
+
+---
+
+## NEUTRAL-1 | 2026-09-24T05:26Z | [ANALYSIS] Under RobustRAG's own threat model, H3's number looks very different
+
+**Why now.** The user asked for a neutral review of whether the negative results
+are artifacts of our own choices. Every H3 number so far used **model M**
+(the attacker may replace ANY f passages), which is what the pre-registration
+froze. RobustRAG's main threat model, and PoisonedRAG's realistic one, is
+**injection**: planted passages rank high and push the bottom f real passages
+out. Same saved votes, recomputed, $0.00.
+
+**End-to-end certified, f=1, n=300:**
+
+| | k=10 | k=20 | k=50 | k=100 |
+|---|---|---|---|---|
+| our prompt, model M (reported headline) | **0.027** | 0.070 | 0.090 | 0.110 |
+| our prompt, injection | 0.090 | 0.107 | 0.137 | 0.180 |
+| RobustRAG prompt, model M | 0.070 | 0.097 | 0.137 | 0.163 |
+| **RobustRAG prompt, injection** | **0.117** | 0.147 | 0.183 | **0.253** |
+
+**Stated plainly.** With RobustRAG's released prompt and RobustRAG's threat
+model, end-to-end certification is **11.7% at the pre-registered k=10**
+(the INCONCLUSIVE band, not falsified) and **25.3% at k=100**, above the 20%
+confirmation line. The 2.7% headline came from stacking the strictest attacker
+model on the stricter of the two prompts. **H3 remains FALSIFIED as
+pre-registered** (the frozen condition is model M) and the threshold is not
+moved, but "Where Certificates Cannot Live" overstates the result: under the
+standard setup certification is modest, not vanishing.
+
+**A correction found on the way.** THEORY.md section 2a (written 2026-09-22)
+said the injection model needs margin 2f over the top k-f. The code always used
+**f**: under injection the ejected passages are exactly the bottom f, already
+outside the counted pool, so the attacker can only add f rival votes. The doc
+was wrong, the numbers were not. The 2a tests missed it because their example
+cleared both bars; a discriminating test is added (68 pass).
+
+**What this does NOT show.** It still evaluates exact-answer majority voting.
+RobustRAG's actual keyword-aggregation certificate is different again (keywords
+kept at count >= min(3, 0.3 x live answers), final answer generated from the
+keyword hints, certified if correct for every hint set the attacker can force)
+and has not been run faithfully. That is next.

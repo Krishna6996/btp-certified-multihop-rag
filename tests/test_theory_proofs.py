@@ -428,3 +428,14 @@ def test_every_repo_number_is_model_M():
     labs = ["GOLD"] * 3 + ["x"]
     # the frozen condition is n1 - n2 > 2f, which is exactly model M
     assert offline_certified(labs, "GOLD", 1, "M") == ((3 - 1) > 2 * 1)
+
+
+def test_model_I_offline_margin_is_f_not_2f():
+    """Separates f from 2f, which the earlier 2a tests did not.
+
+    [G,G,G,x,x] at f=1: injection counts the top 4 = [G,G,G,x], margin 2.
+    2 > f=1 certifies; 2 > 2f=2 would not. THEORY.md 2a once said 2f."""
+    labs = ["GOLD", "GOLD", "GOLD", "x", "x"]
+    assert offline_certified(labs, "GOLD", 1, "I") is True
+    # model M over all 5: 3 - 2 = 1, not > 2
+    assert offline_certified(labs, "GOLD", 1, "M") is False
