@@ -315,6 +315,44 @@ function traceTable(s, hop, x, w, title) {
     "Both hops reaching 2 correct votes is necessary, not sufficient: at k = 100 rival answers block many of them (slide on failure types).",
   ], { x: 7.2, y: 2.3, w: 5.53, h: 4.5, fontSize: 15 });
 }
+// ---------------------------------------------------------------- 16d better ranking (n10)
+if (N.dense) {
+  const d = N.dense, r = d.recall10, fp = (x) => (x < 0.001 ? "< 0.001" : x < 0.01 ? x.toFixed(4) : x < 0.1 ? x.toFixed(3) : x.toFixed(2));
+  const s = slide("Better ranking: re-ordering the same 100 passages", "We re-ordered each list's BM25 top 100 with a small dense model and recounted the votes we already had. No new retrieval and no new model calls. The gold passage moves into the top ten more often, and decomposed certification rises, reaching twenty percent at k equals twenty. The whole question barely moves, because no ranking recovers passages that state both facts.");
+  T(s, `Re-rank each saved BM25 top 100 with a small dense model (bge-small) and recount the saved votes: no new retrieval, no new model calls. Gold passage in the top 10: ${P(r.bm25)} with BM25, ${P(r.dense)} after re-ranking (${P(r.bm25_at100)} in the top 100).`,
+    { x: MX, y: 1.35, w: CW, h: 0.8, fontSize: 15 });
+  TABLE(s, [["Injection, f = 1", "Decomposed, BM25 order", "Decomposed, dense order", "Paired p", "Whole question, BM25", "Whole question, dense"]].concat(
+    ["10", "20", "50"].map((k) => { const x = d.k[k].I;
+      return [`k = ${k}`, P(x.dec_bm25), { text: P(x.dec_dense), options: { bold: true } }, fp(x.dec_dense_vs_bm25.p), P(x.whole_bm25), P(x.whole_dense)]; })),
+    [1.6, 2.2, 2.2, 1.4, 2.2, 2.53], { rowH: 0.42, y: 2.3, fontSize: 13 });
+  const x20 = d.k["20"].I, c20 = x20.dense_dec_vs_whole;
+  BL(s, [
+    `At k = 20 decomposition reaches ${P(x20.dec_dense)}, up from ${P(x20.dec_bm25)} (p = ${fp(x20.dec_dense_vs_bm25.p)}): the 20% H3 asked for, one step deeper than registered.`,
+    "The whole question barely moves. A single-fact sub-question finds single-fact passages; no ranking recovers passages that state both facts.",
+    `With dense ordering, decomposition beats the whole question by ${c20.a_only} to ${c20.b_only} questions at k = 20 (p = ${fp(c20.p)}).`,
+  ], { x: MX, y: 4.3, w: CW, h: 2.5, fontSize: 15 });
+}
+// ---------------------------------------------------------------- 16e combining the routes (n11)
+if (N.cascade) {
+  const c = N.cascade, ex = c.example;
+  const inj = (k) => c["injection_" + k], mm = (k) => c[k];
+  const row = (name, fI, fM) => [name, String(fI(inj("10"))), String(fI(inj("20"))), String(fM(mm("10"))), String(fM(mm("20")))];
+  const s = slide("Combining the two routes soundly", "The two routes certify different questions, so answering with either looks like a big gain. But a deployed system chooses its route from the attacked votes, so the attacker also controls which route answers. We enumerated every single-passage attack on all three retrieved lists. A sound design exists, check the whole question and otherwise answer with the decomposed majority, but it adds only a few questions.");
+  T(s, "A deployed system picks its route from the attacked votes. We enumerated every single-passage attack on all three retrieved lists (f = 1) and counted the questions whose output is gold under every attack (of 300).",
+    { x: MX, y: 1.35, w: CW, h: 0.8, fontSize: 15 });
+  TABLE(s, [["Design", "Injection, k = 10", "Injection, k = 20", "Model M, k = 10", "Model M, k = 20"],
+    row("Decomposed alone", (x) => x.alone_exact_D, (x) => x.offline_D),
+    row("Whole question alone", (x) => x.alone_exact_W, (x) => x.offline_W),
+    row("Either route certified (not a decision rule)", (x) => x.naive_either, (x) => x.naive_either),
+    row("Both routes runtime-checked", (x) => Math.max(x.cascade_DW, x.cascade_WD), (x) => Math.max(x.exact_DW, x.exact_WD)),
+    row("Check the whole question, else decomposed majority", (x) => x.fallback_WD, (x) => x.fallback_exact_WD),
+  ], [5.3, 1.7, 1.7, 1.7, 1.73], { rowH: 0.4, y: 2.25, fontSize: 13 });
+  T(s, [{ text: "Why the gain is small (real case). ", options: { bold: true } },
+        { text: `"${ex.question}" Decomposition alone is certified (hop 1: 5 votes vs 1; hop 2: 3 vs 0). The whole question has 2 votes for Julia Clapp Murdock, her own mother. One edited passage that sits in both lists adds a stray vote at hop 2, so decomposition fails its check, and a third vote for the wrong answer, so the whole question passes. "Either route" answers wrong.` }],
+    { x: MX, y: 4.8, w: CW, h: 1.5, fontSize: 14 });
+  T(s, "For single routes the enumeration reproduces the offline certificate exactly (35 = 35 and 26 = 26 at k = 10), a check that the certificate is tight on this data.",
+    { x: MX, y: 6.35, w: CW, h: 0.5, fontSize: 13, color: MUTED });
+}
 // ---------------------------------------------------------------- 17 binomial model
 {
   const b = N.binom_k10, b2 = N.binom_k20;
@@ -508,8 +546,8 @@ if (N.depth) {
   BL(s, [
     "Run 2WikiMultihopQA through the same pipeline and index; its per-hop evidence triples map directly onto MuSiQue-style sub-questions. Then HotpotQA. Use random samples.",
     "Report injection as the main threat model. For model M, count the attacker's budget in articles. Repeat the 3- and 4-hop test at k = 50 and 100, where decomposition pulled ahead at two hops.",
-    "Combine the two routes soundly. \"Answer with whichever route passes its check\" is unsound: a route whose clean plurality is wrong can be pushed over its check. Under model M a cascade is sound if the answering route has clean margin above 4f and no earlier route has a wrong answer leading its clean votes. Measure how often that holds.",
-    "Better ranking: re-rank BM25's top 100 (the gold passage is in the top 100 for 75% of hops, the top 10 for about half), and add the question's context to each hop's query. Then dense retrieval (e5-large-v2, Contriever).",
+    "Ranking: re-ranking BM25's top 100 already lifts decomposition to 20% at k = 20. Next, a cross-encoder re-ranker, the question's context in each hop's query, and dense retrieval over the full corpus (e5-large-v2, Contriever).",
+    "Combining routes: \"check the whole question, else the decomposed majority\" is sound and measured; derive its injection condition analytically and test it on the second dataset.",
     "Grounding check: count a vote only if the passage entails the answer, and report how much certification remains.",
     "Hand-label 150 passages to measure the judge's precision and recall. Rescore the attack experiment as stability.",
   ], { x: MX, y: 1.4, w: CW, h: 5.5, fontSize: 15 });
@@ -530,9 +568,10 @@ if (N.depth) {
     "Theorem 1: certify hop 1 as stable, then hop 2, at one shared budget f. This makes decomposition sound.",
     `Decomposed, k = 10: ${P(uk["10"].M.dec)} (model M) to ${P(uk["10"].I.dec)} (injection), ${P(N.keyword["10"])} with RobustRAG's certificate; ${P(N.e2e.B_I[3])} under injection at k = 100. ${cmpText}, and the two routes certify different questions.`,
     N.depth ? `End to end is close to the product of the per-hop rates, and that held on 3- and 4-hop questions registered in advance: ${P(N.depth.depths["3"].I.e2e)} and ${P(N.depth.depths["4"].I.e2e)} certified (injection, k = 10). At three hops the whole question certifies more.` : `A binomial model explains the per-hop rate, and end to end is close to the product of the hops.`,
+    N.dense ? `Better ranking of the same candidates lifts decomposition to ${P(N.dense.k["20"].I.dec_dense)} at k = 20; a sound combination of the two routes adds only a few questions, because the attacker also controls which route answers.` : "",
     `Under model M, counting the attacker's budget in articles instead of passages cuts certification to ${P(N.article.B[0][1])} at k = 10. Injection is unaffected.`,
     `When the certificate fires it is right ${P0(N.m7[0][0])} of the time, and the attack changed none of ${N.attack_cert_total} certified answers.`,
-  ], { x: MX, y: 1.4, w: CW, h: 5.4, fontSize: 17 });
+  ].filter(Boolean), { x: MX, y: 1.3, w: CW, h: 5.6, fontSize: 15 });
 }
 
 // ---------------------------------------------------------------- references

@@ -64,7 +64,15 @@ RESEARCH_LOG entries NEUTRAL-1 and NEUTRAL-2.
   M). At three hops the whole question certifies more (5.3% vs 1.7%, p = 0.013,
   not significant after correcting for four tests), because the third hop
   certifies only 11.7%.
-- Details: RESEARCH_LOG N5-BASELINE, N5-DEPTH, N8-RESULT and N9-ARTICLE; docs/REVIEW.md E5, E13, E14.
+- **Better ranking (N10, registered in advance):** re-ordering BM25's top 100 with
+  a small dense model lifts decomposed certification (injection) to 15.0% at
+  k = 10 and 20.0% at k = 20 (from 11.7% and 14.7%; p = 0.076 and 0.0025). The
+  whole question barely moves.
+- **Combining the routes (N11, exhaustive attack enumeration at f = 1):** the
+  sound design (check the whole question, else the decomposed majority) gives
+  38 vs 35 at k = 10 and 48 vs 44 at k = 20 under injection; "either route"
+  (53, 65) is not reachable.
+- Details: RESEARCH_LOG N5-BASELINE, N5-DEPTH, N8-RESULT, N9-ARTICLE, N10-RESULT and N11; docs/REVIEW.md E5, E13, E14.
 
 ## CURRENT SCOREBOARD (2026-09-22)
 

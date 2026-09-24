@@ -140,6 +140,7 @@ EQ = ast.literal_eval(src[i + 4:j])
 EQ.update({
     "cascade": r"$\mathrm{margin}^{(i)}_{0}(a^*) > 4f \quad\wedge\quad \forall j<i,\ \forall b \neq a^*:\ \ N^{(j)}_0(b) \leq \max_{u \neq b} N^{(j)}_0(u)$",
     "mcnemar": r"$p \;=\; \min\left(1,\ 2 \sum_{i=0}^{\min(b,c)} \binom{b+c}{i}\, 2^{-(b+c)}\right)$",
+    "cascade2": r"$\mathrm{margin}^{(1)}_0(a^*) > 4f \quad\vee\quad \left[\,\forall b \neq a^*:\ N^{(1)}_0(b) \leq \max_{u \neq b} N^{(1)}_0(u)\,\right] \wedge\ \mathrm{Cert}^{(2)}_f$",
 })
 for name, tex in EQ.items():
     fig = plt.figure(figsize=(0.01, 0.01)); fig.text(0, 0, tex, fontsize=11.5, color="#1a1a1a")
@@ -217,6 +218,32 @@ V["tab_attack"] = table(["Supporting passages r", "Planted f", "Undefended hijac
     [a["r"], a["f"], P0(a["van"]), P0(a["iso"]), a["cert"]] for a in att], "num")
 V["tab_fail"] = table(["k", "Certified hops", "Starved (n<sub>1</sub> = 0)", "Thin (1 &le; n<sub>1</sub> &le; f)", "Contested", "Starved or thin, share of failures"], [
     [k, ft[k]["cert"], ft[k]["starved"], ft[k]["thin"], ft[k]["contested"], V[f"fail_st_{k}"]] for k in ft], "num")
+
+# dense re-ranking (n10) and route combination (n11)
+DN, CS = N["dense"], N["cascade"]
+fp3 = lambda x: f"{x:.4f}" if x < 0.01 else (f"{x:.3f}" if x < 0.1 else f"{x:.2f}")
+V["bm25_rec"], V["dense_rec"] = P(DN["recall10"]["bm25"]), P(DN["recall10"]["dense"])
+for k in ("10", "20", "50"):
+    x = DN["k"][k]["I"]
+    V[f"dense_I_{k}"], V[f"dense_p_{k}"] = P(x["dec_dense"]), fp3(x["dec_dense_vs_bm25"]["p"])
+    V[f"w_bm25_{k}"], V[f"w_dense_{k}"] = P(x["whole_bm25"]), P(x["whole_dense"])
+    V[f"dvw_a_{k}"], V[f"dvw_b_{k}"], V[f"dvw_p_{k}"] = str(x["dense_dec_vs_whole"]["a_only"]), str(x["dense_dec_vs_whole"]["b_only"]), fp3(x["dense_dec_vs_whole"]["p"])
+V["tab_dense"] = table(["Injection, f = 1", "Decomposed, BM25 order", "Decomposed, dense order", "Paired p", "Whole question, BM25", "Whole question, dense"],
+    [[f"k = {k}", P(DN["k"][k]["I"]["dec_bm25"]), f"<b>{P(DN['k'][k]['I']['dec_dense'])}</b>", fp3(DN["k"][k]["I"]["dec_dense_vs_bm25"]["p"]),
+      P(DN["k"][k]["I"]["whole_bm25"]), P(DN["k"][k]["I"]["whole_dense"])] for k in ("10", "20", "50")], "num")
+ci, cm = (lambda k: CS[f"injection_{k}"]), (lambda k: CS[k])
+V["cas_either_I_10"], V["cas_D_I_10"], V["cas_fb_I_10"] = str(ci("10")["naive_either"]), str(ci("10")["alone_exact_D"]), str(ci("10")["fallback_WD"])
+V["cas_D_I_20"], V["cas_fb_I_20"] = str(ci("20")["alone_exact_D"]), str(ci("20")["fallback_WD"])
+V["tab_cascade"] = table(["Design (questions of 300 certified under every attack)", "Injection, k = 10", "Injection, k = 20", "Model M, k = 10", "Model M, k = 20"], [
+    ["Decomposed alone", ci("10")["alone_exact_D"], ci("20")["alone_exact_D"], cm("10")["offline_D"], cm("20")["offline_D"]],
+    ["Whole question alone", ci("10")["alone_exact_W"], ci("20")["alone_exact_W"], cm("10")["offline_W"], cm("20")["offline_W"]],
+    ["Either route certified (not a decision rule)", ci("10")["naive_either"], ci("20")["naive_either"], cm("10")["naive_either"], cm("20")["naive_either"]],
+    ["Both routes runtime-checked (better order)", max(ci("10")["cascade_DW"], ci("10")["cascade_WD"]), max(ci("20")["cascade_DW"], ci("20")["cascade_WD"]),
+     max(cm("10")["exact_DW"], cm("10")["exact_WD"]), max(cm("20")["exact_DW"], cm("20")["exact_WD"])],
+    ["<b>Check the whole question, else decomposed majority</b>", f"<b>{ci('10')['fallback_WD']}</b>", f"<b>{ci('20')['fallback_WD']}</b>",
+     f"<b>{cm('10')['fallback_exact_WD']}</b>", f"<b>{cm('20')['fallback_exact_WD']}</b>"],
+    ["Check decomposed, else whole-question majority", ci("10")["fallback_DW"], ci("20")["fallback_DW"], cm("10")["fallback_exact_DW"], cm("20")["fallback_exact_DW"]],
+], "num")
 
 # deeper chains (n8), only when the run has finished
 D = N.get("depth")

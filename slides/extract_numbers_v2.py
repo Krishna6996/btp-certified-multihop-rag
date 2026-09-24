@@ -164,8 +164,12 @@ for k in KS:
         "hop": sum(x == "GOLD" for r in rows for x in LAB[("B", r["key"])][:k]) / len(rows),
         "whole_ge2": sum(1 for q in items if sum(x == "GOLD" for x in ulab(q, k)) >= 2) / N,
         "hops_ge2": sum(1 for q in items if all(sum(x == "GOLD" for x in LAB[("B", f"{q}|{h}")][:k]) >= 2 for h in (0, 1))) / N}
+# ---- dense re-ranking of the saved top 100 (n10) and route combination (n11) ----
+out["dense"] = J("results/h2/n10_dense_rerank.json")
+out["cascade"] = J("results/h2/n11_route_cascade.json")
 # ---- deeper chains (n8) ----
 out["depth"] = J("results/h2/n8_depth_chains.json")
+out["depth_k50"] = J("results/h2/n8_depth_chains_k50.json")
 json.dump(out, open("slides/deck_v2.json", "w"), indent=1)
 print(json.dumps({k: out[k] for k in ("e2e", "semantic", "keyword", "undecomposed", "ceiling_M_k10", "ceiling_I_k10", "binom_k10", "coverage", "judge_recall", "accuracy")}, indent=1, default=lambda x: round(x, 3)))
 

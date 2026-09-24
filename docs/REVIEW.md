@@ -249,6 +249,21 @@ for four tests). The third hop certifies only 11.7%, so `E_h ~ prod p_i`
 collapses; the run used k = 10, where decomposition had no advantage at two
 hops either.
 
+**Better ranking (N10-RESULT).** Re-ordering BM25's saved top 100 with a small
+dense model (no new retrieval or model calls) raised gold recall at 10 from
+51.7% to 57.9% and decomposed certification under injection from 11.7% to
+15.0% (k = 10, p = 0.076) and from 14.7% to 20.0% (k = 20, p = 0.0025). The
+whole question barely moved. Ranking was a real bottleneck for the
+decomposed route.
+
+**Combining the routes (N11).** Exact single-passage attack enumeration at
+f = 1: "either route" (53 of 300 at k = 10, injection) is not a decision rule
+and is not reachable. Runtime-checking both routes certifies fewer questions
+than either alone. Checking the whole question and falling back to the
+decomposed majority is sound and certifies 38 vs 35 (k = 10) and 48 vs 44
+(k = 20). The enumeration reproduced the offline certificate exactly for single
+routes, a tightness check on the certificate code.
+
 ## 6. What holds up
 
 - Theorem 1 and its proof; the shared-budget argument.
@@ -273,7 +288,7 @@ hops either.
 2. **Report the fair configuration as the main number**: RobustRAG's
    certificate and threat model, semantic answer matching. Report model M with
    the budget counted in articles (E13), not passages.
-2a. **Combine the two routes soundly.** They certify different questions
+2a. **Combine the two routes soundly.** (Measured in N11: the sound fallback design adds 3 to 4 questions; the rest of this item stands for the injection proof.) They certify different questions
    (either route: 17.7% at k = 10 under injection, against 11.7% and 8.7%).
    "Answer with whichever route passes its runtime check" is unsound: a route
    whose clean plurality is wrong can be pushed over its check. A sufficient
