@@ -79,7 +79,13 @@
   "20": 0.38,
   "50": 0.44166666666666665
  },
- "undecomposed": null,
+ "undecomposed": {
+  "M": 0.04,
+  "I": 0.08666666666666667,
+  "live_per_q": 1.22,
+  "gold_per_q": 0.48,
+  "keyword": 0.05
+ },
  "pi_k10": [
   0.375,
   0.19666666666666666,
@@ -247,6 +253,198 @@
  "attack_cert_total": 614,
  "attack_stability_fail": 0,
  "attack_preexisting": 8,
+ "undecomposed_k": {
+  "10": {
+   "missing": 0,
+   "M": {
+    "dec": 0.07,
+    "und": 0.04,
+    "both": 5,
+    "dec_only": 16,
+    "und_only": 7,
+    "p": 0.0931396484375,
+    "union": 0.09333333333333334
+   },
+   "I": {
+    "dec": 0.11666666666666667,
+    "und": 0.08666666666666667,
+    "both": 8,
+    "dec_only": 27,
+    "und_only": 18,
+    "p": 0.23269319190831084,
+    "union": 0.17666666666666667
+   }
+  },
+  "20": {
+   "missing": 0,
+   "M": {
+    "dec": 0.09666666666666666,
+    "und": 0.07333333333333333,
+    "both": 9,
+    "dec_only": 20,
+    "und_only": 13,
+    "p": 0.296206368599087,
+    "union": 0.14
+   },
+   "I": {
+    "dec": 0.14666666666666667,
+    "und": 0.11666666666666667,
+    "both": 14,
+    "dec_only": 30,
+    "und_only": 21,
+    "p": 0.2624375357110438,
+    "union": 0.21666666666666667
+   }
+  },
+  "50": null,
+  "100": null
+ },
+ "keyword_paired": {
+  "10": {
+   "dec": 0.08333333333333333,
+   "und": 0.05,
+   "both": 5,
+   "dec_only": 20,
+   "und_only": 10,
+   "p": 0.09873714670538902,
+   "union": 0.11666666666666667
+  },
+  "20": null,
+  "50": null
+ },
+ "pos_B_k10": {
+  "M": [
+   0.24,
+   0.23333333333333334
+  ],
+  "I": [
+   0.37,
+   0.32
+  ]
+ },
+ "votes_whole": {
+  "all": {
+   "votes": 144,
+   "gold_absent": 55,
+   "answer_absent": 46,
+   "repeat_article": 26
+  },
+  "cert": {
+   "votes": 87,
+   "gold_absent": 28,
+   "answer_absent": 24,
+   "repeat_article": 23
+  }
+ },
+ "votes_hops": {
+  "all": {
+   "votes": 1094,
+   "gold_absent": 192,
+   "answer_absent": 109,
+   "repeat_article": 337
+  },
+  "cert": {
+   "votes": 893,
+   "gold_absent": 157,
+   "answer_absent": 89,
+   "repeat_article": 313
+  }
+ },
+ "article": {
+  "A": [
+   [
+    0.02666666666666667,
+    0.006666666666666667
+   ],
+   [
+    0.07,
+    0.01
+   ],
+   [
+    0.09,
+    0.01
+   ],
+   [
+    0.11,
+    0.016666666666666666
+   ]
+  ],
+  "B": [
+   [
+    0.07,
+    0.006666666666666667
+   ],
+   [
+    0.09666666666666666,
+    0.016666666666666666
+   ],
+   [
+    0.13666666666666666,
+    0.02666666666666667
+   ],
+   [
+    0.16333333333333333,
+    0.03666666666666667
+   ]
+  ]
+ },
+ "article_hops": {
+  "A": [
+   [
+    102,
+    27
+   ],
+   [
+    141,
+    47
+   ],
+   [
+    167,
+    48
+   ],
+   [
+    194,
+    50
+   ]
+  ],
+  "B": [
+   [
+    142,
+    43
+   ],
+   [
+    175,
+    69
+   ],
+   [
+    212,
+    76
+   ],
+   [
+    239,
+    80
+   ]
+  ]
+ },
+ "ex_whole": {
+  "both": {
+   "q": "What league does the team that occupies the Rabat Ajax Football Ground belong to?",
+   "gold": "Maltese Premier League",
+   "title": "Rabat Ajax F.C.",
+   "text": "Rabat Ajax F.C. Rabat Ajax Football Club is a Maltese football club based in Rabat. The last promotion to the Maltese Premier League was achieved in the 2011\u201312 season, when they earned promotion after finishing second behind Melita. In 1983\u201384 Rabat Ajax met Czechoslovak side Inter Bratislava in the UEFA Cup, where following a 0\u201310 dumping at home, they also lost 0\u20136 in the return leg in Bratislava. The following year Rabat Ajax also played in the UEFA Cup, where it met Yugoslav side Partizan Belgrade, with whom it lost both matches with a 0\u20132 scoreline. Rabat Ajax has played",
+   "answer": "Maltese Premier League",
+   "certified_I": true
+  },
+  "memory": {
+   "q": "In which county did Snappy Tomato Pizza form?",
+   "gold": "Kenton County",
+   "title": "Snappy Tomato Pizza",
+   "text": "Snappy Tomato Pizza Snappy Tomato Pizza is a pizza chain that started in Fort Mitchell, Kentucky, and has over 60 locations nationwide. Its headquarters are in Burlington, Kentucky. The chain specializes in pizza, but also serves calzones, hoagies, salads, pasta, dessert and appetizers. The first Snappy Tomato Pizza was opened by Robert Rotunda in Fort Mitchell in 1978. Rotunda went to a horse race and put all of his money on a horse named \u201cSnappy Tomato.\u201d The horse won and Rotunda took all of his winnings and opened the first Snappy Tomato Pizza restaurant. In 1981 the company began franchising.",
+   "answer": "Kenton County (Fort Mitchell, Kentucky)",
+   "certified_I": true
+  }
+ },
+ "depth": null,
  "ex_green": [
   {
    "sub_q": "Green >> performer",

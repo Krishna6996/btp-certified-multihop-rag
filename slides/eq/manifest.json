@@ -108,5 +108,25 @@
   "path": "eq/h1.png",
   "w": 1.976,
   "h": 0.356
+ },
+ "joint": {
+  "path": "eq/joint.png",
+  "w": 5.796,
+  "h": 0.424
+ },
+ "whole_vs_dec": {
+  "path": "eq/whole_vs_dec.png",
+  "w": 8.84,
+  "h": 0.344
+ },
+ "article": {
+  "path": "eq/article.png",
+  "w": 8.752,
+  "h": 0.68
+ },
+ "depth": {
+  "path": "eq/depth.png",
+  "w": 1.492,
+  "h": 0.828
  }
 }

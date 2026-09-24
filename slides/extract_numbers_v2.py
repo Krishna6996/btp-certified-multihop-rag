@@ -86,6 +86,77 @@ t = J("results/e5/controlled_decomposer_attack_bait_typed_adaptive2_n300.json")[
 out["attack"] = [{"r": c["r"], "f": c["f"], "van": c["vanilla_hijack"] / c["n"], "iso": c["iso_hijack"] / c["n"], "cert": c["runtime_cert"]} for c in t if c["f"] >= 1]
 out["attack_cert_total"] = sum(c["runtime_cert"] for c in t if c["f"] >= 1)
 out["attack_stability_fail"] = len(au["stability_failures"]); out["attack_preexisting"] = au["certified_hijacks_f_ge_1"] - len(au["stability_failures"])
+# ---- whole-question baseline at each k, paired with the decomposed pipeline (arm B) ----
+def mcnemar(b, c):
+    n = b + c; k = min(b, c)
+    return min(1.0, 2 * sum(math.comb(n, i) for i in range(k + 1)) / 2 ** n) if n else 1.0
+Urows = {}
+for fn in ("runs/n5_undecomposed/rows.jsonl", "runs/n5_undecomposed/rows_top100.jsonl"):
+    if os.path.exists(fn):
+        for l in open(fn):
+            d = json.loads(l); Urows[d["qid"]] = d     # top-100 file (prefix checked identical by n5) overrides
+UA = {}
+for l in open("runs/n5_undecomposed/answers.jsonl"):
+    try: d = json.loads(l); UA[(d["key"], d["rank"])] = d["answer"]
+    except json.JSONDecodeError: pass              # a line still being written by a running job
+def ulab(q, k):
+    r = Urows[q]; g = [normalize_answer(x) for x in r["gold"]]
+    return [lab(UA.get((r["key"], p["rank"])), g) for p in r["passages"][:k]]
+out["undecomposed_k"] = {}
+for k in KS:
+    if not all(len(Urows[q]["passages"]) >= k for q in items): out["undecomposed_k"][str(k)] = None; continue
+    miss = sum(x is M_ for q in items for x in ulab(q, k))
+    if miss > 0.01 * k * N: out["undecomposed_k"][str(k)] = None; continue
+    d = {"missing": miss}
+    for m in ("M", "I"):
+        dec = {q: cert("B", f"{q}|0", k, m) and cert("B", f"{q}|1", k, m) for q in items}
+        und = {q: offline_certified([x for x in ulab(q, k) if x is not M_], "GOLD", 1, m) for q in items}
+        do = sum(dec[q] and not und[q] for q in items); uo = sum(und[q] and not dec[q] for q in items); both = sum(dec[q] and und[q] for q in items)
+        d[m] = {"dec": sum(dec.values()) / N, "und": sum(und.values()) / N, "both": both, "dec_only": do, "und_only": uo,
+                "p": mcnemar(do, uo), "union": (both + do + uo) / N}
+    out["undecomposed_k"][str(k)] = d
+out["keyword_paired"] = {}
+for k in (10, 20, 50):
+    a_, b_ = J(f"results/h2/n3_keyword_cert_k{k}.json"), J(f"results/h2/n3_keyword_cert_k{k}_undecomposed.json")
+    if not (a_ and b_): out["keyword_paired"][str(k)] = None; continue
+    dec = {q: a_["cert"].get(q + "|0", False) and a_["cert"].get(q + "|1", False) for q in items}
+    und = {kk.split("|")[0]: v for kk, v in b_["cert"].items()}
+    do = sum(dec[q] and not und[q] for q in items); uo = sum(und[q] and not dec[q] for q in items); both = sum(dec[q] and und[q] for q in items)
+    out["keyword_paired"][str(k)] = {"dec": sum(dec.values()) / N, "und": sum(und.values()) / N, "both": both, "dec_only": do,
+                                     "und_only": uo, "p": mcnemar(do, uo), "union": (both + do + uo) / N}
+# per-position rates, two-hop, arm B, k = 10 (reference row of the depth table)
+out["pos_B_k10"] = {m: [sum(cert("B", f"{q}|{h}", 10, m) for q in items) / N for h in (0, 1)] for m in ("M", "I")}
+# ---- votes the passage cannot support, and repeated articles (k = 10) ----
+def vote_stats(rowlist, labels_fn, answer_fn, only_cert):
+    v = gabs = aabs = rep = 0
+    for r in rowlist:
+        L = labels_fn(r)
+        if only_cert and not offline_certified([x for x in L if x is not M_], "GOLD", 1, "I"): continue
+        g = [normalize_answer(x) for x in r["gold"]]; seen = set()
+        for p, l in zip(r["passages"][:10], L):
+            if l != "GOLD": continue
+            v += 1; t = normalize_answer(p["title"] + " " + p["text"]); a = normalize_answer(answer_fn(r, p) or "")
+            if not any(x and x in t for x in g):
+                gabs += 1
+                if not (a and a in t): aabs += 1
+            rep += p["title"] in seen; seen.add(p["title"])
+    return {"votes": v, "gold_absent": gabs, "answer_absent": aabs, "repeat_article": rep}
+Ulist = [Urows[q] for q in items]
+out["votes_whole"] = {c: vote_stats(Ulist, lambda r: ulab(r["qid"], 10), lambda r, p: UA.get((r["key"], p["rank"])), c == "cert") for c in ("all", "cert")}
+out["votes_hops"] = {c: vote_stats(rows, lambda r: LAB[("B", r["key"])][:10], lambda r, p: B.get((r["key"], p["rank"])), c == "cert") for c in ("all", "cert")}
+# ---- model M against an attacker who edits whole articles (n9) ----
+art = J("results/h2/n9_article_level_budget.json")
+out["article"] = {arm: [[art[f"{arm}_k{k}"]["passage_level_e2e"] / N, art[f"{arm}_k{k}"]["article_level_e2e"] / N] for k in KS] for arm in ("A", "B")}
+out["article_hops"] = {arm: [[art[f"{arm}_k{k}"]["passage_level_hops"], art[f"{arm}_k{k}"]["article_level_hops"]] for k in KS] for arm in ("A", "B")}
+# ---- real whole-question examples: one passage states both facts; one answer comes from memory ----
+def ex_whole(needle, title):
+    q = next(q for q in items if needle in Urows[q]["sub_q"]); r = Urows[q]
+    p = next(p for p in r["passages"][:10] if p["title"] == title and lab(UA.get((r["key"], p["rank"])), [normalize_answer(x) for x in r["gold"]]) == "GOLD")
+    return {"q": r["sub_q"], "gold": r["gold"][0], "title": p["title"], "text": p["text"], "answer": UA[(r["key"], p["rank"])],
+            "certified_I": offline_certified([x for x in ulab(q, 10) if x is not M_], "GOLD", 1, "I")}
+out["ex_whole"] = {"both": ex_whole("Rabat Ajax", "Rabat Ajax F.C."), "memory": ex_whole("Snappy Tomato", "Snappy Tomato Pizza")}
+# ---- deeper chains (n8) ----
+out["depth"] = J("results/h2/n8_depth_chains.json")
 json.dump(out, open("slides/deck_v2.json", "w"), indent=1)
 print(json.dumps({k: out[k] for k in ("e2e", "semantic", "keyword", "undecomposed", "ceiling_M_k10", "ceiling_I_k10", "binom_k10", "coverage", "judge_recall", "accuracy")}, indent=1, default=lambda x: round(x, 3)))
 

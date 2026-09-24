@@ -165,6 +165,38 @@ def offline_certified(clean_labels: Sequence[Optional[Hashable]], target: Hashab
     return n1 - n2 > need
 
 
+def article_level_certified(clean_labels: Sequence[Optional[Hashable]], groups: Sequence[Hashable],
+                            target: Hashable, f: int) -> bool:
+    """Model M when the attacker edits whole DOCUMENTS (e.g. Wikipedia articles).
+
+    A chunked corpus stores one article as several passages, and an editor who
+    changes the article changes every retrieved passage of it. `groups[i]` is
+    the document of passage i. Exact check: for every set S of at most f
+    documents and every target u (each rival label, or a fresh one), relabel
+    all of S's passages to u; the target must stay the strict plurality.
+    Sufficient condition, used on the slides:
+        N0(t) - N0(u) > 2 * max_{|S| <= f} sum_{j in S} c_j,  c_j = passages of j.
+    With one passage per document this equals offline_certified(..., "M").
+    """
+    from itertools import combinations
+    pairs = list(zip(clean_labels, groups))
+    base = Counter(l for l, _ in pairs if l is not ABSTAIN)
+    if base.get(target, 0) == 0:
+        return False
+    fresh = object()
+    rivals = [u for u in base if u != target] + [fresh]
+    docs = sorted({g for _, g in pairs}, key=repr)
+    for S in combinations(docs, min(f, len(docs))):
+        S = set(S)
+        for u in rivals:
+            c = Counter((u if g in S else l) for l, g in pairs)
+            c.pop(ABSTAIN, None)
+            t = c.get(target, 0)
+            if t == 0 or any(v >= t for key, v in c.items() if key != target):
+                return False
+    return True
+
+
 def binomial_certification_probability(r: int, eta: float, f: int, n2: int = 0) -> float:
     """Proposition 4: P(Bin(r, eta) > 2f + n2), Model M, omega = 1."""
     from math import comb

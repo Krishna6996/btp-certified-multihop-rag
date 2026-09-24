@@ -3102,3 +3102,116 @@ running as `n5`.
 
 **Also:** the midterm deck rebuilt as a research-style talk (`slides/`), every
 number recomputed from raw runs by `slides/extract_numbers_v2.py`.
+
+## N8-PREREG | 2026-09-24T07:10Z | [PREREG] Deeper chains: MuSiQue 3-hop and 4-hop, written before any call
+
+**Why.** Every result so far is on two-hop questions. MuSiQue dev also has 568
+three-hop chains (`3hop1`: 1 -> 2 -> 3) and 246 four-hop chains (`4hop1`), never
+used. They need no download and test the one quantitative claim the story rests
+on: end-to-end certification is roughly the product of the per-hop rates, so it
+falls geometrically with depth.
+
+**Fixed before running.** First 300 `3hop1` items and every `4hop1` item that
+has a supporting paragraph for every hop. Gold earlier answers substituted into
+`#i` placeholders, exactly as in the two-hop per-hop protocol. BM25 top-10 over
+the same 21,015,324-passage index. RobustRAG's released prompt (arm B),
+claude-sonnet-5 at low effort, f = 1, models M and I, string match against the
+hop's gold (final hop: gold plus MuSiQue aliases). Identical sub-question
+strings share one retrieval and one extraction. Also run: RobustRAG on the
+whole 3-hop and 4-hop question (the undecomposed baseline), same k.
+
+**Two-hop reference (arm B, k = 10, measured).** Injection: p(hop 1) = 0.370,
+p(hop 2) = 0.320, product 0.118, end-to-end 0.117. Model M: 0.240, 0.233,
+product 0.056, end-to-end 0.070. Undecomposed baseline: 4.0% (M), 8.7% (I).
+
+**Predictions.**
+- P1, product rule. For each depth (3, 4) and model (M, I), the product of the
+  measured per-position rates lies inside the 95% Wilson interval of the
+  measured end-to-end rate. Falsified if it lies outside in 2 or more of the 4
+  cells.
+- P2, depth cost. End-to-end at depth 3 is below the two-hop rate (0.117
+  injection, 0.070 model M) and depth 4 is at or below depth 3. If per-hop
+  rates match the two-hop average, the point predictions are 0.041 and 0.014
+  (injection) and 0.013 and 0.003 (model M).
+- No directional prediction for the undecomposed baseline at depth; it is
+  reported because H3's comparison needs it.
+
+Estimated cost about $15. No download, no GPU.
+
+## N5-BASELINE | 2026-09-24T07:50Z | [EXP] RobustRAG on the whole question: the gap to decomposition is small and not significant
+
+**What ran.** RobustRAG with its released prompt, one passage per call, on the
+whole two-hop question (no decomposition), same 300 questions, same BM25 index,
+same extractor (`experiments/n5_undecomposed_baseline.py`, then `n3 --single`).
+$5.04 for majority voting at k = 10 and 20, $0.49 for the keyword certificate.
+
+**Numbers (f = 1).**
+
+| certificate | k = 10 whole | k = 10 decomposed (arm B) | k = 20 whole | k = 20 decomposed |
+|---|---|---|---|---|
+| majority, model M | 12/300 = 4.0% | 21/300 = 7.0% | 22/300 = 7.3% | 29/300 = 9.7% |
+| majority, injection | 26/300 = 8.7% | 35/300 = 11.7% | 35/300 = 11.7% | 44/300 = 14.7% |
+| RobustRAG keyword | 15/300 = 5.0% | 25/300 = 8.3% | not run | 47/300 = 15.7% |
+
+Paired by question (exact McNemar): injection k = 10, 27 decomposed-only vs 18
+whole-only, p = 0.23; model M k = 10, 16 vs 7, p = 0.09; keyword k = 10, 20 vs
+10, p = 0.10; injection k = 20, 30 vs 21, p = 0.26; model M k = 20, 20 vs 13,
+p = 0.30. Our stricter prompt (arm A) does not beat the baseline at all at
+k = 10 (27 vs 26 injection, 8 vs 12 model M).
+
+**What this changes.**
+- "Isolation cannot certify a multi-hop question directly" was wrong as
+  stated. Per question, 1.22 of 10 passages answer and 0.48 answer correctly,
+  and 4.0 to 8.7% of questions certify at k = 10.
+- H3's comparison clause (< 5% for the baseline) holds under model M (4.0%)
+  and fails under injection (8.7%). H3's verdict does not change: it was
+  already falsified on the decomposed number.
+- The two routes certify mostly different questions: 8 in common under
+  injection at k = 10, 53 certified by either (17.7%). Either-route is not a
+  sound rule as it stands (see REVIEW section 7).
+
+**Why the gap is small.** By the support bound applied to the whole question,
+a correct vote needs a passage that states both facts, so
+`E_whole ~ P[r_12 >= f+1]`, while decomposition needs
+`E_dec ~ P[r_1 >= f+1] P[r_2 >= f+1]`. Measured correct votes per question at
+k = 10: 0.48 on the whole question, 1.82 per hop. Decomposition turns one rare
+event into two less rare ones, and the product ends up close.
+
+**Where whole-question votes come from (real passages).** "What league does
+the team that occupies the Rabat Ajax Football Ground belong to?": the Rabat
+Ajax F.C. article names the Maltese Premier League. "In which county did
+Snappy Tomato Pizza form?": the passage says "started in Fort Mitchell,
+Kentucky" and the model answers "Kenton County (Fort Mitchell, Kentucky)",
+a county the passage never names. Across all correct votes at k = 10, neither
+the gold answer nor the model's own answer appears in the passage for 46 of
+144 whole-question votes (32%) and 109 of 1,094 per-hop votes (10%). This is
+an upper bound on answers from the model's memory. It does not break
+soundness (clean votes stay clean) but it means some certified answers are not
+grounded in the retrieved text.
+
+## N9-ARTICLE | 2026-09-24T07:50Z | [REVIEW] Under model M the attacker's unit is the article, and most model M certificates depend on it
+
+DPR stores each article as 100-word passages, and a top-k list often holds
+several passages of one article. In certified hops (injection, arm B, k = 10),
+313 of 893 correct votes are extra passages of an article that already voted.
+Under injection that is harmless: planted passages are new documents. Under
+model M the attacker edits existing documents, and one edit changes every
+retrieved passage of the article, so the budget must count articles.
+
+`btp.theory.runtime.article_level_certified` checks this exactly (every set of
+f articles, every target label); tests show it equals the passage-level model
+M certificate when no article repeats, and that merging articles never helps.
+A sufficient condition is `N0(a*) - N0(u) > 2 max_{|S|<=f} sum_{j in S} c_j`.
+
+Model M, end to end, f = 1 (`experiments/n9_article_level_budget.py`, no API):
+
+| | k = 10 | k = 20 | k = 50 | k = 100 |
+|---|---|---|---|---|
+| arm B, budget in passages | 7.0% | 9.7% | 13.7% | 16.3% |
+| arm B, budget in articles | 0.7% | 1.7% | 2.7% | 3.7% |
+| arm A, budget in passages | 2.7% | 7.0% | 9.0% | 11.0% |
+| arm A, budget in articles | 0.7% | 1.0% | 1.0% | 1.7% |
+
+Hops certified (arm B): 142 -> 43 at k = 10, 239 -> 80 at k = 100. So the
+pre-registered model M numbers overstate robustness against a realistic
+editor. Injection, RobustRAG's default, is the threat model to lead with.

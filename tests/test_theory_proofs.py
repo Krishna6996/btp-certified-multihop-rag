@@ -439,3 +439,34 @@ def test_model_I_offline_margin_is_f_not_2f():
     assert offline_certified(labs, "GOLD", 1, "I") is True
     # model M over all 5: 3 - 2 = 1, not > 2
     assert offline_certified(labs, "GOLD", 1, "M") is False
+
+
+# ---- article-level budget (N9): an editor controls every passage of one article ----
+def test_article_level_equals_model_M_when_every_passage_is_its_own_article():
+    import random
+    from btp.theory.runtime import article_level_certified, offline_certified, ABSTAIN
+    rng = random.Random(7)
+    for _ in range(3000):
+        k = rng.randint(1, 10); f = rng.randint(1, 2)
+        labels = [rng.choice(["G", "x", "y", ABSTAIN]) for _ in range(k)]
+        assert article_level_certified(labels, list(range(k)), "G", f) == offline_certified(labels, "G", f, "M")
+
+
+def test_article_level_fails_when_gold_votes_share_an_article():
+    from btp.theory.runtime import article_level_certified, offline_certified
+    labels = ["G", "G", "G", None, None]
+    assert offline_certified(labels, "G", 1, "M")                      # 3 - 0 > 2
+    assert not article_level_certified(labels, ["A", "A", "B", "C", "D"], "G", 1)   # edit A: 1 vs 2
+    assert article_level_certified(["G"] * 4 + [None], ["A", "B", "C", "D", "E"], "G", 1)
+
+
+def test_merging_articles_never_helps_certification():
+    import random
+    from btp.theory.runtime import article_level_certified, ABSTAIN
+    rng = random.Random(11)
+    for _ in range(2000):
+        k = rng.randint(2, 10)
+        labels = [rng.choice(["G", "G", "x", ABSTAIN]) for _ in range(k)]
+        fine = list(range(k)); coarse = [i // 2 for i in range(k)]
+        if article_level_certified(labels, coarse, "G", 1):
+            assert article_level_certified(labels, fine, "G", 1)

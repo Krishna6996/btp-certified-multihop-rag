@@ -18,7 +18,15 @@ come from `results/` and `runs/`; the scripts that produced them are named.
 
 ## 2. Short verdict
 
-Claims 1 and 2 hold. Claim 3 holds in direction but the headline number was
+Claim 1 is wrong as stated. Run on the whole question, RobustRAG certifies
+4.0% (model M) to 8.7% (injection) of two-hop questions at k = 10, and 5.0%
+with its own keyword certificate: some passages state both facts, and the
+model fills in the other one from memory. Decomposition certifies more at
+every setting we compared, but by 7 to 10 questions in 300 (RobustRAG's prompt; with our stricter prompt there is no gain), and no paired
+difference is significant (McNemar p = 0.09 to 0.30). Claim 2 holds. Under
+model M, counting the attacker's budget in articles rather than passages
+removes most certificates (7.0% to 0.7% at k = 10), so model M numbers
+overstate robustness; injection numbers are unaffected. Claim 3 holds in direction but the headline number was
 the most pessimistic of several defensible configurations: 2.7% under the
 strictest attacker model with our stricter prompt, against 14.3% under
 RobustRAG's own attacker model with its prompt and correct answer matching,
@@ -77,7 +85,23 @@ answers across 48 hops) raises every number:
   rises with depth rather than falling.
 
 **E5. The baseline H3 requires was never run.** H3's confirmation needs RobustRAG
-on the undecomposed question below 5%. Run during this review (`n5`).
+on the undecomposed question below 5%. Run during this review (`n5`, RESEARCH_LOG
+N5-BASELINE): 4.0% under model M (the clause holds), 8.7% under injection (it
+fails), 5.0% with RobustRAG's keyword certificate, all at k = 10; 7.3% and
+11.7% at k = 20. Paired against the decomposed pipeline, no difference is
+significant, and the two routes certify mostly different questions (8 in
+common under injection at k = 10). Our claim 1 in section 1 was never measured
+before this; it was wrong.
+
+**E13. Model M counted passages, but one edit changes a whole article.** DPR
+splits each article into 100-word passages, and in certified hops 313 of 893
+correct votes are extra passages of an article that already voted. An attacker
+who edits one Wikipedia article controls all of them. Re-checked exactly with
+the budget counted in articles (`n9`, `article_level_certified`, tested):
+model M end to end falls from 7.0% to 0.7% at k = 10 and from 16.3% to 3.7% at
+k = 100 (arm B). Injection is unaffected because planted passages are new
+documents. This was not in the pre-registration and changes how model M
+results can be read.
 
 ### Medium: these limit how far the results generalise
 
@@ -113,6 +137,15 @@ cases the clean output was already the target entity (it also happens with no
 attacker). The theorem's claim, that an attack cannot change a certified
 answer, held in all 614.
 
+**E14. Some correct votes do not come from the passage.** For 10% of per-hop
+correct votes and 32% of whole-question correct votes at k = 10, neither the
+gold answer nor the model's own answer appears in the passage (an upper bound
+on answers from memory; some are paraphrases). Example: the passage says
+Snappy Tomato Pizza "started in Fort Mitchell, Kentucky", and the model answers
+Kenton County. Soundness is untouched, since a clean passage's vote cannot be
+changed by the attacker, but "certified" then does not mean "grounded in the
+retrieved text". A grounding check is needed before claiming the latter.
+
 **E12. Some pieces are pilot scale.** Query fusion was tested on 50 questions;
 the depth study judged support on a non-random 50.
 
@@ -134,7 +167,7 @@ the depth study judged support on a non-random 50.
 | H0 | retrieved support predicts certification | AUROC >= 0.90, and corpus frequency worse | 0.916 vs 0.540 | **confirmed** (see E10) |
 | H1 | bridge hop has more support than the final hop | ratio >= 1.5, CI excludes 1 | 0.905, CI 0.68-1.19 | **falsified** |
 | H2 | decomposer attackable; certification blocks it | vanilla >= 30%, 0 hijacks when certified, iso < vanilla; falsified if vanilla < 10% | vanilla 23-43%; 8 target outputs when certified (0 caused by the attack); iso > vanilla at r = 1, f = 2 | **inconclusive** |
-| H3 | >= 20% end-to-end at k = 10 (and < 5% for undecomposed RobustRAG) | falsified if < 10% | 2.7% (model M); 8.3% RobustRAG certificate; 14.3% injection with semantic match | **falsified as registered (model M)**; inconclusive under injection |
+| H3 | >= 20% end-to-end at k = 10 (and < 5% for undecomposed RobustRAG) | falsified if < 10% | 2.7% (model M); 8.3% RobustRAG certificate; 14.3% injection with semantic match. Baseline: 4.0% (M), 8.7% (injection) | **falsified as registered (model M)**; inconclusive under injection, where the baseline clause also fails |
 | H4 | retrieval raises certification without costing accuracy | monotone rise, accuracy cost < 5 pts | 2.7% to 11.0%, accuracy 43.7% to 53.0% | **confirmed** |
 
 ## 5. Why the failures happened
@@ -158,6 +191,20 @@ only **7.3%** of questions at k = 10. So under model M no extractor reaches the
 10% line with this retrieval. Under injection the requirement is `r >= f + 1 = 2`
 and the ceiling is **17.7%** at k = 10, **24.0%** at k = 20. To reach
 `E = 0.20` with independent hops, each hop needs `p >= sqrt(0.20) = 0.447`.
+
+**Why decomposition barely beats the whole question.** By the support bound
+applied to the whole question, a passage can vote for the final answer only if
+it states both facts, so with a faithful extractor
+
+    E_whole  ~=  P[ r_12 >= f + 1 ]           (injection)
+    E_dec    ~=  P[ r_1 >= f + 1 ] * P[ r_2 >= f + 1 ]
+
+where `r_12` counts passages supporting both hops. Correct votes per question
+at k = 10: 0.48 on the whole question, 1.82 per hop. Decomposition turns one
+rare event into two less rare ones, and the product lands close: per hop
+p_1 = 0.370, p_2 = 0.320 under injection, product 0.118, measured 0.117, against
+0.087 for the whole question. The whole-question number is also raised by
+memory votes (E14), which decomposition has fewer of.
 
 **H1.** The ratio compares `p_bridge / p_final`. The support distributions of
 the two hops are nearly identical (median `r = 1` for both; mean support
@@ -188,7 +235,12 @@ both-hops rate from 9 to 10 of 50.
 - When the certificate fires the answer is right 97% of the time, against
   27-32% when it does not.
 - The attack never changed a certified answer (0 of 614).
-- The binomial model: support and extraction rate explain the measured rate.
+- The binomial model: support and extraction rate explain the measured rate,
+  and end to end is close to the product of the per-hop rates (0.118 vs 0.117
+  under injection at k = 10).
+- Decomposition is sound and certifies at least as much as the whole question
+  at every setting we compared. What does not hold up is any claim that it
+  certifies much more.
 
 ## 7. What to do next
 
@@ -197,7 +249,18 @@ both-hops rate from 9 to 10 of 50.
    built from Wikipedia; HotpotQA bridge questions too. Run the identical
    pipeline, with a random sample.
 2. **Report the fair configuration as the main number**: RobustRAG's
-   certificate and threat model, semantic answer matching, alongside model M.
+   certificate and threat model, semantic answer matching. Report model M with
+   the budget counted in articles (E13), not passages.
+2a. **Combine the two routes soundly.** They certify different questions
+   (either route: 17.7% at k = 10 under injection, against 11.7% and 8.7%).
+   "Answer with whichever route passes its runtime check" is unsound: a route
+   whose clean plurality is wrong can be pushed over its check. A sufficient
+   condition for a cascade under model M: the answering route has clean margin
+   above 4f (so its runtime check `W - U > 2f` survives the attack) and no
+   earlier route has a wrong answer strictly leading its clean votes (so no
+   earlier route can pass with a wrong answer). Measure how often it holds.
+2b. **Grounding check** (E14): count a vote only if the passage entails the
+   answer, and report how much certification remains.
 3. **Better ranking before better retrieval.** The gold passage is in the
    top 100 for 75% of hops but in the top 10 for half. Re-rank BM25's top 100
    with a cross-encoder or an LLM relevance score, and put the original

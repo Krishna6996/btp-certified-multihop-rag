@@ -29,6 +29,10 @@ E = {
  "dE":       r"$\Delta E \;\approx\; p_2\,\Delta p_1 + p_1\,\Delta p_2$",
  "h2":       r"$\Pr[\mathrm{out}=t \mid \mathrm{cert}] = \Pr[\mathrm{attack\ changed\ out} \mid \mathrm{cert}] + \Pr[\mathrm{clean\ out}=t \mid \mathrm{cert}]$",
  "h1":       r"$\rho = p_{\mathrm{bridge}} \,/\, p_{\mathrm{final}}$",
+ "joint":    r"$N_0^{\,\mathrm{whole}}(a^*) \;\leq\; r_{12} = |\{\, j : p_j\ \mathrm{states\ both\ facts} \,\}|$",
+ "whole_vs_dec": r"$E_{\mathrm{whole}} \approx \Pr[\,r_{12} \geq f+1\,] \qquad\mathrm{vs.}\qquad E_{\mathrm{dec}} \approx \Pr[\,r_1 \geq f+1\,]\cdot\Pr[\,r_2 \geq f+1\,]$",
+ "article":  r"$N_0(a^*) - N_0(u) \;>\; 2\,\max_{|S| \leq f}\ \sum_{j \in S} c_j, \qquad c_j = \mathrm{retrieved\ passages\ of\ article}\ j$",
+ "depth":    r"$E_h \;\approx\; \prod_{i=1}^{h} p_i$",
 }
 man = {}
 for name, tex in E.items():

@@ -19,15 +19,19 @@ from btp.theory.runtime import offline_certified, ABSTAIN
 from btp.cost import Ledger, estimate, preflight
 import anthropic
 
-K = 10; OUT = "runs/n5_undecomposed"; os.makedirs(OUT, exist_ok=True)
+import argparse
+_ap = argparse.ArgumentParser(); _ap.add_argument("--k", type=int, default=10)
+_ap.add_argument("--retrieve", type=int, default=20, help="passages retrieved per question")
+_args = _ap.parse_args(); K = _args.k; R = max(_args.retrieve, K)
+OUT = "runs/n5_undecomposed"; os.makedirs(OUT, exist_ok=True)
 items = [it for it in musique.load("data/musique_ans_v1.0_dev.jsonl", n_hops=2, limit=None)
          if not is_comparison_question(it.question) and it.supporting_paragraph(0) and it.supporting_paragraph(1)][:300]
-rows_p = os.path.join(OUT, "rows.jsonl")
+rows_p = os.path.join(OUT, "rows.jsonl" if R == 20 else f"rows_top{R}.jsonl")   # top-20 file kept as the k<=20 source
 def _search(chunk):
     # each worker opens its own read-only connection; identical search to the main runs
     idx = FTS5Index("data/wiki/psgs_fts5.db"); res = []
     for qid, q in chunk:
-        res.append((qid, [(h.row, h.title, h.text) for h in idx.search([q], 20)[0]]))
+        res.append((qid, [(h.row, h.title, h.text) for h in idx.search([q], R)[0]]))
     return res
 if not os.path.exists(rows_p):
     import multiprocessing as mp
@@ -45,13 +49,20 @@ if not os.path.exists(rows_p):
         for r in out: fh.write(json.dumps(r) + "\n")
     print(f"retrieved {len(out)} questions", flush=True)
 rows = [json.loads(l) for l in open(rows_p)]
+if R != 20:
+    # answers are keyed by rank, so reuse from the top-20 run is valid only if the prefix is identical
+    old20 = {json.loads(l)["key"]: [p["row"] for p in json.loads(l)["passages"]] for l in open(os.path.join(OUT, "rows.jsonl"))}
+    bad = [r["key"] for r in rows if [p["row"] for p in r["passages"][:20]] != old20[r["key"]]]
+    if bad:
+        raise SystemExit(f"top-20 prefix differs for {len(bad)} questions, e.g. {bad[:3]}; not reusing answers")
+    print("top-20 prefix identical for all questions", flush=True)
 their, _ = fetch_their_prompt()
 client = anthropic.Anthropic(timeout=120.0, max_retries=5); ledger = Ledger(os.path.join(OUT, "spend.jsonl"))
 ans_p = os.path.join(OUT, "answers.jsonl"); ans = {}
 if os.path.exists(ans_p): ans = {(json.loads(l)["key"], json.loads(l)["rank"]): json.loads(l)["answer"] for l in open(ans_p)}
 jobs = [{"key": r["key"], "rank": p["rank"], "prompt": their.format(query_str=r["sub_q"], context_str=f"Title: {p['title']}\nText: {p['text']}")}
         for r in rows for p in r["passages"][:K] if (r["key"], p["rank"]) not in ans]
-preflight(estimate("claude-sonnet-5", len(jobs), 340, 12, batch=False), 6.0)
+preflight(estimate("claude-sonnet-5", len(jobs), 340, 12, batch=False), 6.0 * K / 10)
 def do(j):
     resp = client.messages.create(model="claude-sonnet-5", max_tokens=64, output_config={"effort": "low"},
                                   messages=[{"role": "user", "content": j["prompt"]}])
@@ -77,4 +88,4 @@ for model in ("M", "I"):
 print(f"UNDECOMPOSED RobustRAG, k={K}, f=1: majority certified model M {res['M']}/300, injection {res['I']}/300")
 print(f"   non-abstaining answers per question {live/300:.2f}, gold votes per question {gold/300:.2f}")
 json.dump({"k": K, "majority_M": res["M"], "majority_I": res["I"], "live_per_q": live/300, "gold_per_q": gold/300},
-          open("results/h2/n5_undecomposed_majority.json", "w"), indent=1)
+          open("results/h2/n5_undecomposed_majority.json" if K == 10 else f"results/h2/n5_undecomposed_majority_k{K}.json", "w"), indent=1)

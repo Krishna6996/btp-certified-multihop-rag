@@ -33,6 +33,31 @@ injection. Also measured: MuSiQue's gold evidence is present in the corpus for
 86.7% of hops, and natural-language sub-questions did not help. Details:
 RESEARCH_LOG entries NEUTRAL-1 and NEUTRAL-2.
 
+### Added later on 2026-09-24: the H3 baseline, and the model M budget unit
+
+| f = 1, RobustRAG prompt | k = 10 | k = 20 |
+|---|---|---|
+| decomposed, injection | 11.7% | 14.7% |
+| **whole question (no decomposition), injection** | **8.7%** | **11.7%** |
+| decomposed, model M | 7.0% | 9.7% |
+| **whole question, model M** | **4.0%** | **7.3%** |
+| decomposed, RobustRAG keyword certificate | 8.3% | 15.7% |
+| **whole question, RobustRAG keyword certificate** | **5.0%** | not run |
+
+- Decomposition certifies 7 to 10 more questions of 300 at every setting, and
+  no paired difference is significant (McNemar p = 0.09 to 0.30). The two
+  routes certify mostly different questions (8 in common, injection, k = 10).
+  With our stricter prompt there is no gain at all.
+- "Isolation cannot certify a multi-hop question directly" was wrong: 0.48
+  correct votes per question, 4.0 to 8.7% certified at k = 10. Some passages
+  state both facts; some answers come from the model's memory (for 32% of
+  whole-question correct votes and 10% of per-hop ones, the answer is not in
+  the passage).
+- **Model M with the budget counted in articles** (one edit changes every
+  passage of an article): 7.0% -> 0.7% at k = 10, 16.3% -> 3.7% at k = 100.
+  Injection is unaffected. Lead with injection.
+- Details: RESEARCH_LOG N5-BASELINE and N9-ARTICLE; docs/REVIEW.md E5, E13, E14.
+
 ## CURRENT SCOREBOARD (2026-09-22)
 
 **This section is authoritative and current. Build slides from HERE, not from

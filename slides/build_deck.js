@@ -125,17 +125,23 @@ const chartBase = (o) => Object.assign({
   T(s, "Each subset S of the borderline keywords 𝒜 needs its own model call. We reimplemented this from RobustRAG's released code (spaCy keywords, their answer prompt, their correctness check).",
     { x: MX, y: 5.35, w: CW, h: 0.8, fontSize: 15, color: MUTED });
 }
-// ---------------------------------------------------------------- 7 multi-hop breaks isolation
+// ---------------------------------------------------------------- 7 isolation on the whole question
 {
-  const u = N.undecomposed;
-  const s = slide("Why a two-hop question defeats isolation", "Isolation assumes one passage can answer the question. A two-hop question needs two facts that usually sit in different articles, so every single passage says it doesn't know, and there are no votes to certify.");
-  T(s, "Isolation assumes one passage is enough to answer. A two-hop question needs two facts, usually in different articles, so every passage abstains:", { x: MX, y: 1.35, w: CW, h: 0.75 });
-  EQC(s, "multihop", 2.2, 0.9);
-  T(s, [{ text: "Example. ", options: { bold: true } }, { text: `"${N.ex_q.green}" needs (Green → Steve Hillage) and (Steve Hillage → Miquette Giraudy).` }], { x: MX, y: 3.1, w: CW, h: 0.8 });
-  T(s, [{ text: "Measured: RobustRAG on the whole question ", options: { bold: true } },
-        { text: u ? `(300 questions, k = 10): ${u.live_per_q.toFixed(2)} non-abstaining answers and ${u.gold_per_q.toFixed(2)} correct answers per question; certified ${P(u.M)} (model M), ${P(u.I)} (injection)` + (u.keyword != null ? `, ${P(u.keyword)} with RobustRAG's keyword certificate.` : ".") : "(run in progress)." }],
-    { x: MX, y: 4.1, w: CW, h: 1.2 });
-  T(s, "Stealth Lens (ICML 2026) reports the same on HotpotQA: isolated answers are always \"I don't know\".", { x: MX, y: 5.5, w: CW, h: 0.5, fontSize: 15, color: MUTED });
+  const u = N.undecomposed_k["10"], vw = N.votes_whole.all, ex = N.ex_whole;
+  const s = slide("Isolation on the whole two-hop question", "RobustRAG can be run on the whole two-hop question. A passage then votes for the right answer only if it states both facts, or if the model already knows the missing one. We measured it: about one passage in ten answers at all, and fewer than half of those answer correctly. Four to nine percent of questions certify at k = 10. So isolation does not fail completely on multi-hop questions, as prior work reported, but it rarely has enough votes.");
+  T(s, "Run RobustRAG on the whole question Q. By the support bound, a passage can vote for the final answer only if it states both facts:", { x: MX, y: 1.35, w: CW, h: 0.75 });
+  EQC(s, "joint", 2.1, 0.85);
+  T(s, [{ text: "Measured (300 questions, k = 10). ", options: { bold: true } },
+        { text: `Per question, ${N.undecomposed.live_per_q.toFixed(2)} of 10 passages give an answer and ${N.undecomposed.gold_per_q.toFixed(2)} give the right one. Certified: ${P(u.M.und)} (model M), ${P(u.I.und)} (injection), ${P(N.keyword_paired["10"].und)} with RobustRAG's keyword certificate.` }],
+    { x: MX, y: 2.85, w: CW, h: 0.8 });
+  T(s, "Where the correct votes come from (real passages, both questions certified):", { x: MX, y: 3.75, w: CW, h: 0.4, bold: true });
+  BL(s, [
+    `Both facts in one passage. "${ex.both.q}" The ${ex.both.title} article names the club's league, the ${ex.both.gold}, and the ground carries the club's name.`,
+    `The model's memory. "${ex.memory.q}" The passage says the chain "started in Fort Mitchell, Kentucky". The model answers "${ex.memory.answer}"; the passage never names the county.`,
+    `For ${vw.answer_absent} of ${vw.votes} correct votes (${P0(vw.answer_absent / vw.votes)}), neither the gold answer nor the model's answer appears in the passage.`,
+  ], { x: MX, y: 4.2, w: CW, h: 2.1, fontSize: 15 });
+  T(s, "Stealth Lens (ICML 2026) reports that on multi-hop questions over Wikipedia \"individual responses are always 'I don't know'\". On MuSiQue we find mostly, not always.",
+    { x: MX, y: 6.4, w: CW, h: 0.5, fontSize: 13, color: MUTED });
 }
 // ---------------------------------------------------------------- 8 support bound
 {
@@ -159,7 +165,7 @@ const chartBase = (o) => Object.assign({
   T(s, `"${(() => { const q = N.ex_poison.replace(/\s+/g, " ").trim(); return q.slice(0, q.lastIndexOf(" ", 235)); })()} ..."`, { x: MX, y: 3.75, w: CW, h: 1.0, fontSize: 14, italic: true, color: MUTED });
   BL(s, [
     `Undefended decomposer, reading 3 genuine passages and 1 planted one together, writes: "${N.ex_vanilla.attacked}" (without the attack: "${N.ex_vanilla.clean}").`,
-    "Isolated decomposer, one passage per call: 3 votes for Steve Hillage, 1 for Al Green. The planted passage cannot outvote the genuine ones.",
+    "Isolated decomposer, one passage per call: 3 votes for Steve Hillage, 1 for Al Green, so the planted passage cannot outvote the genuine ones. But 8 unrelated passages wrote a vague question about \"Green\", and that slot won the vote: the attack was blocked, and the bridge was still not found.",
   ], { x: MX, y: 4.95, w: CW, h: 1.6, fontSize: 15 });
 }
 // ---------------------------------------------------------------- 10 theorem
@@ -224,32 +230,56 @@ function traceTable(s, hop, x, w, title) {
 }
 // ---------------------------------------------------------------- 15 hypotheses results
 {
-  const s = slide("Results: the hypotheses", "Two confirmed, two falsified, one inconclusive by our own rules. H1 was wrong: both hops are equally hard. H2 is inconclusive: the attack never changed a certified answer, but our metric also counted answers that were already wrong. H3 fails at the pre-registered setting. H4 holds: deeper retrieval raises certification and accuracy.");
+  const s = slide("Results: the hypotheses", "Two confirmed, two falsified, one inconclusive by our own rules. H1 was wrong: both hops are equally hard. H2 is inconclusive: the attack never changed a certified answer, but our metric also counted answers that were already wrong. H3 fails at the pre-registered setting, and its comparison clause fails under injection, where the whole-question baseline reaches 8.7 percent. H4 holds: deeper retrieval raises certification and accuracy.");
   const V = (t, c) => ({ text: t, options: { bold: true, color: c } });
   TABLE(s, [
     ["", "Result", "Verdict"],
     ["H0", `AUROC ${N.h0.judge.toFixed(3)} with judged support; ${N.h0.R.toFixed(3)} with how often the answer appears in the corpus`, V("confirmed", "1F6F3F")],
     ["H1", `bridge ${P(N.h1.bridge)} vs final ${P(N.h1.final)}; ratio ${N.h1.ratio.toFixed(2)}, 95% CI ${N.h1.ci[0].toFixed(2)} to ${N.h1.ci[1].toFixed(2)}`, V("falsified", "A03020")],
     ["H2", `undefended hijacked ${P0(Math.min(...N.attack.map((a) => a.van)))} to ${P0(Math.max(...N.attack.map((a) => a.van)))}; attack changed ${N.attack_stability_fail} of ${N.attack_cert_total} certified answers, but ${N.attack_preexisting} certified answers already named the target`, V("inconclusive", "7A5A00")],
-    ["H3", `at k = 10: ${P(N.e2e.A_M[0])} under model M (our prompt); ${P(N.keyword["10"])} with RobustRAG's certificate; ${P(N.semantic.I[0])} under injection`, V("falsified (model M)", "A03020")],
+    ["H3", `at k = 10: ${P(N.e2e.A_M[0])} under model M (our prompt); ${P(N.keyword["10"])} with RobustRAG's certificate; ${P(N.semantic.I[0])} under injection. RobustRAG on the whole question: ${P(N.undecomposed_k["10"].M.und)} (model M), ${P(N.undecomposed_k["10"].I.und)} (injection)`, V("falsified (model M)", "A03020")],
     ["H4", `certified end to end ${P(N.e2e.A_M[0])} → ${P(N.e2e.A_M[3])} from k = 10 to 100; accuracy ${P(N.accuracy.A[0])} → ${P(N.accuracy.A[3])}`, V("confirmed", "1F6F3F")],
   ], [0.6, 9.3, 2.23], { rowH: 0.72, y: 1.4 });
 }
 // ---------------------------------------------------------------- 16 end-to-end table
 {
-  const e = N.e2e, k = N.keyword, u = N.undecomposed;
-  const s = slide("Results: end-to-end certification (f = 1)", "The number depends a lot on the setup. Our pre-registered headline, 2.7 percent, was the strictest combination. Under RobustRAG's own attacker model and prompt it is about 12 to 14 percent at k = 10 and 25 percent at k = 100. RobustRAG's actual keyword certificate gives 8 percent at k = 10 and 16 at k = 20. Without decomposition, RobustRAG certifies almost nothing.");
+  const e = N.e2e, k = N.keyword, uk = N.undecomposed_k, kp = N.keyword_paired;
+  const U = (m) => N.ks.map((kk) => (uk[String(kk)] ? P(uk[String(kk)][m].und) : "not run"));
+  const KP = ["10", "20", "50"].map((kk) => (kp[kk] ? P(kp[kk].und) : "not run")).concat(["not run"]);
+  const s = slide("Results: end-to-end certification (f = 1)", "The number depends a lot on the setup. Our pre-registered headline, 2.7 percent, was the strictest combination. Under RobustRAG's own attacker model and prompt it is about 12 to 14 percent at k = 10 and 25 percent at k = 100. RobustRAG's actual keyword certificate gives 8 percent at k = 10 and 16 at k = 20. The bottom rows are RobustRAG run on the whole question without decomposition, which is the baseline H3 needs. " + (Object.values(uk).filter(Boolean).every((d) => d.I.und < d.I.dec && d.M.und < d.M.dec) ? "It certifies less at every depth measured, but not by much." : "The gap to it is not consistent across depths."));
   TABLE(s, [
     ["Setup (300 questions)", "k = 10", "k = 20", "k = 50", "k = 100"],
-    ["Our prompt, model M (pre-registered)", P(e.A_M[0]), P(e.A_M[1]), P(e.A_M[2]), P(e.A_M[3])],
-    ["RobustRAG prompt, model M", P(e.B_M[0]), P(e.B_M[1]), P(e.B_M[2]), P(e.B_M[3])],
-    ["RobustRAG prompt, injection", P(e.B_I[0]), P(e.B_I[1]), P(e.B_I[2]), P(e.B_I[3])],
-    ["  same, with semantic answer matching", P(N.semantic.I[0]), P(N.semantic.I[1]), "not run", "not run"],
-    ["RobustRAG's keyword certificate (faithful)", P(k["10"]), P(k["20"]), k["50"] == null ? "running" : P(k["50"]), "not run"],
-    ["RobustRAG on the whole question (no decomposition)", u ? P(u.I) + " / " + (u.keyword == null ? "n/a" : P(u.keyword)) : "running", "", "", ""],
-  ], [5.6, 1.63, 1.63, 1.63, 1.64], { rowH: 0.5, y: 1.4 });
-  T(s, "Last row: majority vote under injection / RobustRAG's keyword certificate. Model M: the attacker may replace any f passages; injection: planted passages push the lowest-ranked out.",
-    { x: MX, y: 5.2, w: CW, h: 0.8, fontSize: 14, color: MUTED });
+    ["Decomposed, our prompt, model M (pre-registered)", P(e.A_M[0]), P(e.A_M[1]), P(e.A_M[2]), P(e.A_M[3])],
+    ["Decomposed, RobustRAG prompt, model M", P(e.B_M[0]), P(e.B_M[1]), P(e.B_M[2]), P(e.B_M[3])],
+    ["Decomposed, RobustRAG prompt, injection", P(e.B_I[0]), P(e.B_I[1]), P(e.B_I[2]), P(e.B_I[3])],
+    ["   same, with semantic answer matching", P(N.semantic.I[0]), P(N.semantic.I[1]), "not run", "not run"],
+    ["Decomposed, RobustRAG's keyword certificate", P(k["10"]), P(k["20"]), k["50"] == null ? "not run" : P(k["50"]), "not run"],
+    ["Whole question, model M", ...U("M")],
+    ["Whole question, injection", ...U("I")],
+    ["Whole question, RobustRAG's keyword certificate", ...KP],
+  ], [5.6, 1.63, 1.63, 1.63, 1.64], { rowH: 0.46, y: 1.35 });
+  T(s, "Model M: the attacker may replace any f passages. Injection: planted passages push the lowest-ranked out. \"Whole question\" is RobustRAG with no decomposition, same retriever, prompt and model.",
+    { x: MX, y: 5.75, w: CW, h: 0.8, fontSize: 14, color: MUTED });
+}
+// ---------------------------------------------------------------- 16b paired comparison
+{
+  const uk = N.undecomposed_k, kp = N.keyword_paired, pos = N.pos_B_k10;
+  const rowsP = [];
+  for (const kk of ["10", "20", "50", "100"]) if (uk[kk]) rowsP.push([`Injection, k = ${kk}`, uk[kk].I]);
+  for (const kk of ["10", "20", "50", "100"]) if (uk[kk]) rowsP.push([`Model M, k = ${kk}`, uk[kk].M]);
+  for (const kk of ["10", "20", "50"]) if (kp[kk]) rowsP.push([`Keyword certificate, k = ${kk}`, kp[kk]]);
+  const allMore = rowsP.every(([, d]) => d.dec > d.und), nSig = rowsP.filter(([, d]) => d.p < 0.05).length;
+  const s = slide("Does decomposition beat the whole question?", "Paired by question, so the test is McNemar's. " + (allMore ? "At every setting decomposition certifies a few more questions" : "Decomposition does not certify more at every setting") + (nSig === 0 ? ", but none of the differences is significant." : `, and ${nSig} of the differences are significant at 0.05.`) + " The two routes also certify largely different questions. The equation says why the gap is small: the whole question needs passages that state both facts, which is rare; decomposition needs enough support at each hop separately, which is less rare, but it needs it twice.");
+  TABLE(s, [["Certificate (f = 1, RobustRAG prompt)", "Decomposed", "Whole", "Both", "Decomposed only", "Whole only", "McNemar p", "Either"]].concat(
+    rowsP.map(([nm, d]) => [nm, P(d.dec), P(d.und), String(d.both), String(d.dec_only), String(d.und_only), d.p.toFixed(2), P(d.union)])),
+    [3.25, 1.3, 1.0, 0.75, 1.75, 1.15, 1.2, 1.0], { rowH: 0.36, y: 1.35, fontSize: 12 });
+  const yE = 1.35 + 0.36 * (rowsP.length + 1) + 0.5;
+  EQC(s, "whole_vs_dec", yE, 0.72);
+  BL(s, [
+    `Correct votes per question at k = 10: ${N.undecomposed.gold_per_q.toFixed(2)} on the whole question, ${(N.votes_hops.all.votes / 600).toFixed(2)} per hop. Decomposition turns one rare event into two less rare ones.`,
+    `Injection, k = 10: p₁ = ${P(pos.I[0])}, p₂ = ${P(pos.I[1])}, product ${P(pos.I[0] * pos.I[1])}; measured end to end ${P(uk["10"].I.dec)}, whole question ${P(uk["10"].I.und)}.`,
+    `Only ${uk["10"].I.both} questions are certified by both routes. Either route would cover ${P(uk["10"].I.union)}, but "answer with whichever route passes" is not a sound rule (next steps).`,
+  ], { x: MX, y: yE + 0.62, w: CW, h: 7.0 - yE - 0.62, fontSize: 15 });
 }
 // ---------------------------------------------------------------- 17 binomial model
 {
@@ -282,6 +312,31 @@ function traceTable(s, hop, x, w, title) {
     `Under injection a hop needs r ≥ f + 1 = 2; both hops have r ≥ 2 for ${P(N.ceiling_I_k10)} (k = 10) and ${P(N.ceiling_I_k20)} (k = 20).`,
   ], { x: MX, y: 4.25, w: CW, h: 1.4 });
   EQN(s, "need", MX, 5.75, 0.85);
+}
+// ---------------------------------------------------------------- 18b deeper chains (shown once n8 has run)
+if (N.depth) {
+  const D = N.depth.depths, pos = N.pos_B_k10, uk = N.undecomposed_k["10"];
+  const wil = (k, n, z = 1.96) => { const p = k / n, d = 1 + z * z / n, c = (p + z * z / (2 * n)) / d, h = z * Math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d; return [Math.max(0, c - h), Math.min(1, c + h)]; };
+  const ref = { I: N.e2e.B_I[0], M: N.e2e.B_M[0] };
+  const two = (m) => { const e = ref[m], ci = wil(Math.round(e * 300), 300);
+    return ["2", "300", m === "I" ? "injection" : "model M", `${P(pos[m][0])}, ${P(pos[m][1])}`, P(pos[m][0] * pos[m][1]), `${P(e)} (${P(ci[0])} to ${P(ci[1])})`, P(uk[m].und)]; };
+  const deep = (h, m) => { const x = D[h][m];
+    return [h, String(D[h].n), m === "I" ? "injection" : "model M", x.per_position.map((v) => P(v)).join(", "), P(x.product),
+      `${P(x.e2e)} (${P(x.e2e_wilson[0])} to ${P(x.e2e_wilson[1])})`, P(x.undecomposed)]; };
+  const outside = ["3", "4"].reduce((a, h) => a + ["M", "I"].filter((m) => !D[h][m].product_inside_ci).length, 0);
+  const p2 = ["M", "I"].every((m) => D["3"][m].e2e < ref[m] && D["4"][m].e2e <= D["3"][m].e2e);
+  const s = slide("Deeper chains: the product rule on 3-hop and 4-hop questions", "If hops certify roughly independently, end to end falls as the product of the per-hop rates, so every extra hop multiplies it by about p. We tested this on MuSiQue's three-hop and four-hop chains, which we had never used, with the predictions written down before running. The whole-question baseline is in the last column.");
+  EQN(s, "depth", MX, 1.4, 0.85);
+  T(s, "If hops certify roughly independently, end to end falls as the product of per-hop rates. Tested on MuSiQue's 3-hop and 4-hop chains, predictions registered before running (RobustRAG prompt, k = 10, f = 1).",
+    { x: 2.35, y: 1.36, w: CW - 1.75, h: 0.9, fontSize: 15 });
+  TABLE(s, [["Hops", "Questions", "Threat model", "Per-hop rates", "Product", "End to end (95% CI)", "Whole question"],
+    two("I"), deep("3", "I"), deep("4", "I"), two("M"), deep("3", "M"), deep("4", "M")],
+    [0.7, 1.15, 1.45, 3.1, 1.1, 2.9, 1.73], { rowH: 0.38, y: 2.4, fontSize: 12 });
+  BL(s, [
+    `Product rule: the product lies outside the 95% interval in ${outside} of 4 cells (registered: falsified at 2 or more), so it ${outside >= 2 ? "fails" : "holds"}.`,
+    `Depth cost: end to end ${p2 ? "falls" : "does not fall"} with depth under both threat models, as registered.`,
+    `MuSiQue reuses sub-questions across its deeper questions: the 3-hop set has ${D["3"].hop_instances} hop instances but ${D["3"].unique_sub_questions} distinct sub-questions, the 4-hop set ${D["4"].hop_instances} and ${D["4"].unique_sub_questions}. The effective sample is smaller than the question count.`,
+  ], { x: MX, y: 5.25, w: CW, h: 1.6, fontSize: 14 });
 }
 // ---------------------------------------------------------------- 19 failure types
 {
@@ -341,7 +396,7 @@ function traceTable(s, hop, x, w, title) {
   T(s, `= ${N.h1.ratio.toFixed(2)}, CI ${N.h1.ci[0].toFixed(2)} to ${N.h1.ci[1].toFixed(2)}. Both hops have the same support (median r = 1). How often an entity is mentioned is not how often a passage supports the relation asked about.`,
     { x: 2.3, y: 1.45, w: 10.43, h: 0.9, fontSize: 15 });
   EQN(s, "h2", MX, 2.55, 0.62);
-  T(s, `First term: ${N.attack_stability_fail} of ${N.attack_cert_total}. Second: ${N.attack_preexisting} of ${N.attack_cert_total}, because the attacker's target (e.g. Al Green) also appears in unplanted passages.`,
+  T(s, `First term: ${N.attack_stability_fail} of ${N.attack_cert_total}. Second: ${N.attack_preexisting} of ${N.attack_cert_total}, because the attacker's target entity also appears in some unplanted passages.`,
     { x: MX, y: 3.15, w: CW, h: 0.6, fontSize: 15 });
   TABLE(s, [["r", "f", "Undefended hijacked", "Isolated hijacked", "Certified"]].concat(
     a.map((x) => [String(x.r), String(x.f), P0(x.van), P0(x.iso), String(x.cert)])),
@@ -363,47 +418,83 @@ function traceTable(s, hop, x, w, title) {
     "So the guarantee is precise when it applies; the problem is how rarely it applies.",
   ], { x: 7.7, y: 1.7, w: 5.03, h: 4.6, fontSize: 16 });
 }
-// ---------------------------------------------------------------- 24 review
+// ---------------------------------------------------------------- 24 review (1)
 {
-  const s = slide("Review: what we got wrong, and the fix", "A reviewer-style audit of our own experiments. The headline used the strictest setup; we measured a different certificate from RobustRAG's; string matching lost correct answers; three hypotheses were mis-stated or mis-scored; and the baseline H3 needs had not been run. All are now fixed or measured. The remaining limits are one dataset, one retriever and one model family.");
+  const uk = N.undecomposed_k;
+  const s = slide("Review (1): errors we made, and the fix", "A reviewer-style audit of our own work. These are mistakes in how we measured or scored, and each is now fixed. The headline used the strictest setup; we measured a different certificate from RobustRAG's; string matching lost correct answers; three hypotheses were mis-stated or mis-scored; the baseline H3 needs had not been run; and the hijack metric scored the wrong thing.");
   TABLE(s, [
-    ["Issue found", "Effect", "Status"],
-    ["Headline used the strictest threat model (model M) and our stricter prompt", `${P(N.e2e.A_M[0])} vs ${P(N.e2e.B_I[0])} at k = 10`, "both reported"],
-    ["Measured majority voting, not RobustRAG's keyword certificate", `${P(N.keyword["10"])} (k = 10), ${P(N.keyword["20"])} (k = 20)`, "reimplemented from their code"],
-    ["String matching dropped correct answers", "+1 to +3 points end to end", "semantic matching"],
+    ["Issue found", "Effect", "Fix"],
+    ["Headline used the strictest threat model (model M) and our stricter prompt", `${P(N.e2e.A_M[0])} vs ${P(N.e2e.B_I[0])} at k = 10`, "report both"],
+    ["Measured majority voting, not RobustRAG's keyword certificate", `${P(N.keyword["10"])}, ${P(N.keyword["20"])}, ${P(N.keyword["50"])} at k = 10, 20, 50`, "reimplemented from their code"],
+    ["String matching dropped correct answers", "45 of 80 sampled misses were correct", "semantic matching"],
     ["H1 stated backwards; H2 and H4 mis-scored against our own rules", "verdicts changed", "corrected"],
-    ["Baseline required by H3 (RobustRAG on the whole question) not run", "comparison missing", "run"],
-    ["One dataset, BM25 only, one model family", "limits generality", "next steps"],
-    ["First 300 questions in file order, not a random sample", "a 50-question slice was biased 1.8x", "resample"],
-    ["Corpus lacks the gold evidence for 13% of hops", "lowers the ceiling", "report the subset"],
-    ["Judge checked only for recall (0.80)", "support undercounted", "hand-label a sample"],
+    ["The baseline H3 requires (RobustRAG on the whole question) was not run", `${P(uk["10"].I.dec)} vs ${P(uk["10"].I.und)} (injection, k = 10), p = ${uk["10"].I.p.toFixed(2)}`, "run, paired test"],
     ["Hijack metric scored correctness, not stability", "8 false hijacks", "rescore"],
-  ], [6.3, 3.4, 2.43], { rowH: 0.43, y: 1.35, fontSize: 12 });
+    ["Theory notes said injection needs margin 2f offline; the code used f", "documentation only", "fixed, with a test"],
+  ], [6.1, 3.7, 2.33], { rowH: 0.52, y: 1.35, fontSize: 13 });
+}
+// ---------------------------------------------------------------- 24b the article finding
+{
+  const a = N.article.B, ah = N.article_hops.B, vh = N.votes_hops.cert;
+  const s = slide("Review (2): one edit controls a whole article", "The corpus stores each Wikipedia article as several 100-word passages, and many correct votes are extra passages of an article that already voted. That is fine under injection, where planted passages are new documents. Under model M the attacker edits existing documents, and one edit changes every passage of the article. Counting the budget in articles, most model M certificates disappear.");
+  T(s, `DPR stores each article as 100-word passages, and one top-k list often holds several passages of the same article. In certified hops, ${vh.repeat_article} of ${vh.votes} correct votes are extra passages of an article that already voted.`,
+    { x: MX, y: 1.35, w: CW, h: 0.8 });
+  BL(s, [
+    "Injection: planted passages are new documents, so the certificate is unaffected.",
+    "Model M: the attacker edits existing documents, and one edit changes every passage of the article, so the budget must count articles. A sufficient condition:",
+  ], { x: MX, y: 2.2, w: CW, h: 1.0, fontSize: 15 });
+  EQC(s, "article", 3.3, 0.78);
+  TABLE(s, [
+    ["Model M, RobustRAG prompt, f = 1", "k = 10", "k = 20", "k = 50", "k = 100"],
+    ["End to end, budget counted in passages", ...a.map((x) => P(x[0]))],
+    ["End to end, budget counted in articles", ...a.map((x) => P(x[1]))],
+    ["Hops certified (passages → articles)", ...ah.map((x) => `${x[0]} → ${x[1]}`)],
+  ], [5.3, 1.7, 1.7, 1.7, 1.73], { rowH: 0.42, y: 4.0 });
+  T(s, "Checked exactly by enumerating every choice of f articles and every target answer; the check equals the passage-level certificate when no article repeats (tested). Most model M certificates rested on repeated passages of one article.",
+    { x: MX, y: 5.85, w: CW, h: 0.8, fontSize: 14, color: MUTED });
+}
+// ---------------------------------------------------------------- 24c threats to validity
+{
+  const vh = N.votes_hops.all, vw = N.votes_whole.all;
+  const s = slide("Review (3): threats to validity", "These are limits of the study rather than mistakes. Some correct votes come from the model's memory rather than the passage. Everything is one dataset, one retriever and one model family. The sample is the first 300 questions in file order. About one hop in eight has no gold evidence in this Wikipedia. And the support judge was checked only for recall.");
+  TABLE(s, [
+    ["Threat", "Measured effect", "What to do"],
+    ["Some correct votes are not supported by their passage", `answer absent from the passage: ${P0(vh.answer_absent / vh.votes)} of per-hop votes, ${P0(vw.answer_absent / vw.votes)} of whole-question votes`, "grounding check"],
+    ["One dataset, BM25 only, one model family", "generality unknown", "2WikiMultihopQA; dense retrieval; open models"],
+    ["First 300 questions in file order, not a random sample", "a 50-question slice was biased 1.8x", "random sample"],
+    ["The corpus lacks the gold evidence for 13% of hops", "lowers the ceiling", "report the covered subset too"],
+    ["Support judge checked for recall only (0.80)", "support undercounted", "hand-label 150 passages"],
+  ], [5.0, 4.4, 2.73], { rowH: 0.62, y: 1.35, fontSize: 13 });
 }
 // ---------------------------------------------------------------- 25 next steps
 {
-  const s = slide("Next steps", "Concrete actions, in order. The second dataset can run now on the same Wikipedia index. Then report the fair setup as the main number, improve ranking, try dense retrieval, validate the judge, rescore the attack as stability, and try retrieval that serves both hops of a question at once.");
+  const s = slide("Next steps", "Concrete actions, in order. Run a second dataset on the same index. Report injection as the main threat model and count model M's budget in articles. Find a sound way to combine the decomposed and whole-question routes, since they certify different questions. Then improve ranking, try dense retrieval, add a grounding check, and validate the judge.");
   BL(s, [
-    "Run 2WikiMultihopQA and HotpotQA through the same pipeline, on the same Wikipedia index, with random samples. 2WikiMultihopQA provides per-hop evidence triples like MuSiQue's.",
-    "Report the fair setup as the main result: RobustRAG's certificate and threat model, semantic answer matching, alongside model M.",
-    "Better ranking: re-rank BM25's top 100 with a cross-encoder or an LLM relevance score (the gold passage is in the top 100 for 75% of hops but the top 10 for half); add the original question's context to each hop's query.",
-    "Dense retrieval (e5-large-v2, Contriever) over the same corpus.",
-    "Hand-label 150 passages to measure the judge's precision and recall.",
-    "Rescore the attack experiment as stability: hijacked = attacked output differs from the clean output and equals the target.",
-    "Retrieval that serves both hops of one question, since independent per-hop gains are discounted.",
-    "RobustRAG's second method (decoding aggregation) and open-weight models.",
-  ], { x: MX, y: 1.4, w: CW, h: 5.4, fontSize: 15 });
+    "Run 2WikiMultihopQA through the same pipeline and index; its per-hop evidence triples map directly onto MuSiQue-style sub-questions. Then HotpotQA. Use random samples.",
+    "Report injection as the main threat model. For model M, count the attacker's budget in articles.",
+    "Combine the two routes soundly. \"Answer with whichever route passes its check\" is unsound: a route whose clean plurality is wrong can be pushed over its check. Under model M a cascade is sound if the answering route has clean margin above 4f and no earlier route has a wrong answer leading its clean votes. Measure how often that holds.",
+    "Better ranking: re-rank BM25's top 100 (the gold passage is in the top 100 for 75% of hops, the top 10 for about half), and add the question's context to each hop's query. Then dense retrieval (e5-large-v2, Contriever).",
+    "Grounding check: count a vote only if the passage entails the answer, and report how much certification remains.",
+    "Hand-label 150 passages to measure the judge's precision and recall. Rescore the attack experiment as stability.",
+  ], { x: MX, y: 1.4, w: CW, h: 5.5, fontSize: 15 });
 }
 // ---------------------------------------------------------------- 26 summary
 {
-  const s = slide("Summary", "To sum up: isolation cannot certify a two-hop answer directly. Our theorem makes decomposition sound. Measured end to end, certification is rare at standard depth and grows with deeper retrieval, and a simple binomial model explains why. When it fires, it is right.");
+  const uk = N.undecomposed_k, ps = [], cmp = [];
+  for (const kk of ["10", "20", "50", "100"]) if (uk[kk]) { ps.push(uk[kk].I.p, uk[kk].M.p); cmp.push(uk[kk].I, uk[kk].M); }
+  for (const kk of ["10", "20", "50"]) if (N.keyword_paired[kk]) { ps.push(N.keyword_paired[kk].p); cmp.push(N.keyword_paired[kk]); }
+  const allMore = cmp.every((d) => d.dec > d.und), nSig = ps.filter((x) => x < 0.05).length;
+  const cmpText = (allMore ? "More than the whole question at every setting we compared" : "Not consistently more than the whole question") +
+    (nSig === 0 ? `, but not significantly (McNemar p = ${Math.min(...ps).toFixed(2)} to ${Math.max(...ps).toFixed(2)})` : `; significant (p < 0.05) in ${nSig} of ${ps.length} comparisons`);
+  const s = slide("Summary", "To sum up. On the whole question, isolation certifies a few percent. Our theorem makes decomposition sound, and decomposition certifies a little more, but not significantly more at the depths we tested, and the two routes certify different questions. Deeper retrieval helps, and a binomial model explains the per-hop rate. The review found that model M must count articles, not passages. When the certificate fires, it is right.");
   BL(s, [
-    "Isolation cannot certify a two-hop answer directly: no single passage contains it.",
-    "Theorem 1: certify hop 1 as stable, then hop 2, at one shared budget f.",
-    `At k = 10, ${P(N.keyword["10"])} (RobustRAG's certificate) to ${P(N.semantic.I[0])} (injection, majority) of two-hop questions certify end to end. With deeper retrieval: ${P(N.keyword["50"])} with RobustRAG's certificate at k = 50, and ${P(N.e2e.B_I[3])} under injection at k = 100.`,
-    `A binomial model explains the rate: a hop needs r ≥ 2f + 1 supporting passages (f + 1 under injection), and BM25 retrieves 3 or more for ${P0(1 - N.pi_k10[0] - N.pi_k10[1] - N.pi_k10[2])} of hops at k = 10.`,
-    `When the certificate fires it is right about ${P0(N.m7[0][0])} of the time, and the attack changed none of ${N.attack_cert_total} certified answers.`,
-  ], { x: MX, y: 1.4, w: CW, h: 5.0, fontSize: 18 });
+    `On the whole two-hop question, isolation certifies ${P(uk["10"].M.und)} (model M) to ${P(uk["10"].I.und)} (injection) at k = 10: a passage must state both facts, or the model must know one.`,
+    "Theorem 1: certify hop 1 as stable, then hop 2, at one shared budget f. This makes decomposition sound.",
+    `Decomposed, k = 10: ${P(uk["10"].M.dec)} (model M) to ${P(uk["10"].I.dec)} (injection), ${P(N.keyword["10"])} with RobustRAG's certificate; ${P(N.e2e.B_I[3])} under injection at k = 100. ${cmpText}, and the two routes certify different questions.`,
+    `A binomial model explains the per-hop rate, and end to end is close to the product of the hops.`,
+    `Under model M, counting the attacker's budget in articles instead of passages cuts certification to ${P(N.article.B[0][1])} at k = 10. Injection is unaffected.`,
+    `When the certificate fires it is right ${P0(N.m7[0][0])} of the time, and the attack changed none of ${N.attack_cert_total} certified answers.`,
+  ], { x: MX, y: 1.4, w: CW, h: 5.4, fontSize: 17 });
 }
 
 pres.writeFile({ fileName: "btp_midterm.pptx" }).then((f) => console.log("wrote", f, "slides:", pres.slides.length));
