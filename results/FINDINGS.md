@@ -13,6 +13,25 @@
 
 # FINDINGS
 
+## READ FIRST: neutral review, 2026-09-24
+
+The 2.7% headline below is the MOST PESSIMISTIC configuration (strictest
+attacker model M, stricter isolated prompt). A neutral review recomputed it
+under fairer setups:
+
+| configuration, f = 1 | k = 10 | k = 100 |
+|---|---|---|
+| our prompt, model M (headline below) | 2.7% | 11.0% |
+| **RobustRAG's actual keyword certificate**, reimplemented from their code | **8.3%** | not run |
+| RobustRAG's prompt, majority vote, injection (their threat model) | 11.7% | **25.3%** |
+
+H3 still fails at k = 10 under every configuration, including RobustRAG's own
+method. But "never above 16.3%" is only true under model M, and the missing-
+evidence share of failures is ~91% at k = 10 but ~72% at k = 100 under
+injection. Also measured: MuSiQue's gold evidence is present in the corpus for
+86.7% of hops, and natural-language sub-questions did not help. Details:
+RESEARCH_LOG entries NEUTRAL-1 and NEUTRAL-2.
+
 ## CURRENT SCOREBOARD (2026-09-22)
 
 **This section is authoritative and current. Build slides from HERE, not from
