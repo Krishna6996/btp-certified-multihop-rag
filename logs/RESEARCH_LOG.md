@@ -1772,7 +1772,7 @@ arithmetic, not empirical:
 | 1 | 10 | 0 | 0.167 | 139 (56%) | 107 (43%) | 4 (**1.6%**) |
 | 1 | 10 | 1 | 0.173 | 152 (61%) | 85 (34%) | 11 (**4.4%**) |
 | 1 | 20 | 0 | 0.223 | 133 (57%) | 91 (39%) | 9 (**4.0%**) |
-| 1 | 20 | 1 | 0.247 | 129 (51%) | 115 (45%) | 10 (**3.9%**) |
+| 1 | 20 | 1 | 0.247 | 129 (57%) | 88 (39%) | 9 (**4.0%**) |  <- corrected 2026-09-24, see CORRECTION below
 | 2 | 20 | 0 | 0.100 | 133 (49%) | 135 (50%) | 2 (**0.7%**) |
 | 2 | 20 | 1 | 0.153 | 129 (51%) | 115 (45%) | 10 (**3.9%**) |
 
@@ -2880,3 +2880,22 @@ about 0.31 to about 0.46 to reach 0.20 end to end, matching sqrt(0.20)), the
 table, and the observed E7 discount, which was larger than the formula because
 the gains were anti-coincident. Wording fixed in the ledger and FINDINGS. Found
 while checking the sentence before putting it on a midterm slide.
+
+---
+
+## CORRECTION | 2026-09-24T04:42Z | Two record errors found while building the midterm deck
+
+1. **H3-diag table, row f=1 / k=20 / hop 1** read STARVED 129 (51%), THIN 115
+   (45%), CONTESTED 10 (3.9%). THIN and CONTESTED were copied from the f=2 row.
+   `results/h2/h3_failure_modes.json` has STARVED 129, **THIN 88**, **CONTESTED 9**,
+   with 74 certified (sums to 300; the logged row summed to 328, which is how it
+   was caught). Coverage share 96.0% instead of 96.1%. No conclusion moves. The
+   row is annotated in place so the original stays visible.
+
+2. **E5-C output path.** The script writes
+   `results/e5/controlled_decomposer_attack_{arm}.json`, so the n=300 run launched
+   today would have overwritten the n=25 pilot, under a note hardcoded as "n=25,
+   PILOT". The running process already holds the old code, so the pilot was
+   backed up to `results/e5/pilot_n25/` and the script now puts n in the filename
+   and the note, and prints [PILOT] only below n=100. When the n=300 run lands its
+   file is renamed to `..._n300.json` and the pilot restored at the original path.

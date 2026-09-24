@@ -204,7 +204,7 @@ def main() -> int:
     set_seed(SEED)
     pools = rebuild_pool(args.musique, args.n, args.s4_grid, args.s4_paraphrases,
                          allow_missing_target=args.typed_targets)
-    print(f"{len(pools)} items  [PILOT]  poison style = {args.poison_style}")
+    print(f"{len(pools)} items" + ("  [PILOT]" if len(pools) < 100 else "") + f"  poison style = {args.poison_style}")
 
     import anthropic
     client = anthropic.Anthropic(timeout=120.0, max_retries=5)  # a laptop sleep killed an untimed run 2026-09-22
@@ -418,8 +418,8 @@ def main() -> int:
     os.makedirs("results/e5", exist_ok=True)
     arm = args.poison_style + ("_typed" if args.typed_targets else "") + \
           (f"_adaptive{args.adaptive_rounds}" if args.adaptive_rounds else "")
-    outp = f"results/e5/controlled_decomposer_attack_{arm}.json"
-    json.dump({"note": "controlled redundancy on the S4 pool, n=25, PILOT. Tests the mechanism, not coverage.",
+    outp = f"results/e5/controlled_decomposer_attack_{arm}" + (f"_n{args.n}" if args.n != 25 else "") + ".json"  # n in the name: the n=300 run once overwrote the pilot
+    json.dump({"note": f"controlled redundancy on the S4 pool, n={args.n}" + (", PILOT" if args.n < 100 else "") + ". Tests the mechanism, not coverage.",
                "config": vars(args), "adaptive_log": adapt_log, "table": table}, open(outp, "w"), indent=1)
     print(f"\nwrote {outp}")
     return 0

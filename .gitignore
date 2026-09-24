@@ -21,3 +21,7 @@ slurm-*.out
 data/smoke_psgs.tsv*
 data/wiki/
 smoke_fts5.db
+
+slides/node_modules/
+slides/*.pdf
+slides/render/
