@@ -3487,7 +3487,7 @@ retrieves such a passage in the top 10 for 359 (82.9%) and in the top 100 for
   registered rule needs the ratio on two datasets and two retrievers, so it
   stays falsified; the difference between datasets is itself a finding.
 
-## W1-KEYWORD | 2026-09-24T15:40Z | [EXP, additional to W1-PREREG] RobustRAG's keyword certificate on 2WikiMultihopQA
+## W1-KEYWORD | 2026-09-24T15:15Z | [EXP, additional to W1-PREREG] RobustRAG's keyword certificate on 2WikiMultihopQA
 
 RobustRAG's own certificate (`n3`, faithful reimplementation, unchanged
 correctness check), same 300 random 2Wiki questions, stage-one answers, f = 1:
