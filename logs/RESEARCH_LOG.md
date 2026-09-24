@@ -3215,3 +3215,42 @@ Model M, end to end, f = 1 (`experiments/n9_article_level_budget.py`, no API):
 Hops certified (arm B): 142 -> 43 at k = 10, 239 -> 80 at k = 100. So the
 pre-registered model M numbers overstate robustness against a realistic
 editor. Injection, RobustRAG's default, is the threat model to lead with.
+
+## N5-DEPTH | 2026-09-24T09:14Z | [EXP] The whole-question baseline at every depth: decomposition's advantage grows with k and becomes significant
+
+**What ran.** The same whole-question baseline as N5-BASELINE, retrieved to
+top-100 (the top-20 prefix was identical for all 300 questions, so earlier
+answers were reused), 24,000 more extraction calls ($19.83), and RobustRAG's
+keyword certificate on the whole question at k = 20 ($0.27) and k = 50 ($0.40).
+
+**Numbers (f = 1, RobustRAG's prompt, 300 questions, paired exact McNemar).**
+
+| certificate | k | decomposed | whole question | decomposed only / whole only | p |
+|---|---|---|---|---|---|
+| injection | 10 | 11.7% | 8.7% | 27 / 18 | 0.23 |
+| injection | 20 | 14.7% | 11.7% | 30 / 21 | 0.26 |
+| injection | 50 | 18.3% | 14.3% | 39 / 27 | 0.18 |
+| injection | 100 | 25.3% | 15.0% | 52 / 21 | **0.0004** |
+| model M | 10 | 7.0% | 4.0% | 16 / 7 | 0.09 |
+| model M | 20 | 9.7% | 7.3% | 20 / 13 | 0.30 |
+| model M | 50 | 13.7% | 9.0% | 30 / 16 | 0.054 |
+| model M | 100 | 16.3% | 11.0% | 34 / 18 | 0.037 |
+| keyword | 10 | 8.3% | 5.0% | 20 / 10 | 0.10 |
+| keyword | 20 | 15.7% | 9.0% | 34 / 14 | 0.0055 |
+| keyword | 50 | 20.7% | 11.0% | 47 / 18 | **0.0004** |
+
+Eleven comparisons, so the Bonferroni threshold is 0.0045. Two survive it:
+injection at k = 100 and RobustRAG's keyword certificate at k = 50. Keyword at
+k = 20 (0.0055) and model M at k = 100 (0.037) are below 0.05 only.
+
+**Mechanism.** Correct votes per question on the whole question: 0.48, 0.75,
+1.13, 1.52 at k = 10, 20, 50, 100. Per hop: 1.82, 2.73, 4.43, 6.33. Share of
+questions with at least 2 correct votes (the injection threshold at f = 1):
+whole question 12.0% -> 22.0%; both hops 17.7% -> 42.7%. Deeper retrieval keeps
+finding single-hop evidence, but passages stating both facts stay rare.
+
+**What this changes.** N5-BASELINE's "small and not significant" holds at
+standard depth only. Decomposition's advantage is a deep-retrieval effect, and
+under RobustRAG's own certificate it roughly doubles the certified rate from
+k = 20 on. Either route together would cover 32.3% at k = 100 (injection), still
+not a sound rule. H3 is scored at k = 10, so its verdict does not change.

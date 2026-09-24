@@ -246,7 +246,7 @@ function traceTable(s, hop, x, w, title) {
   const e = N.e2e, k = N.keyword, uk = N.undecomposed_k, kp = N.keyword_paired;
   const U = (m) => N.ks.map((kk) => (uk[String(kk)] ? P(uk[String(kk)][m].und) : "not run"));
   const KP = ["10", "20", "50"].map((kk) => (kp[kk] ? P(kp[kk].und) : "not run")).concat(["not run"]);
-  const s = slide("Results: end-to-end certification (f = 1)", "The number depends a lot on the setup. Our pre-registered headline, 2.7 percent, was the strictest combination. Under RobustRAG's own attacker model and prompt it is about 12 to 14 percent at k = 10 and 25 percent at k = 100. RobustRAG's actual keyword certificate gives 8 percent at k = 10 and 16 at k = 20. The bottom rows are RobustRAG run on the whole question without decomposition, which is the baseline H3 needs. " + (Object.values(uk).filter(Boolean).every((d) => d.I.und < d.I.dec && d.M.und < d.M.dec) ? "It certifies less at every depth measured, but not by much." : "The gap to it is not consistent across depths."));
+  const s = slide("Results: end-to-end certification (f = 1)", "The number depends a lot on the setup. Our pre-registered headline, 2.7 percent, was the strictest combination. Under RobustRAG's own attacker model and prompt it is about 12 to 14 percent at k = 10 and 25 percent at k = 100. RobustRAG's actual keyword certificate gives 8 percent at k = 10 and 16 at k = 20. The bottom rows are RobustRAG run on the whole question without decomposition, which is the baseline H3 needs. " + (Object.values(uk).filter(Boolean).every((d) => d.I.und < d.I.dec && d.M.und < d.M.dec) ? "It certifies less at every depth, and the gap grows with depth." : "The gap to it is not consistent across depths."));
   TABLE(s, [
     ["Setup (300 questions)", "k = 10", "k = 20", "k = 50", "k = 100"],
     ["Decomposed, our prompt, model M (pre-registered)", P(e.A_M[0]), P(e.A_M[1]), P(e.A_M[2]), P(e.A_M[3])],
@@ -261,25 +261,53 @@ function traceTable(s, hop, x, w, title) {
   T(s, "Model M: the attacker may replace any f passages. Injection: planted passages push the lowest-ranked out. \"Whole question\" is RobustRAG with no decomposition, same retriever, prompt and model.",
     { x: MX, y: 5.75, w: CW, h: 0.8, fontSize: 14, color: MUTED });
 }
-// ---------------------------------------------------------------- 16b paired comparison
+// ---------------------------------------------------------------- 16b paired comparison, every depth
 {
-  const uk = N.undecomposed_k, kp = N.keyword_paired, pos = N.pos_B_k10;
-  const rowsP = [];
-  for (const kk of ["10", "20", "50", "100"]) if (uk[kk]) rowsP.push([`Injection, k = ${kk}`, uk[kk].I]);
-  for (const kk of ["10", "20", "50", "100"]) if (uk[kk]) rowsP.push([`Model M, k = ${kk}`, uk[kk].M]);
-  for (const kk of ["10", "20", "50"]) if (kp[kk]) rowsP.push([`Keyword certificate, k = ${kk}`, kp[kk]]);
-  const allMore = rowsP.every(([, d]) => d.dec > d.und), nSig = rowsP.filter(([, d]) => d.p < 0.05).length;
-  const s = slide("Does decomposition beat the whole question?", "Paired by question, so the test is McNemar's. " + (allMore ? "At every setting decomposition certifies a few more questions" : "Decomposition does not certify more at every setting") + (nSig === 0 ? ", but none of the differences is significant." : `, and ${nSig} of the differences are significant at 0.05.`) + " The two routes also certify largely different questions. The equation says why the gap is small: the whole question needs passages that state both facts, which is rare; decomposition needs enough support at each hop separately, which is less rare, but it needs it twice.");
-  TABLE(s, [["Certificate (f = 1, RobustRAG prompt)", "Decomposed", "Whole", "Both", "Decomposed only", "Whole only", "McNemar p", "Either"]].concat(
-    rowsP.map(([nm, d]) => [nm, P(d.dec), P(d.und), String(d.both), String(d.dec_only), String(d.und_only), d.p.toFixed(2), P(d.union)])),
-    [3.25, 1.3, 1.0, 0.75, 1.75, 1.15, 1.2, 1.0], { rowH: 0.36, y: 1.35, fontSize: 12 });
-  const yE = 1.35 + 0.36 * (rowsP.length + 1) + 0.5;
-  EQC(s, "whole_vs_dec", yE, 0.72);
+  const uk = N.undecomposed_k, kp = N.keyword_paired;
+  const comps = [];
+  for (const kk of ["10", "20", "50", "100"]) { if (uk[kk]) { comps.push({ name: "injection", k: kk, d: uk[kk].I }, { name: "model M", k: kk, d: uk[kk].M }); } }
+  for (const kk of ["10", "20", "50"]) if (kp[kk]) comps.push({ name: "keyword", k: kk, d: kp[kk] });
+  const nC = comps.length, bonf = 0.05 / nC;
+  const HD = (t, o) => ({ text: t, options: Object.assign({ bold: true, fill: { color: HDR }, align: "center" }, o || {}) });
+  const cellP = (d) => (d ? { text: d.p < 0.001 ? "< 0.001" : d.p.toFixed(2), options: d.p < bonf ? { bold: true } : {} } : "");
+  const rowsT = [
+    [HD(""), HD("Injection", { colspan: 3 }), HD("Model M", { colspan: 3 }), HD("RobustRAG keyword certificate", { colspan: 3 })],
+    ["k", "decomposed", "whole", "McNemar p", "decomposed", "whole", "McNemar p", "decomposed", "whole", "McNemar p"].map((t) => HD(t, { align: "left" })),
+  ];
+  for (const kk of ["10", "20", "50", "100"]) {
+    if (!uk[kk]) continue;
+    const I = uk[kk].I, M = uk[kk].M, K = kp[kk];
+    rowsT.push([`k = ${kk}`, P(I.dec), P(I.und), cellP(I), P(M.dec), P(M.und), cellP(M), N.keyword[kk] != null ? P(N.keyword[kk]) : "not run", K ? P(K.und) : "not run", cellP(K)]);
+  }
+  const sig = comps.filter((c) => c.d.p < bonf), sig05 = comps.filter((c) => c.d.p < 0.05 && c.d.p >= bonf);
+  const allMore = comps.every((c) => c.d.dec > c.d.und);
+  const I100 = uk["100"] && uk["100"].I, I10 = uk["10"].I;
+  const s = slide("Does decomposition beat the whole question?", "Paired by question, so the test is McNemar's, over " + nC + " comparisons. " + (allMore ? "Decomposition certifies more at every setting. " : "Decomposition does not certify more at every setting. ") + (sig.length ? `After correcting for the ${nC} tests, the difference is significant in ${sig.length} of them: ${sig.map((c) => c.name + " at k = " + c.k).join(", ")}. ` : "No difference survives correction for the number of tests. ") + "At standard depth the two are close, and they certify largely different questions.");
+  TABLE(s, rowsT, [1.0, 1.25, 0.95, 1.15, 1.25, 0.95, 1.15, 1.25, 0.95, 1.15], { rowH: 0.4, y: 1.4, fontSize: 13 });
   BL(s, [
-    `Correct votes per question at k = 10: ${N.undecomposed.gold_per_q.toFixed(2)} on the whole question, ${(N.votes_hops.all.votes / 600).toFixed(2)} per hop. Decomposition turns one rare event into two less rare ones.`,
-    `Injection, k = 10: p₁ = ${P(pos.I[0])}, p₂ = ${P(pos.I[1])}, product ${P(pos.I[0] * pos.I[1])}; measured end to end ${P(uk["10"].I.dec)}, whole question ${P(uk["10"].I.und)}.`,
-    `Only ${uk["10"].I.both} questions are certified by both routes. Either route would cover ${P(uk["10"].I.union)}, but "answer with whichever route passes" is not a sound rule (next steps).`,
-  ], { x: MX, y: yE + 0.62, w: CW, h: 7.0 - yE - 0.62, fontSize: 15 });
+    (sig.length ? `Significant after correcting for ${nC} tests (p < ${bonf.toFixed(4)}, bold): ${sig.map((c) => `${c.name} at k = ${c.k}, ${Math.round(c.d.dec * 300)} vs ${Math.round(c.d.und * 300)} questions`).join("; ")}.` : `No difference survives correction for ${nC} tests.`) +
+      (sig05.length ? ` Below 0.05 but not after correction: ${sig05.map((c) => `${c.name} at k = ${c.k} (p = ${c.d.p.toFixed(2)})`).join(", ")}.` : ""),
+    `At k = 10 the gap is ${Math.round((I10.dec - I10.und) * 300)} questions of 300 (injection) and not significant.` + (I100 ? ` At k = 100 it is ${Math.round((I100.dec - I100.und) * 300)}.` : ""),
+    `The routes certify largely different questions: only ${I10.both} in common at k = 10 (injection). Either route would cover ${P(I10.union)} at k = 10` + (I100 ? ` and ${P(I100.union)} at k = 100` : "") + `, but "answer with whichever route passes" is not a sound rule (next steps).`,
+  ], { x: MX, y: 4.0, w: CW, h: 2.8, fontSize: 15 });
+}
+// ---------------------------------------------------------------- 16c why the gap grows with depth
+{
+  const vk = N.votes_by_k, ks = Object.keys(vk), pos = N.pos_B_k10, uk = N.undecomposed_k;
+  const s = slide("Why the gap grows with retrieval depth", "A whole-question vote needs a passage that states both facts. A hop vote needs one. Retrieving deeper keeps finding single-hop evidence, but passages that state both facts stay rare, so the share of questions with enough correct votes grows much faster for the two hops than for the whole question.");
+  EQC(s, "whole_vs_dec", 1.4, 0.72);
+  s.addChart(pres.charts.LINE, [
+    { name: "Both hops (decomposed)", labels: ks.map((k) => "k = " + k), values: R4(ks.map((k) => vk[k].hops_ge2)) },
+    { name: "Whole question", labels: ks.map((k) => "k = " + k), values: R4(ks.map((k) => vk[k].whole_ge2)) },
+  ], chartBase({ x: MX, y: 2.2, w: 6.3, h: 4.6, chartColors: [BLUE, ORANGE], lineSize: 2.25, lineDataSymbol: "circle", lineDataSymbolSize: 8,
+    title: "Questions with at least f + 1 = 2 correct votes", valAxisMinVal: 0, valAxisMaxVal: 0.5, valAxisMajorUnit: 0.1, valAxisLabelFormatCode: "0%",
+    showValue: true, dataLabelPosition: "t", dataLabelFormatCode: "0%", dataLabelFontSize: 11, dataLabelColor: TEXT }));
+  BL(s, [
+    `Correct votes per question on the whole question: ${vk[ks[0]].whole.toFixed(2)} at k = ${ks[0]}, ${vk[ks[ks.length - 1]].whole.toFixed(2)} at k = ${ks[ks.length - 1]}. Per hop: ${vk[ks[0]].hop.toFixed(2)} and ${vk[ks[ks.length - 1]].hop.toFixed(2)}.`,
+    "Deeper retrieval keeps finding single-hop evidence (the gold passage is in the top 100 for 75% of hops), but passages stating both facts stay rare.",
+    `The product form holds at k = 10: p₁ = ${P(pos.I[0])}, p₂ = ${P(pos.I[1])}, product ${P(pos.I[0] * pos.I[1])}, measured ${P(uk["10"].I.dec)}.`,
+    "Both hops reaching 2 correct votes is necessary, not sufficient: at k = 100 rival answers block many of them (slide on failure types).",
+  ], { x: 7.2, y: 2.3, w: 5.53, h: 4.5, fontSize: 15 });
 }
 // ---------------------------------------------------------------- 17 binomial model
 {
@@ -480,12 +508,14 @@ if (N.depth) {
 }
 // ---------------------------------------------------------------- 26 summary
 {
-  const uk = N.undecomposed_k, ps = [], cmp = [];
-  for (const kk of ["10", "20", "50", "100"]) if (uk[kk]) { ps.push(uk[kk].I.p, uk[kk].M.p); cmp.push(uk[kk].I, uk[kk].M); }
-  for (const kk of ["10", "20", "50"]) if (N.keyword_paired[kk]) { ps.push(N.keyword_paired[kk].p); cmp.push(N.keyword_paired[kk]); }
-  const allMore = cmp.every((d) => d.dec > d.und), nSig = ps.filter((x) => x < 0.05).length;
+  const uk = N.undecomposed_k, comps = [];
+  for (const kk of ["10", "20", "50", "100"]) if (uk[kk]) comps.push({ name: "injection", k: kk, d: uk[kk].I }, { name: "model M", k: kk, d: uk[kk].M });
+  for (const kk of ["10", "20", "50"]) if (N.keyword_paired[kk]) comps.push({ name: "keyword", k: kk, d: N.keyword_paired[kk] });
+  const bonf = 0.05 / comps.length, sig = comps.filter((c) => c.d.p < bonf), allMore = comps.every((c) => c.d.dec > c.d.und);
+  const fp = (x) => (x < 0.001 ? "p < 0.001" : "p = " + x.toFixed(x < 0.01 ? 4 : 2));
   const cmpText = (allMore ? "More than the whole question at every setting we compared" : "Not consistently more than the whole question") +
-    (nSig === 0 ? `, but not significantly (McNemar p = ${Math.min(...ps).toFixed(2)} to ${Math.max(...ps).toFixed(2)})` : `; significant (p < 0.05) in ${nSig} of ${ps.length} comparisons`);
+    (sig.length ? `. The gap grows with depth and survives correction for ${comps.length} tests only at ${sig.map((c) => `k = ${c.k} (${c.name}: ${P(c.d.dec)} vs ${P(c.d.und)}, ${fp(c.d.p)})`).join(" and ")}`
+                : `, but no difference survives correction for ${comps.length} tests`);
   const s = slide("Summary", "To sum up. On the whole question, isolation certifies a few percent. Our theorem makes decomposition sound, and decomposition certifies a little more, but not significantly more at the depths we tested, and the two routes certify different questions. Deeper retrieval helps, and a binomial model explains the per-hop rate. The review found that model M must count articles, not passages. When the certificate fires, it is right.");
   BL(s, [
     `On the whole two-hop question, isolation certifies ${P(uk["10"].M.und)} (model M) to ${P(uk["10"].I.und)} (injection) at k = 10: a passage must state both facts, or the model must know one.`,

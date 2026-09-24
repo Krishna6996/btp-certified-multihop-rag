@@ -296,8 +296,48 @@
     "union": 0.21666666666666667
    }
   },
-  "50": null,
-  "100": null
+  "50": {
+   "missing": 0,
+   "M": {
+    "dec": 0.13666666666666666,
+    "und": 0.09,
+    "both": 11,
+    "dec_only": 30,
+    "und_only": 16,
+    "p": 0.054076031858869555,
+    "union": 0.19
+   },
+   "I": {
+    "dec": 0.18333333333333332,
+    "und": 0.14333333333333334,
+    "both": 16,
+    "dec_only": 39,
+    "und_only": 27,
+    "p": 0.1752857944430353,
+    "union": 0.2733333333333333
+   }
+  },
+  "100": {
+   "missing": 0,
+   "M": {
+    "dec": 0.16333333333333333,
+    "und": 0.11,
+    "both": 15,
+    "dec_only": 34,
+    "und_only": 18,
+    "p": 0.03648340000835981,
+    "union": 0.22333333333333333
+   },
+   "I": {
+    "dec": 0.25333333333333335,
+    "und": 0.15,
+    "both": 24,
+    "dec_only": 52,
+    "und_only": 21,
+    "p": 0.0003713401159383162,
+    "union": 0.3233333333333333
+   }
+  }
  },
  "keyword_paired": {
   "10": {
@@ -309,8 +349,24 @@
    "p": 0.09873714670538902,
    "union": 0.11666666666666667
   },
-  "20": null,
-  "50": null
+  "20": {
+   "dec": 0.15666666666666668,
+   "und": 0.09,
+   "both": 13,
+   "dec_only": 34,
+   "und_only": 14,
+   "p": 0.005515201485501109,
+   "union": 0.20333333333333334
+  },
+  "50": {
+   "dec": 0.20666666666666667,
+   "und": 0.11,
+   "both": 15,
+   "dec_only": 47,
+   "und_only": 18,
+   "p": 0.0004221303234752052,
+   "union": 0.26666666666666666
+  }
  },
  "pos_B_k10": {
   "M": [
@@ -442,6 +498,32 @@
    "text": "Snappy Tomato Pizza Snappy Tomato Pizza is a pizza chain that started in Fort Mitchell, Kentucky, and has over 60 locations nationwide. Its headquarters are in Burlington, Kentucky. The chain specializes in pizza, but also serves calzones, hoagies, salads, pasta, dessert and appetizers. The first Snappy Tomato Pizza was opened by Robert Rotunda in Fort Mitchell in 1978. Rotunda went to a horse race and put all of his money on a horse named \u201cSnappy Tomato.\u201d The horse won and Rotunda took all of his winnings and opened the first Snappy Tomato Pizza restaurant. In 1981 the company began franchising.",
    "answer": "Kenton County (Fort Mitchell, Kentucky)",
    "certified_I": true
+  }
+ },
+ "votes_by_k": {
+  "10": {
+   "whole": 0.48,
+   "hop": 1.8233333333333333,
+   "whole_ge2": 0.12,
+   "hops_ge2": 0.17666666666666667
+  },
+  "20": {
+   "whole": 0.75,
+   "hop": 2.7316666666666665,
+   "whole_ge2": 0.15666666666666668,
+   "hops_ge2": 0.23
+  },
+  "50": {
+   "whole": 1.13,
+   "hop": 4.433333333333334,
+   "whole_ge2": 0.19333333333333333,
+   "hops_ge2": 0.34
+  },
+  "100": {
+   "whole": 1.52,
+   "hop": 6.333333333333333,
+   "whole_ge2": 0.22,
+   "hops_ge2": 0.4266666666666667
   }
  },
  "depth": null,

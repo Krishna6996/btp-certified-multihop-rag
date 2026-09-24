@@ -22,8 +22,12 @@ Claim 1 is wrong as stated. Run on the whole question, RobustRAG certifies
 4.0% (model M) to 8.7% (injection) of two-hop questions at k = 10, and 5.0%
 with its own keyword certificate: some passages state both facts, and the
 model fills in the other one from memory. Decomposition certifies more at
-every setting we compared, but by 7 to 10 questions in 300 (RobustRAG's prompt; with our stricter prompt there is no gain), and no paired
-difference is significant (McNemar p = 0.09 to 0.30). Claim 2 holds. Under
+every setting we compared (RobustRAG's prompt; with our stricter prompt there is
+no gain at k = 10). At standard depth the gap is small and not significant
+(7 to 10 questions of 300 at k = 10). It grows with depth: at k = 100 under
+injection 25.3% vs 15.0% (p = 0.0004), and with RobustRAG's own keyword
+certificate 20.7% vs 11.0% at k = 50 (p = 0.0004); both survive correction for
+11 tests. Claim 2 holds. Under
 model M, counting the attacker's budget in articles rather than passages
 removes most certificates (7.0% to 0.7% at k = 10), so model M numbers
 overstate robustness; injection numbers are unaffected. Claim 3 holds in direction but the headline number was
@@ -89,8 +93,11 @@ on the undecomposed question below 5%. Run during this review (`n5`, RESEARCH_LO
 N5-BASELINE): 4.0% under model M (the clause holds), 8.7% under injection (it
 fails), 5.0% with RobustRAG's keyword certificate, all at k = 10; 7.3% and
 11.7% at k = 20. Paired against the decomposed pipeline, no difference is
-significant, and the two routes certify mostly different questions (8 in
-common under injection at k = 10). Our claim 1 in section 1 was never measured
+significant at k = 10 or 20 under majority voting, and the two routes certify
+mostly different questions (8 in common under injection at k = 10). The gap
+grows with depth and is significant at k = 100 under injection (25.3% vs 15.0%,
+p = 0.0004) and with the keyword certificate at k = 50 (20.7% vs 11.0%,
+p = 0.0004). RESEARCH_LOG N5-DEPTH has all 11 comparisons. Our claim 1 in section 1 was never measured
 before this; it was wrong.
 
 **E13. Model M counted passages, but one edit changes a whole article.** DPR
@@ -204,7 +211,11 @@ at k = 10: 0.48 on the whole question, 1.82 per hop. Decomposition turns one
 rare event into two less rare ones, and the product lands close: per hop
 p_1 = 0.370, p_2 = 0.320 under injection, product 0.118, measured 0.117, against
 0.087 for the whole question. The whole-question number is also raised by
-memory votes (E14), which decomposition has fewer of.
+memory votes (E14), which decomposition has fewer of. The gap grows with k
+because deeper retrieval keeps finding single-hop evidence while passages
+stating both facts stay rare: questions with at least 2 correct votes go from
+17.7% to 42.7% for both hops, but only from 12.0% to 22.0% for the whole
+question, between k = 10 and k = 100.
 
 **H1.** The ratio compares `p_bridge / p_final`. The support distributions of
 the two hops are nearly identical (median `r = 1` for both; mean support
@@ -239,8 +250,8 @@ both-hops rate from 9 to 10 of 50.
   and end to end is close to the product of the per-hop rates (0.118 vs 0.117
   under injection at k = 10).
 - Decomposition is sound and certifies at least as much as the whole question
-  at every setting we compared. What does not hold up is any claim that it
-  certifies much more.
+  at every setting we compared, clearly more with deep retrieval or RobustRAG's
+  keyword certificate. What does not hold up is a large gain at k = 10.
 
 ## 7. What to do next
 

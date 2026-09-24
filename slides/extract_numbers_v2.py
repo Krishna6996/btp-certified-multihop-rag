@@ -155,6 +155,15 @@ def ex_whole(needle, title):
     return {"q": r["sub_q"], "gold": r["gold"][0], "title": p["title"], "text": p["text"], "answer": UA[(r["key"], p["rank"])],
             "certified_I": offline_certified([x for x in ulab(q, 10) if x is not M_], "GOLD", 1, "I")}
 out["ex_whole"] = {"both": ex_whole("Rabat Ajax", "Rabat Ajax F.C."), "memory": ex_whole("Snappy Tomato", "Snappy Tomato Pizza")}
+# ---- correct votes by depth, both routes: why the gap grows with k ----
+out["votes_by_k"] = {}
+for k in KS:
+    if not out["undecomposed_k"].get(str(k)): continue
+    out["votes_by_k"][str(k)] = {
+        "whole": sum(x == "GOLD" for q in items for x in ulab(q, k)) / N,
+        "hop": sum(x == "GOLD" for r in rows for x in LAB[("B", r["key"])][:k]) / len(rows),
+        "whole_ge2": sum(1 for q in items if sum(x == "GOLD" for x in ulab(q, k)) >= 2) / N,
+        "hops_ge2": sum(1 for q in items if all(sum(x == "GOLD" for x in LAB[("B", f"{q}|{h}")][:k]) >= 2 for h in (0, 1))) / N}
 # ---- deeper chains (n8) ----
 out["depth"] = J("results/h2/n8_depth_chains.json")
 json.dump(out, open("slides/deck_v2.json", "w"), indent=1)
