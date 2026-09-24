@@ -122,6 +122,8 @@ def main() -> int:
     ap.add_argument("--cap-usd", type=float, default=5.0)
     ap.add_argument("--i-accept-the-cost", action="store_true")
     ap.add_argument("--out", default="runs/s4")
+    ap.add_argument("--results-dir", default="results/s4",
+                    help="where grid.json goes; change it to avoid clobbering the frozen n=25 pool")
     ap.add_argument("--seed", type=int, default=SEED)
     args = ap.parse_args()
 
@@ -262,8 +264,8 @@ def main() -> int:
                   f"{row['mean_n1']:>8.2f} {row['mean_n2']:>8.2f} "
                   f"{row['frac_winner_is_gold']:>12.2f}")
 
-    os.makedirs("results/s4", exist_ok=True)
-    with open("results/s4/grid.json", "w") as fh:
+    os.makedirs(args.results_dir, exist_ok=True)
+    with open(os.path.join(args.results_dir, "grid.json"), "w") as fh:
         json.dump({"config": vars(args), "grid": grid, "items": pool_meta}, fh, indent=1)
 
     # agreement between prediction and measurement

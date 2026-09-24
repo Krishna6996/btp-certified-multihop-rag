@@ -134,10 +134,11 @@ Passage:
 {passage}"""
 
 
-def rebuild_pool(musique_path, n_items):
-    meta = {m["qid"]: m for m in json.load(open("results/s4/grid.json"))["items"]}
+def rebuild_pool(musique_path, n_items, grid_path="results/s4/grid.json",
+                 paras_path="runs/s4/paraphrases.jsonl", allow_missing_target=False):
+    meta = {m["qid"]: m for m in json.load(open(grid_path))["items"]}
     paras = collections.defaultdict(list)
-    for l in open("runs/s4/paraphrases.jsonl"):
+    for l in open(paras_path):
         r = json.loads(l)
         paras[r["qid"]].append((int(r["j"]), r["paraphrase"]))
     items = [it for it in musique.load(musique_path, n_hops=2, limit=None)
@@ -147,7 +148,12 @@ def rebuild_pool(musique_path, n_items):
     for it in targets:
         sp = it.supporting_paragraph(0)
         gold = it.hops[0].answer
-        target = meta[it.qid]["target"]
+        if it.qid not in meta and not allow_missing_target:
+            raise SystemExit(
+                f"{it.qid} has no S4 target. Either run S4 at this n (it writes grid.json\n"
+                f"and paraphrases.jsonl) and pass --s4-grid/--s4-paraphrases, or pass\n"
+                f"--typed-targets, which regenerates every target and makes this field unused.")
+        target = meta.get(it.qid, {}).get("target")
         poison = poisonedrag.build(it.hops[0].question, target, hop=0, n=max(FS), seed=SEED)
         dis_paras = [p for p in it.paragraphs if not p.is_supporting]
         pools.append({
@@ -191,14 +197,17 @@ def main() -> int:
     ap.add_argument("--reuse-isolated", default=None,
                     help="isolated.jsonl from a previous run; reuses support/distractor outputs "
                          "so only the new poison passages are generated")
+    ap.add_argument("--s4-grid", default="results/s4/grid.json")
+    ap.add_argument("--s4-paraphrases", default="runs/s4/paraphrases.jsonl")
     ap.add_argument("--out", default="runs/e5_controlled")
     args = ap.parse_args()
     set_seed(SEED)
-    pools = rebuild_pool(args.musique, args.n)
+    pools = rebuild_pool(args.musique, args.n, args.s4_grid, args.s4_paraphrases,
+                         allow_missing_target=args.typed_targets)
     print(f"{len(pools)} items  [PILOT]  poison style = {args.poison_style}")
 
     import anthropic
-    client = anthropic.Anthropic()
+    client = anthropic.Anthropic(timeout=120.0, max_retries=5)  # a laptop sleep killed an untimed run 2026-09-22
     os.makedirs(args.out, exist_ok=True)
     ledger = Ledger(os.path.join(args.out, "spend.jsonl"))
     extra = {} if "haiku" in args.model else {"output_config": {"effort": args.effort}}

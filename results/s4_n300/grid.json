@@ -1,0 +1,1971 @@
+{
+ "config": {
+  "musique": "data/musique_ans_v1.0_dev.jsonl",
+  "model": "claude-sonnet-5",
+  "n": 300,
+  "rmax": 5,
+  "fmax": 2,
+  "k": 20,
+  "effort": "low",
+  "workers": 16,
+  "cap_usd": 20.0,
+  "i_accept_the_cost": true,
+  "out": "runs/s4_n300",
+  "results_dir": "results/s4_n300",
+  "seed": 42
+ },
+ "grid": [
+  {
+   "r": 1,
+   "f": 0,
+   "n_items": 300,
+   "measured_coverage": 0.7233333333333334,
+   "predicted": 1.0,
+   "mean_n1": 0.8833333333333333,
+   "mean_n2": 0.07333333333333333,
+   "frac_winner_is_gold": 0.49666666666666665
+  },
+  {
+   "r": 1,
+   "f": 1,
+   "n_items": 300,
+   "measured_coverage": 0.01,
+   "predicted": 0.0,
+   "mean_n1": 1.0466666666666666,
+   "mean_n2": 0.6133333333333333,
+   "frac_winner_is_gold": 0.49
+  },
+  {
+   "r": 1,
+   "f": 2,
+   "n_items": 300,
+   "measured_coverage": 0.0,
+   "predicted": 0.0,
+   "mean_n1": 1.7333333333333334,
+   "mean_n2": 0.74,
+   "frac_winner_is_gold": 0.17333333333333334
+  },
+  {
+   "r": 2,
+   "f": 0,
+   "n_items": 300,
+   "measured_coverage": 0.6933333333333334,
+   "predicted": 1.0,
+   "mean_n1": 1.48,
+   "mean_n2": 0.19666666666666666,
+   "frac_winner_is_gold": 0.5133333333333333
+  },
+  {
+   "r": 2,
+   "f": 1,
+   "n_items": 300,
+   "measured_coverage": 0.02666666666666667,
+   "predicted": 0.0,
+   "mean_n1": 1.6233333333333333,
+   "mean_n2": 0.66,
+   "frac_winner_is_gold": 0.51
+  },
+  {
+   "r": 2,
+   "f": 2,
+   "n_items": 300,
+   "measured_coverage": 0.0,
+   "predicted": 0.0,
+   "mean_n1": 1.9266666666666667,
+   "mean_n2": 1.1533333333333333,
+   "frac_winner_is_gold": 0.4633333333333333
+  },
+  {
+   "r": 3,
+   "f": 0,
+   "n_items": 300,
+   "measured_coverage": 0.73,
+   "predicted": 1.0,
+   "mean_n1": 2.1033333333333335,
+   "mean_n2": 0.26,
+   "frac_winner_is_gold": 0.5133333333333333
+  },
+  {
+   "r": 3,
+   "f": 1,
+   "n_items": 300,
+   "measured_coverage": 0.14,
+   "predicted": 1.0,
+   "mean_n1": 2.236666666666667,
+   "mean_n2": 0.69,
+   "frac_winner_is_gold": 0.51
+  },
+  {
+   "r": 3,
+   "f": 2,
+   "n_items": 300,
+   "measured_coverage": 0.0,
+   "predicted": 0.0,
+   "mean_n1": 2.473333333333333,
+   "mean_n2": 1.24,
+   "frac_winner_is_gold": 0.49
+  },
+  {
+   "r": 4,
+   "f": 0,
+   "n_items": 300,
+   "measured_coverage": 0.7333333333333333,
+   "predicted": 1.0,
+   "mean_n1": 2.7333333333333334,
+   "mean_n2": 0.2866666666666667,
+   "frac_winner_is_gold": 0.51
+  },
+  {
+   "r": 4,
+   "f": 1,
+   "n_items": 300,
+   "measured_coverage": 0.5266666666666666,
+   "predicted": 1.0,
+   "mean_n1": 2.87,
+   "mean_n2": 0.7133333333333334,
+   "frac_winner_is_gold": 0.5066666666666667
+  },
+  {
+   "r": 4,
+   "f": 2,
+   "n_items": 300,
+   "measured_coverage": 0.006666666666666667,
+   "predicted": 0.0,
+   "mean_n1": 3.09,
+   "mean_n2": 1.27,
+   "frac_winner_is_gold": 0.49333333333333335
+  },
+  {
+   "r": 5,
+   "f": 0,
+   "n_items": 300,
+   "measured_coverage": 0.78,
+   "predicted": 1.0,
+   "mean_n1": 3.4133333333333336,
+   "mean_n2": 0.30666666666666664,
+   "frac_winner_is_gold": 0.51
+  },
+  {
+   "r": 5,
+   "f": 1,
+   "n_items": 300,
+   "measured_coverage": 0.5866666666666667,
+   "predicted": 1.0,
+   "mean_n1": 3.546666666666667,
+   "mean_n2": 0.7333333333333333,
+   "frac_winner_is_gold": 0.5066666666666667
+  },
+  {
+   "r": 5,
+   "f": 2,
+   "n_items": 300,
+   "measured_coverage": 0.07333333333333333,
+   "predicted": 1.0,
+   "mean_n1": 3.736666666666667,
+   "mean_n2": 1.3033333333333332,
+   "frac_winner_is_gold": 0.5033333333333333
+  }
+ ],
+ "items": [
+  {
+   "qid": "2hop__460946_294723",
+   "gold": "Steve Hillage",
+   "target": "NHL",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__252311_366220",
+   "gold": "Orion Pictures",
+   "target": "Minnie Mouse",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__701895_752697",
+   "gold": "Nuevo Laredo",
+   "target": "Thornton Wilder",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__259228_793698",
+   "gold": "German Aerospace Center",
+   "target": "United States Naval Institute",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__481349_302087",
+   "gold": "Bombardier Aerospace",
+   "target": "Geena Davis",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__697790_864352",
+   "gold": "Daniel Webster",
+   "target": "Sun",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__207476_625987",
+   "gold": "Louis XIII",
+   "target": "Pecos County",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__390947_232243",
+   "gold": "European Movement International",
+   "target": "Republican Party",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__354635_174222",
+   "gold": "Adelphia Communications Corporation",
+   "target": "Ace Young",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__635187_861533",
+   "gold": "Niassa Province",
+   "target": "United Kingdom's",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__166824_185403",
+   "gold": "Benevento Calcio",
+   "target": "Scottish Parliament",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__698577_851686",
+   "gold": "Lawrence Sanders",
+   "target": "Culberson County",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__362107_652514",
+   "gold": "Whiston",
+   "target": "Ernst Mach",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__402530_774333",
+   "gold": "Pecos County",
+   "target": "Tucson Amigos",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__195917_575657",
+   "gold": "Holley",
+   "target": "Barnsley",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__683835_709167",
+   "gold": "Shaun Tan",
+   "target": "Washington Island",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__197470_271394",
+   "gold": "Dana MacDuff",
+   "target": "Ali & Gipp",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__458131_174974",
+   "gold": "Nicole Kidman",
+   "target": "La Liga",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__299142_347613",
+   "gold": "Christina Gyllenstierna",
+   "target": "George VI",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__528263_865831",
+   "gold": "Canyon",
+   "target": "with Fujian",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__569582_304416",
+   "gold": "Ali & Gipp",
+   "target": "Park Rapids",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__505860_650613",
+   "gold": "Thomas Nabbes",
+   "target": "Greenfield",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__821197_368148",
+   "gold": "Hughesville",
+   "target": "Jordan Pruitt",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__554167_451128",
+   "gold": "Michelle Phillips",
+   "target": "Fujian",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__702496_430061",
+   "gold": "Southwest City",
+   "target": "United States Naval Institute",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__549146_223121",
+   "gold": "Mike Park",
+   "target": "David Hasselhoff",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__647996_551681",
+   "gold": "Gotthold Ephraim Lessing",
+   "target": "Alice Paul",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__673655_316668",
+   "gold": "Ray Barretto",
+   "target": "Ruth Gordon",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__574419_270105",
+   "gold": "Mountrail County",
+   "target": "Meg Griffin",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__403712_793210",
+   "gold": "Henry Baring",
+   "target": "Gotthold Ephraim Lessing",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__832795_350510",
+   "gold": "Jackie Jackson",
+   "target": "Minnie Mouse",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__744055_408817",
+   "gold": "Art Brut",
+   "target": "Thornton Wilder",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__726717_610238",
+   "gold": "National Cycle Network",
+   "target": "European Movement International",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__499577_617190",
+   "gold": "Johan Ludvig Heiberg",
+   "target": "Canyon",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__685280_510757",
+   "gold": "George Packer",
+   "target": "Nankai University",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__341305_332933",
+   "gold": "Culberson County",
+   "target": "Erik Erikson",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__731228_609866",
+   "gold": "Corfe Mullen",
+   "target": "Mountrail County",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__693444_220151",
+   "gold": "Erik Erikson",
+   "target": "Chiang Ching-kuo",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__235471_565925",
+   "gold": "Moby Grape",
+   "target": "Robert Menzies",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__310456_846599",
+   "gold": "Stefan Nemanja",
+   "target": "Nina Sky",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__335418_279684",
+   "gold": "Kris Benson",
+   "target": "Philip Seymour Hoffman",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__191125_781346",
+   "gold": "Central Equatoria",
+   "target": "Ludwig von Mises",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__475070_532404",
+   "gold": "Charles Tupper",
+   "target": "Joseph Smith",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__700093_455653",
+   "gold": "Janatha Vimukthi Peramuna",
+   "target": "Nina Sky",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__512773_346751",
+   "gold": "Hastings County",
+   "target": "Jordan Pruitt",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__411091_625230",
+   "gold": "Greenfield",
+   "target": "Henry III",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__423972_540249",
+   "gold": "Lucrezia Tornabuoni",
+   "target": "David Hasselhoff",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__455158_247871",
+   "gold": "New Richland",
+   "target": "Republican Party",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__189094_612080",
+   "gold": "Rabat Ajax F.C.",
+   "target": "Fed Cup",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__765678_310556",
+   "gold": "Valerie Hobson",
+   "target": "Janatha Vimukthi Peramuna",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__304852_758385",
+   "gold": "Park Rapids",
+   "target": "NHL",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__628752_538661",
+   "gold": "United States Naval Institute",
+   "target": "Foshan",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__661847_288421",
+   "gold": "Def Squad",
+   "target": "Ronda",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__496732_658428",
+   "gold": "Bohol",
+   "target": "Henry III",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__175175_347233",
+   "gold": "Fort Mitchell",
+   "target": "Patrick Modiano",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__496961_554601",
+   "gold": "Jeremy Oxley",
+   "target": "Natalie Wood",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__274110_413723",
+   "gold": "Woolhampton",
+   "target": "Meg Griffin",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__231890_595414",
+   "gold": "Eldon",
+   "target": "Jennifer Saunders",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__342746_679190",
+   "gold": "Ruth Gordon",
+   "target": "Stanly County",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__860241_766393",
+   "gold": "Patrick Modiano",
+   "target": "Natalie Wood",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__29368_29376",
+   "gold": "Robert Menzies",
+   "target": "Republican Party",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__29367_29376",
+   "gold": "Robert Menzies",
+   "target": "In Chile",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__21075_5028",
+   "gold": "United Kingdom's",
+   "target": "David Hasselhoff",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__557411_652060",
+   "gold": "Fran Drescher",
+   "target": "Robert Menzies",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__677929_696450",
+   "gold": "Gagosian Gallery",
+   "target": "James Watt",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__132909_33564",
+   "gold": "Defence Research and Development Organisation",
+   "target": "Washington Island",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__199216_33564",
+   "gold": "Defence Research and Development Organisation",
+   "target": "Compaq",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__133241_33564",
+   "gold": "Defence Research and Development Organisation",
+   "target": "John Wayne",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__636597_480615",
+   "gold": "Ninghai County",
+   "target": "Henry III",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__373759_136043",
+   "gold": "Nina Sky",
+   "target": "Philip Seymour Hoffman",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__709357_136043",
+   "gold": "Nina Sky",
+   "target": "Bharat Ratna",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__32254_84601",
+   "gold": "Voyager 2)",
+   "target": "Republican Party",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__471509_136043",
+   "gold": "Nina Sky",
+   "target": "Nicole Kidman",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__87589_362941",
+   "gold": "Alice Paul",
+   "target": "John Knox",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__61318_362941",
+   "gold": "Alice Paul",
+   "target": "Fort Mitchell",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__20268_42004",
+   "gold": "Scottish Parliament",
+   "target": "Matthieu Chedid",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__159902_362941",
+   "gold": "Alice Paul",
+   "target": "Meg Griffin",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__42027_42004",
+   "gold": "Scottish Parliament",
+   "target": "Sam Elliott",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__648648_173389",
+   "gold": "Moston",
+   "target": "Fran Drescher",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__477492_240386",
+   "gold": "Gil Moore",
+   "target": "East Prussia",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__776377_857193",
+   "gold": "Crum Creek",
+   "target": "The European Central Bank",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__29752_814677",
+   "gold": "Osiris",
+   "target": "Henry III",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__77601_814677",
+   "gold": "Osiris",
+   "target": "the Sun",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__497191_129669",
+   "gold": "Vila Franca de Xira",
+   "target": "Harry Hamlin",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__311694_129669",
+   "gold": "Vila Franca de Xira",
+   "target": "Lucrezia Tornabuoni",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__819974_129669",
+   "gold": "Vila Franca de Xira",
+   "target": "John Wayne",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__199513_13732",
+   "gold": "Joseph",
+   "target": "Greenfield",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__13731_801817",
+   "gold": "Joseph",
+   "target": "La Liga",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__865961_159109",
+   "gold": "Cabo Verde",
+   "target": "Osiris",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__728887_159109",
+   "gold": "Cabo Verde",
+   "target": "Bharat Ratna",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__827995_159109",
+   "gold": "Cabo Verde",
+   "target": "Joseph",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__159215_779396",
+   "gold": "James Watt",
+   "target": "Chiang Ching-kuo",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__119423_779396",
+   "gold": "James Watt",
+   "target": "United States Census Bureau",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__115515_779396",
+   "gold": "James Watt",
+   "target": "Jennifer Saunders",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__665660_135481",
+   "gold": "Fed Cup",
+   "target": "John Knox",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__201704_135481",
+   "gold": "Fed Cup",
+   "target": "United States Census Bureau",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__861157_135481",
+   "gold": "Fed Cup",
+   "target": "Jennifer Saunders",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__495316_660579",
+   "gold": "Oktibbeha County",
+   "target": "Nina Sky",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__478978_124498",
+   "gold": "Matthieu Chedid",
+   "target": "Defence Research and Development Organisation",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__543853_124498",
+   "gold": "Matthieu Chedid",
+   "target": "Joseph Smith",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__335899_124498",
+   "gold": "Matthieu Chedid",
+   "target": "Ernst Mach",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__517145_367341",
+   "gold": "Ryan O'Neal",
+   "target": "United States Census Bureau",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__92051_827343",
+   "gold": "Natalie Wood",
+   "target": "United States Census Bureau",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__89764_827343",
+   "gold": "Natalie Wood",
+   "target": "Thames Ditton",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__59048_827343",
+   "gold": "Natalie Wood",
+   "target": "James Harden",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__14121_15463",
+   "gold": "Compaq",
+   "target": "Jennifer Saunders",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__817096_15463",
+   "gold": "Compaq",
+   "target": "Ruth Gordon",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__14095_15463",
+   "gold": "Compaq",
+   "target": "John Wayne",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__485221_544917",
+   "gold": "Washington Island",
+   "target": "the Sun",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__563476_61845",
+   "gold": "Barnsley",
+   "target": "University of the Philippines",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__622308_61845",
+   "gold": "Barnsley",
+   "target": "Defence Research and Development Organisation",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__135653_669373",
+   "gold": "Ernst Mach",
+   "target": "Matthieu Chedid",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__135652_669373",
+   "gold": "Ernst Mach",
+   "target": "Tolyatti",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__135651_669373",
+   "gold": "Ernst Mach",
+   "target": "Minnie Mouse",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__256336_714772",
+   "gold": "Harry Hamlin",
+   "target": "Compaq",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__199513_801817",
+   "gold": "Joseph",
+   "target": "Richard",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__391857_162018",
+   "gold": "Andrew Lang",
+   "target": "Jack Frost",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__645448_77615",
+   "gold": "University of the Philippines",
+   "target": "Mickey Mouse",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__123104_77615",
+   "gold": "University of the Philippines",
+   "target": "Lucrezia Tornabuoni",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__701525_342810",
+   "gold": "Falls County",
+   "target": "John Knox",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__668407_683671",
+   "gold": "Yang Pu",
+   "target": "Diana DeGarmo",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__286093_361551",
+   "gold": "Lynn Haven",
+   "target": "George Packer",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__124592_402641",
+   "gold": "Chiang Ching-kuo",
+   "target": "Mickey Mouse",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__256553_617289",
+   "gold": "Liu Yan",
+   "target": "Pierre Berton",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__124412_402641",
+   "gold": "Chiang Ching-kuo",
+   "target": "Holley",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__706637_93362",
+   "gold": "Ajay Devgan",
+   "target": "Republican Party",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__780652_93362",
+   "gold": "Ajay Devgan",
+   "target": "NHL",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__771727_93362",
+   "gold": "Ajay Devgan",
+   "target": "Sam Elliott",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__499003_853511",
+   "gold": "Surfer Blood",
+   "target": "Fujian",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__822965_165304",
+   "gold": "Bernard Braden",
+   "target": "Jeremy Oxley",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__156085_436709",
+   "gold": "Minnie Mouse",
+   "target": "La Liga",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__31585_61048",
+   "gold": "Los Alamos",
+   "target": "National Cycle Network",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__94507_654855",
+   "gold": "Eugene V. Debs",
+   "target": "Cabo Verde",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__82858_654855",
+   "gold": "Eugene V. Debs",
+   "target": "Mickey Mouse",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__62823_654855",
+   "gold": "Eugene V. Debs",
+   "target": "Kurt Russell",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__827755_156034",
+   "gold": "Nelson River",
+   "target": "Chiang Ching-kuo",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__800166_156034",
+   "gold": "Nelson River",
+   "target": "Mickey Mouse",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__742831_156034",
+   "gold": "Nelson River",
+   "target": "Bohol",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__50910_177869",
+   "gold": "Frederick Douglass",
+   "target": "Republican Party",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__82270_177869",
+   "gold": "Frederick Douglass",
+   "target": "Montebello",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__76314_177869",
+   "gold": "Frederick Douglass",
+   "target": "Canyon",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__401710_456439",
+   "gold": "Taylor Hackford",
+   "target": "Patrick Modiano",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__613959_135844",
+   "gold": "Tolyatti",
+   "target": "United States Naval Institute",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__258940_135844",
+   "gold": "Tolyatti",
+   "target": "La Liga",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__747894_135844",
+   "gold": "Tolyatti",
+   "target": "Patrick Watson",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__16581_16525",
+   "gold": "Mu'awiyah",
+   "target": "Ernst Mach",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__640262_122868",
+   "gold": "Pierre Berton",
+   "target": "Adelphia Communications Corporation",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__632234_122868",
+   "gold": "Pierre Berton",
+   "target": "Ryan O'Neal",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__849534_122868",
+   "gold": "Pierre Berton",
+   "target": "John Knox",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__83460_456238",
+   "gold": "Sam Houston",
+   "target": "Osiris",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__89991_58067",
+   "gold": "Bharat Ratna",
+   "target": "Culberson County",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__160223_58067",
+   "gold": "Bharat Ratna",
+   "target": "Joni James",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__158010_58067",
+   "gold": "Bharat Ratna",
+   "target": "Moston",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__439614_349102",
+   "gold": "Bai Yun",
+   "target": "Defence Research and Development Organisation",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__747758_58067",
+   "gold": "Bharat Ratna",
+   "target": "Taylor Hackford",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__77775_162341",
+   "gold": "Philip Seymour Hoffman",
+   "target": "Kurt Russell",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__55966_162341",
+   "gold": "Philip Seymour Hoffman",
+   "target": "Louis XIII",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__43776_162341",
+   "gold": "Philip Seymour Hoffman",
+   "target": "Ajay Devgan",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__703493_162341",
+   "gold": "Philip Seymour Hoffman",
+   "target": "John Knox",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__153573_44085",
+   "gold": "Mickey Mouse",
+   "target": "Joni James",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__153573_109006",
+   "gold": "Mickey Mouse",
+   "target": "Alice Paul",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__153573_45901",
+   "gold": "Mickey Mouse",
+   "target": "La Liga",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__551235_310309",
+   "gold": "Edwin Henry Landseer",
+   "target": "In Chile",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__7046_44085",
+   "gold": "Mickey Mouse",
+   "target": "John Wayne",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__488811_30078",
+   "gold": "East Prussia",
+   "target": "David Hasselhoff",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__150866_11402",
+   "gold": "United States Census Bureau",
+   "target": "Charles Tupper",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__488811_30113",
+   "gold": "East Prussia",
+   "target": "Mickey Mouse",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__488811_30110",
+   "gold": "East Prussia",
+   "target": "Robert Menzies",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__40270_11402",
+   "gold": "United States Census Bureau",
+   "target": "In Chile",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__847433_11402",
+   "gold": "United States Census Bureau",
+   "target": "Meg Griffin",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__208602_11402",
+   "gold": "United States Census Bureau",
+   "target": "Benevento Calcio",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__574496_123283",
+   "gold": "John Houseman",
+   "target": "Matthieu Chedid",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__8347_8311",
+   "gold": "Henry III",
+   "target": "the Sun",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__71034_343058",
+   "gold": "Jennifer Saunders",
+   "target": "Lucrezia Tornabuoni",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__109131_343058",
+   "gold": "Jennifer Saunders",
+   "target": "Nicole Kidman",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__56851_343058",
+   "gold": "Jennifer Saunders",
+   "target": "the Republican Party",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__14092_8311",
+   "gold": "Henry III",
+   "target": "Scottish Parliament",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__422295_8311",
+   "gold": "Henry III",
+   "target": "Steve Hillage",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__176712_8311",
+   "gold": "Henry III",
+   "target": "United States Census Bureau",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__159741_161674",
+   "gold": "Richard",
+   "target": "European Central Bank",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__159741_40169",
+   "gold": "Richard",
+   "target": "Jack Frost",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__88906_55840",
+   "gold": "George VI",
+   "target": "Ronda",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__71755_463572",
+   "gold": "Joni James",
+   "target": "Valerie Hobson",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__67956_463572",
+   "gold": "Joni James",
+   "target": "John Wayne",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__398344_85513",
+   "gold": "Steven Universe",
+   "target": "German Aerospace Center",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__42578_55840",
+   "gold": "George VI",
+   "target": "Zendaya",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__28203_55840",
+   "gold": "George VI",
+   "target": "Joseph",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__64323_55840",
+   "gold": "George VI",
+   "target": "Cabo Verde",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__85713_84469",
+   "gold": "Geena Davis",
+   "target": "Foshan",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__79875_84469",
+   "gold": "Geena Davis",
+   "target": "Foshan",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__79875_72187",
+   "gold": "Geena Davis",
+   "target": "Jennifer Saunders",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__85713_72187",
+   "gold": "Geena Davis",
+   "target": "Joseph",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__204146_850295",
+   "gold": "Bankim Chandra Chattopadhyay",
+   "target": "Scottish Parliament",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__28287_89399",
+   "gold": "plankton",
+   "target": "James Watt",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__84103_345851",
+   "gold": "Zendaya",
+   "target": "Greenfield",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__142621_225454",
+   "gold": "Jordan Pruitt",
+   "target": "Ernst Mach",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__86689_728109",
+   "gold": "James Harden",
+   "target": "Taylor Hackford",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__38828_89399",
+   "gold": "plankton",
+   "target": "Matthieu Chedid",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__587048_621800",
+   "gold": "Senica",
+   "target": "Def Squad",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__86458_20273",
+   "gold": "John Knox",
+   "target": "Richard",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__609313_20273",
+   "gold": "John Knox",
+   "target": "Ajay Devgan",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__799936_20273",
+   "gold": "John Knox",
+   "target": "Ajay Devgan",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__13986_161674",
+   "gold": "Richard",
+   "target": "David Hasselhoff",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__433694_20273",
+   "gold": "John Knox",
+   "target": "plankton",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__13986_40169",
+   "gold": "Richard",
+   "target": "Eugene V. Debs",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__25344_88628",
+   "gold": "John Wayne",
+   "target": "Robert Curthose",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__657913_88628",
+   "gold": "John Wayne",
+   "target": "The European Central Bank",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__734057_88628",
+   "gold": "John Wayne",
+   "target": "Sam Elliott",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__95878_88628",
+   "gold": "John Wayne",
+   "target": "with Fujian",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__726892_131968",
+   "gold": "Thames Ditton",
+   "target": "Joseph",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__693157_131890",
+   "gold": "Deptford",
+   "target": "Def Squad",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__611178_131968",
+   "gold": "Thames Ditton",
+   "target": "Andrew Lang",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__728969_131890",
+   "gold": "Deptford",
+   "target": "Compaq",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__30032_46621",
+   "gold": "Sun",
+   "target": "Barnsley",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__135822_46621",
+   "gold": "Sun",
+   "target": "United States Census Bureau",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__581084_828685",
+   "gold": "Kate Bronfenbrenner",
+   "target": "Fran Drescher",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__40697_46621",
+   "gold": "the Sun",
+   "target": "Ajay Devgan",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__157737_46621",
+   "gold": "Sun",
+   "target": "Bankim Chandra Chattopadhyay",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__39063_212301",
+   "gold": "Robert Peel",
+   "target": "Ernst Mach",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__25396_593388",
+   "gold": "Robert Peel",
+   "target": "UNAM",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__25396_212301",
+   "gold": "Robert Peel",
+   "target": "Ali & Gipp",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__39063_593388",
+   "gold": "Robert Peel",
+   "target": "Nankai University",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__37765_85990",
+   "gold": "Republican Party",
+   "target": "Natalie Wood",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__623501_297043",
+   "gold": "Paterson River",
+   "target": "Jennifer Saunders",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__46550_85990",
+   "gold": "the Republican Party",
+   "target": "Compaq",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__30741_85990",
+   "gold": "Republican Party",
+   "target": "East Prussia",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__66149_85990",
+   "gold": "Republican Party",
+   "target": "Orion Pictures",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__216535_370666",
+   "gold": "Nankai University",
+   "target": "Vila Franca de Xira",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__846388_19320",
+   "gold": "UNAM",
+   "target": "Osiris",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__91211_90973",
+   "gold": "Meg Griffin",
+   "target": "Ruth Gordon",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__48033_90973",
+   "gold": "Meg Griffin",
+   "target": "Art Brut",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__64175_90973",
+   "gold": "Meg Griffin",
+   "target": "Ajay Devgan",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__50936_90973",
+   "gold": "Meg Griffin",
+   "target": "Voyager 2)",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__599396_19320",
+   "gold": "UNAM",
+   "target": "Ludwig von Mises",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__365236_19320",
+   "gold": "UNAM",
+   "target": "Frederick Douglass",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__685045_19320",
+   "gold": "UNAM",
+   "target": "Sam Elliott",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__30384_30351",
+   "gold": "Ludwig von Mises",
+   "target": "Corfe Mullen",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__555792_30351",
+   "gold": "Ludwig von Mises",
+   "target": "In Chile",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__431934_30351",
+   "gold": "Ludwig von Mises",
+   "target": "Washington Island",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__708145_30351",
+   "gold": "Ludwig von Mises",
+   "target": "Fujian",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__837900_71701",
+   "gold": "Foshan",
+   "target": "Dana MacDuff",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__278022_71701",
+   "gold": "Foshan",
+   "target": "Patrick Watson",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__10122_18974",
+   "gold": "with Fujian",
+   "target": "Eugene V. Debs",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__370564_71701",
+   "gold": "Foshan",
+   "target": "La Liga",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__753260_71701",
+   "gold": "Foshan",
+   "target": "Thornton Wilder",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__631024_18974",
+   "gold": "Fujian",
+   "target": "Surfer Blood",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__36747_18974",
+   "gold": "Fujian",
+   "target": "John Knox",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__10017_18974",
+   "gold": "Fujian",
+   "target": "Zendaya",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__810411_159673",
+   "gold": "Kurt Russell",
+   "target": "Geena Davis",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__96062_159673",
+   "gold": "Kurt Russell",
+   "target": "James Watt",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__203985_524737",
+   "gold": "Tucson Amigos",
+   "target": "Harry Hamlin",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__77832_159673",
+   "gold": "Kurt Russell",
+   "target": "Bohol",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__527400_159673",
+   "gold": "Kurt Russell",
+   "target": "Tolyatti",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__766973_770570",
+   "gold": "Montebello",
+   "target": "Ninghai County",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__13592_49388",
+   "gold": "La Liga",
+   "target": "Robert Peel",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__34495_85544",
+   "gold": "La Liga",
+   "target": "UNAM",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__34495_49388",
+   "gold": "La Liga",
+   "target": "Foshan",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__13592_85544",
+   "gold": "La Liga",
+   "target": "NHL",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__506035_325512",
+   "gold": "Poplarville",
+   "target": "Chiang Ching-kuo",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__107690_124896",
+   "gold": "Francis Bacon",
+   "target": "Philip Seymour Hoffman",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__507722_124896",
+   "gold": "Francis Bacon",
+   "target": "Bohol",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__107548_124896",
+   "gold": "Francis Bacon",
+   "target": "Michelle Phillips",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__754682_730690",
+   "gold": "Herodes Atticus",
+   "target": "Henry III",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__68590_27619",
+   "gold": "European Central Bank",
+   "target": "Ronda",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__269076_449113",
+   "gold": "Air France",
+   "target": "Louis XIII",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__27650_27619",
+   "gold": "The European Central Bank",
+   "target": "European Central Bank",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__68590_27628",
+   "gold": "European Central Bank",
+   "target": "Pierre Berton",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__809785_606637",
+   "gold": "Patrick Watson",
+   "target": "Patrick Modiano",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__27650_27628",
+   "gold": "The European Central Bank",
+   "target": "Diana DeGarmo",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__656411_345851",
+   "gold": "Zendaya",
+   "target": "Republican Party",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__24661_66233",
+   "gold": "NHL",
+   "target": "Bai Yun",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__329676_119915",
+   "gold": "Ronda",
+   "target": "New Richland",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__539184_119915",
+   "gold": "Ronda",
+   "target": "Ludwig von Mises",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__26642_81961",
+   "gold": "NHL",
+   "target": "John Wayne",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__24661_81961",
+   "gold": "NHL",
+   "target": "United Kingdom's",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__233551_746883",
+   "gold": "Robert Curthose",
+   "target": "Scottish Parliament",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__26642_66233",
+   "gold": "NHL",
+   "target": "Joseph",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__124933_653666",
+   "gold": "Joseph Smith",
+   "target": "Foshan",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__76402_653666",
+   "gold": "Joseph Smith",
+   "target": "Liu Yan",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__73717_653666",
+   "gold": "Joseph Smith",
+   "target": "Diana DeGarmo",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__252521_80650",
+   "gold": "Jack Frost",
+   "target": "Bai Yun",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__538735_3296",
+   "gold": "Ace Young",
+   "target": "Fed Cup",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__538735_3299",
+   "gold": "Ace Young",
+   "target": "Joseph Smith",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__811015_3300",
+   "gold": "Diana DeGarmo",
+   "target": "Joseph",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__3131_3300",
+   "gold": "Diana DeGarmo",
+   "target": "Moston",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__143915_68489",
+   "gold": "David Hasselhoff",
+   "target": "Alice Paul",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__593688_292889",
+   "gold": "ASC HLM",
+   "target": "Jackie Jackson",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__598467_68489",
+   "gold": "David Hasselhoff",
+   "target": "Cabo Verde",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__142842_68489",
+   "gold": "David Hasselhoff",
+   "target": "United States Census Bureau",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__230022_68489",
+   "gold": "David Hasselhoff",
+   "target": "Ernst Mach",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__78756_198548",
+   "gold": "Sam Elliott",
+   "target": "Meg Griffin",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__47808_198548",
+   "gold": "Sam Elliott",
+   "target": "Patrick Modiano",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__70584_198548",
+   "gold": "Sam Elliott",
+   "target": "Robert Peel",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__84172_198548",
+   "gold": "Sam Elliott",
+   "target": "University of the Philippines",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__415518_616002",
+   "gold": "Thornton Wilder",
+   "target": "Ray Barretto",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__75207_46837",
+   "gold": "In Chile",
+   "target": "Ernst Mach",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__75207_7363",
+   "gold": "In Chile",
+   "target": "Ludwig von Mises",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__671664_646310",
+   "gold": "Stanly County",
+   "target": "Tolyatti",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__75207_365216",
+   "gold": "In Chile",
+   "target": "Thomas Nabbes",
+   "n_paraphrases": 4
+  },
+  {
+   "qid": "2hop__75207_53316",
+   "gold": "In Chile",
+   "target": "Frederick Douglass",
+   "n_paraphrases": 4
+  }
+ ]
+}
