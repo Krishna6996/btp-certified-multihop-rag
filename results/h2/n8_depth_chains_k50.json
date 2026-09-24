@@ -1,0 +1,117 @@
+{
+ "k": 50,
+ "f": 1,
+ "missing_answers": 0,
+ "depths": {
+  "3": {
+   "n": 300,
+   "hop_instances": 900,
+   "unique_sub_questions": 312,
+   "hop_instances_seen_in_2hop_set": 0,
+   "M": {
+    "per_position": [
+     0.28,
+     0.67,
+     0.2233
+    ],
+    "product": 0.0419,
+    "e2e": 0.0167,
+    "e2e_count": 5,
+    "e2e_wilson": [
+     0.0071,
+     0.0384
+    ],
+    "product_inside_ci": false,
+    "undecomposed": 0.05,
+    "undecomposed_count": 15,
+    "undecomposed_wilson": [
+     0.0305,
+     0.0808
+    ],
+    "decomposed_only": 5,
+    "undecomposed_only": 15,
+    "mcnemar_p": 0.0414
+   },
+   "I": {
+    "per_position": [
+     0.39,
+     0.6867,
+     0.2733
+    ],
+    "product": 0.0732,
+    "e2e": 0.0567,
+    "e2e_count": 17,
+    "e2e_wilson": [
+     0.0357,
+     0.0889
+    ],
+    "product_inside_ci": true,
+    "undecomposed": 0.0767,
+    "undecomposed_count": 23,
+    "undecomposed_wilson": [
+     0.0516,
+     0.1124
+    ],
+    "decomposed_only": 15,
+    "undecomposed_only": 21,
+    "mcnemar_p": 0.405
+   }
+  },
+  "4": {
+   "n": 244,
+   "hop_instances": 976,
+   "unique_sub_questions": 269,
+   "hop_instances_seen_in_2hop_set": 0,
+   "M": {
+    "per_position": [
+     0.3156,
+     0.4303,
+     0.4344,
+     0.2828
+    ],
+    "product": 0.0167,
+    "e2e": 0.0164,
+    "e2e_count": 4,
+    "e2e_wilson": [
+     0.0064,
+     0.0414
+    ],
+    "product_inside_ci": true,
+    "undecomposed": 0.0246,
+    "undecomposed_count": 6,
+    "undecomposed_wilson": [
+     0.0113,
+     0.0526
+    ],
+    "decomposed_only": 4,
+    "undecomposed_only": 6,
+    "mcnemar_p": 0.7539
+   },
+   "I": {
+    "per_position": [
+     0.4016,
+     0.459,
+     0.4672,
+     0.3279
+    ],
+    "product": 0.0282,
+    "e2e": 0.0656,
+    "e2e_count": 16,
+    "e2e_wilson": [
+     0.0408,
+     0.1039
+    ],
+    "product_inside_ci": false,
+    "undecomposed": 0.0533,
+    "undecomposed_count": 13,
+    "undecomposed_wilson": [
+     0.0314,
+     0.089
+    ],
+    "decomposed_only": 14,
+    "undecomposed_only": 11,
+    "mcnemar_p": 0.69
+   }
+  }
+ }
+}

@@ -3500,3 +3500,40 @@ correctness check), same 300 random 2Wiki questions, stage-one answers, f = 1:
 The whole-question run first failed on a missing `hop` field in the 2Wiki
 whole-question rows (the MuSiQue rows carry it); the field was added and only
 those two runs repeated. Cost $0.24 for the whole-question runs.
+
+## N8-K50-RESULT | 2026-09-24T15:23Z | [EXP] Deeper chains at k = 50: P4 holds, P3 and P5 are falsified
+
+**What ran** (N8-K50-PREREG). The 1,096 distinct queries re-retrieved to
+top-100; the top-20 prefix matched N8's retrieval for all of them, so saved
+answers were reused. Ranks 10 to 49 extracted (43,840 calls, about $36.5), no
+missing answers. RobustRAG's prompt, f = 1, k = 50.
+
+| hops | model | per-hop rates | product | end to end (95% CI) | whole question | whole only / dec only | p |
+|---|---|---|---|---|---|---|---|
+| 3 | injection | 39.0%, 68.7%, 27.3% | 7.3% | 17/300 = 5.7% (3.6-8.9) | 7.7% | 21 / 15 | 0.41 |
+| 3 | model M | 28.0%, 67.0%, 22.3% | 4.2% | 5/300 = 1.7% (0.7-3.8) | 5.0% | 15 / 5 | 0.041 |
+| 4 | injection | 40.2%, 45.9%, 46.7%, 32.8% | 2.8% | 16/244 = 6.6% (4.1-10.4) | 5.3% | 11 / 14 | 0.69 |
+| 4 | model M | 31.6%, 43.0%, 43.4%, 28.3% | 1.7% | 4/244 = 1.6% (0.6-4.1) | 2.5% | 6 / 4 | 0.75 |
+
+**Verdicts.**
+- P3, product rule at k = 50 (inside the interval in at least 3 of 4 cells):
+  inside in 2 of 4. FALSIFIED. The misses go both ways: three hops under
+  model M certify less than the product, four hops under injection more than
+  twice the product. At k = 10 the rule held in all four cells; with deeper
+  retrieval the hops' outcomes are correlated and independence is a poor
+  approximation.
+- P4, decomposition recovers with depth (three hops, injection, rise from
+  k = 10 to k = 50 larger for decomposed than for the whole question):
+  decomposed 1.7% -> 5.7% (+4.0 points), whole 5.3% -> 7.7% (+2.3). HOLDS.
+  The whole question still leads at three hops (not significant).
+- P5, depth cost at k = 50 (three hops below two, four at or below three):
+  three hops is far below two hops (5.7% vs 18.3% injection, 1.7% vs 13.7%
+  model M), but four hops (6.6%) exceeds three (5.7%) under injection.
+  FALSIFIED.
+
+**What I should have registered.** The 3-hop (`3hop1`) and 4-hop (`4hop1`)
+sets are different questions. The 3-hop chains have a hard last hop (27.3%
+here, 11.7% at k = 10); the 4-hop hops are all 33% to 47%. Comparing the two
+sets mixes depth with item difficulty, so "depth cost" between three and four
+hops is not cleanly measured by this design. A clean test would follow the
+same chains at increasing depth.
