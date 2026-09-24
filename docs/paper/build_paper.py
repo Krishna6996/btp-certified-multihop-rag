@@ -273,13 +273,18 @@ if TW:
                 + (", as predicted." if len(cells) == 4 and inside >= 3 else ("; the full test needs <span class='m'>k</span> = 100." if len(cells) < 4 else ", so it fails."))]
     TK = N.get("twowiki_keyword")
     if TK:
+        pstr = lambda x: "<span class='m'>p</span> &lt; 0.0001" if x < 0.0001 else f"<span class='m'>p</span> = {fp4(x)}"
         verdicts.append(f"RobustRAG's own keyword certificate (not registered, reported for comparison with MuSiQue): decomposed {P(TK['10']['dec'])} against "
-                        f"{P(TK['10']['und'])} for the whole question at <span class='m'>k</span> = 10 (McNemar <span class='m'>p</span> = {fp4(TK['10']['p'])}), "
-                        f"and {P(TK['20']['dec'])} against {P(TK['20']['und'])} at <span class='m'>k</span> = 20 (<span class='m'>p</span> = {fp4(TK['20']['p'])}).")
+                        f"{P(TK['10']['und'])} for the whole question at <span class='m'>k</span> = 10 (McNemar {pstr(TK['10']['p'])}), "
+                        f"and {P(TK['20']['dec'])} against {P(TK['20']['und'])} at <span class='m'>k</span> = 20 ({pstr(TK['20']['p'])}).")
     if TW.get("dense"):
         dI = TW["dense"]["10"]["I"]
-        verdicts.append(f"W1-P3 (dense re-ranking): decomposed certification under injection at <span class='m'>k</span> = 10 goes from {P(dI['dec_bm25'])} to {P(dI['dec_dense'])}, so it "
-                        + ("holds." if dI["dec_dense"] > dI["dec_bm25"] else "fails."))
+        rr = TW["dense"]["recall10"]
+        verdicts.append(f"W1-P3 (dense re-ranking raises decomposed certification under injection at <span class='m'>k</span> = 10): {P(dI['dec_bm25'])} before and "
+                        f"{P(dI['dec_dense'])} after, with {dI['up']} questions gained and {dI['down']} lost, so it "
+                        + ("holds." if dI["dec_dense"] > dI["dec_bm25"] else
+                           f"fails. BM25 already ranks the gold passage in the top 10 for {P(rr['bm25'])} of 2WikiMultihopQA hops ({P(rr['dense'])} after re-ranking), "
+                           "against about half on MuSiQue; re-ordering the candidates only helps where ranking is the bottleneck."))
     def ratio_txt(x):
         if x["h1_ratio"] is None:
             return "undefined"

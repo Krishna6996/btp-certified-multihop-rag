@@ -368,10 +368,10 @@ if (N.twowiki) {
   const inside = ks.filter((k) => ["10", "100"].includes(k)).reduce((a, k) => a + ["M", "I"].filter((m) => t.k[k][m].product_inside_ci).length, 0);
   const cells = ks.filter((k) => ["10", "100"].includes(k)).length * 2;
   BL(s, [
-    `Pattern (W1-P1): decomposed ${allGe ? "at or above" : "not always above"} the whole question at every k measured; gap ${P(gap(k0))} at k = ${k0} and ${P(gap(kl))} at k = ${kl}.`,
-    `Product rule (W1-P2): inside the 95% interval in ${inside} of ${cells} cells measured so far.`,
-    N.twowiki_keyword ? `RobustRAG's own keyword certificate: decomposed ${P(N.twowiki_keyword["10"].dec)} vs whole question ${P(N.twowiki_keyword["10"].und)} at k = 10 (p = ${fp(N.twowiki_keyword["10"].p)}), ${P(N.twowiki_keyword["20"].dec)} vs ${P(N.twowiki_keyword["20"].und)} at k = 20.` : "",
-    t.dense ? `Dense re-ranking (W1-P3): decomposed ${P(t.dense["10"].I.dec_bm25)} → ${P(t.dense["10"].I.dec_dense)} at k = 10 (injection).` : "Dense re-ranking needs answers for all 100 passages (stage two).",
+    `Pattern (W1-P1): decomposed ${allGe ? "at or above" : "not always above"} the whole question at every k; the gap is ${(100 * gap(k0)).toFixed(1)} points at k = ${k0} and ${(100 * gap(kl)).toFixed(1)} at k = ${kl}.`,
+    `Product rule (W1-P2): inside the 95% interval in ${inside} of ${cells} cells${cells < 4 ? " measured so far" : ""}.`,
+    N.twowiki_keyword ? `RobustRAG's own keyword certificate: decomposed ${P(N.twowiki_keyword["10"].dec)} vs whole question ${P(N.twowiki_keyword["10"].und)} at k = 10 (${N.twowiki_keyword["10"].p < 0.001 ? "p < 0.001" : "p = " + fp(N.twowiki_keyword["10"].p)}), ${P(N.twowiki_keyword["20"].dec)} vs ${P(N.twowiki_keyword["20"].und)} at k = 20.` : "",
+    t.dense ? `Dense re-ranking (W1-P3) does not help here: decomposed ${P(t.dense["10"].I.dec_bm25)} → ${P(t.dense["10"].I.dec_dense)} at k = 10. BM25 already ranks the gold passage in the top 10 for ${P0(t.dense.recall10.bm25)} of hops (about half on MuSiQue).` : "Dense re-ranking needs answers for all 100 passages (stage two).",
     `H1 on a second dataset: bridge / final certified at k = ${k0} is ${t.k[k0].M.h1_ratio == null ? "n/a" : t.k[k0].M.h1_ratio.toFixed(2)} under model M (interval ${t.k[k0].M.h1_ci ? t.k[k0].M.h1_ci.map((v) => v.toFixed(2)).join(" to ") : "n/a"}), ${t.k[k0].I.h1_ratio == null ? "n/a" : t.k[k0].I.h1_ratio.toFixed(2)} under injection; on MuSiQue it was 0.91. Which hop is harder depends on the dataset.`,
   ].filter(Boolean), { x: MX, y: 2.45 + 0.4 * (ks.length + 1) + 0.3, w: CW, h: 2.6, fontSize: 14 });
 }
@@ -555,8 +555,10 @@ if (N.depth) {
   TABLE(s, [
     ["Threat", "Measured effect", "What to do"],
     ["Some correct votes are not supported by their passage", `answer absent from the passage: ${P0(vh.answer_absent / vh.votes)} of per-hop votes, ${P0(vw.answer_absent / vw.votes)} of whole-question votes`, "grounding check"],
-    ["One dataset, BM25 only, one model family", "generality unknown", "2WikiMultihopQA; dense retrieval; open models"],
-    ["First 300 questions in file order, not a random sample", "a 50-question slice was biased 1.8x", "random sample"],
+    N.twowiki ? ["Two datasets, both from Wikipedia; BM25 only; one model family", "central comparison repeats on 2WikiMultihopQA", "a non-Wikipedia dataset; dense retrieval; open models"]
+              : ["One dataset, BM25 only, one model family", "generality unknown", "2WikiMultihopQA; dense retrieval; open models"],
+    N.twowiki ? ["MuSiQue sample is the first 300 in file order (2Wiki sample is random)", "a 50-question slice was biased 1.8x", "random MuSiQue sample"]
+              : ["First 300 questions in file order, not a random sample", "a 50-question slice was biased 1.8x", "random sample"],
     ["The corpus lacks the gold evidence for 13% of hops", "lowers the ceiling", "report the covered subset too"],
     ["Support judge checked for recall only (0.80)", "support undercounted", "hand-label 150 passages"],
   ], [5.0, 4.4, 2.73], { rowH: 0.62, y: 1.35, fontSize: 13 });
@@ -565,8 +567,9 @@ if (N.depth) {
 {
   const s = slide("Next steps", "Concrete actions, in order. Run a second dataset on the same index. Report injection as the main threat model and count model M's budget in articles. Find a sound way to combine the decomposed and whole-question routes, since they certify different questions. Then improve ranking, try dense retrieval, add a grounding check, and validate the judge.");
   BL(s, [
-    "Run 2WikiMultihopQA through the same pipeline and index; its per-hop evidence triples map directly onto MuSiQue-style sub-questions. Then HotpotQA. Use random samples.",
-    "Report injection as the main threat model. For model M, count the attacker's budget in articles. Repeat the 3- and 4-hop test at k = 50 and 100, where decomposition pulled ahead at two hops.",
+    N.twowiki ? "A third dataset: HotpotQA, and one built outside Wikipedia, since both current datasets come from it. Follow the same chains at increasing depth for a clean depth test."
+              : "Run 2WikiMultihopQA through the same pipeline and index; its per-hop evidence triples map directly onto MuSiQue-style sub-questions. Then HotpotQA. Use random samples.",
+    "Report injection as the main threat model. For model M, count the attacker's budget in articles.",
     "Ranking: re-ranking BM25's top 100 already lifts decomposition to 20% at k = 20. Next, a cross-encoder re-ranker, the question's context in each hop's query, and dense retrieval over the full corpus (e5-large-v2, Contriever).",
     "Combining routes: \"check the whole question, else the decomposed majority\" is sound and measured; derive its injection condition analytically and test it on the second dataset.",
     "Grounding check: count a vote only if the passage entails the answer, and report how much certification remains.",
@@ -588,7 +591,8 @@ if (N.depth) {
     `On the whole two-hop question, isolation certifies ${P(uk["10"].M.und)} (model M) to ${P(uk["10"].I.und)} (injection) at k = 10: a passage must state both facts, or the model must know one.`,
     "Theorem 1: certify hop 1 as stable, then hop 2, at one shared budget f. This makes decomposition sound.",
     `Decomposed, k = 10: ${P(uk["10"].M.dec)} (model M) to ${P(uk["10"].I.dec)} (injection), ${P(N.keyword["10"])} with RobustRAG's certificate; ${P(N.e2e.B_I[3])} under injection at k = 100. ${cmpText}, and the two routes certify different questions.`,
-    N.depth ? `End to end is close to the product of the per-hop rates, and that held on 3- and 4-hop questions registered in advance: ${P(N.depth.depths["3"].I.e2e)} and ${P(N.depth.depths["4"].I.e2e)} certified (injection, k = 10). At three hops the whole question certifies more.` : `A binomial model explains the per-hop rate, and end to end is close to the product of the hops.`,
+    N.depth ? `At standard depth end to end is close to the product of the per-hop rates; that held on 3- and 4-hop questions registered in advance (${P(N.depth.depths["3"].I.e2e)} and ${P(N.depth.depths["4"].I.e2e)} certified, injection, k = 10)` + (N.depth_k50 ? ", but not at k = 50, where the hops' outcomes are correlated." : ".") : `A binomial model explains the per-hop rate, and end to end is close to the product of the hops.`,
+    N.twowiki ? `On a second dataset (300 random 2WikiMultihopQA questions) decomposition beats the whole question at every depth: ${P(N.twowiki.k["10"].I.e2e)} vs ${P(N.twowiki.k["10"].I.whole)} at k = 10, ${P(N.twowiki.k["100"].I.e2e)} vs ${P(N.twowiki.k["100"].I.whole)} at k = 100 (injection).` : "",
     N.dense ? `Better ranking of the same candidates lifts decomposition to ${P(N.dense.k["20"].I.dec_dense)} at k = 20; a sound combination of the two routes adds only a few questions, because the attacker also controls which route answers.` : "",
     `Under model M, counting the attacker's budget in articles instead of passages cuts certification to ${P(N.article.B[0][1])} at k = 10. Injection is unaffected.`,
     `When the certificate fires it is right ${P0(N.m7[0][0])} of the time, and the attack changed none of ${N.attack_cert_total} certified answers.`,

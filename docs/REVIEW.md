@@ -112,7 +112,10 @@ results can be read.
 
 ### Medium: these limit how far the results generalise
 
-**E6. One dataset, one retriever, one model family.** MuSiQue only, BM25 only,
+**E6. One dataset, one retriever, one model family.** (Partly addressed: W1 repeats the
+central comparison on 300 random 2WikiMultihopQA questions and it holds, more
+strongly. Still one retriever and one model family, and both datasets are
+built from Wikipedia.) MuSiQue only, BM25 only,
 Claude only. Every claim about "multi-hop" is a claim about this combination
 until repeated.
 
@@ -263,6 +266,14 @@ than either alone. Checking the whole question and falling back to the
 decomposed majority is sound and certifies 38 vs 35 (k = 10) and 48 vs 44
 (k = 20). The enumeration reproduced the offline certificate exactly for single
 routes, a tightness check on the certificate code.
+
+**Second dataset (W1-RESULT).** On 300 random 2WikiMultihopQA questions the
+decomposed route beats RobustRAG on the whole question at every depth (16.3%
+vs 8.3% at k = 10, p = 0.0005; 21.3% vs 12.0% at k = 100), the product rule holds,
+and the keyword certificate agrees (8.7% vs 2.3%). Dense re-ranking does not
+transfer: BM25 already ranks the gold passage in the top 10 for 83% of hops.
+On this dataset the bridge hop certifies more often than the final hop
+(1.50 under model M at k = 10), the reverse of MuSiQue.
 
 ## 6. What holds up
 

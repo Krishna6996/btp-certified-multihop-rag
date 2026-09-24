@@ -3537,3 +3537,40 @@ here, 11.7% at k = 10); the 4-hop hops are all 33% to 47%. Comparing the two
 sets mixes depth with item difficulty, so "depth cost" between three and four
 hops is not cleanly measured by this design. A clean test would follow the
 same chains at increasing depth.
+
+## W1-RESULT | 2026-09-24T17:07Z | [EXP] 2WikiMultihopQA, all depths: W1-P1 and W1-P2 hold, W1-P3 is falsified
+
+**What ran** (W1-PREREG, both stages). 300 random questions, ranks 0 to 99
+extracted for 896 queries (89,600 calls, $74.98 in total), then the dense
+re-ranking comparison (64,875 distinct passages; encoder cross-check 1.2e-7).
+
+| arm B, f = 1 | injection: decomposed / whole (p) | model M: decomposed / whole (p) | injection per hop | product |
+|---|---|---|---|---|
+| k = 10 | 16.3% / 8.3% (0.0005) | 7.0% / 2.7% (0.0023) | 42.3%, 33.7% | 14.3% |
+| k = 20 | 19.3% / 8.0% (< 0.0001) | 8.7% / 3.7% (0.0026) | 44.7%, 36.7% | 16.4% |
+| k = 50 | 20.0% / 11.7% (0.0008) | 9.3% / 6.0% (0.087) | 45.7%, 40.3% | 18.4% |
+| k = 100 | 21.3% / 12.0% (0.0001) | 10.3% / 6.7% (0.061) | 48.3%, 40.3% | 19.5% |
+
+**Verdicts.**
+- W1-P1: decomposed >= whole question at every k under injection, and the gap
+  at k = 100 (9.3 points) exceeds the gap at k = 10 (8.0 points). HOLDS, the
+  second clause narrowly.
+- W1-P2, product rule at k = 10 and 100, both models: inside the interval in
+  3 of 4 cells (model M at k = 10 just outside, measured above the product).
+  HOLDS.
+- W1-P3, dense re-ranking raises decomposed injection certification at
+  k = 10: 16.3% -> 16.3% (14 questions gained, 14 lost). FALSIFIED. Gold passage
+  in the top 10 rose from 82.9% to 88.2% of the 433 hops with gold present,
+  but BM25 already ranked it well; at k = 20 certification fell (19.3% ->
+  17.7%, n.s.). Re-ranking paid off on MuSiQue, where ranking was the
+  bottleneck (gold in the top 10 for about half of hops), and not here.
+- H1 on the second dataset: bridge over final certified = 1.50 (1.13 to
+  2.05) under model M at k = 10, 1.13 to 1.33 at larger k, 1.13 to 1.26 under
+  injection. On 2Wiki the bridge hop is easier; on MuSiQue it was not (0.91).
+  H1's rule needs two datasets and two retrievers, so it stays falsified.
+
+**Reading.** The central comparison replicates on a second, randomly sampled
+dataset and is stronger there: decomposition beats RobustRAG on the whole
+question at every depth (p <= 0.0008 under injection). The better-ranking
+result does not transfer, and the reason is measurable: where BM25 already
+finds the evidence, re-ordering cannot add certificates.

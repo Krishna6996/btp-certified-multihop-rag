@@ -72,7 +72,16 @@ RESEARCH_LOG entries NEUTRAL-1 and NEUTRAL-2.
   sound design (check the whole question, else the decomposed majority) gives
   38 vs 35 at k = 10 and 48 vs 44 at k = 20 under injection; "either route"
   (53, 65) is not reachable.
-- Details: RESEARCH_LOG N5-BASELINE, N5-DEPTH, N8-RESULT, N9-ARTICLE, N10-RESULT and N11; docs/REVIEW.md E5, E13, E14.
+- **Second dataset (W1, registered, 300 random 2WikiMultihopQA questions):**
+  decomposition beats the whole question at every depth under injection
+  (16.3% vs 8.3% at k = 10, 21.3% vs 12.0% at k = 100, p <= 0.0008), and under
+  RobustRAG's keyword certificate (8.7% vs 2.3% at k = 10). Product rule holds
+  (3 of 4 cells). Dense re-ranking does not help here (16.3% -> 16.3%): BM25
+  already ranks the gold passage in the top 10 for 83% of hops.
+- **Deeper chains at k = 50 (N8-K50):** product rule fails (2 of 4 cells); the
+  3-hop and 4-hop sets are different questions, so depth is confounded with
+  difficulty.
+- Details: RESEARCH_LOG N5-BASELINE, N5-DEPTH, N8-RESULT, N9-ARTICLE, N10-RESULT, N11, N8-K50-RESULT, W1-RESULT and W1-KEYWORD; docs/REVIEW.md E5, E13, E14.
 
 ## CURRENT SCOREBOARD (2026-09-22)
 
