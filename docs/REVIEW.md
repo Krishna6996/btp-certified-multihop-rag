@@ -275,6 +275,22 @@ transfer: BM25 already ranks the gold passage in the top 10 for 83% of hops.
 On this dataset the bridge hop certifies more often than the final hop
 (1.50 under model M at k = 10), the reverse of MuSiQue.
 
+**Tier 0 analyses of saved labels (RESEARCH_LOG T0-*).**
+- Larger budgets: decomposed >= whole question at every f in 1..3 and every k
+  under injection on both datasets; model M with an article budget is near
+  zero from f = 2 on.
+- Clean depth test on the same 244 four-hop chains: the product rule holds at
+  k = 10; at k = 50 it fails only at four hops, and every chain certified there
+  has consecutive hops whose lists share an article.
+- The deployable (runtime-checked) certified rate equals the model M figure;
+  injection's higher offline rates cannot be recognised at run time.
+- The attack rescored as stability moves no rate by more than 4 of 300; the
+  attack changed 0 of 614 certified answers.
+- Combining routes: an exact injection condition, verified by enumeration; the
+  combination gains 3 to 4 questions on MuSiQue and loses 2 to 3 on 2Wiki.
+- The same saved answers give 0.7% to 14.3% certified (MuSiQue, k = 10)
+  depending on configuration.
+
 ## 6. What holds up
 
 - Theorem 1 and its proof; the shared-budget argument.

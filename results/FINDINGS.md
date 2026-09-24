@@ -81,6 +81,11 @@ RESEARCH_LOG entries NEUTRAL-1 and NEUTRAL-2.
 - **Deeper chains at k = 50 (N8-K50):** product rule fails (2 of 4 cells); the
   3-hop and 4-hop sets are different questions, so depth is confounded with
   difficulty.
+- **Tier 0 (free, RESEARCH_LOG T0-*):** configuration spread 0.7% to 14.3% on the
+  same MuSiQue answers at k = 10; the deployable (runtime-checked) rate equals
+  model M's; decomposition >= whole question at f = 1..3 under injection; the
+  product rule breaks at four hops, k = 50, where consecutive hops share an
+  article; combining routes loses 2 to 3 questions on 2Wiki.
 - Details: RESEARCH_LOG N5-BASELINE, N5-DEPTH, N8-RESULT, N9-ARTICLE, N10-RESULT, N11, N8-K50-RESULT, W1-RESULT and W1-KEYWORD; docs/REVIEW.md E5, E13, E14.
 
 ## CURRENT SCOREBOARD (2026-09-22)

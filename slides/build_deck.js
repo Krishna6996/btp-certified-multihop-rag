@@ -267,6 +267,30 @@ function traceTable(s, hop, x, w, title) {
   T(s, "Model M: the attacker may replace any f passages. Injection: planted passages push the lowest-ranked out. \"Whole question\" is RobustRAG with no decomposition, same retriever, prompt and model.",
     { x: MX, y: 5.75, w: CW, h: 0.8, fontSize: 14, color: MUTED });
 }
+// ---------------------------------------------------------------- 16a2 configuration spread (t07) and larger attackers (t01)
+if (N.t07_spread) {
+  const rowsS = N.t07_spread.filter((r) => r.dataset === "MuSiQue").sort((a, b) => a.k10 - b.k10);
+  const tw = N.t07_spread.filter((r) => r.dataset === "2Wiki"), lo = Math.min(...tw.map((r) => r.k10)), hi = Math.max(...tw.map((r) => r.k10));
+  const s = slide("One set of answers, many certified numbers", "Every number on this slide comes from the same saved answers. Only the stated choices differ: the threat model and whether its budget counts passages or articles, the prompt, how answers are matched, how votes are aggregated, and whether the number is offline or what a deployed system can check. The spread is twentyfold, so certified accuracy is not comparable across papers unless all of these are stated.");
+  TABLE(s, [["MuSiQue, decomposed, f = 1 (same saved answers)", "k = 10", "k = 20"]].concat(rowsS.map((r) => [r.config, P(r.k10), P(r.k20)])),
+    [9.3, 1.4, 1.43], { rowH: 0.36, y: 1.3, fontSize: 12 });
+  T(s, `Same answers, ${P(rowsS[0].k10)} to ${P(rowsS[rowsS.length - 1].k10)} at k = 10 (2WikiMultihopQA: ${P(lo)} to ${P(hi)}). A deployed system that checks its own lead (W − U > 2f) certifies exactly the model M number; injection's higher figures hold for a system that always answers, which cannot tell at runtime which answers are certified.`,
+    { x: MX, y: 1.3 + 0.36 * (rowsS.length + 1) + 0.2, w: CW, h: 1.2, fontSize: 14 });
+}
+if (N.t01_budget) {
+  const b = N.t01_budget, mu = b["MuSiQue"], tw = b["2WikiMultihopQA"];
+  const cell = (d, f, k) => `${P(d[`I|f${f}|k${k}`].dec)} / ${P(d[`I|f${f}|k${k}`].whole)}`;
+  const s = slide("Larger attackers: f = 2 and f = 3", "How certification falls as the attacker plants more passages. Under injection, decomposition stays at or above the whole question at every budget and depth on both datasets. With deep retrieval some certification survives even three planted passages. Counting model M's budget in articles, almost nothing is certified from f equals two.");
+  TABLE(s, [["Injection, decomposed / whole question", "MuSiQue, k = 10", "MuSiQue, k = 100", "2Wiki, k = 10", "2Wiki, k = 100"]].concat(
+    [1, 2, 3].map((f) => [`f = ${f}`, cell(mu, f, 10), cell(mu, f, 100), cell(tw, f, 10), cell(tw, f, 100)])),
+    [3.6, 2.13, 2.13, 2.13, 2.14], { rowH: 0.42, y: 1.4, fontSize: 13 });
+  BL(s, [
+    "Decomposition stays at or above the whole question at every budget and depth under injection, on both datasets (registered, holds).",
+    `At k = 10 and f = 3 both routes are near zero (registered: below 3%; MuSiQue decomposed sits exactly at ${P(mu["I|f3|k10"].dec)}, so the prediction fails by the smallest margin).`,
+    `Deep retrieval keeps certification alive: ${P(mu["I|f3|k100"].dec)} on MuSiQue and ${P(tw["I|f3|k100"].dec)} on 2Wiki at f = 3, k = 100.`,
+    `Model M with the budget counted in articles: ${P(mu["M_article|f2|k100"].dec)} on MuSiQue and ${P(tw["M_article|f2|k100"].dec)} on 2Wiki at f = 2, even at k = 100.`,
+  ], { x: MX, y: 3.4, w: CW, h: 3.4, fontSize: 15 });
+}
 // ---------------------------------------------------------------- 16b paired comparison, every depth
 {
   const uk = N.undecomposed_k, kp = N.keyword_paired;
@@ -340,18 +364,19 @@ if (N.cascade) {
   const s = slide("Combining the two routes soundly", "The two routes certify different questions, so answering with either looks like a big gain. But a deployed system chooses its route from the attacked votes, so the attacker also controls which route answers. We enumerated every single-passage attack on all three retrieved lists. A sound design exists, check the whole question and otherwise answer with the decomposed majority, but it adds only a few questions.");
   T(s, "A deployed system picks its route from the attacked votes. We enumerated every single-passage attack on all three retrieved lists (f = 1) and counted the questions whose output is gold under every attack (of 300).",
     { x: MX, y: 1.35, w: CW, h: 0.8, fontSize: 15 });
-  TABLE(s, [["Design", "Injection, k = 10", "Injection, k = 20", "Model M, k = 10", "Model M, k = 20"],
-    row("Decomposed alone", (x) => x.alone_exact_D, (x) => x.offline_D),
-    row("Whole question alone", (x) => x.alone_exact_W, (x) => x.offline_W),
-    row("Either route certified (not a decision rule)", (x) => x.naive_either, (x) => x.naive_either),
-    row("Both routes runtime-checked", (x) => Math.max(x.cascade_DW, x.cascade_WD), (x) => Math.max(x.exact_DW, x.exact_WD)),
-    row("Check the whole question, else decomposed majority", (x) => x.fallback_WD, (x) => x.fallback_exact_WD),
-  ], [5.3, 1.7, 1.7, 1.7, 1.73], { rowH: 0.4, y: 2.25, fontSize: 13 });
+  const t6 = N.t06_cascade, tw = (k, f) => (t6 ? String(f(t6[`2WikiMultihopQA|I|k${k}`])) : "n/a");
+  TABLE(s, [["Design", "MuSiQue inj. k = 10", "MuSiQue inj. k = 20", "MuSiQue M k = 10", "MuSiQue M k = 20", "2Wiki inj. k = 10", "2Wiki inj. k = 20"],
+    row("Decomposed alone", (x) => x.alone_exact_D, (x) => x.offline_D).concat([tw(10, (x) => x.alone_D), tw(20, (x) => x.alone_D)]),
+    row("Whole question alone", (x) => x.alone_exact_W, (x) => x.offline_W).concat([tw(10, (x) => x.alone_W), tw(20, (x) => x.alone_W)]),
+    row("Either route certified (not a decision rule)", (x) => x.naive_either, (x) => x.naive_either).concat([tw(10, (x) => x.either), tw(20, (x) => x.either)]),
+    row("Both routes runtime-checked", (x) => Math.max(x.cascade_DW, x.cascade_WD), (x) => Math.max(x.exact_DW, x.exact_WD)).concat(["", ""]),
+    row("Check the whole question, else decomposed majority", (x) => x.fallback_WD, (x) => x.fallback_exact_WD).concat([tw(10, (x) => x.fb_WD), tw(20, (x) => x.fb_WD)]),
+  ], [4.63, 1.25, 1.25, 1.25, 1.25, 1.25, 1.25], { rowH: 0.38, y: 2.2, fontSize: 12 });
   T(s, [{ text: "Why the gain is small (real case). ", options: { bold: true } },
         { text: `"${ex.question}" Decomposition alone is certified (hop 1: 5 votes vs 1; hop 2: 3 vs 0). The whole question has 2 votes for Julia Clapp Murdock, her own mother. One edited passage that sits in both lists adds a stray vote at hop 2, so decomposition fails its check, and a third vote for the wrong answer, so the whole question passes. "Either route" answers wrong.` }],
-    { x: MX, y: 4.8, w: CW, h: 1.5, fontSize: 14 });
-  T(s, "For single routes the enumeration reproduces the offline certificate exactly (35 = 35 and 26 = 26 at k = 10), a check that the certificate is tight on this data.",
-    { x: MX, y: 6.35, w: CW, h: 0.5, fontSize: 13, color: MUTED });
+    { x: MX, y: 4.95, w: CW, h: 1.3, fontSize: 13 });
+  T(s, "On 2Wiki the best combination certifies fewer questions than decomposition alone, so decomposition alone is the robust choice. The injection condition for the fallback design (margin over the top k − f above 3f, or no wrong answer ahead by more than 2f − f′ and the fallback certified) matches the enumeration exactly on both datasets.",
+    { x: MX, y: 6.3, w: CW, h: 0.7, fontSize: 12, color: MUTED });
 }
 // ---------------------------------------------------------------- 16f second dataset (w1)
 if (N.twowiki) {
@@ -433,6 +458,21 @@ if (N.depth) {
     "The 3-hop and 4-hop sets are different questions: the 3-hop chains have one hard hop, so comparing them mixes depth with difficulty. Model M rates are lower and follow the same pattern.",
   ], { x: MX, y: 2.3 + 0.34 * (rowsD.length + 1) + 0.25, w: CW, h: 1.9, fontSize: 13 });
 }
+// ---------------------------------------------------------------- 18c same chains, more hops (t02, t03)
+if (N.t02_clean_depth && N.t03_overlap) {
+  const c = N.t02_clean_depth, o10 = N.t03_overlap["MuSiQue 4hop1|k10"], o50 = N.t03_overlap["MuSiQue 4hop1|k50"];
+  const row = (k, m, lab) => [lab].concat([2, 3, 4].map((h) => { const x = c[`k${k}|${m}|${h}`]; return `${P(x.e2e)} / ${P(x.product)}`; }));
+  const s = slide("Same chains, more hops: where independence fails", "To remove the confound, we cut the same 244 four-hop chains to their first two, three and four hops. The product rule holds at k equals ten. At k equals fifty it fails at four hops, and the reason is shared articles: every chain certified end to end has consecutive hops whose retrieved lists share an article, one article stating two facts.");
+  TABLE(s, [["Same 244 four-hop chains: measured / product", "first 2 hops", "first 3 hops", "all 4 hops"],
+    row(10, "I", "injection, k = 10"), row(10, "M", "model M, k = 10"), row(50, "I", "injection, k = 50"), row(50, "M", "model M, k = 50")],
+    [4.7, 2.47, 2.47, 2.49], { rowH: 0.4, y: 1.4, fontSize: 13 });
+  BL(s, [
+    "Registered prediction holds: the product rule is inside the 95% interval for every prefix at k = 10, and fails only at four hops, k = 50, injection.",
+    `Consecutive hops' lists share an article for ${P0(o10.share_article)} of pairs at k = 10 and ${P0(o50.share_article)} at k = 50.`,
+    `At k = 50, outcomes are positively correlated where lists share an article (phi ${o50.phi_shared[0].toFixed(2)}) and negatively where they do not (${o50.phi_apart[0].toFixed(2)}); overall ${o50.phi_all[0].toFixed(2)}.`,
+    "All 16 chains certified end to end at k = 50 have consecutive hops sharing an article (10.7% of those 150 chains, against a product of 4.0%); the 94 others certify none. One article that states two facts certifies both hops.",
+  ], { x: MX, y: 3.6, w: CW, h: 3.2, fontSize: 14 });
+}
 // ---------------------------------------------------------------- 19 failure types
 {
   const ft = N.failure_I_B;
@@ -493,10 +533,12 @@ if (N.depth) {
   EQN(s, "h2", MX, 2.55, 0.62);
   T(s, `First term: ${N.attack_stability_fail} of ${N.attack_cert_total}. Second: ${N.attack_preexisting} of ${N.attack_cert_total}, because the attacker's target entity also appears in some unplanted passages.`,
     { x: MX, y: 3.15, w: CW, h: 0.6, fontSize: 15 });
-  TABLE(s, [["r", "f", "Undefended hijacked", "Isolated hijacked", "Certified"]].concat(
-    a.map((x) => [String(x.r), String(x.f), P0(x.van), P0(x.iso), String(x.cert)])),
-    [1.0, 1.0, 2.4, 2.4, 1.6], { x: MX, y: 3.9, rowH: 0.34, fontSize: 12 });
-  T(s, "At r = 1, f = 2 (support below 2f + 1) isolation loses its majority and does worse than no defense.", { x: 9.2, y: 4.0, w: 3.53, h: 1.6, fontSize: 14, color: MUTED });
+  const st = N.t05_stability ? Object.fromEntries(N.t05_stability.table.map((x) => [`${x.r}|${x.f}`, x])) : null;
+  TABLE(s, [["r", "f", "Undefended hijacked (registered → stability)", "Isolated hijacked (registered → stability)", "Certified"]].concat(
+    a.map((x) => { const y = st && st[`${x.r}|${x.f}`];
+      return [String(x.r), String(x.f), y ? `${P(x.van)} → ${P(y.van_stability)}` : P0(x.van), y ? `${P(x.iso)} → ${P(y.iso_stability)}` : P0(x.iso), String(x.cert)]; })),
+    [0.6, 0.6, 3.1, 3.1, 1.1], { x: MX, y: 3.9, rowH: 0.34, fontSize: 12 });
+  T(s, "Stability: the attacked output names the target and the clean one did not. Moves are at most 4 of 300; the attack changed 0 certified answers. At r = 1, f = 2 isolation still does worse than no defense.", { x: 9.2, y: 3.9, w: 3.53, h: 2.4, fontSize: 13, color: MUTED });
 }
 // ---------------------------------------------------------------- 23 when it fires
 {
@@ -569,7 +611,8 @@ if (N.depth) {
   BL(s, [
     N.twowiki ? "A third dataset: HotpotQA, and one built outside Wikipedia, since both current datasets come from it. Follow the same chains at increasing depth for a clean depth test."
               : "Run 2WikiMultihopQA through the same pipeline and index; its per-hop evidence triples map directly onto MuSiQue-style sub-questions. Then HotpotQA. Use random samples.",
-    "Report injection as the main threat model. For model M, count the attacker's budget in articles.",
+    "Measure the corpus ceiling first: for a sample of hops, judge every Wikipedia passage containing the answer, to learn whether the missing support exists anywhere. This decides whether better retrieval or the corpus is the limit.",
+    "Report injection as the main threat model, with the runtime (deployable) number alongside; for model M, count the attacker's budget in articles.",
     "Ranking: re-ranking BM25's top 100 already lifts decomposition to 20% at k = 20. Next, a cross-encoder re-ranker, the question's context in each hop's query, and dense retrieval over the full corpus (e5-large-v2, Contriever).",
     "Combining routes: \"check the whole question, else the decomposed majority\" is sound and measured; derive its injection condition analytically and test it on the second dataset.",
     "Grounding check: count a vote only if the passage entails the answer, and report how much certification remains.",
@@ -593,7 +636,8 @@ if (N.depth) {
     `Decomposed, k = 10: ${P(uk["10"].M.dec)} (model M) to ${P(uk["10"].I.dec)} (injection), ${P(N.keyword["10"])} with RobustRAG's certificate; ${P(N.e2e.B_I[3])} under injection at k = 100. ${cmpText}, and the two routes certify different questions.`,
     N.depth ? `At standard depth end to end is close to the product of the per-hop rates; that held on 3- and 4-hop questions registered in advance (${P(N.depth.depths["3"].I.e2e)} and ${P(N.depth.depths["4"].I.e2e)} certified, injection, k = 10)` + (N.depth_k50 ? ", but not at k = 50, where the hops' outcomes are correlated." : ".") : `A binomial model explains the per-hop rate, and end to end is close to the product of the hops.`,
     N.twowiki ? `On a second dataset (300 random 2WikiMultihopQA questions) decomposition beats the whole question at every depth: ${P(N.twowiki.k["10"].I.e2e)} vs ${P(N.twowiki.k["10"].I.whole)} at k = 10, ${P(N.twowiki.k["100"].I.e2e)} vs ${P(N.twowiki.k["100"].I.whole)} at k = 100 (injection).` : "",
-    N.dense ? `Better ranking of the same candidates lifts decomposition to ${P(N.dense.k["20"].I.dec_dense)} at k = 20; a sound combination of the two routes adds only a few questions, because the attacker also controls which route answers.` : "",
+    N.dense ? `Better ranking of the same candidates lifts decomposition to ${P(N.dense.k["20"].I.dec_dense)} at k = 20 on MuSiQue (not on 2Wiki, where BM25 already ranks the evidence well). Combining the routes soundly gains 3 to 4 questions on MuSiQue and loses 2 to 3 on 2Wiki.` : "",
+    N.t07_spread ? "The same saved answers give 0.7% to 14.3% certified depending on the threat model, its budget unit, prompt, matching and aggregation; a deployed system that checks its own lead gets the model M number." : "",
     `Under model M, counting the attacker's budget in articles instead of passages cuts certification to ${P(N.article.B[0][1])} at k = 10. Injection is unaffected.`,
     `When the certificate fires it is right ${P0(N.m7[0][0])} of the time, and the attack changed none of ${N.attack_cert_total} certified answers.`,
   ].filter(Boolean), { x: MX, y: 1.3, w: CW, h: 5.6, fontSize: 15 });

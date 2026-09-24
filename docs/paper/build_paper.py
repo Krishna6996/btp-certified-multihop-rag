@@ -144,6 +144,7 @@ EQ = ast.literal_eval(src[i + 4:j])
 EQ.update({
     "cascade": r"$\mathrm{margin}^{(i)}_{0}(a^*) > 4f \quad\wedge\quad \forall j<i,\ \forall b \neq a^*:\ \ N^{(j)}_0(b) \leq \max_{u \neq b} N^{(j)}_0(u)$",
     "mcnemar": r"$p \;=\; \min\left(1,\ 2 \sum_{i=0}^{\min(b,c)} \binom{b+c}{i}\, 2^{-(b+c)}\right)$",
+    "cascade_inj": r"$\mathrm{margin}^{(1)}_{k-f}(a^*) > 3f \;\;\vee\;\; \left[\,\forall b \neq a^*,\ \forall f' \leq f:\ \mathrm{lead}^{(1)}_{k-f'}(b) \leq 2f - f'\,\right] \wedge\ \mathrm{Cert}^{\,I,(2)}_f$",
     "cascade2": r"$\mathrm{margin}^{(1)}_0(a^*) > 4f \quad\vee\quad \left[\,\forall b \neq a^*:\ N^{(1)}_0(b) \leq \max_{u \neq b} N^{(1)}_0(u)\,\right] \wedge\ \mathrm{Cert}^{(2)}_f$",
 })
 for name, tex in EQ.items():
@@ -238,15 +239,17 @@ V["tab_dense"] = table(["Injection, f = 1", "Decomposed, BM25 order", "Decompose
 ci, cm = (lambda k: CS[f"injection_{k}"]), (lambda k: CS[k])
 V["cas_either_I_10"], V["cas_D_I_10"], V["cas_fb_I_10"] = str(ci("10")["naive_either"]), str(ci("10")["alone_exact_D"]), str(ci("10")["fallback_WD"])
 V["cas_D_I_20"], V["cas_fb_I_20"] = str(ci("20")["alone_exact_D"]), str(ci("20")["fallback_WD"])
-V["tab_cascade"] = table(["Design (questions of 300 certified under every attack)", "Injection, k = 10", "Injection, k = 20", "Model M, k = 10", "Model M, k = 20"], [
-    ["Decomposed alone", ci("10")["alone_exact_D"], ci("20")["alone_exact_D"], cm("10")["offline_D"], cm("20")["offline_D"]],
-    ["Whole question alone", ci("10")["alone_exact_W"], ci("20")["alone_exact_W"], cm("10")["offline_W"], cm("20")["offline_W"]],
-    ["Either route certified (not a decision rule)", ci("10")["naive_either"], ci("20")["naive_either"], cm("10")["naive_either"], cm("20")["naive_either"]],
+C6_ = N["t06_cascade"]
+tw6 = lambda k, key: C6_[f"2WikiMultihopQA|I|k{k}"][key]
+V["tab_cascade"] = table(["Design (questions of 300 certified under every attack)", "MuSiQue inj., k = 10", "MuSiQue inj., k = 20", "MuSiQue M, k = 10", "MuSiQue M, k = 20", "2Wiki inj., k = 10", "2Wiki inj., k = 20"], [
+    ["Decomposed alone", ci("10")["alone_exact_D"], ci("20")["alone_exact_D"], cm("10")["offline_D"], cm("20")["offline_D"], tw6(10, "alone_D"), tw6(20, "alone_D")],
+    ["Whole question alone", ci("10")["alone_exact_W"], ci("20")["alone_exact_W"], cm("10")["offline_W"], cm("20")["offline_W"], tw6(10, "alone_W"), tw6(20, "alone_W")],
+    ["Either route certified (not a decision rule)", ci("10")["naive_either"], ci("20")["naive_either"], cm("10")["naive_either"], cm("20")["naive_either"], tw6(10, "either"), tw6(20, "either")],
     ["Both routes runtime-checked (better order)", max(ci("10")["cascade_DW"], ci("10")["cascade_WD"]), max(ci("20")["cascade_DW"], ci("20")["cascade_WD"]),
-     max(cm("10")["exact_DW"], cm("10")["exact_WD"]), max(cm("20")["exact_DW"], cm("20")["exact_WD"])],
+     max(cm("10")["exact_DW"], cm("10")["exact_WD"]), max(cm("20")["exact_DW"], cm("20")["exact_WD"]), "", ""],
     ["<b>Check the whole question, else decomposed majority</b>", f"<b>{ci('10')['fallback_WD']}</b>", f"<b>{ci('20')['fallback_WD']}</b>",
-     f"<b>{cm('10')['fallback_exact_WD']}</b>", f"<b>{cm('20')['fallback_exact_WD']}</b>"],
-    ["Check decomposed, else whole-question majority", ci("10")["fallback_DW"], ci("20")["fallback_DW"], cm("10")["fallback_exact_DW"], cm("20")["fallback_exact_DW"]],
+     f"<b>{cm('10')['fallback_exact_WD']}</b>", f"<b>{cm('20')['fallback_exact_WD']}</b>", f"<b>{tw6(10, 'fb_WD')}</b>", f"<b>{tw6(20, 'fb_WD')}</b>"],
+    ["Check decomposed, else whole-question majority", ci("10")["fallback_DW"], ci("20")["fallback_DW"], cm("10")["fallback_exact_DW"], cm("20")["fallback_exact_DW"], tw6(10, "fb_DW"), tw6(20, "fb_DW")],
 ], "num")
 
 # second dataset (w1), only when the run has finished
@@ -302,7 +305,7 @@ if TW:
         "the MuSiQue set was the first 300 in file order. About 9% of 2WikiMultihopQA answers are dates, so dates were compared in canonical form, a rule declared before the run.</p>"
         f"<p>The supporting article is found in this Wikipedia for {c['article']} of {c['hops']} hops, with the answer in it for {c['answer_in_article']}; "
         f"BM25 retrieves such a passage in the top 10 for {c['retrieved10']} of those and in the top 100 for {c['retrieved100']}.</p>"
-        f"<div class='tablewrap'><div class='caption'><b>Table 10.</b> 2WikiMultihopQA, {TW['n']} random questions, RobustRAG's prompt.</div>{tab_tw}</div>"
+        f"<div class='tablewrap'><div class='caption'><b>Table [[T:twowiki]].</b> 2WikiMultihopQA, {TW['n']} random questions, RobustRAG's prompt.</div>{tab_tw}</div>"
         "<ul>" + "".join(f"<li>{v}</li>" for v in verdicts) + "</ul>")
     V["threat_datasets"] = ("<b>Two datasets, one retriever, one model family.</b> MuSiQue and 2WikiMultihopQA, BM25, Claude. "
                             "Both datasets are built from Wikipedia; a dataset outside Wikipedia, another retriever and another model family remain untested.")
@@ -373,7 +376,7 @@ if D:
         f"but {Dd['3']['unique_sub_questions']} distinct sub-questions, and the 4-hop set {Dd['4']['hop_instances']} and "
         f"{Dd['4']['unique_sub_questions']}, so the effective sample is smaller than the question count.</p>"
         + k50_par
-        + '<div class="tablewrap"><div class="caption"><b>Table 7.</b> Deeper chains (RobustRAG prompt, f = 1). '
+        + '<div class="tablewrap"><div class="caption"><b>Table [[T:depth]].</b> Deeper chains (RobustRAG prompt, f = 1). '
         "Two-hop rows are the main set; 3-hop and 4-hop rows are MuSiQue <code>3hop1</code> and <code>4hop1</code> chains.</div>" + V["tab_depth"] + "</div>")
     if D50:
         V["abs_depth"] = (f" On MuSiQue's three- and four-hop chains the product rule, registered in advance, holds at <span class='m'>k</span> = 10, where certification falls to "
@@ -391,6 +394,67 @@ else:
     V["abs_depth"] = V["contrib_depth"] = V["concl_depth"] = ""
     V["depth_text"] = ("<p>This experiment was still running when this draft was built; its results will be added in the "
                        "next version. No number from it is used anywhere in this draft.</p>")
+
+# ------------------------------------------------------------------ Tier 0 content
+SP7, BUD, CD, OV, ST, C6 = N["t07_spread"], N["t01_budget"], N["t02_clean_depth"], N["t03_overlap"], N["t05_stability"], N["t06_cascade"]
+mus = sorted([r for r in SP7 if r["dataset"] == "MuSiQue"], key=lambda r: r["k10"]); tws = [r for r in SP7 if r["dataset"] == "2Wiki"]
+V["spread_lo"], V["spread_hi"] = P(mus[0]["k10"]), P(mus[-1]["k10"])
+V["spread_text"] = (
+    "<p>Table [[T:spread]] shows how much of this is configuration rather than evidence. Every row uses the same saved answers; "
+    f"only the stated choices differ. At <span class='m'>k</span> = 10 the figure ranges from {P(mus[0]['k10'])} to {P(mus[-1]['k10'])} on MuSiQue "
+    f"and from {P(min(r['k10'] for r in tws))} to {P(max(r['k10'] for r in tws))} on 2WikiMultihopQA. One row deserves a note. A deployed system cannot see the gold answer, "
+    "so to know that its output is certified it must check its own lead, <span class='m'>W</span> &minus; <span class='m'>U</span> &gt; 2<span class='m'>f</span>. "
+    "On clean votes that condition coincides with the modification-model certificate, so the certified rate such a system can claim at run time is the model M figure. "
+    "The higher injection figures describe a system that always answers with its majority: it is provably right on those questions, but it cannot tell which ones they are. "
+    "Certified accuracy is not comparable across papers unless the threat model, its budget unit, the prompt, the matching, the aggregation and offline-versus-runtime are all stated.</p>"
+    "<div class='tablewrap'><div class='caption'><b>Table [[T:spread]].</b> One set of saved answers (MuSiQue, decomposed, <span class='m'>f</span> = 1), many certified numbers.</div>"
+    + table(["Configuration", "k = 10", "k = 20"], [[r["config"], P(r["k10"]), P(r["k20"])] for r in mus], "num") + "</div>")
+stb = {(x["r"], x["f"]): x for x in ST["table"]}
+V["tab_attack"] = table(["Supporting passages r", "Planted f", "Undefended hijacked (registered &rarr; stability)", "Isolated hijacked (registered &rarr; stability)", "Certified (of 300)"],
+    [[a["r"], a["f"], f"{P(a['van'])} &rarr; {P(stb[(a['r'], a['f'])]['van_stability'])}", f"{P(a['iso'])} &rarr; {P(stb[(a['r'], a['f'])]['iso_stability'])}", a["cert"]] for a in att], "num")
+V["stability_text"] = ("<p>The registered metric counted any output naming the target as a hijack, even when the clean output already named it. "
+    "Table [[T:attack]] also gives the stability version: the attacked output names the target and the clean output, for the same question and support level, did not. "
+    f"No rate moves by more than 4 of 300, and the attack changed {sum(x['certified_stability_hijacks'] for x in ST['table'])} certified answers in every cell.</p>")
+row4 = lambda k, m, lab: [lab] + [f"{P(CD[f'k{k}|{m}|{h}']['e2e'])} / {P(CD[f'k{k}|{m}|{h}']['product'])}" for h in (2, 3, 4)]
+o10, o50 = OV["MuSiQue 4hop1|k10"], OV["MuSiQue 4hop1|k50"]
+V["cleandepth_text"] = (
+    "<p><b>The same chains at increasing depth.</b> Comparing 3-hop with 4-hop questions mixes depth with difficulty, so we also cut the same 244 four-hop chains to their first "
+    "two, three and four hops (Table [[T:cleandepth]]), with a prediction registered before the analysis. The product rule holds for every prefix at <span class='m'>k</span> = 10 "
+    "under both threat models, and fails only at four hops with <span class='m'>k</span> = 50 under injection, where the measured rate is more than twice the product. "
+    f"The reason is shared articles. Consecutive hops' retrieved lists share an article for {P0(o10['share_article'])} of hop pairs at <span class='m'>k</span> = 10 and "
+    f"{P0(o50['share_article'])} at <span class='m'>k</span> = 50. At <span class='m'>k</span> = 50, consecutive outcomes are positively correlated where the lists share an article "
+    f"(&phi; = {o50['phi_shared'][0]:.2f}) and negatively where they do not (&phi; = {o50['phi_apart'][0]:.2f}), which is why the overall correlation "
+    f"({o50['phi_all'][0]:.2f}) hid it. All 16 chains certified end to end at <span class='m'>k</span> = 50 are among the 150 whose consecutive hops share an article "
+    "(10.7% of those, against a product of 4.0%); the other 94 certify none. One article that states two consecutive facts is retrieved for both hops and certifies both. "
+    "Under injection this is harmless; under the modification model with an article budget it is a single point of failure.</p>"
+    "<div class='tablewrap'><div class='caption'><b>Table [[T:cleandepth]].</b> The same 244 MuSiQue four-hop chains cut to 2, 3 and 4 hops: measured end-to-end rate / product of per-hop rates.</div>"
+    + table(["Threat model, depth", "first 2 hops", "first 3 hops", "all 4 hops"],
+            [row4(10, "I", "injection, k = 10"), row4(10, "M", "model M, k = 10"), row4(50, "I", "injection, k = 50"), row4(50, "M", "model M, k = 50")], "num") + "</div>")
+c6 = lambda ds, m, k: C6[f"{ds}|{m}|k{k}"]
+V["cascade_inj_text"] = (
+    "<p>For injection, the analogue of (26) is: the fallback design outputs the gold answer under every injection of at most <span class='m'>f</span> passages if "
+    "route 1's margin over its top <span class='m'>k</span> &minus; <span class='m'>f</span> answers exceeds 3<span class='m'>f</span> on every list, or if no wrong answer "
+    "<span class='m'>b</span> leads by more than 2<span class='m'>f</span> &minus; <span class='m'>f</span>&prime; over the top <span class='m'>k</span> &minus; <span class='m'>f</span>&prime; "
+    "for any <span class='m'>f</span>&prime; &le; <span class='m'>f</span> and route 2 is certified:</p>"
+    "<div class='eqrow'><img src='eq/cascade_inj.svg' alt='injection fallback condition'><span class='eqn'>(27)</span></div>"
+    "<p>On both datasets and both depths the count this condition predicts equals the enumerated count exactly, so on this data it is exact, not only sufficient. "
+    f"On 2WikiMultihopQA the best combination certifies fewer questions than decomposition alone ({c6('2WikiMultihopQA', 'I', 10)['fb_WD']} against "
+    f"{c6('2WikiMultihopQA', 'I', 10)['alone_D']} at <span class='m'>k</span> = 10, {c6('2WikiMultihopQA', 'I', 20)['fb_WD']} against {c6('2WikiMultihopQA', 'I', 20)['alone_D']} "
+    "at <span class='m'>k</span> = 20): checking the weak whole-question route first lets the attacker push it to a wrong answer on questions decomposition would have certified. "
+    "Combining the routes gains three to four questions on MuSiQue and loses two to three on 2WikiMultihopQA, so decomposition alone is the robust choice.</p>")
+bm, bw = BUD["MuSiQue"], BUD["2WikiMultihopQA"]
+cellb = lambda d, f, k: f"{P(d[f'I|f{f}|k{k}']['dec'])} / {P(d[f'I|f{f}|k{k}']['whole'])}"
+V["budget_section"] = (
+    "<h3>7.12 &nbsp;Larger attackers</h3>"
+    "<p>All results above use <span class='m'>f</span> = 1. Table [[T:budget]] repeats the main comparison at <span class='m'>f</span> = 2 and 3 on both datasets, with two predictions "
+    "registered before the analysis. Under injection, decomposition stays at or above the whole question at every budget and depth on both datasets, as predicted. "
+    f"The second prediction, that both routes fall below 3% at <span class='m'>k</span> = 10 and <span class='m'>f</span> = 3, fails by the smallest possible margin: MuSiQue's decomposed rate is "
+    f"exactly {P(bm['I|f3|k10']['dec'])}. With deep retrieval some certification survives a larger attacker ({P(bm['I|f3|k100']['dec'])} on MuSiQue and {P(bw['I|f3|k100']['dec'])} on "
+    f"2WikiMultihopQA at <span class='m'>f</span> = 3, <span class='m'>k</span> = 100). Under the modification model with the budget counted in articles, almost nothing is certified from "
+    f"<span class='m'>f</span> = 2 on ({P(bm['M_article|f2|k100']['dec'])} and {P(bw['M_article|f2|k100']['dec'])} at <span class='m'>k</span> = 100).</p>"
+    "<div class='tablewrap'><div class='caption'><b>Table [[T:budget]].</b> Certified end to end under injection, decomposed / whole question, as the budget grows.</div>"
+    + table(["Injection", "MuSiQue, k = 10", "MuSiQue, k = 100", "2WikiMultihopQA, k = 10", "2WikiMultihopQA, k = 100"],
+            [[f"f = {f}", cellb(bm, f, 10), cellb(bm, f, 100), cellb(bw, f, 10), cellb(bw, f, 100)] for f in (1, 2, 3)], "num") + "</div>")
 
 # ------------------------------------------------------------------ references and citations
 order = {r["key"]: i + 1 for i, r in enumerate(REFS)}
@@ -412,6 +476,14 @@ def fill(m):
         raise SystemExit(f"unfilled placeholder: {k}")
     return str(V[k])
 out = re.sub(r"\{\{(\w+)\}\}", fill, out)
+order_t = []
+for mt in re.finditer(r"<b>Table \[\[T:(\w+)\]\]\.</b>", out):
+    if mt.group(1) not in order_t:
+        order_t.append(mt.group(1))
+for i_, name_ in enumerate(order_t, 1):
+    out = out.replace(f"[[T:{name_}]]", str(i_))
+if "[[T:" in out:
+    raise SystemExit("unnumbered table reference: " + re.search(r"\[\[T:\w+\]\]", out).group(0))
 if "—" in out or "–" in out:
     raise SystemExit("em or en dash found in the output")
 html_path = os.path.join(HERE, "paper.html")
