@@ -3450,3 +3450,39 @@ date answers are merged the same way when counting rival votes.
   reported.
 - H1 is re-examined on this second dataset with its registered rule (ratio of
   certified rates, bridge over final, >= 1.5 with the interval excluding 1).
+
+## W1-STAGE1 | 2026-09-24T15:02Z | [EXP] 2WikiMultihopQA, k = 10 and 20: decomposition wins clearly on the second dataset
+
+**What ran** (W1-PREREG, stage one). 300 random 2WikiMultihopQA dev questions
+(232 compositional, 68 inference), 896 distinct queries retrieved to top-100,
+17,920 extraction calls for ranks 0 to 19 ($15.24), no missing answers, 85.2% of
+per-passage answers abstain. Pipeline check before stage two: 20 hops have a
+full-date gold; 37 correct date answers matched as written and 1 more only
+through the declared date rule ("November 19, 1805" for "19 November 1805").
+No fault found, so stage two (ranks 20 to 99) was started as registered.
+
+**Coverage.** Supporting article found in this Wikipedia for 437 of 600 hops
+(MuSiQue: 520 of 600); the answer appears in it for 433. Where it does, BM25
+retrieves such a passage in the top 10 for 359 (82.9%) and in the top 100 for
+402 (92.8%); MuSiQue's figures were 52.5% and 74.8%.
+
+| f = 1, arm B | per hop (bridge, final) | product | end to end (95% CI) | whole question | dec-only / whole-only | McNemar p |
+|---|---|---|---|---|---|---|
+| injection, k = 10 | 42.3%, 33.7% | 14.3% | 49/300 = 16.3% (12.6-20.9) | 8.3% | 35 / 11 | 0.0005 |
+| model M, k = 10 | 26.0%, 17.3% | 4.5% | 21/300 = 7.0% (4.6-10.5) | 2.7% | 15 / 2 | 0.0023 |
+| injection, k = 20 | 44.7%, 36.7% | 16.4% | 58/300 = 19.3% (15.3-24.2) | 8.0% | 41 / 7 | < 0.0001 |
+| model M, k = 20 | 30.7%, 20.7% | 6.3% | 26/300 = 8.7% (6.0-12.4) | 3.7% | 19 / 4 | 0.0026 |
+
+**Reading, before stage two.**
+- Unlike MuSiQue at k = 10, decomposition beats the whole question clearly
+  here at standard depth (16.3% vs 8.3%, p = 0.0005, injection). W1-P1 is so
+  far consistent; its second clause needs k = 100.
+- W1-P2: the product lies inside the interval in 3 of the 4 cells measured so
+  far; model M at k = 10 is just outside (product 4.5%, interval from 4.6%),
+  with end to end above the product, so the hops are positively correlated
+  there. The registered test needs k = 100.
+- H1 on the second dataset: bridge over final certified = 1.50 (bootstrap
+  1.13 to 2.05) under model M at k = 10, 1.26 (1.04 to 1.55) under injection.
+  On 2Wiki the bridge hop is easier; on MuSiQue it was not (0.91). H1's
+  registered rule needs the ratio on two datasets and two retrievers, so it
+  stays falsified; the difference between datasets is itself a finding.
