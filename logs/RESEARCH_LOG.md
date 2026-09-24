@@ -3332,3 +3332,85 @@ extract ranks 10 to 49 (43,840 calls, estimated $35); certify at k = 50.
   large.
 - P5, depth cost at k = 50: three hops below the two-hop rate at k = 50 (18.3%
   injection, 13.7% model M), four hops at or below three.
+
+## N11 | 2026-09-24T12:01Z | [ANALYSIS, not preregistered] Combining the two routes soundly: exact enumeration at f = 1
+
+**Question.** The decomposed and whole-question routes certify mostly different
+questions, so "either route" looked like a large gain (53 of 300 at k = 10
+under injection). A deployed system must choose a route from attacked votes.
+Which combinations are actually certified?
+
+**Method** (`experiments/n11_route_cascade.py`, no API calls, arm B, 300
+questions). For each question, enumerate every single-passage attack on the
+three retrieved lists (hop 1, hop 2, whole question) and check whether the
+system's output is the gold answer in every case. Model M: modify any retrieved
+passage, which changes together in every list that contains it, with any new
+label per list. Injection: one planted passage entering the top of any subset
+of the lists, with any label per list. A wrong hop-1 bridge counts as a wrong
+final answer (conservative); plurality ties count as wrong.
+
+| design (f = 1) | inj. k=10 | inj. k=20 | M k=10 | M k=20 |
+|---|---|---|---|---|
+| decomposed alone (plurality) | 35 | 44 | 21 | 29 |
+| whole question alone | 26 | 35 | 12 | 22 |
+| either route certified (not a decision rule) | 53 | 65 | 28 | 42 |
+| both routes runtime-checked, D then W | 13 | 27 | 10 | 22 |
+| **check whole question, else decomposed plurality** | **38** | **48** | **23** | **32** |
+| check decomposed, else whole-question plurality | 30 | 43 | 17 | 30 |
+
+**Checks.** For single routes under injection the enumeration reproduces the
+offline certificate exactly (35 = 35, 26 = 26, 44 = 44, 35 = 35): the
+certificate is tight on this data, not only sound. The model M sufficient
+conditions (answering route margin > 4f; earlier route with no wrong strict
+leader; for the fallback design, first route safe or [no wrong leader and the
+second route offline-certified]) had zero violations in 2,400 checks
+(two designs, two orders, two depths, 300 questions).
+
+**Why the gain is small.** The route choice is itself attackable. Real case,
+k = 10: "Who is the mother of the father of Julia Murdock Smith?" (gold Lucy
+Mack Smith). Decomposed votes: hop 1 Joseph Smith 5 vs 1, hop 2 Lucy Mack
+Smith 3 vs 0, so decomposition alone is certified. The whole question has 2
+votes for "Julia Clapp Murdock", her own mother. Nine passages sit in both the
+whole-question list and a hop list; modifying one of them adds a stray vote at
+hop 2 (margin 3 to 2, check fails) and a third vote for Julia Clapp Murdock
+(margin 3, check passes), so "either route" answers wrong.
+
+**Result.** A sound combination exists and helps a little: check the
+whole-question route, and if it does not pass, answer with the decomposed
+plurality: 38 vs 35 at k = 10 and 48 vs 44 at k = 20 under injection. The
+"either route" numbers are not reachable.
+
+## N10-RESULT | 2026-09-24T12:11Z | [EXP] Dense re-ranking of BM25's top 100: both predictions hold, and decomposition gains most
+
+**What ran** (as registered in N10-PREREG, no API calls). BAAI/bge-small-en-v1.5
+scores for 56,586 distinct passages across 900 saved top-100 lists (600 hops,
+300 whole questions). The hand-written BERT forward pass matched
+torch.nn.TransformerEncoderLayer to 1.2e-7 and ranked "Green (Steve Hillage
+album)" above "Green Bay" (0.722 vs 0.488) before any scoring. Certification
+recomputed from saved answers, RobustRAG's prompt, f = 1.
+
+**Recall.** Gold passage in the top 10 (520 hops with gold present): BM25 51.7%
+-> dense 57.9% (top 100: 74.4%). The BM25 figure is below N2's 52.5% because
+the saved gold-row lists are truncated to five rows per hop; both orders are
+measured against the same lists. R1 HOLDS.
+
+| injection | per hop | decomposed, BM25 -> dense | paired p | whole question, BM25 -> dense | p |
+|---|---|---|---|---|---|
+| k = 10 | 34.5% -> 38.2% | 11.7% -> 15.0% (+18 / -8) | 0.076 | 8.7% -> 10.3% | 0.40 |
+| k = 20 | 39.7% -> 44.3% | 14.7% -> 20.0% (+21 / -5) | 0.0025 | 11.7% -> 12.3% | 0.79 |
+| k = 50 | 45.2% -> 47.0% | 18.3% -> 22.0% (+14 / -3) | 0.013 | 14.3% -> 15.0% | 0.73 |
+
+Model M, decomposed: 7.0% -> 7.0% (k = 10), 9.7% -> 12.0% (k = 20),
+13.7% -> 14.7% (k = 50).
+
+**Verdicts.** R2 (decomposed, injection, k = 10, +3 points): 11.7% -> 15.0%,
+HOLDS, although that paired test alone is not significant (p = 0.076). At k =
+20 the gain is significant and reaches 20.0%, the level H3 asked for at k = 10
+(H3 stays scored at its registered setting).
+
+**Reading.** Re-ranking helps the decomposed route and barely moves the whole
+question. With dense ordering, decomposition beats the whole question by 42 to
+19 questions at k = 20 (p = 0.0044) and 45 to 24 at k = 50 (p = 0.015). A
+single-fact sub-question finds single-fact passages; no ranking recovers
+passages that state both facts. Better ranking of the same candidates is a
+cheap lever, as the missing-evidence analysis predicted.

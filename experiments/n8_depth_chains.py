@@ -25,6 +25,7 @@ ap.add_argument("--k", type=int, default=10); ap.add_argument("--f", type=int, d
 ap.add_argument("--n3", type=int, default=300); ap.add_argument("--dry", action="store_true")
 ap.add_argument("--cap-usd", type=float, default=25); ap.add_argument("--workers", type=int, default=16)
 ap.add_argument("--out", default="runs/n8_depth")
+ap.add_argument("--retrieve", type=int, default=20, help="passages retrieved per query (top-20 file is the reference)")
 args = ap.parse_args()
 os.makedirs(args.out, exist_ok=True)
 PH = re.compile(r"#\d+")
@@ -62,7 +63,8 @@ whole_qs = sorted({it["question"] for d in sets for it in sets[d]} - set(sub_qs)
 print(f"unique sub-questions {len(sub_qs)}, unique whole questions {len(whole_qs)}")
 
 # ---- retrieval: top-20 per unique string, resumable, sub-questions first ----
-ret_p = os.path.join(args.out, "retrieval.jsonl")
+R = max(args.retrieve, args.k)
+ret_p = os.path.join(args.out, "retrieval.jsonl" if R == 20 else f"retrieval_top{R}.jsonl")
 ret = {}
 if os.path.exists(ret_p):
     for l in open(ret_p):
@@ -79,7 +81,7 @@ def _init():
 
 def _search(q):
     return q, [{"rank": r, "row": h.row, "title": h.title, "text": h.text}
-               for r, h in enumerate(_idx.search([q], 20)[0])]
+               for r, h in enumerate(_idx.search([q], R)[0])]
 
 
 if todo and not args.dry:
@@ -90,6 +92,16 @@ if todo and not args.dry:
             ret[q] = ps; fh.write(json.dumps({"q": q, "passages": ps}) + "\n"); fh.flush()
             if n % 50 == 0 or n == len(todo):
                 print(f"  retrieved {n}/{len(todo)}", flush=True)
+
+if R != 20 and not args.dry:
+    # answers are keyed by (query, rank): reuse is valid only if the top-20 prefix is identical
+    old20 = {}
+    for l in open(os.path.join(args.out, "retrieval.jsonl")):
+        d = json.loads(l); old20[d["q"]] = [p["row"] for p in d["passages"]]
+    bad = [q for q in ret if [p["row"] for p in ret[q][:20]] != old20.get(q)]
+    if bad:
+        raise SystemExit(f"top-20 prefix differs for {len(bad)} queries, e.g. {bad[:2]}; not reusing answers")
+    print(f"top-20 prefix identical for all {len(ret)} queries", flush=True)
 
 # ---- extraction: arm B prompt, top-k, resumable ----
 their, _ = fetch_their_prompt()
@@ -185,9 +197,10 @@ for depth, items in sets.items():
                     "decomposed_only": dec_only, "undecomposed_only": und_only,
                     "mcnemar_p": round(mcnemar_exact(dec_only, und_only), 4)}
     res["depths"][str(depth)] = D
-json.dump(res, open("results/h2/n8_depth_chains.json", "w"), indent=1)
+json.dump(res, open("results/h2/n8_depth_chains.json" if args.k == 10 else f"results/h2/n8_depth_chains_k{args.k}.json", "w"), indent=1)
 
-ref = {"M": 0.07, "I": 0.1167}
+_deck = json.load(open("slides/deck_v2.json")); _ki = _deck["ks"].index(args.k)
+ref = {"M": _deck["e2e"]["B_M"][_ki], "I": _deck["e2e"]["B_I"][_ki]}   # two-hop, same k, measured
 print(f"\nDEPTH TEST, arm B, k={args.k}, f={args.f}, missing answers {missing}")
 for depth, D in res["depths"].items():
     print(f"depth {depth}: n={D['n']}, {D['unique_sub_questions']} unique sub-questions, "

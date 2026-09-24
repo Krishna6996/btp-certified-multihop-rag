@@ -1,0 +1,63 @@
+{
+ "injection_10": {
+  "offline_D": 35,
+  "offline_W": 26,
+  "naive_either": 53,
+  "cascade_DW": 13,
+  "fallback_DW": 30,
+  "cascade_WD": 13,
+  "fallback_WD": 38,
+  "alone_exact_D": 35,
+  "alone_exact_W": 26
+ },
+ "injection_20": {
+  "offline_D": 44,
+  "offline_W": 35,
+  "naive_either": 65,
+  "cascade_DW": 27,
+  "fallback_DW": 43,
+  "cascade_WD": 27,
+  "fallback_WD": 48,
+  "alone_exact_D": 44,
+  "alone_exact_W": 35
+ },
+ "10": {
+  "offline_D": 21,
+  "offline_W": 12,
+  "naive_either": 28,
+  "fallback_exact_DW": 17,
+  "fallback_analytic_DW": 16,
+  "exact_DW": 10,
+  "analytic_DW": 10,
+  "never_wrong_DW": 274,
+  "fallback_exact_WD": 23,
+  "fallback_analytic_WD": 20,
+  "exact_WD": 10,
+  "analytic_WD": 9,
+  "never_wrong_WD": 274
+ },
+ "20": {
+  "offline_D": 29,
+  "offline_W": 22,
+  "naive_either": 42,
+  "fallback_exact_DW": 30,
+  "fallback_analytic_DW": 28,
+  "exact_DW": 22,
+  "analytic_DW": 22,
+  "never_wrong_DW": 266,
+  "fallback_exact_WD": 32,
+  "fallback_analytic_WD": 30,
+  "exact_WD": 23,
+  "analytic_WD": 22,
+  "never_wrong_WD": 267
+ },
+ "example": {
+  "k": 10,
+  "qid": "2hop__124933_653666",
+  "order": "DW",
+  "offline_D": true,
+  "offline_W": false,
+  "question": "Who is the mother of the father of Julia Murdock Smith?",
+  "gold": "Lucy Mack Smith"
+ }
+}
