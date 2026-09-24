@@ -2999,3 +2999,64 @@ RobustRAG's actual keyword-aggregation certificate is different again (keywords
 kept at count >= min(3, 0.3 x live answers), final answer generated from the
 keyword hints, certified if correct for every hint set the attacker can force)
 and has not been run faithfully. That is next.
+
+---
+
+## NEUTRAL-2 | 2026-09-24T05:58Z | [EXP] Neutral review: corpus coverage, question phrasing, and RobustRAG's real certificate
+
+**Why now.** The user asked whether the negative results are artifacts of our
+own choices: a corpus we might have "crafted", raw-triple sub-questions, how
+abstentions are counted, and untested prompt choices. Each was checked.
+
+**1. The corpus was not crafted.** It is the standard DPR Wikipedia split (Dec
+2018, 21,015,324 passages). But MuSiQue is reading comprehension built from
+other datasets, so coverage was measured (`n2_gold_in_corpus.py`, $0):
+gold paragraph text or its answer found in the same-titled article for
+**520/600 hops (86.7%)**; missing for about 1 hop in 8. BM25 put the gold
+passage in the top 10 for **52.5%** of the hops where it exists, **74.8%** by
+top 100. And MuSiQue gives exactly ONE gold paragraph per hop, so even perfect
+retrieval of it yields r = 1; the other supporting passages must come from
+elsewhere in Wikipedia.
+
+**2. Question phrasing is not the bottleneck.** 314/600 hops reached the
+extractor as raw triples ("Green >> performer"). Rewritten by an LLM into natural
+questions (v1 prompt changed meaning on ~5% of items, e.g. "the performer known
+as Green", so v2 added the triple convention; all spot-checked rewrites
+correct), then re-extracted on the SAME passages with RobustRAG's prompt
+($5.36): per-hop certified at k=10, injection **117 -> 116 of 314**; model M
+82 -> 71; gold votes per hop 2.83 -> 2.67. Null, consistent with S19.
+
+**3. Abstentions were never counted as votes**, in our code or RobustRAG's
+(both drop them before counting). Verified in both codebases.
+
+**4. RobustRAG's ACTUAL certificate, reimplemented from their released
+defense.py and run faithfully** (`n3_robustrag_keyword_cert.py`: spaCy keyword
+extraction, count >= min(3, 0.3 x live), their GPT hint prompt, their
+substring correctness check, INJECTION = True, every attacker-reachable keyword
+subset enumerated with their first-failure exit; 4,858 calls, **$1.69**):
+per hop 83/300 and 84/300 certified (~28%); **end to end 25/300 = 8.3% at f=1,
+k=10.** Also resolves Q11: S6 was not RobustRAG's rule (it ANDed an absolute 2
+with a 0.3 fraction; RobustRAG keeps count >= min(3, 0.3 x L)).
+
+**5. Failure breakdown under injection** (margin needed > f): missing evidence
+(starved + thin) is 90.8-93.6% of failures at k=10, 88-90% at k=20, but
+**72-74% at k=100**, where contested failures reach a quarter. M8's "84-99% in
+all 16 configurations" was model M; under injection it holds at standard depth
+and weakens with deep retrieval.
+
+**Recalibrated picture, f=1:**
+
+| configuration | k=10 | k=100 |
+|---|---|---|
+| our prompt, model M (old headline) | 2.7% | 11.0% |
+| RobustRAG's actual keyword certificate (injection) | **8.3%** | not run |
+| RobustRAG prompt, majority vote, injection | 11.7% | **25.3%** |
+
+**H3 is falsified at k=10 under every configuration** (max 11.7% < 20%), including
+RobustRAG's own method. But the 2.7% headline was the most pessimistic
+configuration, and with deep retrieval under the standard threat model
+end-to-end certification reaches a quarter of questions. "Where Certificates
+Cannot Live" overstates it; the defensible claim is that certification is rare
+at standard retrieval depth and limited by retrieved support.
+
+**Spend.** $7.05 this review. Cumulative **$211.14**.
