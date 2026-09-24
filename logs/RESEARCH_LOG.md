@@ -3574,3 +3574,35 @@ dataset and is stronger there: decomposition beats RobustRAG on the whole
 question at every depth (p <= 0.0008 under injection). The better-ranking
 result does not transfer, and the reason is measurable: where BM25 already
 finds the evidence, re-ordering cannot add certificates.
+
+## T0-PREREG | 2026-09-24T21:41Z | [PREREG] Tier 0: free analyses of saved labels, predictions before any computation
+
+Source: a plan the user pasted on 2026-09-25 (Tier 0 items 0.1 to 0.7). All
+from saved labels; no retrieval, no model calls.
+
+- **0.1 Budget sweep, f in {1, 2, 3}**, both datasets, both routes, k in
+  {10, 20, 50, 100}, models M and I, plus model M with the budget counted in
+  articles. Predictions: (A) under injection, decomposed >= whole question at
+  every f and k on both datasets; (B) at k = 10 both routes are below 3% at
+  f = 3 on both datasets.
+- **0.2 Clean depth test** on the 244 `4hop1` chains: certify the first 2, 3
+  and 4 hops of the same chains at k = 10 and 50. A fall with each added hop is
+  guaranteed by construction (a conjunction over more hops of the same chain),
+  so it is not a prediction. Prediction (C): the product of the per-hop rates
+  lies inside the 95% interval of the measured rate for all three prefix
+  lengths at k = 10 under both models, and outside for at least one prefix
+  length at k = 50 under injection.
+- **0.3 Why the product rule broke**: overlap between hop lists (shared
+  passages, shared articles) and the correlation of hop outcomes. Predictions:
+  (D) the share of chains whose adjacent hop lists share an article is higher
+  at k = 50 than at k = 10; (E) at k = 50, adjacent hop outcomes are positively
+  correlated, more so for chains whose lists share an article.
+- **0.4 Runtime-certificate rates** (W - U > 2f on the clean votes, and
+  runtime-certified-and-correct): reported, no prediction.
+- **0.5 H2 as stability** (attacked output differs from clean and equals the
+  target): (F) every hijack rate moves by at most the no-attack baseline (5 of
+  300 undefended, 4 of 300 isolated), and H2 stays inconclusive.
+- **0.6 Route combination on 2Wiki**, same enumeration as N11: (G) under
+  injection the check-then-fallback design adds at most 5 questions over
+  decomposition alone at k = 10 and 20.
+- **0.7 Configuration spread**: reported, no prediction.
