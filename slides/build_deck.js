@@ -409,30 +409,29 @@ if (N.twowiki) {
 }
 // ---------------------------------------------------------------- 18b deeper chains (shown once n8 has run)
 if (N.depth) {
-  const D = N.depth.depths, pos = N.pos_B_k10, uk = N.undecomposed_k["10"];
   const wil = (k, n, z = 1.96) => { const p = k / n, d = 1 + z * z / n, c = (p + z * z / (2 * n)) / d, h = z * Math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d; return [Math.max(0, c - h), Math.min(1, c + h)]; };
-  const ref = { I: N.e2e.B_I[0], M: N.e2e.B_M[0] };
-  const two = (m) => { const e = ref[m], ci = wil(Math.round(e * 300), 300);
-    return ["2", "300", m === "I" ? "injection" : "model M", `${P(pos[m][0])}, ${P(pos[m][1])}`, P(pos[m][0] * pos[m][1]), `${P(e)} (${P(ci[0])} to ${P(ci[1])})`, P(uk[m].und)]; };
-  const deep = (h, m) => { const x = D[h][m];
-    return [h, String(D[h].n), m === "I" ? "injection" : "model M", x.per_position.map((v) => P(v)).join(", "), P(x.product),
-      `${P(x.e2e)} (${P(x.e2e_wilson[0])} to ${P(x.e2e_wilson[1])})`, P(x.undecomposed)]; };
-  const outside = ["3", "4"].reduce((a, h) => a + ["M", "I"].filter((m) => !D[h][m].product_inside_ci).length, 0);
-  const p2 = ["M", "I"].every((m) => D["3"][m].e2e < ref[m] && D["4"][m].e2e <= D["3"][m].e2e);
-  const s = slide("Deeper chains: the product rule on 3-hop and 4-hop questions", "If hops certify roughly independently, end to end falls as the product of the per-hop rates, so every extra hop multiplies it by about p. We tested this on MuSiQue's three-hop and four-hop chains, which we had never used, with the predictions written down before running. The whole-question baseline is in the last column.");
+  const runs = [["10", N.depth]].concat(N.depth_k50 ? [["50", N.depth_k50]] : []);
+  const rowsD = [];
+  for (const [k, R] of runs) {
+    const ki = N.ks.indexOf(Number(k)), e2 = N.e2e.B_I[ki], ci2 = wil(Math.round(e2 * 300), 300), pos = N.pos_B[k].I;
+    rowsD.push(["2", `k = ${k}`, `${P(pos[0])}, ${P(pos[1])}`, P(pos[0] * pos[1]), `${P(e2)} (${P(ci2[0])} to ${P(ci2[1])})`, P(N.undecomposed_k[k].I.und)]);
+    for (const h of ["3", "4"]) { const x = R.depths[h].I;
+      rowsD.push([h, `k = ${k}`, x.per_position.map((v) => P(v)).join(", "), P(x.product), `${P(x.e2e)} (${P(x.e2e_wilson[0])} to ${P(x.e2e_wilson[1])})`, P(x.undecomposed)]); }
+  }
+  const inside = (R) => ["3", "4"].reduce((a, h) => a + ["M", "I"].filter((m) => R.depths[h][m].product_inside_ci).length, 0);
+  const s = slide("Deeper chains: the product rule on 3-hop and 4-hop questions", "If hops certify independently, end to end is the product of the per-hop rates. On MuSiQue's three-hop and four-hop chains, with predictions registered before each run, the rule held at k equals ten and broke at k equals fifty, where the hops' outcomes are correlated. Decomposition gained more from deeper retrieval than the whole question at three hops, but the whole question still leads there.");
   EQN(s, "depth", MX, 1.4, 0.85);
-  T(s, "If hops certify roughly independently, end to end falls as the product of per-hop rates. Tested on MuSiQue's 3-hop and 4-hop chains, predictions registered before running (RobustRAG prompt, k = 10, f = 1).",
+  T(s, "If hops certify independently, end to end is the product of the per-hop rates. MuSiQue 3-hop and 4-hop chains, predictions registered before each run (injection, RobustRAG prompt, f = 1).",
     { x: 2.35, y: 1.36, w: CW - 1.75, h: 0.9, fontSize: 15 });
-  TABLE(s, [["Hops", "Questions", "Threat model", "Per-hop rates", "Product", "End to end (95% CI)", "Whole question"],
-    two("I"), deep("3", "I"), deep("4", "I"), two("M"), deep("3", "M"), deep("4", "M")],
-    [0.7, 1.15, 1.45, 3.1, 1.1, 2.9, 1.73], { rowH: 0.36, y: 2.25, fontSize: 12 });
-  const D3 = D["3"].I, bonfD = 0.05 / 4;
+  TABLE(s, [["Hops", "Depth", "Per-hop rates", "Product", "End to end (95% CI)", "Whole question"]].concat(rowsD),
+    [0.75, 1.0, 3.9, 1.2, 3.1, 2.18], { rowH: 0.34, y: 2.3, fontSize: 12 });
+  const D3 = N.depth.depths["3"].I, D3b = N.depth_k50 ? N.depth_k50.depths["3"].I : null;
   BL(s, [
-    `Product rule: the product lies outside the 95% interval in ${outside} of 4 cells (registered: falsified at 2 or more), so it ${outside >= 2 ? "fails" : "holds"}. None of the deeper hops appears in the two-hop set.`,
-    (p2 ? "Depth cost: end to end falls with each added hop under both threat models, as predicted." : "Depth cost: the predicted fall with each added hop does not hold under both threat models, so this prediction fails."),
-    `Not predicted: at three hops the whole question certifies more, ${P(D3.undecomposed)} vs ${P(D3.e2e)} under injection (${D3.undecomposed_only} vs ${D3.decomposed_only} questions, p = ${D3.mcnemar_p.toFixed(3)}${D3.mcnemar_p < bonfD ? "" : ", not below 0.0125 after correcting for 4 depth tests"}). The third hop certifies only ${P(D3.per_position[2])}, so the product collapses.`,
-    `Distinct sub-questions: ${D["3"].unique_sub_questions} of ${D["3"].hop_instances} hop instances at three hops, ${D["4"].unique_sub_questions} of ${D["4"].hop_instances} at four, so the effective sample is smaller than the question count.`,
-  ], { x: MX, y: 4.95, w: CW, h: 2.0, fontSize: 13 });
+    `Product rule: inside the 95% interval in ${inside(N.depth)} of 4 cells at k = 10` + (N.depth_k50 ? ` but ${inside(N.depth_k50)} of 4 at k = 50, where the hops' outcomes are correlated (4 hops: ${P(N.depth_k50.depths["4"].I.e2e)} measured vs ${P(N.depth_k50.depths["4"].I.product)} product).` : "."),
+    D3b ? `Deeper retrieval helps decomposition more at three hops (${P(D3.e2e)} → ${P(D3b.e2e)}, whole question ${P(D3.undecomposed)} → ${P(D3b.undecomposed)}), but the whole question still leads there (not significant).`
+        : `At three hops the whole question certifies more (${P(D3.undecomposed)} vs ${P(D3.e2e)}); the third hop certifies only ${P(D3.per_position[2])}.`,
+    "The 3-hop and 4-hop sets are different questions: the 3-hop chains have one hard hop, so comparing them mixes depth with difficulty. Model M rates are lower and follow the same pattern.",
+  ], { x: MX, y: 2.3 + 0.34 * (rowsD.length + 1) + 0.25, w: CW, h: 1.9, fontSize: 13 });
 }
 // ---------------------------------------------------------------- 19 failure types
 {

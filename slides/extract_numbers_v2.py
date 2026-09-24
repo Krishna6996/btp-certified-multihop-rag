@@ -126,6 +126,7 @@ for k in (10, 20, 50):
                                      "und_only": uo, "p": mcnemar(do, uo), "union": (both + do + uo) / N}
 # per-position rates, two-hop, arm B, k = 10 (reference row of the depth table)
 out["pos_B_k10"] = {m: [sum(cert("B", f"{q}|{h}", 10, m) for q in items) / N for h in (0, 1)] for m in ("M", "I")}
+out["pos_B"] = {str(k): {m: [sum(cert("B", f"{q}|{h}", k, m) for q in items) / N for h in (0, 1)] for m in ("M", "I")} for k in KS}
 # ---- votes the passage cannot support, and repeated articles (k = 10) ----
 def vote_stats(rowlist, labels_fn, answer_fn, only_cert):
     v = gabs = aabs = rep = 0

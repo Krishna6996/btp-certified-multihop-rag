@@ -325,8 +325,35 @@ if D:
     outside = sum(not Dd[h][m]["product_inside_ci"] for h in ("3", "4") for m in ("M", "I"))
     ref = {"I": N["e2e"]["B_I"][0], "M": N["e2e"]["B_M"][0]}
     p2 = all(Dd["3"][m]["e2e"] < ref[m] and Dd["4"][m]["e2e"] <= Dd["3"][m]["e2e"] for m in ("M", "I"))
+    D50 = N.get("depth_k50")
+    if D50:
+        P50 = N["pos_B"]["50"]
+        for m, nm in (("I", "injection"), ("M", "model M")):
+            rows.append(["2", N["n"], nm + ", k = 50", f"{P(P50[m][0])}, {P(P50[m][1])}", P(P50[m][0] * P50[m][1]),
+                         P(N["e2e"]["B_" + m][2]), P(uk["50"][m]["und"])])
+            for h in ("3", "4"):
+                x = D50["depths"][h][m]
+                rows.append([h, D50["depths"][h]["n"], nm + ", k = 50", ", ".join(P(v) for v in x["per_position"]), P(x["product"]),
+                             f"{P(x['e2e'])} ({P(x['e2e_wilson'][0])} to {P(x['e2e_wilson'][1])})", P(x["undecomposed"])])
+        for r_ in rows[:6]:
+            r_[2] = r_[2] + ", k = 10"
+        V["tab_depth"] = table(["Hops", "Questions", "Threat model, depth", "Per-hop rates", "Product", "End to end (95% CI)", "Whole question"], rows, "num")
+    k50_par = ""
+    if D50:
+        in50 = sum(D50["depths"][h][m]["product_inside_ci"] for h in ("3", "4") for m in ("M", "I"))
+        a3, b3 = Dd["3"]["I"], D50["depths"]["3"]["I"]
+        k50_par = (
+            f"<p>We repeated the test at <span class='m'>k</span> = 50, with three new predictions registered before the run. "
+            f"The product rule held in only {in50} of 4 cells, so that prediction fails: with deeper retrieval the hops' outcomes are correlated, "
+            f"and at four hops under injection the measured rate ({P(D50['depths']['4']['I']['e2e'])}) is more than twice the product "
+            f"({P(D50['depths']['4']['I']['product'])}). Decomposition gained more from deeper retrieval than the whole question at three hops "
+            f"({P(a3['e2e'])} to {P(b3['e2e'])}, against {P(a3['undecomposed'])} to {P(b3['undecomposed'])}), as predicted, but the whole question "
+            f"still certifies more there (not significant). The third prediction, that four hops certify no more than three, fails: "
+            f"{P(D50['depths']['4']['I']['e2e'])} against {P(b3['e2e'])} under injection. We should have registered the flaw behind that comparison. "
+            f"The 3-hop and 4-hop sets are different questions, and the 3-hop chains have one hard hop ({P(b3['per_position'][2])} at "
+            f"<span class='m'>k</span> = 50), so comparing them mixes depth with difficulty. A clean test would follow the same chains at increasing depth.</p>")
     V["depth_text"] = (
-        f"<p>Table 7 gives the results. The product of the per-position rates lies outside the 95% interval of the measured "
+        f"<p>At <span class='m'>k</span> = 10, the product of the per-position rates lies outside the 95% interval of the measured "
         f"end-to-end rate in {outside} of 4 cells, so the registered product rule {'fails' if outside >= 2 else 'holds'}. "
         + ("End to end falls with each added hop under both threat models, as predicted. " if p2 else
            "The predicted fall with each added hop does not hold under both threat models, so that prediction fails. ")
@@ -335,19 +362,26 @@ if D:
            f"{x['decomposed_only']} only by decomposition, <span class='m'>p</span> = {x['mcnemar_p']:.3f}"
            + ("" if x["mcnemar_p"] < 0.05 / 4 else ", not below 0.0125 after correcting for the four depth comparisons")
            + f"). The third hop certifies only {P(x['per_position'][2])}, so the product collapses, while the whole question still finds "
-           f"passages or memory that carry the final fact. At two hops decomposition only pulled ahead with deeper retrieval, and this "
-           f"test used <span class='m'>k</span> = 10. ")(Dd["3"]["I"])
+           f"passages or memory that carry the final fact. ")(Dd["3"]["I"])
         + f"None of the {Dd['3']['hop_instances'] + Dd['4']['hop_instances']:,} deeper hop instances appears in the two-hop set. "
         + f"MuSiQue reuses sub-questions across its deeper questions: the 3-hop set has {Dd['3']['hop_instances']} hop instances "
         f"but {Dd['3']['unique_sub_questions']} distinct sub-questions, and the 4-hop set {Dd['4']['hop_instances']} and "
         f"{Dd['4']['unique_sub_questions']}, so the effective sample is smaller than the question count.</p>"
-        f'<div class="tablewrap"><div class="caption"><b>Table 7.</b> Deeper chains (RobustRAG prompt, k = 10, f = 1). '
-        f"Two-hop rows are the main set; 3-hop and 4-hop rows are MuSiQue <code>3hop1</code> and <code>4hop1</code> chains.</div>{V['tab_depth']}</div>")
-    V["abs_depth"] = (f" On MuSiQue's three- and four-hop chains the product rule, registered in advance, holds: certification falls to "
-                      f"{P(Dd['3']['I']['e2e'])} and {P(Dd['4']['I']['e2e'])} at <span class='m'>k</span> = 10, and at three hops the whole question certifies more than decomposition.")
-    V["contrib_depth"] = " The same product rule, registered in advance, predicts the three- and four-hop results."
-    V["concl_depth"] = (" Each added hop multiplies the rate by roughly the per-hop rate, so at three and four hops and standard depth certification is near zero, "
-                        "and there the whole question does better.")
+        + k50_par
+        + '<div class="tablewrap"><div class="caption"><b>Table 7.</b> Deeper chains (RobustRAG prompt, f = 1). '
+        "Two-hop rows are the main set; 3-hop and 4-hop rows are MuSiQue <code>3hop1</code> and <code>4hop1</code> chains.</div>" + V["tab_depth"] + "</div>")
+    if D50:
+        V["abs_depth"] = (f" On MuSiQue's three- and four-hop chains the product rule, registered in advance, holds at <span class='m'>k</span> = 10, where certification falls to "
+                          f"{P(Dd['3']['I']['e2e'])} and {P(Dd['4']['I']['e2e'])}, but fails at <span class='m'>k</span> = 50, where the hops' outcomes are correlated.")
+        V["contrib_depth"] = " The product rule predicts registered three- and four-hop results at standard depth and fails with deeper retrieval."
+        V["concl_depth"] = (" At three and four hops and standard depth certification is near zero, and there the whole question does as well or better; "
+                            "with deeper retrieval the hops stop behaving independently.")
+    else:
+        V["abs_depth"] = (f" On MuSiQue's three- and four-hop chains the product rule, registered in advance, holds: certification falls to "
+                          f"{P(Dd['3']['I']['e2e'])} and {P(Dd['4']['I']['e2e'])} at <span class='m'>k</span> = 10, and at three hops the whole question certifies more than decomposition.")
+        V["contrib_depth"] = " The same product rule, registered in advance, predicts the three- and four-hop results."
+        V["concl_depth"] = (" Each added hop multiplies the rate by roughly the per-hop rate, so at three and four hops and standard depth certification is near zero, "
+                            "and there the whole question does better.")
 else:
     V["abs_depth"] = V["contrib_depth"] = V["concl_depth"] = ""
     V["depth_text"] = ("<p>This experiment was still running when this draft was built; its results will be added in the "
