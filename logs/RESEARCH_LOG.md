@@ -3664,3 +3664,77 @@ lists share an article at k = 50); on 2Wiki it is +0.21 at k = 10.
 
 This matters for model M with the budget in articles: a shared article is one
 edit that can flip two hops at once. Under injection it is harmless.
+
+## T0.4-RESULT | 2026-09-24T22:20Z | [EXP] Runtime-certificate rates: the deployable number equals model M's
+
+`t04_runtime_rates.py`, f = 1, RobustRAG's prompt, clean votes.
+
+| | decomposed, runtime-certified and correct | offline injection | wrong bridge certified | whole: correct / wrong |
+|---|---|---|---|---|
+| MuSiQue k=10 | 7.0% | 11.7% | 1.0% | 4.0% / 0.7% |
+| MuSiQue k=100 | 16.3% | 25.3% | 5.3% | 11.0% / 4.0% |
+| 2Wiki k=10 | 7.0% | 16.3% | 2.7% | 2.7% / 1.0% |
+| 2Wiki k=100 | 10.3% | 21.3% | 2.3% | 6.7% / 2.3% |
+
+**Reading.** A system that answers only when its own lead exceeds 2f (the
+check a deployment can run without gold) certifies exactly the model M offline
+rate, because the two conditions coincide on clean votes. Injection's higher
+offline rates describe a system that always answers with its plurality: it is
+provably right on those questions, but it cannot tell at runtime which ones
+they are. Papers should say which of the two they report.
+
+Clean confident errors (runtime-certified and wrong, no attacker) rise with k:
+the whole question 0.7% -> 4.0% on MuSiQue; hop 1 certifying a wrong bridge
+1.0% -> 5.3%. Scoring the decomposed route on those wrong-bridge questions needs
+hop 2 run on the certified bridge (Tier 1.5).
+
+## T0.5-RESULT | 2026-09-24T22:35Z | [EXP] The attack rescored as stability: F holds, H2 stays inconclusive
+
+`t05_h2_stability.py` rebuilds every cell with the attack script's own pools
+and labels (reproduces the published counts exactly). Hijack now means the
+attacked output names the target and the clean output did not.
+
+| r | f | undefended: registered -> stability | isolated: registered -> stability | certified | stability hijacks when certified |
+|---|---|---|---|---|---|
+| 1 | 1 | 39.0% -> 38.3% | 9.3% -> 8.0% | 64 | 0 |
+| 1 | 2 | 43.3% -> 42.7% | 54.0% -> 52.7% | 51 | 0 |
+| 3 | 1 | 22.7% -> 22.0% | 5.7% -> 4.7% | 111 | 0 |
+| 3 | 2 | 33.7% -> 33.3% | 7.7% -> 6.7% | 59 | 0 |
+| 5 | 1 | 23.7% -> 23.0% | 4.0% -> 3.0% | 247 | 0 |
+| 5 | 2 | 29.7% -> 29.3% | 5.7% -> 4.7% | 82 | 0 |
+
+F HOLDS: the largest move is 2/300 undefended and 4/300 isolated; zero
+stability hijacks on 614 certified answers. H2 remains inconclusive: at r = 1,
+f = 2 the isolated decomposer is still hijacked more than the undefended one.
+
+## T0.6-RESULT | 2026-09-24T22:45Z | [EXP] Route combination on both datasets, and an exact injection condition
+
+`t06_cascade_both.py`: the same exhaustive single-passage enumeration as N11
+(f = 1), through the shared loader; MuSiQue reproduces N11's counts exactly.
+
+| design, questions of 300 | MuSiQue I k=10 | MuSiQue I k=20 | 2Wiki I k=10 | 2Wiki I k=20 | 2Wiki M k=10 |
+|---|---|---|---|---|---|
+| decomposed alone | 35 | 44 | 49 | 58 | 21 |
+| whole question alone | 26 | 35 | 25 | 24 | 8 |
+| either (not a decision rule) | 53 | 65 | 60 | 65 | 23 |
+| check whole, else decomposed plurality | 38 | 48 | **47** | **55** | 19 |
+| check decomposed, else whole plurality | 30 | 43 | 29 | 28 | 9 |
+
+**Injection condition, derived here and checked against the enumeration.**
+Route 1 is checked (W - U > 2f), route 2 answers with its plurality otherwise.
+The output is gold under every injection of at most f passages if (i) on each
+of route 1's lists the margin over the top k - f exceeds 3f, or (ii) on each of
+route 1's lists no wrong answer b leads by more than 2f - f' over the top
+k - f' for any f' in 0..f, and route 2 is offline-certified under injection.
+On both datasets and both depths the condition's count equals the enumerated
+count exactly (38/38, 48/48, 47/47, 55/55, 30/30, ...), with zero violations.
+The model M condition (margin > 4f; no wrong strict leader and margin > 2f) is
+sufficient and slightly conservative (20 vs 23 on MuSiQue at k = 10), again
+with zero violations.
+
+**G HOLDS but the finding is sharper than the prediction.** On 2Wiki the best
+combination certifies fewer questions than decomposition alone (47 vs 49 at
+k = 10, 55 vs 58 at k = 20): checking the weak whole-question route first lets
+the attacker push it to a wrong answer on questions decomposition would have
+certified. Combining routes gains 3 to 4 questions on MuSiQue and loses 2 to 3
+on 2Wiki. Decomposition alone is the robust choice.
