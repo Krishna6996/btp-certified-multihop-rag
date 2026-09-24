@@ -1,0 +1,92 @@
+[
+ {
+  "dataset": "MuSiQue",
+  "config": "model M, passages, our prompt, string match, majority",
+  "k10": 0.02666666666666667,
+  "k20": 0.07
+ },
+ {
+  "dataset": "MuSiQue",
+  "config": "model M, articles, our prompt, string match, majority",
+  "k10": 0.006666666666666667,
+  "k20": 0.01
+ },
+ {
+  "dataset": "MuSiQue",
+  "config": "model M, passages, RobustRAG prompt, string match, majority",
+  "k10": 0.07,
+  "k20": 0.09666666666666666
+ },
+ {
+  "dataset": "MuSiQue",
+  "config": "model M, passages, RobustRAG prompt, semantic match, majority",
+  "k10": 0.08333333333333333,
+  "k20": 0.11666666666666667
+ },
+ {
+  "dataset": "MuSiQue",
+  "config": "model M, articles, RobustRAG prompt, string match, majority",
+  "k10": 0.006666666666666667,
+  "k20": 0.016666666666666666
+ },
+ {
+  "dataset": "MuSiQue",
+  "config": "runtime check W - U > 2f (deployable), RobustRAG prompt",
+  "k10": 0.07,
+  "k20": 0.09666666666666666
+ },
+ {
+  "dataset": "MuSiQue",
+  "config": "injection, our prompt, string match, majority",
+  "k10": 0.09,
+  "k20": 0.10666666666666667
+ },
+ {
+  "dataset": "MuSiQue",
+  "config": "injection, RobustRAG prompt, string match, majority",
+  "k10": 0.11666666666666667,
+  "k20": 0.14666666666666667
+ },
+ {
+  "dataset": "MuSiQue",
+  "config": "injection, RobustRAG prompt, semantic match, majority",
+  "k10": 0.14333333333333334,
+  "k20": 0.17666666666666667
+ },
+ {
+  "dataset": "MuSiQue",
+  "config": "injection, RobustRAG prompt, RobustRAG keyword certificate",
+  "k10": 0.08333333333333333,
+  "k20": 0.15666666666666668
+ },
+ {
+  "dataset": "2Wiki",
+  "config": "model M, passages, RobustRAG prompt, string+date match, majority",
+  "k10": 0.07,
+  "k20": 0.08666666666666667
+ },
+ {
+  "dataset": "2Wiki",
+  "config": "model M, articles, RobustRAG prompt, majority",
+  "k10": 0.0033333333333333335,
+  "k20": 0.0033333333333333335
+ },
+ {
+  "dataset": "2Wiki",
+  "config": "runtime check W - U > 2f (deployable), RobustRAG prompt",
+  "k10": 0.07,
+  "k20": 0.08666666666666667
+ },
+ {
+  "dataset": "2Wiki",
+  "config": "injection, RobustRAG prompt, string+date match, majority",
+  "k10": 0.16333333333333333,
+  "k20": 0.19333333333333333
+ },
+ {
+  "dataset": "2Wiki",
+  "config": "injection, RobustRAG prompt, RobustRAG keyword certificate",
+  "k10": 0.08666666666666667,
+  "k20": 0.11666666666666667
+ }
+]

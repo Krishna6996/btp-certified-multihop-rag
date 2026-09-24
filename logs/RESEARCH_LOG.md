@@ -3738,3 +3738,27 @@ k = 10, 55 vs 58 at k = 20): checking the weak whole-question route first lets
 the attacker push it to a wrong answer on questions decomposition would have
 certified. Combining routes gains 3 to 4 questions on MuSiQue and loses 2 to 3
 on 2Wiki. Decomposition alone is the robust choice.
+
+## T0.7-RESULT | 2026-09-24T22:55Z | [EXP] One set of saved answers, a 20x spread in "certified end to end"
+
+`t07_config_spread.py`, decomposed route, f = 1, read from saved results only
+(never-run cells are listed as not run, not estimated).
+
+| MuSiQue configuration | k=10 | k=20 |
+|---|---|---|
+| model M, articles, our prompt | 0.7% | 1.0% |
+| model M, articles, RobustRAG prompt | 0.7% | 1.7% |
+| model M, passages, our prompt | 2.7% | 7.0% |
+| model M, passages, RobustRAG prompt (= runtime check, deployable) | 7.0% | 9.7% |
+| model M, RobustRAG prompt, semantic match | 8.3% | 11.7% |
+| injection, RobustRAG keyword certificate | 8.3% | 15.7% |
+| injection, our prompt | 9.0% | 10.7% |
+| injection, RobustRAG prompt | 11.7% | 14.7% |
+| injection, RobustRAG prompt, semantic match | 14.3% | 17.7% |
+
+2Wiki at k = 10: 0.3% (model M, articles) to 16.3% (injection, majority);
+keyword certificate 8.7%; runtime check 7.0%. Not run: semantic matching and
+our prompt on 2Wiki. **The same answers support any number from 0.7% to 14.3%
+(MuSiQue) and 0.3% to 16.3% (2Wiki).** Certified accuracy is not comparable
+across papers unless threat model, budget unit, prompt, matching, aggregation
+and offline-vs-runtime are all stated.
