@@ -59,10 +59,15 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--k", type=int, default=10); ap.add_argument("--f", type=int, default=1)
 ap.add_argument("--dry", action="store_true"); ap.add_argument("--cap-usd", type=float, default=15)
 ap.add_argument("--workers", type=int, default=12); ap.add_argument("--out", default="runs/n3_keyword")
+ap.add_argument("--rows", default="runs/h2_judge_n300/rows.jsonl")
+ap.add_argument("--answers", default="runs/h3_prompt_fidelity/armB_ckpt.jsonl,runs/h3_armB_deep/armB_deep_ckpt.jsonl")
+ap.add_argument("--single", action="store_true", help="each row is a whole question (undecomposed baseline)")
+ap.add_argument("--tag", default="")
 args = ap.parse_args(); K, F = args.k, args.f
-rows = [json.loads(l) for l in open("runs/h2_judge_n300/rows.jsonl")]
-B = {(d["key"], d["rank"]): d["answer"] for d in map(json.loads, open("runs/h3_prompt_fidelity/armB_ckpt.jsonl"))}
-for d in map(json.loads, open("runs/h3_armB_deep/armB_deep_ckpt.jsonl")): B[(d["key"], d["rank"])] = d["answer"]
+rows = [json.loads(l) for l in open(args.rows)]
+B = {}
+for fp in args.answers.split(","):
+    for d in map(json.loads, open(fp)): B[(d["key"], d["rank"])] = d["answer"]
 
 plans = {}
 for r in rows:
@@ -149,10 +154,16 @@ print(f"certification calls made: {total:,} in {rnd} rounds")
 cert = {k: bool(clean_ok.get(k) and p["gate"] and len(p["added"]) <= 14 and allok.get(k, False)) for k, p in plans.items()}
 fh.close(); print(ledger.report())
 items = sorted({p["qid"] for p in plans.values()}); n = len(items)
+if args.single:
+    c = sum(cert.values()); ok = sum(clean_ok.get(k, False) for k in plans)
+    print(f"UNDECOMPOSED: clean answer correct {ok}/{len(plans)}, keyword-certified {c}/{len(plans)} = {c/len(plans):.3f} at f={F}, k={K}")
+    json.dump({"k": K, "f": F, "certified": c, "n": len(plans), "clean_correct": ok, "cert": cert},
+              open(f"results/h2/n3_keyword_cert_k{K}{args.tag}.json", "w"), indent=1)
+    sys.exit(0)
 for h in (0, 1):
     hk = [k for k, p in plans.items() if p["hop"] == h]
     print(f"hop {h+1}: clean answer correct {sum(clean_ok.get(k, False) for k in hk)}/300, keyword-certified {sum(cert[k] for k in hk)}/300")
 e2e = sum(1 for q in items if cert[f"{q}|0"] and cert[f"{q}|1"])
 print(f"END TO END keyword-certified at f={F}, k={K}: {e2e}/{n} = {e2e/n:.3f}")
 json.dump({"k": K, "f": F, "e2e": e2e, "n": n, "cert": cert, "clean_ok": clean_ok},
-          open(f"results/h2/n3_keyword_cert_k{K}.json", "w"), indent=1)
+          open(f"results/h2/n3_keyword_cert_k{K}{args.tag}.json", "w"), indent=1)

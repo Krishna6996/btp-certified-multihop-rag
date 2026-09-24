@@ -1,0 +1,211 @@
+# Internal review of the experiments
+
+Written as a reviewer would: every claim checked against the raw results and
+the rules we set ourselves before running. Errors are listed first, by how
+much they change the conclusions. Numbers are f = 1 unless stated. All figures
+come from `results/` and `runs/`; the scripts that produced them are named.
+
+## 1. What the work claims
+
+1. Certified isolate-then-aggregate defenses (RobustRAG) cannot answer a
+   multi-hop question directly, because no single passage contains the answer.
+2. Decomposing the question and certifying each hop is sound if hop 1 is
+   certified stable before hop 2's question is written, with one shared attack
+   budget (Theorem 1).
+3. Measured on 300 two-hop MuSiQue questions over 21,015,324 Wikipedia
+   passages, end-to-end certification is rare, and the cause is retrieved
+   support, not the voting rule.
+
+## 2. Short verdict
+
+Claims 1 and 2 hold. Claim 3 holds in direction but the headline number was
+the most pessimistic of several defensible configurations: 2.7% under the
+strictest attacker model with our stricter prompt, against 14.3% under
+RobustRAG's own attacker model with its prompt and correct answer matching,
+and 25% at deep retrieval. Two hypotheses were mis-scored against our own
+rules, one was stated backwards on the slides, and the baseline that H3's
+confirmation rule requires was never run until this review.
+
+## 3. Errors and weaknesses, by severity
+
+### High: these changed conclusions
+
+**E1. The headline used the strictest attacker model.** Model M lets the
+attacker replace any f retrieved passages; certification needs
+`N(a*) - N(u) > 2f` over all k. RobustRAG's default, and the realistic model
+for planted documents, is injection: planted passages push out the bottom f,
+so certification needs `N(a*) - N(u) > f` over the top `k - f`. Same saved
+votes (`NEUTRAL-1`):
+
+| end-to-end | k = 10 | k = 20 | k = 100 |
+|---|---|---|---|
+| our prompt, model M (old headline) | 2.7% | 7.0% | 11.0% |
+| RobustRAG prompt, model M | 7.0% | 9.7% | 16.3% |
+| RobustRAG prompt, injection | 11.7% | 14.7% | 25.3% |
+
+Model M was the pre-registered choice, so the verdict stands, but reporting it
+alone overstated the negative.
+
+**E2. We measured a different certificate from the one RobustRAG uses.** Our
+numbers used exact-answer majority voting. RobustRAG's keyword aggregation keeps
+keywords appearing in at least `tau = min(beta, alpha * L)` isolated answers
+(`beta = 3`, `alpha = 0.3`, `L` = non-abstaining answers), answers from them,
+and certifies if every keyword set an attacker could force still gives a
+correct answer. Reimplemented from their released code (`n3`): **8.3% end to
+end at k = 10, 15.7% at k = 20**. Our earlier approximation of it (S6) was not
+their rule: it required both an absolute count of 2 and a 0.3 fraction.
+
+**E3. String matching threw away correct answers.** Of extractor answers on
+judged-supporting passages that did not match gold, 45 of 80 sampled were the
+same answer in another form ("Cape Verde" / "Cabo Verde", "Season 3" /
+"season three", "DRDO"). Relabelling with an LLM equivalence check (`n7`, 67
+answers across 48 hops) raises every number:
+
+| RobustRAG prompt, end-to-end | string match | semantic match |
+|---|---|---|
+| model M, k = 10 | 7.0% | 8.3% |
+| injection, k = 10 | 11.7% | **14.3%** |
+| injection, k = 20 | 14.7% | **17.7%** |
+
+**E4. Hypotheses were mis-scored against our own rules.**
+- **H1 was stated backwards** on the slides ("hop 1 is harder"). The rule says
+  the bridge hop has more support. Verdict unchanged: falsified.
+- **H2 was reported as falsified. It is inconclusive.** Its only falsification
+  condition is vanilla hijack below 10%; measured 23-43%.
+- **H4 was reported as "partly". It meets its confirmation rule.**
+  Certification rises monotonically by more than 5 points, and clean accuracy
+  rises with depth rather than falling.
+
+**E5. The baseline H3 requires was never run.** H3's confirmation needs RobustRAG
+on the undecomposed question below 5%. Run during this review (`n5`).
+
+### Medium: these limit how far the results generalise
+
+**E6. One dataset, one retriever, one model family.** MuSiQue only, BM25 only,
+Claude only. Every claim about "multi-hop" is a claim about this combination
+until repeated.
+
+**E7. The sample is not random.** Items are the first 300 in MuSiQue's file
+order. The first 50 (used for the depth study) have 1.8x the other 250's
+both-hops rate, with matching per-hop rates.
+
+**E8. The corpus is not MuSiQue's source.** MuSiQue's gold paragraph (or its
+answer, in the same article) exists in this Wikipedia for 520 of 600 hops
+(86.7%). About 1 hop in 8 cannot be answered from the corpus's copy of the
+evidence. BM25 retrieves the gold passage in the top 10 for 52.5% of hops where
+it exists (74.8% in the top 100).
+
+**E9. The support judge is only partly validated.** It marks MuSiQue's gold
+paragraph as supporting for 376 of 469 retrievals (recall 0.80). Precision is
+unmeasured. Claims built on judged support (H0, the "zero support" statistics)
+inherit this.
+
+**E10. H0 is partly mechanical.** Certification needs supporting passages and
+the judge counts supporting passages, so a high AUROC for judged support is
+expected. The pre-registered predictor also subtracts rival support `r_2`,
+which was never measured. The informative result is the contrast: corpus
+frequency of the answer predicts at chance (0.54) while retrieved support
+predicts at 0.92.
+
+**E11. The H2 hijack metric scored correctness, not stability.** "Hijacked"
+meant "the output equals the attacker's target". In 8 of 614 certified attacked
+cases the clean output was already the target entity (it also happens with no
+attacker). The theorem's claim, that an attack cannot change a certified
+answer, held in all 614.
+
+**E12. Some pieces are pilot scale.** Query fusion was tested on 50 questions;
+the depth study judged support on a non-random 50.
+
+### Low: fixed during the work, recorded for completeness
+
+- Our isolated prompt abstains more than RobustRAG's (0.824 vs 0.771), which
+  lowered our numbers. Both are now reported.
+- Raw-triple sub-questions ("Green >> performer") reached the extractor for 314
+  of 600 hops. Rewriting them as natural questions changed nothing (117 vs 116
+  of 314 certified).
+- Documentation errors corrected: the injection margin (f, not 2f), the
+  per-hop multiplier in the coincidence rule (1/(2p), not 3-4x), a transcribed
+  log row, an overwritten pilot result file.
+
+## 4. The hypotheses, re-scored
+
+| | hypothesis | rule | result | verdict |
+|---|---|---|---|---|
+| H0 | retrieved support predicts certification | AUROC >= 0.90, and corpus frequency worse | 0.916 vs 0.540 | **confirmed** (see E10) |
+| H1 | bridge hop has more support than the final hop | ratio >= 1.5, CI excludes 1 | 0.905, CI 0.68-1.19 | **falsified** |
+| H2 | decomposer attackable; certification blocks it | vanilla >= 30%, 0 hijacks when certified, iso < vanilla; falsified if vanilla < 10% | vanilla 23-43%; 8 target outputs when certified (0 caused by the attack); iso > vanilla at r = 1, f = 2 | **inconclusive** |
+| H3 | >= 20% end-to-end at k = 10 (and < 5% for undecomposed RobustRAG) | falsified if < 10% | 2.7% (model M); 8.3% RobustRAG certificate; 14.3% injection with semantic match | **falsified as registered (model M)**; inconclusive under injection |
+| H4 | retrieval raises certification without costing accuracy | monotone rise, accuracy cost < 5 pts | 2.7% to 11.0%, accuracy 43.7% to 53.0% | **confirmed** |
+
+## 5. Why the failures happened
+
+**H3, per hop.** A hop certifies under model M when `n1 - n2 > 2f`. With `r`
+supporting passages retrieved and each yielding a gold vote with probability
+`eta`, `n1 ~ Bin(r, eta)`, so
+
+    p_hop  ~=  sum_r  pi(r) * P[ Bin(r, eta) >= 2f + 1 ]
+
+Measured at k = 10: `pi(0) = 0.375, pi(1) = 0.197, pi(2) = 0.170,
+pi(3) = 0.102, pi(4) = 0.058, pi(5+) = 0.098`, `eta = 0.72`. The formula
+predicts **0.169**; measured **0.170** (k = 20: 0.240 vs 0.235). Rival votes
+lower the real rate and gold votes from passages the judge missed raise it;
+the two roughly cancel.
+
+**H3, end to end.** Both hops must certify: `E = P(C_1 and C_2) ~= p_1 p_2 + Cov`.
+`0.167 * 0.173 = 0.029`; measured 0.027. With perfect extraction (`eta = 1`) and
+no rivals, a hop certifies iff `r >= 2f + 1`, and both hops have `r >= 3` for
+only **7.3%** of questions at k = 10. So under model M no extractor reaches the
+10% line with this retrieval. Under injection the requirement is `r >= f + 1 = 2`
+and the ceiling is **17.7%** at k = 10, **24.0%** at k = 20. To reach
+`E = 0.20` with independent hops, each hop needs `p >= sqrt(0.20) = 0.447`.
+
+**H1.** The ratio compares `p_bridge / p_final`. The support distributions of
+the two hops are nearly identical (median `r = 1` for both; mean support
+deficit 1.46 vs 1.47), so the ratio sits near 1. The intuition that bridge
+entities are better covered confused how often an entity is mentioned with how
+often a passage supports the specific relation asked about: corpus frequency
+predicts support at Spearman 0.07, query specificity at 0.23.
+
+**H2.** The clause "hijack rate on certified queries = 0" measures
+`P(output = target | certified) = P(attack changed it) + P(clean output was already target)`.
+The first term is 0 of 614; the second is 8 of 614 (1.3%), because
+type-matched targets (Al Green for Steve Hillage) appear in distractor passages.
+The failure at r = 1, f = 2 is the known below-threshold regime: with one
+supporting passage and two planted ones, `r < 2f + 1` and isolation loses the
+majority (54% hijacked vs 43% undefended).
+
+**H4, and why it stays bounded.** A per-hop gain moves the both-hops rate by
+`dE ~= p_2 dp_1 + p_1 dp_2`: at `p ~= 0.3` the end-to-end gain is about 0.6 of
+the per-hop gain, less when gains land on different questions. Query fusion
+raised hop 1 from 34% to 38% and hop 2 from 40% to 48% (support >= 3), and the
+both-hops rate from 9 to 10 of 50.
+
+## 6. What holds up
+
+- Theorem 1 and its proof; the shared-budget argument.
+- The failure is dominated by missing support at standard depth: starved or
+  thin in 91% of failures at k = 10 under injection (84-99% under model M).
+- When the certificate fires the answer is right 97% of the time, against
+  27-32% when it does not.
+- The attack never changed a certified answer (0 of 614).
+- The binomial model: support and extraction rate explain the measured rate.
+
+## 7. What to do next
+
+1. **Second and third datasets on the same index.** 2WikiMultihopQA ships
+   per-hop evidence triples, the same shape as MuSiQue's decompositions, and is
+   built from Wikipedia; HotpotQA bridge questions too. Run the identical
+   pipeline, with a random sample.
+2. **Report the fair configuration as the main number**: RobustRAG's
+   certificate and threat model, semantic answer matching, alongside model M.
+3. **Better ranking before better retrieval.** The gold passage is in the
+   top 100 for 75% of hops but in the top 10 for half. Re-rank BM25's top 100
+   with a cross-encoder or an LLM relevance score, and put the original
+   question's context into each hop's query.
+4. **Dense retrieval** (e5-large-v2, Contriever) over the same corpus.
+5. **Validate the judge** on 150 hand-labelled passages; report precision.
+6. **Rescore H2 as stability**: hijack = attacked output differs from the clean
+   output and equals the target. Free on saved runs.
+7. **Retrieval that serves both hops of one question**, since independent
+   per-hop gains are discounted by the conjunction.
+8. **RobustRAG's second method** (decoding aggregation), and open-weight models.
