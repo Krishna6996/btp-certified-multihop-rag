@@ -245,10 +245,23 @@ constraint; the redundancy one is the sharper statement in the normal regime.
 
 ## 6. Why multi-hop breaks, formally
 
-For an `h`-hop question, no single passage entails `a*`. By Assumption 2's
-failure, every group abstains: `N_0(a*) = 0`, `W = 0`, no certificate. Measured
-by Stealth Lens (ICML 2026) on HotpotQA with Wikipedia and `k=10`: individual
-responses are always "I don't know".
+For an `h`-hop question, a passage can vote for `a*` only if it states every
+fact on the chain (or the reader supplies the missing ones from memory). With a
+faithful reader this is the support bound applied to the whole question:
+
+```
+N_0^whole(a*)  <=  r_12  =  #{ j : p_j states both facts }
+```
+
+**CORRECTION (2026-09-24, RESEARCH_LOG N5-BASELINE).** An earlier version said
+every group abstains, so `N_0(a*) = 0` and no certificate exists, citing Stealth
+Lens (ICML 2026), which reports "always I don't know" for multi-hop questions
+over Wikipedia at `k=10`. We never measured that ourselves until N5. On 300
+MuSiQue two-hop questions over the 21M-passage index at `k = 10`, 1.22 of 10
+passages answer the whole question and 0.48 answer it correctly, and 4.0%
+(model M) to 8.7% (injection) of questions certify. Some passages state both
+facts; some answers come from the reader's memory. So `r_12` is small, not
+zero, and the whole-question route is a real baseline.
 
 **The fix.** Decompose `Q` into single-hop `q_1, ..., q_h` where
 `q_i = T_i(a_{i-1})`: a template `T_i` with a slot filled by the previous hop's

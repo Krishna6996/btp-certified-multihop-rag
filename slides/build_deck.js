@@ -18,11 +18,13 @@ const P = (x, d = 1) => (x == null ? "n/a" : (100 * x).toFixed(d) + "%");
 const P0 = (x) => (x == null ? "n/a" : Math.round(100 * x) + "%");
 const R4 = (v) => v.map((x) => (x == null ? null : Math.round(x * 10000) / 10000));
 
-function slide(title, notes) {
+const LOGO = "assets/iitd_logo.png";
+function slide(title, notes, o = {}) {
   const s = pres.addSlide();
   s.background = { color: "FFFFFF" };
   s.slideNumber = { x: 12.45, y: 7.02, w: 0.5, h: 0.3, fontFace: F, fontSize: 10, color: MUTED, align: "right" };
-  if (title) s.addText(NB(title), { x: MX, y: 0.32, w: CW, h: 0.8, fontFace: F, fontSize: 28, bold: true, color: HEAD, valign: "middle", margin: 0, isTextBox: true });
+  if (!o.noLogo) s.addImage({ path: LOGO, x: W - MX - 0.62, y: 0.41, w: 0.62, h: 0.62, altText: "IIT Delhi logo" });
+  if (title) s.addText(NB(title), { x: MX, y: 0.32, w: CW - 0.85, h: 0.8, fontFace: F, fontSize: title.length > 56 ? 25 : 28, bold: true, color: HEAD, valign: "middle", margin: 0, isTextBox: true });
   if (notes) s.addNotes(notes);
   return s;
 }
@@ -61,12 +63,16 @@ const chartBase = (o) => Object.assign({
 
 // ---------------------------------------------------------------- 1 title
 {
-  const s = slide(null, "This talk is about attacks where someone plants fake documents in the collection an AI assistant searches, and about defenses that come with a mathematical proof. The question is whether that proof still works when a question needs two search steps.");
-  T(s, "Certified Robustness for Multi-Hop Retrieval-Augmented Generation", { x: MX, y: 1.9, w: CW, h: 1.3, fontSize: 36, bold: true, color: HEAD, valign: "middle" });
-  T(s, "B.Tech Project, mid-term evaluation", { x: MX, y: 3.3, w: CW, h: 0.5, fontSize: 20, color: MUTED });
-  T(s, "Krishna Goel", { x: MX, y: 4.55, w: 8, h: 0.45, fontSize: 22, bold: true });
-  T(s, "Advisor: Prof. Sougata Mukherjea", { x: MX, y: 5.05, w: 8, h: 0.4, fontSize: 18 });
-  T(s, "Department of Electrical Engineering, IIT Delhi", { x: MX, y: 5.5, w: 8, h: 0.4, fontSize: 16, color: MUTED });
+  const s = slide(null, "This talk is about attacks where someone plants fake documents in the collection an AI assistant searches, and about defenses that come with a mathematical proof. The question is whether that proof still works when a question needs two search steps.", { noLogo: true });
+  s.addImage({ path: LOGO, x: 10.2, y: 1.45, w: 2.5, h: 2.5, altText: "IIT Delhi logo" });
+  T(s, "Certified Robustness for Multi-Hop Retrieval-Augmented Generation", { x: MX, y: 1.45, w: 9.2, h: 1.55, fontSize: 36, bold: true, color: HEAD, valign: "middle" });
+  T(s, "B.Tech Project, mid-term evaluation", { x: MX, y: 3.1, w: 9.2, h: 0.5, fontSize: 20, color: MUTED });
+  T(s, "Krishna Goel", { x: MX, y: 4.3, w: 3.0, h: 0.45, fontSize: 20, bold: true });
+  T(s, "Entry No. 2023EE30213", { x: MX + 3.0, y: 4.3, w: 6.0, h: 0.45, fontSize: 20 });
+  T(s, "Naman Sharma", { x: MX, y: 4.8, w: 3.0, h: 0.45, fontSize: 20, bold: true });
+  T(s, "Entry No. ____________________", { x: MX + 3.0, y: 4.8, w: 6.0, h: 0.45, fontSize: 20 });
+  T(s, "Advisor: Prof. Sougata Mukherjea", { x: MX, y: 5.55, w: 9, h: 0.4, fontSize: 18 });
+  T(s, "Department of Electrical Engineering, IIT Delhi", { x: MX, y: 6.0, w: 9, h: 0.4, fontSize: 16, color: MUTED });
 }
 // ---------------------------------------------------------------- 2 outline
 {
@@ -151,7 +157,7 @@ const chartBase = (o) => Object.assign({
   T(s, "Proof. A passage can vote for a* only if it supports a*, and each passage votes once, so at most r votes go to a*. The argument does not depend on how passages are grouped.", { x: MX, y: 2.75, w: CW, h: 0.8 });
   T(s, "Corollary. Since N₀(u) ≥ 0, a certificate requires", { x: MX, y: 3.75, w: CW, h: 0.4 });
   EQC(s, "corollary", 4.25, 0.9);
-  T(s, "The bound is from partition-based certification (Levine & Feizi 2021; Jia et al. 2021; RobustRAG). We use it; we do not claim it.", { x: MX, y: 5.2, w: CW, h: 0.7, fontSize: 15, color: MUTED });
+  T(s, "The bound is from partition-based certification (Levine & Feizi 2021; Jia et al. 2021; RobustRAG), and Weller et al. (2024) use the same count as a defense. We use it; we do not claim it.", { x: MX, y: 5.2, w: CW, h: 0.7, fontSize: 15, color: MUTED });
 }
 // ---------------------------------------------------------------- 9 decomposition and attack (real)
 {
@@ -362,7 +368,7 @@ if (N.depth) {
     [0.7, 1.15, 1.45, 3.1, 1.1, 2.9, 1.73], { rowH: 0.38, y: 2.4, fontSize: 12 });
   BL(s, [
     `Product rule: the product lies outside the 95% interval in ${outside} of 4 cells (registered: falsified at 2 or more), so it ${outside >= 2 ? "fails" : "holds"}.`,
-    `Depth cost: end to end ${p2 ? "falls" : "does not fall"} with depth under both threat models, as registered.`,
+    (p2 ? "Depth cost: end to end falls with each added hop under both threat models, as predicted." : "Depth cost: the predicted fall with each added hop does not hold under both threat models, so this prediction fails."),
     `MuSiQue reuses sub-questions across its deeper questions: the 3-hop set has ${D["3"].hop_instances} hop instances but ${D["3"].unique_sub_questions} distinct sub-questions, the 4-hop set ${D["4"].hop_instances} and ${D["4"].unique_sub_questions}. The effective sample is smaller than the question count.`,
   ], { x: MX, y: 5.25, w: CW, h: 1.6, fontSize: 14 });
 }
@@ -525,6 +531,21 @@ if (N.depth) {
     `Under model M, counting the attacker's budget in articles instead of passages cuts certification to ${P(N.article.B[0][1])} at k = 10. Injection is unaffected.`,
     `When the certificate fires it is right ${P0(N.m7[0][0])} of the time, and the attack changed none of ${N.attack_cert_total} certified answers.`,
   ], { x: MX, y: 1.4, w: CW, h: 5.4, fontSize: 17 });
+}
+
+// ---------------------------------------------------------------- references
+{
+  const R = require("./references.json");
+  const s = slide("References", "Every paper cited in the talk, with its link. Datasets, retrievers and the two statistical tests are included.");
+  const runs = (list, off) => list.flatMap((r, i) => [
+    { text: `[${i + off + 1}] `, options: { bold: true } },
+    { text: `${r.authors} (${r.year}). ${r.title}. ${r.venue}. ` },
+    { text: r.url.replace("https://", ""), options: { hyperlink: { url: r.url }, breakLine: true } },
+  ]);
+  const half = Math.ceil(R.length / 2);
+  const box = { y: 1.3, w: 5.95, h: 5.65, fontFace: F, fontSize: 10, color: TEXT, valign: "top", margin: 0, paraSpaceAfter: 5, isTextBox: true };
+  s.addText(runs(R.slice(0, half), 0), Object.assign({ x: MX }, box));
+  s.addText(runs(R.slice(half), half), Object.assign({ x: MX + 6.18 }, box));
 }
 
 pres.writeFile({ fileName: "btp_midterm.pptx" }).then((f) => console.log("wrote", f, "slides:", pres.slides.length));

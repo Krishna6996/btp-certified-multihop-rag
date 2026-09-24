@@ -1,0 +1,164 @@
+[
+ {
+  "key": "robustrag",
+  "short": "Xiang et al., 2024",
+  "authors": "C. Xiang, T. Wu, Z. Zhong, D. Wagner, D. Chen, P. Mittal",
+  "year": 2024,
+  "title": "Certifiably Robust RAG against Retrieval Corruption",
+  "venue": "arXiv preprint",
+  "url": "https://arxiv.org/abs/2405.15556"
+ },
+ {
+  "key": "poisonedrag",
+  "short": "Zou et al., 2025",
+  "authors": "W. Zou, R. Geng, B. Wang, J. Jia",
+  "year": 2025,
+  "title": "PoisonedRAG: Knowledge Corruption Attacks to Retrieval-Augmented Generation of Large Language Models",
+  "venue": "USENIX Security",
+  "url": "https://arxiv.org/abs/2402.07867"
+ },
+ {
+  "key": "stealth",
+  "short": "Choudhary et al., 2026",
+  "authors": "S. Choudhary, N. Palumbo, A. Hooda, K. Dvijotham, et al.",
+  "year": 2026,
+  "title": "Through the Stealth Lens: Attention-Aware Defenses Against Poisoning in RAG",
+  "venue": "ICML",
+  "url": "https://arxiv.org/abs/2506.04390"
+ },
+ {
+  "key": "kidnaprag",
+  "short": "Choi et al., 2026",
+  "authors": "C. Choi, E. Kim, K. Lee, Y. Chun, et al.",
+  "year": 2026,
+  "title": "KidnapRAG: A Black-Box Attack for Hijacking Reasoning in Agentic Retrieval-Augmented Generation Systems",
+  "venue": "EMNLP",
+  "url": "https://arxiv.org/abs/2607.00422"
+ },
+ {
+  "key": "kumar",
+  "short": "Kumar, 2026",
+  "authors": "R. Kumar",
+  "year": 2026,
+  "title": "Verification Without Sufficiency: Per-Chunk Filtering Fails on Multi-Hop RAG, and Decomposition Repairs It",
+  "venue": "arXiv preprint",
+  "url": "https://arxiv.org/abs/2608.00585"
+ },
+ {
+  "key": "weller",
+  "short": "Weller et al., 2024",
+  "authors": "O. Weller, A. Khan, N. Weir, D. Lawrie, B. Van Durme",
+  "year": 2024,
+  "title": "Defending Against Disinformation Attacks in Open-Domain Question Answering",
+  "venue": "EACL",
+  "url": "https://arxiv.org/abs/2212.10002"
+ },
+ {
+  "key": "crag",
+  "short": "Kang et al., 2024",
+  "authors": "M. Kang, N. M. Gürel, N. Yu, D. Song, B. Li",
+  "year": 2024,
+  "title": "C-RAG: Certified Generation Risks for Retrieval-Augmented Language Models",
+  "venue": "ICML",
+  "url": "https://arxiv.org/abs/2402.03181"
+ },
+ {
+  "key": "dpa",
+  "short": "Levine & Feizi, 2021",
+  "authors": "A. Levine, S. Feizi",
+  "year": 2021,
+  "title": "Deep Partition Aggregation: Provable Defense against General Poisoning Attacks",
+  "venue": "ICLR",
+  "url": "https://arxiv.org/abs/2006.14768"
+ },
+ {
+  "key": "bagging",
+  "short": "Jia et al., 2021",
+  "authors": "J. Jia, X. Cao, N. Z. Gong",
+  "year": 2021,
+  "title": "Intrinsic Certified Robustness of Bagging against Data Poisoning Attacks",
+  "venue": "AAAI",
+  "url": "https://arxiv.org/abs/2008.04495"
+ },
+ {
+  "key": "musique",
+  "short": "Trivedi et al., 2022",
+  "authors": "H. Trivedi, N. Balasubramanian, T. Khot, A. Sabharwal",
+  "year": 2022,
+  "title": "MuSiQue: Multihop Questions via Single-hop Question Composition",
+  "venue": "TACL",
+  "url": "https://arxiv.org/abs/2108.00573"
+ },
+ {
+  "key": "dpr",
+  "short": "Karpukhin et al., 2020",
+  "authors": "V. Karpukhin, B. Oğuz, S. Min, P. Lewis, et al.",
+  "year": 2020,
+  "title": "Dense Passage Retrieval for Open-Domain Question Answering",
+  "venue": "EMNLP",
+  "url": "https://arxiv.org/abs/2004.04906"
+ },
+ {
+  "key": "twowiki",
+  "short": "Ho et al., 2020",
+  "authors": "X. Ho, A.-K. Duong Nguyen, S. Sugawara, A. Aizawa",
+  "year": 2020,
+  "title": "Constructing A Multi-hop QA Dataset for Comprehensive Evaluation of Reasoning Steps (2WikiMultihopQA)",
+  "venue": "COLING",
+  "url": "https://arxiv.org/abs/2011.01060"
+ },
+ {
+  "key": "hotpotqa",
+  "short": "Yang et al., 2018",
+  "authors": "Z. Yang, P. Qi, S. Zhang, Y. Bengio, et al.",
+  "year": 2018,
+  "title": "HotpotQA: A Dataset for Diverse, Explainable Multi-hop Question Answering",
+  "venue": "EMNLP",
+  "url": "https://arxiv.org/abs/1809.09600"
+ },
+ {
+  "key": "e5",
+  "short": "Wang et al., 2022",
+  "authors": "L. Wang, N. Yang, X. Huang, B. Jiao, et al.",
+  "year": 2022,
+  "title": "Text Embeddings by Weakly-Supervised Contrastive Pre-training (E5)",
+  "venue": "arXiv preprint",
+  "url": "https://arxiv.org/abs/2212.03533"
+ },
+ {
+  "key": "contriever",
+  "short": "Izacard et al., 2022",
+  "authors": "G. Izacard, M. Caron, L. Hosseini, S. Riedel, et al.",
+  "year": 2022,
+  "title": "Unsupervised Dense Information Retrieval with Contrastive Learning (Contriever)",
+  "venue": "TMLR",
+  "url": "https://arxiv.org/abs/2112.09118"
+ },
+ {
+  "key": "bm25",
+  "short": "Robertson & Zaragoza, 2009",
+  "authors": "S. Robertson, H. Zaragoza",
+  "year": 2009,
+  "title": "The Probabilistic Relevance Framework: BM25 and Beyond",
+  "venue": "Foundations and Trends in Information Retrieval",
+  "url": "https://doi.org/10.1561/1500000019"
+ },
+ {
+  "key": "mcnemar",
+  "short": "McNemar, 1947",
+  "authors": "Q. McNemar",
+  "year": 1947,
+  "title": "Note on the Sampling Error of the Difference Between Correlated Proportions or Percentages",
+  "venue": "Psychometrika",
+  "url": "https://doi.org/10.1007/BF02295996"
+ },
+ {
+  "key": "wilson",
+  "short": "Wilson, 1927",
+  "authors": "E. B. Wilson",
+  "year": 1927,
+  "title": "Probable Inference, the Law of Succession, and Statistical Inference",
+  "venue": "Journal of the American Statistical Association",
+  "url": "https://doi.org/10.1080/01621459.1927.10502953"
+ }
+]

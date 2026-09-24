@@ -1,0 +1,298 @@
+"""Build the paper-style write-up, docs/paper/paper.pdf, from saved results.
+
+Every number comes from slides/deck_v2.json (recomputed from raw runs by
+slides/extract_numbers_v2.py), from results files, or from the cost ledgers.
+The prose lives in paper_template.html with {{name}} placeholders; citations are
+{{cite:key}}. An unfilled placeholder is an error. Run from the repo root with
+the slides QA venv (it has matplotlib):
+
+    slides/.venv-qa/bin/python docs/paper/build_paper.py
+"""
+import ast, glob, json, math, os, re, subprocess, tempfile
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+matplotlib.rcParams["mathtext.fontset"] = "cm"
+matplotlib.rcParams["svg.fonttype"] = "path"
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(os.path.dirname(HERE))
+N = json.load(open(os.path.join(REPO, "slides/deck_v2.json")))
+REFS = json.load(open(os.path.join(REPO, "slides/references.json")))
+for d in ("eq", "fig"):
+    os.makedirs(os.path.join(HERE, d), exist_ok=True)
+
+P = lambda x, d=1: f"{100 * x:.{d}f}%"
+P0 = lambda x: f"{round(100 * x)}%"
+def fp(p):
+    return f"{p:.4f}" if p < 0.01 else f"{p:.2f}"
+
+# ------------------------------------------------------------------ numbers
+V = {}
+KS = N["ks"]
+V["n"] = str(N["n"]); V["n_passages"] = f"{N['n_passages']:,}"
+for key in ("A_M", "A_I", "B_M", "B_I"):
+    for k, x in zip(KS, N["e2e"][key]):
+        V[f"{key}_{k}"] = P(x)
+    for k, x in zip(KS, N["perhop"][key]):
+        V[f"ph_{key}_{k}"] = P(x)
+for m in ("M", "I"):
+    V[f"sem_{m}_10"], V[f"sem_{m}_20"] = P(N["semantic"][m][0]), P(N["semantic"][m][1])
+for k in ("10", "20", "50"):
+    V[f"kw_{k}"] = P(N["keyword"][k]); V[f"kwh_{k}"] = P(N["keyword_perhop"][k])
+U = N["undecomposed"]
+V["und_live"], V["und_gold"] = f"{U['live_per_q']:.2f}", f"{U['gold_per_q']:.2f}"
+uk, kp = N["undecomposed_k"], N["keyword_paired"]
+comps = []
+for k in ("10", "20", "50", "100"):
+    for m in ("I", "M"):
+        d = uk[k][m]
+        V[f"und_{m}_{k}"], V[f"p_{m}_{k}"], V[f"uni_{m}_{k}"] = P(d["und"]), fp(d["p"]), P(d["union"])
+        V[f"both_{m}_{k}"], V[f"do_{m}_{k}"], V[f"uo_{m}_{k}"] = str(d["both"]), str(d["dec_only"]), str(d["und_only"])
+        comps.append(("majority, injection" if m == "I" else "majority, model M", k, d))
+for k in ("10", "20", "50"):
+    d = kp[k]
+    V[f"kund_{k}"], V[f"kp_{k}"], V[f"kuni_{k}"] = P(d["und"]), fp(d["p"]), P(d["union"])
+    comps.append(("RobustRAG keyword", k, d))
+BONF = 0.05 / len(comps)
+V["n_comp"], V["bonf"] = str(len(comps)), f"{BONF:.4f}"
+gaps10 = [round((d["dec"] - d["und"]) * N["n"]) for _, k, d in comps if k == "10"]
+V["gap10"] = f"{min(gaps10)} to {max(gaps10)}"
+V["gap_I_100"] = str(round((uk["100"]["I"]["dec"] - uk["100"]["I"]["und"]) * N["n"]))
+pos = N["pos_B_k10"]
+for m in ("M", "I"):
+    V[f"p1_{m}"], V[f"p2_{m}"], V[f"p1p2_{m}"] = P(pos[m][0]), P(pos[m][1]), P(pos[m][0] * pos[m][1])
+vb = N["votes_by_k"]
+for k in vb:
+    V[f"vbk_whole_{k}"], V[f"vbk_hop_{k}"] = f"{vb[k]['whole']:.2f}", f"{vb[k]['hop']:.2f}"
+    V[f"vbk_wge2_{k}"], V[f"vbk_hge2_{k}"] = P(vb[k]["whole_ge2"]), P(vb[k]["hops_ge2"])
+pi = N["pi_k10"]
+for r in range(6):
+    V[f"pi{r}"] = P(pi[r])
+V["pi_lt3"] = P0(pi[0] + pi[1] + pi[2])
+b10, b20 = N["binom_k10"], N["binom_k20"]
+V["eta"], V["binom_pred"], V["binom_meas"] = f"{b10['eta']:.2f}", f"{b10['pred']:.3f}", f"{b10['meas']:.3f}"
+V["binom_pred20"], V["binom_meas20"] = f"{b20['pred']:.3f}", f"{b20['meas']:.3f}"
+V["pA1"], V["pA2"], V["pA_prod"] = P(N["pA_k10"][0]), P(N["pA_k10"][1]), P(N["pA_k10"][0] * N["pA_k10"][1])
+V["ceil_M_10"], V["ceil_I_10"] = P(N["ceiling_M_k10"]), P(N["ceiling_I_k10"])
+V["ceil_M_20"], V["ceil_I_20"] = P(N["ceiling_M_k20"]), P(N["ceiling_I_k20"])
+ft = N["failure_I_B"]
+for k in ft:
+    tot = ft[k]["starved"] + ft[k]["thin"] + ft[k]["contested"]
+    V[f"fail_st_{k}"] = P0((ft[k]["starved"] + ft[k]["thin"]) / tot); V[f"fail_c_{k}"] = P0(ft[k]["contested"] / tot)
+acc = N["accuracy"]
+V["accA_10"], V["accA_100"], V["accB_10"], V["accB_100"] = P(acc["A"][0]), P(acc["A"][3]), P(acc["B"][0]), P(acc["B"][3])
+cov = N["coverage"]
+V["cov_present"], V["cov_rec10"], V["cov_rec100"] = P(cov["present"]), P(cov["rec10"]), P(cov["rec100"])
+V["jr_a"], V["jr_b"] = str(N["judge_recall"][0]), str(N["judge_recall"][1])
+V["jr_pct"] = P(N["judge_recall"][0] / N["judge_recall"][1])
+V["h0_judge"], V["h0_R"] = f"{N['h0']['judge']:.3f}", f"{N['h0']['R']:.3f}"
+h1 = N["h1"]
+V["h1_bridge"], V["h1_final"], V["h1_ratio"] = P(h1["bridge"]), P(h1["final"]), f"{h1['ratio']:.2f}"
+V["h1_lo"], V["h1_hi"] = f"{h1['ci'][0]:.2f}", f"{h1['ci'][1]:.2f}"
+m7 = N["m7"]
+V["m7_1"], V["m7_2"], V["m7_1u"], V["m7_2u"] = P(m7[0][0]), P(m7[1][0]), P(m7[0][1]), P(m7[1][1])
+e7 = N["e7"]
+V["e7_h1a"], V["e7_h1b"], V["e7_h2a"], V["e7_h2b"] = P0(e7["hop1"][0]), P0(e7["hop1"][1]), P0(e7["hop2"][0]), P0(e7["hop2"][1])
+V["e7_ba"], V["e7_bb"] = str(round(e7["both"][0] * 50)), str(round(e7["both"][1] * 50))
+V["e7_p1"], V["e7_p2"], V["e7_p3"] = f"{e7['p'][0]:.3f}", f"{e7['p'][1]:.3f}", f"{e7['p'][2]:.1f}"
+att = N["attack"]
+V["van_min"], V["van_max"] = P0(min(a["van"] for a in att)), P0(max(a["van"] for a in att))
+iso3 = [a["iso"] for a in att if a["r"] >= 3]
+V["iso3_min"], V["iso3_max"] = P0(min(iso3)), P0(max(iso3))
+a12 = next(a for a in att if a["r"] == 1 and a["f"] == 2)
+V["iso_12"], V["van_12"] = P0(a12["iso"]), P0(a12["van"])
+V["attack_cert_total"], V["attack_stability_fail"], V["attack_preexisting"] = str(N["attack_cert_total"]), str(N["attack_stability_fail"]), str(N["attack_preexisting"])
+vh, vw, vhc = N["votes_hops"]["all"], N["votes_whole"]["all"], N["votes_hops"]["cert"]
+V["vh_votes"], V["vh_aabs"], V["vh_aabs_pct"] = f"{vh['votes']:,}", str(vh["answer_absent"]), P0(vh["answer_absent"] / vh["votes"])
+V["vw_votes"], V["vw_aabs"], V["vw_aabs_pct"] = str(vw["votes"]), str(vw["answer_absent"]), P0(vw["answer_absent"] / vw["votes"])
+V["vhc_votes"], V["vhc_rep"] = str(vhc["votes"]), str(vhc["repeat_article"])
+for arm in ("A", "B"):
+    for k, (pp, aa), (hp, ha) in zip(KS, N["article"][arm], N["article_hops"][arm]):
+        V[f"art_{arm}_{k}_p"], V[f"art_{arm}_{k}_a"] = P(pp), P(aa)
+        V[f"arth_{arm}_{k}_p"], V[f"arth_{arm}_{k}_a"] = str(hp), str(ha)
+g, c = N["ex_green"], N["ex_ched"]
+V["green_q"], V["green_mentions"], V["green_n1_2"] = N["ex_q"]["green"], str(g[1]["mentions"]), str(g[1]["n1"])
+V["ched_q"] = N["ex_q"]["ched"]
+V["ched_r1"], V["ched_n1_1"], V["ched_r2"], V["ched_n1_2"] = str(c[0]["r"]), str(c[0]["n1"]), str(c[1]["r"]), str(c[1]["n1"])
+V["van_clean"], V["van_attacked"] = N["ex_vanilla"]["clean"], N["ex_vanilla"]["attacked"]
+ew = N["ex_whole"]
+V["exw_both_q"], V["exw_both_gold"], V["exw_mem_q"], V["exw_mem_ans"] = ew["both"]["q"], ew["both"]["gold"], ew["memory"]["q"], ew["memory"]["answer"]
+spend = 0.0
+for fn in glob.glob(os.path.join(REPO, "runs/**/spend*.jsonl"), recursive=True):
+    for line in open(fn):
+        try:
+            spend += json.loads(line).get("usd") or 0.0
+        except json.JSONDecodeError:
+            pass
+V["spend"] = f"{spend:.0f}"
+
+# ------------------------------------------------------------------ equations (vector)
+src = open(os.path.join(REPO, "slides/render_equations.py")).read()
+i = src.index("E = {"); j = src.index("\n}\n", i) + 2
+EQ = ast.literal_eval(src[i + 4:j])
+EQ.update({
+    "cascade": r"$\mathrm{margin}^{(i)}_{0}(a^*) > 4f \quad\wedge\quad \forall j<i,\ \forall b \neq a^*:\ \ N^{(j)}_0(b) \leq \max_{u \neq b} N^{(j)}_0(u)$",
+    "mcnemar": r"$p \;=\; \min\left(1,\ 2 \sum_{i=0}^{\min(b,c)} \binom{b+c}{i}\, 2^{-(b+c)}\right)$",
+})
+for name, tex in EQ.items():
+    fig = plt.figure(figsize=(0.01, 0.01)); fig.text(0, 0, tex, fontsize=11.5, color="#1a1a1a")
+    fig.savefig(os.path.join(HERE, "eq", f"{name}.svg"), format="svg", bbox_inches="tight", pad_inches=0.02, transparent=True)
+    plt.close(fig)
+
+# ------------------------------------------------------------------ figures (vector)
+BLUE, ORANGE, INK, MUTED, GRID = "#2A78D6", "#EB6834", "#1a1a1a", "#5a5a5a", "#e3e6ec"
+def axes(w=6.2, h=2.9):
+    fig, ax = plt.subplots(figsize=(w, h))
+    for sp in ("top", "right"):
+        ax.spines[sp].set_visible(False)
+    ax.spines["left"].set_color(MUTED); ax.spines["bottom"].set_color(MUTED)
+    ax.tick_params(colors=MUTED, labelsize=9); ax.grid(axis="y", color=GRID, linewidth=0.8); ax.set_axisbelow(True)
+    return fig, ax
+def save(fig, name):
+    fig.tight_layout(); fig.savefig(os.path.join(HERE, "fig", f"{name}.svg"), format="svg"); plt.close(fig)
+
+xs = list(range(len(KS))); labels = [f"k = {k}" for k in KS]
+fig, ax = axes()
+series = [("Decomposed, injection", N["e2e"]["B_I"], BLUE, "-"), ("Whole question, injection", [uk[str(k)]["I"]["und"] for k in KS], ORANGE, "-"),
+          ("Decomposed, model M", N["e2e"]["B_M"], BLUE, "--"), ("Whole question, model M", [uk[str(k)]["M"]["und"] for k in KS], ORANGE, "--")]
+for name, ys, col, ls in series:
+    ax.plot(xs, ys, ls, color=col, linewidth=2, marker="o", markersize=5, label=name)
+ax.set_xticks(xs, labels); ax.set_ylim(0, 0.3); ax.yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0, decimals=0))
+ax.set_ylabel("certified end to end", fontsize=9, color=INK); ax.legend(fontsize=8.5, frameon=False, loc="upper left")
+save(fig, "fig1_depth")
+
+fig, ax = axes()
+for name, key, col in (("Both hops (decomposed)", "hops_ge2", BLUE), ("Whole question", "whole_ge2", ORANGE)):
+    ys = [vb[str(k)][key] for k in KS]
+    ax.plot(xs, ys, "-", color=col, linewidth=2, marker="o", markersize=5, label=name)
+    for x, y in zip(xs, ys):
+        ax.annotate(P0(y), (x, y), textcoords="offset points", xytext=(0, 7), ha="center", fontsize=8.5, color=INK)
+ax.set_xticks(xs, labels); ax.set_ylim(0, 0.5); ax.yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0, decimals=0))
+ax.set_ylabel("questions with $\\geq$ 2 correct votes", fontsize=9, color=INK); ax.legend(fontsize=8.5, frameon=False, loc="upper left")
+save(fig, "fig2_votes")
+
+fig, ax = axes(5.2, 2.6)
+bars = ax.bar(range(6), pi, color=BLUE, width=0.6)
+for bx, y in zip(range(6), pi):
+    ax.annotate(P0(y), (bx, y), textcoords="offset points", xytext=(0, 3), ha="center", fontsize=8.5, color=INK)
+ax.set_xticks(range(6), ["0", "1", "2", "3", "4", "5+"]); ax.set_xlabel("supporting passages r in the top 10", fontsize=9, color=INK)
+ax.set_ylim(0, 0.42); ax.yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0, decimals=0))
+save(fig, "fig3_support")
+
+# ------------------------------------------------------------------ tables (html)
+def table(head, rows, cls=""):
+    th = "".join(f"<th>{h}</th>" for h in head)
+    tr = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in rows)
+    return f'<table class="{cls}"><thead><tr>{th}</tr></thead><tbody>{tr}</tbody></table>'
+nr = lambda k: "not run"
+V["tab_e2e"] = table(["Configuration (f = 1, 300 questions)", "k = 10", "k = 20", "k = 50", "k = 100"], [
+    ["Decomposed, our prompt, model M (pre-registered)"] + [P(x) for x in N["e2e"]["A_M"]],
+    ["Decomposed, our prompt, injection"] + [P(x) for x in N["e2e"]["A_I"]],
+    ["Decomposed, RobustRAG prompt, model M"] + [P(x) for x in N["e2e"]["B_M"]],
+    ["Decomposed, RobustRAG prompt, injection"] + [P(x) for x in N["e2e"]["B_I"]],
+    ["&nbsp;&nbsp;same, semantic answer matching", V["sem_I_10"], V["sem_I_20"], "not run", "not run"],
+    ["Decomposed, RobustRAG keyword certificate", V["kw_10"], V["kw_20"], V["kw_50"], "not run"],
+    ["Whole question, model M"] + [P(uk[str(k)]["M"]["und"]) for k in KS],
+    ["Whole question, injection"] + [P(uk[str(k)]["I"]["und"]) for k in KS],
+    ["Whole question, RobustRAG keyword certificate", V["kund_10"], V["kund_20"], V["kund_50"], "not run"],
+], "num")
+V["tab_paired"] = table(["Certificate", "k", "Decomposed", "Whole question", "Decomposed only", "Whole only", "McNemar p"], [
+    [name, k, P(d["dec"]), P(d["und"]), d["dec_only"], d["und_only"], (f"<b>{fp(d['p'])}</b>" if d["p"] < BONF else fp(d["p"]))]
+    for name, k, d in comps], "num")
+V["tab_article"] = table(["Model M, f = 1", "k = 10", "k = 20", "k = 50", "k = 100"], [
+    ["RobustRAG prompt, budget in passages"] + [P(x[0]) for x in N["article"]["B"]],
+    ["RobustRAG prompt, budget in articles"] + [P(x[1]) for x in N["article"]["B"]],
+    ["Our prompt, budget in passages"] + [P(x[0]) for x in N["article"]["A"]],
+    ["Our prompt, budget in articles"] + [P(x[1]) for x in N["article"]["A"]],
+    ["Hops certified, RobustRAG prompt (passages &rarr; articles)"] + [f"{a} &rarr; {b}" for a, b in N["article_hops"]["B"]],
+], "num")
+V["tab_attack"] = table(["Supporting passages r", "Planted f", "Undefended hijacked", "Isolated hijacked", "Certified (of 300)"], [
+    [a["r"], a["f"], P0(a["van"]), P0(a["iso"]), a["cert"]] for a in att], "num")
+V["tab_fail"] = table(["k", "Certified hops", "Starved (n<sub>1</sub> = 0)", "Thin (1 &le; n<sub>1</sub> &le; f)", "Contested", "Starved or thin, share of failures"], [
+    [k, ft[k]["cert"], ft[k]["starved"], ft[k]["thin"], ft[k]["contested"], V[f"fail_st_{k}"]] for k in ft], "num")
+
+# deeper chains (n8), only when the run has finished
+D = N.get("depth")
+if D:
+    Dd = D["depths"]
+    rows = []
+    for m, nm in (("I", "injection"), ("M", "model M")):
+        rows.append(["2", N["n"], nm, f"{P(pos[m][0])}, {P(pos[m][1])}", P(pos[m][0] * pos[m][1]),
+                     P(N["e2e"]["B_" + m][0]), P(uk["10"][m]["und"])])
+        for h in ("3", "4"):
+            x = Dd[h][m]
+            rows.append([h, Dd[h]["n"], nm, ", ".join(P(v) for v in x["per_position"]), P(x["product"]),
+                         f"{P(x['e2e'])} ({P(x['e2e_wilson'][0])} to {P(x['e2e_wilson'][1])})", P(x["undecomposed"])])
+    V["tab_depth"] = table(["Hops", "Questions", "Threat model", "Per-hop rates", "Product", "End to end (95% CI)", "Whole question"], rows, "num")
+    outside = sum(not Dd[h][m]["product_inside_ci"] for h in ("3", "4") for m in ("M", "I"))
+    ref = {"I": N["e2e"]["B_I"][0], "M": N["e2e"]["B_M"][0]}
+    p2 = all(Dd["3"][m]["e2e"] < ref[m] and Dd["4"][m]["e2e"] <= Dd["3"][m]["e2e"] for m in ("M", "I"))
+    V["depth_text"] = (
+        f"<p>Table 7 gives the results. The product of the per-position rates lies outside the 95% interval of the measured "
+        f"end-to-end rate in {outside} of 4 cells, so the registered product rule {'fails' if outside >= 2 else 'holds'}. "
+        + ("End to end falls with each added hop under both threat models, as predicted. " if p2 else
+           "The predicted fall with each added hop does not hold under both threat models, so that prediction fails. ")
+        + f"MuSiQue reuses sub-questions across its deeper questions: the 3-hop set has {Dd['3']['hop_instances']} hop instances "
+        f"but {Dd['3']['unique_sub_questions']} distinct sub-questions, and the 4-hop set {Dd['4']['hop_instances']} and "
+        f"{Dd['4']['unique_sub_questions']}, so the effective sample is smaller than the question count.</p>"
+        f'<div class="tablewrap"><div class="caption"><b>Table 7.</b> Deeper chains (RobustRAG prompt, k = 10, f = 1). '
+        f"Two-hop rows are the main set; 3-hop and 4-hop rows are MuSiQue <code>3hop1</code> and <code>4hop1</code> chains.</div>{V['tab_depth']}</div>")
+else:
+    V["depth_text"] = ("<p>This experiment was still running when this draft was built; its results will be added in the "
+                       "next version. No number from it is used anywhere in this draft.</p>")
+
+# ------------------------------------------------------------------ references and citations
+order = {r["key"]: i + 1 for i, r in enumerate(REFS)}
+V["references"] = "<ol class='refs'>" + "".join(
+    f"<li>{r['authors']} ({r['year']}). {r['title']}. <i>{r['venue']}</i>. <a href='{r['url']}'>{r['url'].replace('https://', '')}</a></li>"
+    for r in REFS) + "</ol>"
+
+tpl = open(os.path.join(HERE, "paper_template.html")).read()
+def cite(m):
+    keys = m.group(1).split(",")
+    missing = [k for k in keys if k not in order]
+    if missing:
+        raise SystemExit(f"unknown citation keys: {missing}")
+    return "[" + ", ".join(str(order[k]) for k in keys) + "]"
+out = re.sub(r"\{\{cite:([\w,]+)\}\}", cite, tpl)
+def fill(m):
+    k = m.group(1)
+    if k not in V:
+        raise SystemExit(f"unfilled placeholder: {k}")
+    return str(V[k])
+out = re.sub(r"\{\{(\w+)\}\}", fill, out)
+if "—" in out or "–" in out:
+    raise SystemExit("em or en dash found in the output")
+html_path = os.path.join(HERE, "paper.html")
+open(html_path, "w").write(out)
+
+# ------------------------------------------------------------------ pdf via headless Chrome
+chrome = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+pdf_path = os.path.join(HERE, "paper.pdf")
+import time
+if os.path.exists(pdf_path):
+    os.remove(pdf_path)
+prof = tempfile.mkdtemp(prefix="paper-chrome-")      # own profile per run; headless Chrome can linger after printing
+proc = subprocess.Popen([chrome, "--headless=new", "--disable-gpu", "--no-pdf-header-footer", f"--user-data-dir={prof}",
+                         "--use-mock-keychain", "--password-store=basic", "--virtual-time-budget=8000",
+                         f"--print-to-pdf={pdf_path}", "file://" + html_path], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+last, t0 = -1, time.time()
+while time.time() - t0 < 240:
+    time.sleep(2)
+    if proc.poll() is not None:
+        break
+    if os.path.exists(pdf_path):
+        size = os.path.getsize(pdf_path)
+        if size > 0 and size == last:
+            break
+        last = size
+if proc.poll() is None:
+    proc.terminate()
+    try:
+        proc.wait(timeout=10)
+    except subprocess.TimeoutExpired:
+        proc.kill()
+if not (os.path.exists(pdf_path) and os.path.getsize(pdf_path) > 0):
+    raise SystemExit("Chrome did not produce the PDF")
+print(f"wrote {html_path} and {pdf_path}; {len(V)} values, {len(EQ)} equations, depth results {'included' if D else 'pending'}")
