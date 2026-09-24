@@ -170,6 +170,7 @@ out["cascade"] = J("results/h2/n11_route_cascade.json")
 # ---- deeper chains (n8) ----
 out["depth"] = J("results/h2/n8_depth_chains.json")
 out["depth_k50"] = J("results/h2/n8_depth_chains_k50.json")
+out["twowiki"] = J("results/h2/w1_twowiki.json")
 json.dump(out, open("slides/deck_v2.json", "w"), indent=1)
 print(json.dumps({k: out[k] for k in ("e2e", "semantic", "keyword", "undecomposed", "ceiling_M_k10", "ceiling_I_k10", "binom_k10", "coverage", "judge_recall", "accuracy")}, indent=1, default=lambda x: round(x, 3)))
 

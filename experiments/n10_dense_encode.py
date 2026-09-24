@@ -15,7 +15,7 @@ app interpreter on this machine):
 Writes runs/n10_dense/scores.jsonl: {"key", "scores": [one per saved rank]}.
 Step 2 (certification) is experiments/n10_dense_rerank.py.
 """
-import glob, json, math, os, time
+import argparse, glob, json, math, os, time
 import torch
 import torch.nn.functional as F
 from safetensors.torch import load_file
@@ -28,7 +28,12 @@ H, L, NH, EPS = CFG["hidden_size"], CFG["num_hidden_layers"], CFG["num_attention
 DH = H // NH
 QUERY_PREFIX = "Represent this sentence for searching relevant passages: "
 DEV = "mps" if torch.backends.mps.is_available() else "cpu"
-OUT = "runs/n10_dense"; os.makedirs(OUT, exist_ok=True)
+_ap = argparse.ArgumentParser()
+_ap.add_argument("--lists", nargs="+", default=["runs/h2_judge_n300/rows.jsonl", "runs/n5_undecomposed/rows_top100.jsonl"],
+                 help="rows files: one ranked list per line with key, sub_q and passages")
+_ap.add_argument("--out", default="runs/n10_dense/scores.jsonl")
+_args = _ap.parse_args()
+OUT = os.path.dirname(_args.out); os.makedirs(OUT, exist_ok=True)
 
 W = load_file(SNAP + "model.safetensors")
 PRE = "" if "embeddings.word_embeddings.weight" in W else "bert."
@@ -106,10 +111,10 @@ if diff > 1e-3 or not sims[0] > sims[1]:
 
 # ---- 2. score every saved top-100 list ----
 lists = []
-for fn, keyf in (("runs/h2_judge_n300/rows.jsonl", lambda r: r["key"]), ("runs/n5_undecomposed/rows_top100.jsonl", lambda r: r["key"])):
+for fn in _args.lists:
     for line in open(fn):
         r = json.loads(line)
-        lists.append((keyf(r), r["sub_q"], [(p["row"], p["title"], p["text"]) for p in r["passages"]]))
+        lists.append((r["key"], r["sub_q"], [(p["row"], p["title"], p["text"]) for p in r["passages"]]))
 passages = {}
 for _, _, ps in lists:
     for row, title, text in ps:
@@ -129,7 +134,7 @@ with torch.no_grad():
     qs = [QUERY_PREFIX + q for _, q, _ in lists]
     qemb = torch.cat([encode_manual(*batch(qs[i:i + 64])).float().cpu() for i in range(0, len(qs), 64)])
 
-with open(os.path.join(OUT, "scores.jsonl"), "w") as fh:
+with open(_args.out, "w") as fh:
     for (key, q, ps), qe in zip(lists, qemb):
         fh.write(json.dumps({"key": key, "scores": [round(float(emb[row] @ qe), 6) for row, _, _ in ps]}) + "\n")
-print(f"wrote {OUT}/scores.jsonl for {len(lists)} lists in {time.time() - t0:.0f}s")
+print(f"wrote {_args.out} for {len(lists)} lists in {time.time() - t0:.0f}s")

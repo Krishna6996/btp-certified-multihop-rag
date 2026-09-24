@@ -353,6 +353,27 @@ if (N.cascade) {
   T(s, "For single routes the enumeration reproduces the offline certificate exactly (35 = 35 and 26 = 26 at k = 10), a check that the certificate is tight on this data.",
     { x: MX, y: 6.35, w: CW, h: 0.5, fontSize: 13, color: MUTED });
 }
+// ---------------------------------------------------------------- 16f second dataset (w1)
+if (N.twowiki) {
+  const t = N.twowiki, c = t.coverage, ks = Object.keys(t.k), fp = (x) => (x < 0.001 ? "< 0.001" : x < 0.01 ? x.toFixed(4) : x < 0.1 ? x.toFixed(3) : x.toFixed(2));
+  const s = slide("A second dataset: 2WikiMultihopQA", "The same pipeline on a second dataset: three hundred two-step questions drawn at random from 2WikiMultihopQA, with the predictions written down before running. The table compares the decomposed pipeline with RobustRAG on the whole question, as on MuSiQue.");
+  T(s, `${t.n} questions drawn at random from 6,433 two-step chains in 2WikiMultihopQA dev (e.g. "Who is the mother of the director of film Polish-Russian War?"), same pipeline, index and prompt; predictions registered before running. Supporting article found in this Wikipedia for ${c.article} of ${c.hops} hops, with the answer in it for ${c.answer_in_article}.`,
+    { x: MX, y: 1.35, w: CW, h: 0.95, fontSize: 15 });
+  TABLE(s, [["f = 1, RobustRAG prompt", "Decomposed, injection", "Whole question, injection", "McNemar p", "Decomposed, model M", "Whole question, model M", "Product rule (injection)"]].concat(
+    ks.map((k) => { const I = t.k[k].I, M = t.k[k].M;
+      return [`k = ${k}`, P(I.e2e), P(I.whole), fp(I.mcnemar_p), P(M.e2e), P(M.whole), `${P(I.p1)} × ${P(I.p2)} = ${P(I.product)}`]; })),
+    [1.6, 1.75, 1.85, 1.2, 1.75, 1.85, 2.13], { rowH: 0.4, y: 2.45, fontSize: 12 });
+  const kl = ks[ks.length - 1], k0 = ks[0], gap = (k) => t.k[k].I.e2e - t.k[k].I.whole;
+  const allGe = ks.every((k) => t.k[k].I.e2e >= t.k[k].I.whole);
+  const inside = ks.filter((k) => ["10", "100"].includes(k)).reduce((a, k) => a + ["M", "I"].filter((m) => t.k[k][m].product_inside_ci).length, 0);
+  const cells = ks.filter((k) => ["10", "100"].includes(k)).length * 2;
+  BL(s, [
+    `Pattern (W1-P1): decomposed ${allGe ? "at or above" : "not always above"} the whole question at every k measured; gap ${P(gap(k0))} at k = ${k0} and ${P(gap(kl))} at k = ${kl}.`,
+    `Product rule (W1-P2): inside the 95% interval in ${inside} of ${cells} cells measured so far.`,
+    t.dense ? `Dense re-ranking (W1-P3): decomposed ${P(t.dense["10"].I.dec_bm25)} → ${P(t.dense["10"].I.dec_dense)} at k = 10 (injection).` : "Dense re-ranking needs answers for all 100 passages (stage two).",
+    `H1 on a second dataset: bridge / final certified = ${t.k[k0].I.h1_ratio == null ? "n/a" : t.k[k0].I.h1_ratio.toFixed(2)} at k = ${k0} (injection), interval ${t.k[k0].I.h1_ci ? t.k[k0].I.h1_ci.map((v) => v.toFixed(2)).join(" to ") : "n/a"}.`,
+  ], { x: MX, y: 2.45 + 0.4 * (ks.length + 1) + 0.3, w: CW, h: 2.4, fontSize: 14 });
+}
 // ---------------------------------------------------------------- 17 binomial model
 {
   const b = N.binom_k10, b2 = N.binom_k20;

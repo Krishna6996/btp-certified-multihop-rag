@@ -27,6 +27,10 @@ P0 = lambda x: f"{round(100 * x)}%"
 def fp(p):
     return f"{p:.4f}" if p < 0.01 else f"{p:.2f}"
 
+def cite_str(key):
+    order_ = {r["key"]: i + 1 for i, r in enumerate(REFS)}
+    return f"[{order_[key]}]"
+
 # ------------------------------------------------------------------ numbers
 V = {}
 KS = N["ks"]
@@ -244,6 +248,57 @@ V["tab_cascade"] = table(["Design (questions of 300 certified under every attack
      f"<b>{cm('10')['fallback_exact_WD']}</b>", f"<b>{cm('20')['fallback_exact_WD']}</b>"],
     ["Check decomposed, else whole-question majority", ci("10")["fallback_DW"], ci("20")["fallback_DW"], cm("10")["fallback_exact_DW"], cm("20")["fallback_exact_DW"]],
 ], "num")
+
+# second dataset (w1), only when the run has finished
+TW = N.get("twowiki")
+V["tab_article_no"] = "11" if TW else "10"
+if TW:
+    tks = list(TW["k"].keys()); c = TW["coverage"]
+    fp4 = lambda x: f"{x:.4f}" if x < 0.01 else (f"{x:.3f}" if x < 0.1 else f"{x:.2f}")
+    rows_tw = [[f"k = {k}", f"{P(TW['k'][k]['I']['e2e'])} ({P(TW['k'][k]['I']['e2e_wilson'][0])} to {P(TW['k'][k]['I']['e2e_wilson'][1])})",
+                P(TW["k"][k]["I"]["whole"]), fp4(TW["k"][k]["I"]["mcnemar_p"]), P(TW["k"][k]["M"]["e2e"]), P(TW["k"][k]["M"]["whole"]),
+                f"{P(TW['k'][k]['I']['p1'])} &times; {P(TW['k'][k]['I']['p2'])} = {P(TW['k'][k]['I']['product'])}"] for k in tks]
+    tab_tw = table(["2WikiMultihopQA, f = 1", "Decomposed, injection (95% CI)", "Whole question, injection", "McNemar p",
+                    "Decomposed, model M", "Whole question, model M", "Per-hop product (injection)"], rows_tw, "num")
+    k0, kl = tks[0], tks[-1]
+    gap = lambda k: TW["k"][k]["I"]["e2e"] - TW["k"][k]["I"]["whole"]
+    all_ge = all(TW["k"][k]["I"]["e2e"] >= TW["k"][k]["I"]["whole"] for k in tks)
+    p1_ok = all_ge and ("100" in tks) and gap("100") > gap("10")
+    cells = [(k, m) for k in tks if k in ("10", "100") for m in ("M", "I")]
+    inside = sum(TW["k"][k][m]["product_inside_ci"] for k, m in cells)
+    h1 = TW["k"][k0]["I"]
+    verdicts = [f"W1-P1 (decomposed at or above the whole question at every <span class='m'>k</span>, with a larger gap at <span class='m'>k</span> = 100 than at 10): "
+                + ("holds." if p1_ok else ("not yet testable: <span class='m'>k</span> = 100 needs the second extraction stage." if "100" not in tks else "fails.")),
+                f"W1-P2 (product rule): the product lies inside the 95% interval in {inside} of {len(cells)} cells measured"
+                + (", as predicted." if len(cells) == 4 and inside >= 3 else ("; the full test needs <span class='m'>k</span> = 100." if len(cells) < 4 else ", so it fails."))]
+    if TW.get("dense"):
+        dI = TW["dense"]["10"]["I"]
+        verdicts.append(f"W1-P3 (dense re-ranking): decomposed certification under injection at <span class='m'>k</span> = 10 goes from {P(dI['dec_bm25'])} to {P(dI['dec_dense'])}, so it "
+                        + ("holds." if dI["dec_dense"] > dI["dec_bm25"] else "fails."))
+    ratio_txt = "undefined" if h1["h1_ratio"] is None else f"{h1['h1_ratio']:.2f}"
+    verdicts.append(f"H1 on a second dataset: the ratio of certified rates (bridge over final) is {ratio_txt}"
+                    + (f" (bootstrap 95% interval {h1['h1_ci'][0]:.2f} to {h1['h1_ci'][1]:.2f})" if h1["h1_ci"] else "")
+                    + f" at <span class='m'>k</span> = {k0} under injection; the registered rule needs at least 1.5 with the interval excluding 1.")
+    V["twowiki_section"] = (
+        "<h3>7.11 &nbsp;A second dataset: 2WikiMultihopQA</h3>"
+        f"<p>Every result above is on MuSiQue. We ran the same pipeline on 2WikiMultihopQA {cite_str('twowiki')}, with predictions registered before any retrieval or model call. "
+        "Its compositional and inference questions carry a two-triple evidence chain, which gives the sub-questions directly: for \"Who is the mother of the director of film "
+        "Polish-Russian War?\" they are \"Polish-Russian War &gt;&gt; director\" and then \"Xawery &#379;u&#322;awski &gt;&gt; mother\". "
+        f"We drew {TW['n']} of the 6,433 such dev questions at random ({TW['types'].get('compositional', 0)} compositional, {TW['types'].get('inference', 0)} inference); "
+        "the MuSiQue set was the first 300 in file order. About 9% of 2WikiMultihopQA answers are dates, so dates were compared in canonical form, a rule declared before the run.</p>"
+        f"<p>The supporting article is found in this Wikipedia for {c['article']} of {c['hops']} hops, with the answer in it for {c['answer_in_article']}; "
+        f"BM25 retrieves such a passage in the top 10 for {c['retrieved10']} of those and in the top 100 for {c['retrieved100']}.</p>"
+        f"<div class='tablewrap'><div class='caption'><b>Table 10.</b> 2WikiMultihopQA, {TW['n']} random questions, RobustRAG's prompt.</div>{tab_tw}</div>"
+        "<ul>" + "".join(f"<li>{v}</li>" for v in verdicts) + "</ul>")
+    V["threat_datasets"] = ("<b>Two datasets, one retriever, one model family.</b> MuSiQue and 2WikiMultihopQA, BM25, Claude. "
+                            "Both datasets are built from Wikipedia; a dataset outside Wikipedia, another retriever and another model family remain untested.")
+    V["abs_twowiki"] = (f" On a second dataset, 300 random 2WikiMultihopQA questions, decomposition certifies {P(TW['k'][k0]['I']['e2e'])} at <span class='m'>k</span> = {k0} "
+                        f"against {P(TW['k'][k0]['I']['whole'])} for the whole question.")
+else:
+    V["twowiki_section"] = ""
+    V["threat_datasets"] = ("<b>One dataset, one retriever, one model family.</b> MuSiQue, BM25 and Claude only. "
+                            "Every claim about multi-hop certification is a claim about this combination until it is repeated.")
+    V["abs_twowiki"] = ""
 
 # deeper chains (n8), only when the run has finished
 D = N.get("depth")
