@@ -365,12 +365,14 @@ if (N.depth) {
     { x: 2.35, y: 1.36, w: CW - 1.75, h: 0.9, fontSize: 15 });
   TABLE(s, [["Hops", "Questions", "Threat model", "Per-hop rates", "Product", "End to end (95% CI)", "Whole question"],
     two("I"), deep("3", "I"), deep("4", "I"), two("M"), deep("3", "M"), deep("4", "M")],
-    [0.7, 1.15, 1.45, 3.1, 1.1, 2.9, 1.73], { rowH: 0.38, y: 2.4, fontSize: 12 });
+    [0.7, 1.15, 1.45, 3.1, 1.1, 2.9, 1.73], { rowH: 0.36, y: 2.25, fontSize: 12 });
+  const D3 = D["3"].I, bonfD = 0.05 / 4;
   BL(s, [
-    `Product rule: the product lies outside the 95% interval in ${outside} of 4 cells (registered: falsified at 2 or more), so it ${outside >= 2 ? "fails" : "holds"}.`,
+    `Product rule: the product lies outside the 95% interval in ${outside} of 4 cells (registered: falsified at 2 or more), so it ${outside >= 2 ? "fails" : "holds"}. None of the deeper hops appears in the two-hop set.`,
     (p2 ? "Depth cost: end to end falls with each added hop under both threat models, as predicted." : "Depth cost: the predicted fall with each added hop does not hold under both threat models, so this prediction fails."),
-    `MuSiQue reuses sub-questions across its deeper questions: the 3-hop set has ${D["3"].hop_instances} hop instances but ${D["3"].unique_sub_questions} distinct sub-questions, the 4-hop set ${D["4"].hop_instances} and ${D["4"].unique_sub_questions}. The effective sample is smaller than the question count.`,
-  ], { x: MX, y: 5.25, w: CW, h: 1.6, fontSize: 14 });
+    `Not predicted: at three hops the whole question certifies more, ${P(D3.undecomposed)} vs ${P(D3.e2e)} under injection (${D3.undecomposed_only} vs ${D3.decomposed_only} questions, p = ${D3.mcnemar_p.toFixed(3)}${D3.mcnemar_p < bonfD ? "" : ", not below 0.0125 after correcting for 4 depth tests"}). The third hop certifies only ${P(D3.per_position[2])}, so the product collapses.`,
+    `Distinct sub-questions: ${D["3"].unique_sub_questions} of ${D["3"].hop_instances} hop instances at three hops, ${D["4"].unique_sub_questions} of ${D["4"].hop_instances} at four, so the effective sample is smaller than the question count.`,
+  ], { x: MX, y: 4.95, w: CW, h: 2.0, fontSize: 13 });
 }
 // ---------------------------------------------------------------- 19 failure types
 {
@@ -505,7 +507,7 @@ if (N.depth) {
   const s = slide("Next steps", "Concrete actions, in order. Run a second dataset on the same index. Report injection as the main threat model and count model M's budget in articles. Find a sound way to combine the decomposed and whole-question routes, since they certify different questions. Then improve ranking, try dense retrieval, add a grounding check, and validate the judge.");
   BL(s, [
     "Run 2WikiMultihopQA through the same pipeline and index; its per-hop evidence triples map directly onto MuSiQue-style sub-questions. Then HotpotQA. Use random samples.",
-    "Report injection as the main threat model. For model M, count the attacker's budget in articles.",
+    "Report injection as the main threat model. For model M, count the attacker's budget in articles. Repeat the 3- and 4-hop test at k = 50 and 100, where decomposition pulled ahead at two hops.",
     "Combine the two routes soundly. \"Answer with whichever route passes its check\" is unsound: a route whose clean plurality is wrong can be pushed over its check. Under model M a cascade is sound if the answering route has clean margin above 4f and no earlier route has a wrong answer leading its clean votes. Measure how often that holds.",
     "Better ranking: re-rank BM25's top 100 (the gold passage is in the top 100 for 75% of hops, the top 10 for about half), and add the question's context to each hop's query. Then dense retrieval (e5-large-v2, Contriever).",
     "Grounding check: count a vote only if the passage entails the answer, and report how much certification remains.",
@@ -527,7 +529,7 @@ if (N.depth) {
     `On the whole two-hop question, isolation certifies ${P(uk["10"].M.und)} (model M) to ${P(uk["10"].I.und)} (injection) at k = 10: a passage must state both facts, or the model must know one.`,
     "Theorem 1: certify hop 1 as stable, then hop 2, at one shared budget f. This makes decomposition sound.",
     `Decomposed, k = 10: ${P(uk["10"].M.dec)} (model M) to ${P(uk["10"].I.dec)} (injection), ${P(N.keyword["10"])} with RobustRAG's certificate; ${P(N.e2e.B_I[3])} under injection at k = 100. ${cmpText}, and the two routes certify different questions.`,
-    `A binomial model explains the per-hop rate, and end to end is close to the product of the hops.`,
+    N.depth ? `End to end is close to the product of the per-hop rates, and that held on 3- and 4-hop questions registered in advance: ${P(N.depth.depths["3"].I.e2e)} and ${P(N.depth.depths["4"].I.e2e)} certified (injection, k = 10). At three hops the whole question certifies more.` : `A binomial model explains the per-hop rate, and end to end is close to the product of the hops.`,
     `Under model M, counting the attacker's budget in articles instead of passages cuts certification to ${P(N.article.B[0][1])} at k = 10. Injection is unaffected.`,
     `When the certificate fires it is right ${P0(N.m7[0][0])} of the time, and the attack changed none of ${N.attack_cert_total} certified answers.`,
   ], { x: MX, y: 1.4, w: CW, h: 5.4, fontSize: 17 });

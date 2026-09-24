@@ -3254,3 +3254,35 @@ standard depth only. Decomposition's advantage is a deep-retrieval effect, and
 under RobustRAG's own certificate it roughly doubles the certified rate from
 k = 20 on. Either route together would cover 32.3% at k = 100 (injection), still
 not a sound rule. H3 is scored at k = 10, so its verdict does not change.
+
+## N8-RESULT | 2026-09-24T10:26Z | [EXP] Deeper chains: both registered predictions hold, and the whole question wins at three hops
+
+**What ran.** As registered in N8-PREREG: 300 MuSiQue `3hop1` chains and all
+244 `4hop1` chains with a supporting paragraph for every hop, RobustRAG's prompt,
+k = 10, f = 1, plus RobustRAG on the whole question. 1,096 distinct queries
+(552 sub-questions, 544 whole questions), 10,960 extraction calls, $9.24, no
+missing answers. None of the 1,876 deeper hop instances is in the two-hop set.
+
+| hops | model | per-hop rates | product | end to end (95% CI) | whole question | whole only / decomposed only | McNemar p |
+|---|---|---|---|---|---|---|---|
+| 3 | injection | 36.3%, 50.7%, 11.7% | 2.1% | 5/300 = 1.7% (0.7-3.8%) | 16/300 = 5.3% | 14 / 3 | 0.013 |
+| 3 | model M | 25.0%, 45.3%, 6.0% | 0.7% | 0/300 = 0.0% (0.0-1.3%) | 7/300 = 2.3% | 7 / 0 | 0.016 |
+| 4 | injection | 34.4%, 28.7%, 37.3%, 25.0% | 0.9% | 2/244 = 0.8% (0.2-2.9%) | 3/244 = 1.2% | 3 / 2 | 1.0 |
+| 4 | model M | 22.9%, 22.5%, 28.7%, 17.2% | 0.3% | 0/244 = 0.0% (0.0-1.6%) | 2/244 = 0.8% | 2 / 0 | 0.5 |
+
+**Verdicts.** P1 (product rule): the product lies inside the 95% interval in
+4 of 4 cells, so it HOLDS. P2 (depth cost): end to end at three hops is below
+the two-hop rate (1.7% vs 11.7% injection, 0.0% vs 7.0% model M) and four hops
+is at or below three, so it HOLDS.
+
+**Not predicted.** At three hops the whole question certifies more than
+decomposition (5.3% vs 1.7% under injection, p = 0.013; 2.3% vs 0.0% under
+model M, p = 0.016). Neither p is below 0.0125, the Bonferroni threshold for the
+four depth comparisons, so this is suggestive. The mechanism is the third hop,
+which certifies only 11.7% (injection): the product collapses, while the whole
+question still finds passages or reader memory that carry the final fact. At
+two hops decomposition only pulled ahead with deeper retrieval (N5-DEPTH), and
+this test used k = 10, so the obvious next run is the same test at k = 50 and 100.
+MuSiQue reuses sub-questions heavily at depth (312 distinct of 900 hop
+instances at three hops, 269 of 976 at four), so the effective sample is
+smaller than the question count.

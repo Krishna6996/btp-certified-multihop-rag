@@ -58,7 +58,13 @@ RESEARCH_LOG entries NEUTRAL-1 and NEUTRAL-2.
 - **Model M with the budget counted in articles** (one edit changes every
   passage of an article): 7.0% -> 0.7% at k = 10, 16.3% -> 3.7% at k = 100.
   Injection is unaffected. Lead with injection.
-- Details: RESEARCH_LOG N5-BASELINE, N5-DEPTH and N9-ARTICLE; docs/REVIEW.md E5, E13, E14.
+- **Deeper chains (N8, registered in advance), RobustRAG prompt, k = 10:** the
+  product rule holds out of sample (4 of 4 cells) and end to end falls with
+  depth: 1.7% at three hops and 0.8% at four under injection (0.0% under model
+  M). At three hops the whole question certifies more (5.3% vs 1.7%, p = 0.013,
+  not significant after correcting for four tests), because the third hop
+  certifies only 11.7%.
+- Details: RESEARCH_LOG N5-BASELINE, N5-DEPTH, N8-RESULT and N9-ARTICLE; docs/REVIEW.md E5, E13, E14.
 
 ## CURRENT SCOREBOARD (2026-09-22)
 

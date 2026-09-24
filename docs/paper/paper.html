@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Certifying Multi-Hop Answers Against Corpus Poisoning</title>
+<style>
+@page { size: A4; margin: 20mm 19mm 22mm 19mm; }
+:root { --ink: #1a1a1a; --muted: #555; --rule: #b9bec7; --head: #eef1f5; --link: #184f95; }
+body { font-family: "Charter", "Georgia", "Times New Roman", serif; font-size: 10.5pt; line-height: 1.42; color: var(--ink); background: #fff; margin: 0; }
+h1 { font-size: 17pt; text-align: center; margin: 0 0 8pt; line-height: 1.25; }
+.authors { text-align: center; font-size: 10.5pt; margin-bottom: 2pt; }
+.affil { text-align: center; font-size: 9.5pt; color: var(--muted); }
+.draft { text-align: center; font-size: 9pt; color: #8a2a1a; margin-top: 5pt; }
+.abstract { margin: 14pt 26pt 10pt; font-size: 9.8pt; }
+.abstract p { text-align: justify; }
+h2 { font-size: 12.5pt; margin: 16pt 0 5pt; break-after: avoid; }
+h3 { font-size: 10.8pt; margin: 11pt 0 4pt; break-after: avoid; }
+p { margin: 0 0 7pt; text-align: justify; hyphens: auto; }
+ul, ol { margin: 0 0 7pt; padding-left: 20pt; }
+li { margin-bottom: 3pt; }
+.m { font-style: italic; }
+.eqrow { position: relative; text-align: center; margin: 7pt 0; break-inside: avoid; }
+.eqrow img { max-width: 92%; vertical-align: middle; }
+.eqn { position: absolute; right: 0; top: 50%; transform: translateY(-50%); font-size: 10pt; }
+.thm { margin: 8pt 0; }
+.proof { margin: 4pt 0 8pt; }
+figure { margin: 10pt 0; text-align: center; break-inside: avoid; }
+figure img { max-width: 100%; }
+figcaption, .caption { font-size: 9pt; color: #333; text-align: left; margin: 4pt 0 2pt; }
+.tablewrap { break-inside: avoid; margin: 8pt 0 10pt; }
+table { border-collapse: collapse; margin: 3pt auto 0; font-size: 8.8pt; }
+th, td { border-top: 0.5pt solid var(--rule); border-bottom: 0.5pt solid var(--rule); padding: 2.6pt 6pt; text-align: left; vertical-align: top; }
+th { background: var(--head); font-weight: bold; }
+table.num td { white-space: nowrap; }
+table.num td:first-child { white-space: normal; }
+ol.refs { font-size: 9pt; padding-left: 20pt; }
+ol.refs li { margin-bottom: 3pt; }
+a { color: var(--link); text-decoration: none; }
+code { font-family: Menlo, Consolas, monospace; font-size: 8.6pt; }
+pre { font-family: Menlo, Consolas, monospace; font-size: 8.4pt; background: #f5f6f8; padding: 6pt 8pt; white-space: pre-wrap; break-inside: avoid; }
+.note { font-size: 9.2pt; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<h1>Certifying Multi-Hop Answers Against Corpus Poisoning:<br>Composition, Evidence Support, and the Limits of Isolation</h1>
+<div class="authors">Krishna Goel (2023EE30213) &nbsp;&middot;&nbsp; Naman Sharma &nbsp;&middot;&nbsp; Advisor: Prof. Sougata Mukherjea</div>
+<div class="affil">Department of Electrical Engineering, Indian Institute of Technology Delhi</div>
+<div class="draft">Internal draft for peer review. Every number is computed from saved runs by <code>docs/paper/build_paper.py</code>.</div>
+
+<div class="abstract">
+<p><b>Abstract.</b> Certified defenses for retrieval-augmented generation (RAG), such as RobustRAG, answer a question from each retrieved passage in isolation and aggregate the answers, so an attacker who plants <span class="m">f</span> passages changes at most <span class="m">f</span> votes. Multi-hop questions strain this design because the evidence for the answer is usually split across passages. We study certification for two-hop questions. We prove that decomposing the question and certifying each hop is sound if the first hop is certified stable before the second hop's query is formed, with one attack budget shared across hops. We then measure certification on 300 two-hop MuSiQue questions over the 21,015,324-passage DPR Wikipedia with BM25 retrieval, against five hypotheses registered before the experiments. At <span class="m">k</span> = 10 and <span class="m">f</span> = 1, 7.0% to 11.7% of questions are certified end to end with RobustRAG's prompt (8.3% with its keyword certificate), against 4.0% to 8.7% (5.0%) for RobustRAG applied to the whole question; at this depth the difference is not significant. The gap grows with retrieval depth and becomes significant at <span class="m">k</span> = 100 (25.3% vs 15.0%, McNemar <span class="m">p</span> = 0.0004) and, with the keyword certificate, at <span class="m">k</span> = 50 (20.7% vs 11.0%, <span class="m">p</span> = 0.0004). A binomial model of retrieved support predicts the per-hop rate (0.169 predicted, 0.170 measured), and the end-to-end rate is close to the product of the per-hop rates. On MuSiQue's three- and four-hop chains the product rule, registered in advance, holds: certification falls to 1.7% and 0.8% at <span class='m'>k</span> = 10, and at three hops the whole question certifies more than decomposition. An internal review found that under the modification threat model the attacker's budget must be counted in articles rather than passages, which lowers certification from 7.0% to 0.7% at <span class="m">k</span> = 10, and that some certified votes are not supported by their passage. When a hop is certified, its answer is correct 97.1% of the time.</p>
+</div>
+
+<h2>1 &nbsp;Introduction</h2>
+
+<p>Retrieval-augmented generation answers a question from passages retrieved out of a large corpus. Anyone who can add text to that corpus can try to steer the answer. PoisonedRAG [2] reports 90% attack success with five planted texts per target question in knowledge bases of millions of texts. Defenses that detect poisoned text are themselves models reading attacker-controlled input, so they can be attacked in turn. Certified defenses offer something different: a proof that, for a stated attacker budget, no admissible attack changes the answer.</p>
+
+<p>RobustRAG [1] is the reference certified defense. It answers the question from each retrieved passage separately and aggregates the answers, by keyword voting or by decoding aggregation. A planted passage controls only its own vote, so a large enough margin of votes certifies the output. The design assumes that one passage is enough to answer. Multi-hop questions break that assumption. "Who is the spouse of the Green performer?" needs one fact linking the album <i>Green</i> to Steve Hillage and another linking Hillage to Miquette Giraudy, and the two facts usually sit in different articles.</p>
+
+<p>The natural fix is decomposition: first ask who performed <i>Green</i>, then ask about the answer. RobustRAG's discussion and later work [5] point this way. Decomposition opens a new attack surface, though. The second question is written from the first answer, so an attacker can target the first hop and redirect the whole chain [4]. A per-hop certificate would then certify the right answer to the wrong question.</p>
+
+<p>We ask whether certification extends soundly to two-hop questions, and what limits it in practice. Our contributions:</p>
+<ol>
+<li><b>A composition theorem.</b> Certifying hop 1 as stable and then hop 2, with one budget <span class="m">f</span> shared across hops, certifies the final answer (Theorem 1). Hop-1 stability is necessary, and splitting the budget between hops is unsound.</li>
+<li><b>A pre-registered measurement.</b> On 300 two-hop MuSiQue questions [10] over 21,015,324 Wikipedia passages, we test five hypotheses whose pass and fail rules were fixed before the experiments. Two are confirmed, two falsified and one is inconclusive.</li>
+<li><b>A paired comparison with RobustRAG on the whole question.</b> At standard depth the two are close (11.7% vs 8.7% under injection at <span class="m">k</span> = 10, <span class="m">p</span> = 0.23). Decomposition's advantage grows with retrieval depth and is significant at <span class="m">k</span> = 100 and, under RobustRAG's own keyword certificate, at <span class="m">k</span> = 50.</li>
+<li><b>A support model.</b> A binomial model over the number of retrieved supporting passages predicts the per-hop certification rate, and end-to-end certification is close to the product of the per-hop rates. The model explains why the rate is low at standard depth. The same product rule, registered in advance, predicts the three- and four-hop results.</li>
+<li><b>Two threat-model findings.</b> Under modification the attacker's budget must count articles, because one edit changes every retrieved chunk of an article; counting articles lowers certification from 7.0% to 0.7%. And some correct votes are not supported by their passage, so a certified answer is not necessarily grounded in the retrieved text.</li>
+</ol>
+<p>We also report a controlled attack on the decomposer in which the attack changed 0 of 614 certified answers, and the precision of certification. Section 8 lists the errors we found in our own first analysis and how each one changed the numbers.</p>
+
+<h2>2 &nbsp;Background and related work</h2>
+
+<p><b>Certification by partition and vote.</b> Deep Partition Aggregation [8] and bagging-based certification [9] run one model per disjoint part of the data and aggregate by vote; an attacker who controls <span class="m">f</span> parts changes at most <span class="m">f</span> votes, which gives the majority-with-faults certificate used throughout this paper. RobustRAG [1] applies the idea at inference time, with retrieved passages as the parts. Weller et al. [6] use answer redundancy across retrieved passages as a heuristic defense against disinformation; their rule (more than five of 100 passages agree) is the same count at <span class="m">f</span> = 2. C-RAG [7] certifies generation risk for RAG under distributional assumptions rather than against a worst-case attacker.</p>
+
+<p><b>Attacks.</b> PoisonedRAG [2] crafts passages that are retrieved for a target question and steer its answer. KidnapRAG [4] hijacks the reasoning of multi-step, agentic RAG by planting documents that redirect intermediate steps; this is the failure that hop-1 stability rules out in our theorem. Through the Stealth Lens [3] proposes attention-aware defenses and reports that, for multi-hop questions over Wikipedia at <span class="m">k</span> = 10, isolated per-passage responses are always "I don't know". We test that claim directly in Section 7.3 and find it mostly, but not always, true on MuSiQue.</p>
+
+<p><b>Multi-hop QA and decomposition.</b> MuSiQue [10] composes two- to four-hop questions from single-hop questions and was built to reduce shortcuts; each hop carries a gold sub-question, answer and supporting paragraph. HotpotQA [13] and 2WikiMultihopQA [12] are the other standard benchmarks, and 2WikiMultihopQA ships per-hop evidence triples. Kumar [5] argues that per-chunk verification fails on multi-hop RAG and that decomposition repairs it. We ask the certification version of that question and measure the undecomposed baseline, which shows where the repair matters and where it does not.</p>
+
+<p><b>Retrieval.</b> We use BM25 [16] over the DPR Wikipedia split [11]. Dense retrievers such as Contriever [15] and E5 [14] are future work.</p>
+
+<h2>3 &nbsp;Setting and threat models</h2>
+
+<h3>3.1 &nbsp;Isolate then aggregate</h3>
+<p>Let <span class="m">q</span> be a question, <span class="m">C</span> the corpus and <span class="m">R<sub>k</sub></span>(<span class="m">q</span>; <span class="m">C</span>) the top-<span class="m">k</span> passages <span class="m">p</span><sub>1</sub>, &hellip;, <span class="m">p<sub>k</sub></span>. A reader <span class="m">G</span> answers from one passage at a time, and the answers are counted:</p>
+<div class="eqrow"><img src="eq/isolate.svg" alt="isolate"><span class="eqn">(1)</span></div>
+<p>An answer <span class="m">a<sub>j</sub></span> = &perp; ("I don't know") casts no vote. <span class="m">W</span> and <span class="m">U</span> denote the vote counts of the winner and the runner-up, <span class="m">N</span><sub>0</sub> denotes counts on the clean corpus, and <span class="m">a</span>* is the gold answer.</p>
+
+<h3>3.2 &nbsp;Threat models and offline certificates</h3>
+<p>The attacker publishes a set <span class="m">A</span> of at most <span class="m">f</span> passages, and retrieval runs over <span class="m">C</span> &cup; <span class="m">A</span>. Following RobustRAG we use two models.</p>
+<p><b>Modification (model M).</b> The attacker may replace any <span class="m">f</span> of the <span class="m">k</span> retrieved passages. Each replacement can remove one vote for <span class="m">a</span>* and add one for a rival <span class="m">u</span>:</p>
+<div class="eqrow"><img src="eq/m_bounds.svg" alt="m bounds"><span class="eqn">(2)</span></div>
+<p>so the gold answer survives every attack if (Proposition 1)</p>
+<div class="eqrow"><img src="eq/m_cert.svg" alt="m cert"><span class="eqn">(3)</span></div>
+<p><b>Injection (model I, RobustRAG's default).</b> Planted passages rank at the top and push the lowest-ranked <span class="m">f</span> clean passages out. Nothing inside the top <span class="m">k</span> &minus; <span class="m">f</span> can be removed, so counting over those passages it is enough that</p>
+<div class="eqrow"><img src="eq/i_cert.svg" alt="i cert"><span class="eqn">(4)</span></div>
+<p>For <span class="m">f</span> = 1 and votes in rank order [G, G, G, x, x], injection counts the top four and 3 &minus; 1 = 2 &gt; 1, so the answer is certified; model M counts all five and 3 &minus; 2 = 1 is not greater than 2, so it is not.</p>
+
+<h3>3.3 &nbsp;Runtime certificate</h3>
+<p>At deployment the gold answer is unknown and only the attacked counts are visible. The attacker's votes may sit in the winner's pile and the displaced honest passages may all have voted for the runner-up, so under either model (Proposition 2)</p>
+<div class="eqrow"><img src="eq/runtime.svg" alt="runtime"><span class="eqn">(5)</span></div>
+<p>This certifies stability, not correctness: if the corpus is itself wrong, a stable vote can be wrong. We report correctness separately (Section 7.7).</p>
+
+<h3>3.4 &nbsp;RobustRAG's keyword certificate</h3>
+<p>RobustRAG does not vote on whole answers. From the <span class="m">L</span> non-abstaining answers it extracts keywords, keeps those that occur in at least &tau; answers, and generates the final answer from the kept keywords:</p>
+<div class="eqrow"><img src="eq/kw_tau.svg" alt="tau"><span class="eqn">(6)</span></div>
+<p>Under injection with budget <span class="m">f</span>, counting the top <span class="m">k</span> &minus; <span class="m">f</span> answers (<span class="m">L</span>&prime; of them non-abstaining), keywords split into those that survive any attack (&#x1D4D1;) and borderline ones (&#x1D4D0;):</p>
+<div class="eqrow"><img src="eq/kw_sets.svg" alt="keyword sets"><span class="eqn">(7)</span></div>
+<p>and the answer is certified if every subset of the borderline keywords still yields a correct answer:</p>
+<div class="eqrow"><img src="eq/kw_cert.svg" alt="keyword certificate"><span class="eqn">(8)</span></div>
+<p>We reimplemented this from RobustRAG's released code: its keyword extraction, its answer prompt, its correctness check (substring match against any gold alias), and its rule of skipping a question when |&#x1D4D0;| &gt; 14. Each subset costs one model call; we stop at the first failing subset.</p>
+
+<h2>4 &nbsp;Certifying multi-hop answers</h2>
+
+<h3>4.1 &nbsp;Isolation on the whole question</h3>
+<p>RobustRAG run unchanged on a two-hop question <span class="m">Q</span> is sound but weak. By the support bound (Lemma 1, Section 5), a passage can vote for the final answer only if it supports it, and with a reader that uses only the passage this means the passage states both facts:</p>
+<div class="eqrow"><img src="eq/joint.svg" alt="joint support"><span class="eqn">(9)</span></div>
+<p>A reader with parametric knowledge can also vote correctly from a passage that states only the first fact. Such votes are clean, since the attacker cannot change them without replacing the passage, but they are not grounded in the passage. Section 7.3 measures both effects.</p>
+
+<h3>4.2 &nbsp;Decomposition</h3>
+<p>Write the question as a chain</p>
+<div class="eqrow"><img src="eq/decomp.svg" alt="decomposition"><span class="eqn">(10)</span></div>
+<p>where <span class="m">T</span> is a template fixed by <span class="m">Q</span>, with one slot for the bridge entity <span class="m">a</span><sub>1</sub>. In MuSiQue the templates are the gold sub-questions. In an earlier check on 150 questions, a reader choosing the second relation from the question alone and one conditioned on hop-1 evidence agreed 98.7% of the time, and each was correct 95.3% of the time. So at two hops the attacker can corrupt the slot but, in practice, not the template.</p>
+
+<h3>4.3 &nbsp;Composition under a shared budget</h3>
+<p class="thm"><b>Theorem 1.</b> Let <span class="m">Q</span> be a two-hop question with <span class="m">q</span><sub>2</sub> = <span class="m">T</span>(<span class="m">a</span><sub>1</sub>), and let the attacker publish <span class="m">A</span>, |<span class="m">A</span>| &le; <span class="m">f</span>, once. If (i) the hop-1 vote is certified stable at budget <span class="m">f</span> (Proposition 2), and (ii) hop 2's answer is certified at budget <span class="m">f</span> (Proposition 1, or (4) under injection), then the final answer equals the clean system's final answer:</p>
+<div class="eqrow"><img src="eq/theorem.svg" alt="theorem"><span class="eqn">(11)</span></div>
+<p class="proof"><i>Proof.</i> By (i), for every admissible <span class="m">A</span> the hop-1 winner equals the clean hop-1 winner, so <span class="m">a</span><sub>1</sub> = <span class="m">a</span><sub>1</sub><sup>clean</sup> and</p>
+<div class="eqrow"><img src="eq/proof.svg" alt="proof"><span class="eqn">(12)</span></div>
+<p class="proof">that is, hop-2 retrieval is the clean retrieval with at most <span class="m">f</span> planted passages. This is exactly the hypothesis of (ii), so the hop-2 winner equals the clean hop-2 winner. &#8718;</p>
+<p>The algebra is two substitutions. The content is in two accounting choices:</p>
+<ul>
+<li><b>Hop-1 stability is necessary.</b> Without it, <span class="m">q</span><sub>2</sub> is chosen by the attacker and "the clean answer to <span class="m">q</span><sub>2</sub>" is not defined. A per-hop certificate then certifies the right answer to the wrong question, which is the KidnapRAG failure [4].</li>
+<li><b>The budget is shared and each hop is certified at the full <span class="m">f</span>.</b> The attacker publishes <span class="m">A</span> once and the same passages can be retrieved for both hops. Splitting the budget as <span class="m">f</span><sub>1</sub> + <span class="m">f</span><sub>2</sub> = <span class="m">f</span> assumes the attacker must divide documents between hops, which they need not do, so it is unsound.</li>
+</ul>
+<p>By induction the result extends to <span class="m">h</span> hops: every intermediate hop certified stable and the last hop certified, all at the same <span class="m">f</span>.</p>
+
+<h3>4.4 &nbsp;The attacker's unit under modification</h3>
+<p>Model M counts passages, but DPR stores each Wikipedia article as consecutive 100-word passages, and a top-<span class="m">k</span> list often holds several passages of one article. An attacker who edits one article changes all of them. Let <span class="m">c<sub>j</sub></span> be the number of retrieved passages from article <span class="m">j</span>. Replacing every passage of a set <span class="m">S</span> of at most <span class="m">f</span> articles lowers the margin by at most twice their total, so a sufficient condition (Proposition 3) is</p>
+<div class="eqrow"><img src="eq/article.svg" alt="article-level certificate"><span class="eqn">(13)</span></div>
+<p>With one passage per article this reduces to (3). We check the exact condition by enumeration (every set of <span class="m">f</span> articles, every target label) in a tested function, <code>article_level_certified</code>, which equals the passage-level certificate when no article repeats. Injection is unaffected: planted passages are new documents and the budget counts them directly.</p>
+
+<h2>5 &nbsp;A support model of certification</h2>
+
+<p class="thm"><b>Lemma 1</b> (support bound; prior work). Let <span class="m">r</span> be the number of retrieved passages that support <span class="m">a</span>*. Then</p>
+<div class="eqrow"><img src="eq/lemma.svg" alt="lemma"><span class="eqn">(14)</span></div>
+<p>because a passage can vote for <span class="m">a</span>* only if it supports it and each passage votes once. Combined with (3) and (4), a certificate requires</p>
+<div class="eqrow"><img src="eq/corollary.svg" alt="corollary"><span class="eqn">(15)</span></div>
+<p>This is the classical majority-with-faults bound [8, 9, 1]; we use it and do not claim it.</p>
+
+<p><b>Per-hop rate.</b> Suppose each supporting passage yields a correct vote independently with probability &eta;, and let &pi;(<span class="m">r</span>) be the share of hops with <span class="m">r</span> supporting passages in the top <span class="m">k</span>. Ignoring rival votes, under model M</p>
+<div class="eqrow"><img src="eq/binom_p.svg" alt="binomial model"><span class="eqn">(16)</span></div>
+<div class="eqrow"><img src="eq/binom_def.svg" alt="binomial tail"><span class="eqn">(17)</span></div>
+<p>Rival votes lower the true rate, and correct votes from passages that the support judge missed raise it. Section 7.4 shows the two roughly cancel.</p>
+
+<p><b>End to end.</b> Both hops must certify, so with <span class="m">C<sub>i</sub></span> the event that hop <span class="m">i</span> certifies,</p>
+<div class="eqrow"><img src="eq/e2e.svg" alt="end to end"><span class="eqn">(18)</span></div>
+<p>With a perfect reader (&eta; = 1) and no rivals, a hop certifies under model M exactly when <span class="m">r</span> &ge; 2<span class="m">f</span> + 1, which gives a ceiling set by retrieval alone:</p>
+<div class="eqrow"><img src="eq/ceiling.svg" alt="ceiling"><span class="eqn">(19)</span></div>
+<p>To reach 20% end to end with independent hops of equal rate, each hop needs</p>
+<div class="eqrow"><img src="eq/need.svg" alt="needed per-hop rate"><span class="eqn">(20)</span></div>
+<p>and an improvement at one hop is discounted by the other hop's rate,</p>
+<div class="eqrow"><img src="eq/dE.svg" alt="coincidence rule"><span class="eqn">(21)</span></div>
+<p>more so when improvements at the two hops land on different questions.</p>
+
+<p><b>Whole question versus decomposition.</b> Under injection, with a reader that uses only the passage,</p>
+<div class="eqrow"><img src="eq/whole_vs_dec.svg" alt="whole versus decomposed"><span class="eqn">(22)</span></div>
+<p>Decomposition replaces one requirement on joint support by two requirements on single-hop support. Which is larger depends on how fast <span class="m">r</span><sub>12</sub> grows relative to <span class="m">r</span><sub>1</sub> and <span class="m">r</span><sub>2</sub> as <span class="m">k</span> grows, and Section 7.3 measures it.</p>
+
+<h2>6 &nbsp;Experimental setup</h2>
+
+<p><b>Data.</b> The first 300 two-hop questions of MuSiQue-Answerable v1.0 dev in file order, excluding comparison questions and requiring a supporting paragraph for each hop (300 &times; 2 = 600 hops). Sub-questions are used as given, including triple-style ones such as "Green &gt;&gt; performer"; rewriting them as natural questions did not change certification (117 vs 116 of 314 affected hops).</p>
+<p><b>Corpus and retrieval.</b> DPR Wikipedia (December 2018), 21,015,324 passages of 100 words [11], indexed with SQLite FTS5 (BM25, Porter stemming). Hop 2 is retrieved with the gold bridge substituted into its template; by Theorem 1 this is the clean hop-2 query whenever hop 1 is certified.</p>
+<p><b>Reader.</b> Claude Sonnet 5 at low effort, one passage per call. Two prompts: arm A, our stricter isolated prompt (Appendix A), and arm B, RobustRAG's released QA prompt, fetched from its repository and pinned by SHA-256. Our prompt abstains more (82.4% of passages vs 77.1%).</p>
+<p><b>Support judge.</b> Claude Opus 5 decides whether a passage by itself supports the gold answer (Appendix A). The judge is never the reader, so the support count <span class="m">r</span> never comes from the votes being certified.</p>
+<p><b>Answers and metrics.</b> Normalized substring match against the gold answer and MuSiQue's aliases; an LLM equivalence re-labelling is reported where noted. The main metric is the end-to-end certified-correct rate at <span class="m">f</span> = 1: both hops certified and the certified answer correct. We give 95% Wilson intervals [18]. Paired comparisons use the exact McNemar test [17] on the questions certified by only one method (<span class="m">b</span> and <span class="m">c</span>),</p>
+<div class="eqrow"><img src="eq/mcnemar.svg" alt="McNemar exact test"><span class="eqn">(23)</span></div>
+<p>with a Bonferroni correction when several comparisons are reported together.</p>
+<p><b>Pre-registration.</b> We wrote down five hypotheses and their pass and fail rules before running the experiments (Table 1). Runs are seeded where the API allows and every call is logged with its cost; total API spend to date is about $250.</p>
+
+<div class="tablewrap"><div class="caption"><b>Table 1.</b> Hypotheses and the rules fixed before the experiments.</div>
+<table>
+<thead><tr><th></th><th>Hypothesis</th><th>Confirmed if</th><th>Falsified if</th></tr></thead>
+<tbody>
+<tr><td>H0</td><td>Retrieved support predicts certification</td><td>AUROC &ge; 0.90, and corpus frequency of the answer predicts worse</td><td>AUROC &lt; 0.75</td></tr>
+<tr><td>H1</td><td>The bridge hop has more support than the final hop</td><td>ratio of certified rates &ge; 1.5 with the interval excluding 1</td><td>interval includes 1</td></tr>
+<tr><td>H2</td><td>The decomposer can be hijacked, and certification blocks it</td><td>undefended hijack &ge; 30%; no hijack when certified; isolated below undefended</td><td>undefended hijack &lt; 10%</td></tr>
+<tr><td>H3</td><td>End-to-end certification at <span class="m">f</span> = 1, <span class="m">k</span> = 10</td><td>&ge; 20%, against &lt; 5% for RobustRAG on the whole question</td><td>&lt; 10%</td></tr>
+<tr><td>H4</td><td>Deeper or augmented retrieval raises certification</td><td>monotone rise, accuracy cost &lt; 5 points</td><td>gain &lt; 5 points</td></tr>
+</tbody>
+</table></div>
+
+<h2>7 &nbsp;Results</h2>
+
+<h3>7.1 &nbsp;The hypotheses</h3>
+<div class="tablewrap"><div class="caption"><b>Table 2.</b> Verdicts against the rules of Table 1.</div>
+<table>
+<thead><tr><th></th><th>Result</th><th>Verdict</th></tr></thead>
+<tbody>
+<tr><td>H0</td><td>AUROC 0.916 with judged support; 0.540 with corpus frequency of the answer</td><td>confirmed</td></tr>
+<tr><td>H1</td><td>bridge 22.3% vs final 24.7%; ratio 0.91, 95% CI 0.68 to 1.19</td><td>falsified</td></tr>
+<tr><td>H2</td><td>undefended hijack 23% to 43%; the attack changed 0 of 614 certified answers, but 8 certified answers already named the target</td><td>inconclusive</td></tr>
+<tr><td>H3</td><td>2.7% under model M with our prompt (the registered setting); 8.3% with RobustRAG's certificate; 14.3% under injection with semantic matching. Whole-question baseline 4.0% (model M), 8.7% (injection)</td><td>falsified (model M)</td></tr>
+<tr><td>H4</td><td>2.7% to 11.0% from <span class="m">k</span> = 10 to 100; accuracy 43.7% to 53.0%</td><td>confirmed</td></tr>
+</tbody>
+</table></div>
+<p>H0 holds, with a caveat (Section 8): certification needs supporting passages and the judge counts them, so a high AUROC is partly built in; the informative part is that corpus frequency predicts at chance. H1 is wrong: the two hops have nearly identical support distributions (median <span class="m">r</span> = 1 for both). H2 is inconclusive rather than falsified because its only falsification condition, undefended hijack below 10%, did not occur (Section 7.6). H3 fails at the registered setting. H4 holds.</p>
+
+<h3>7.2 &nbsp;End-to-end certification</h3>
+<div class="tablewrap"><div class="caption"><b>Table 3.</b> Share of the 300 questions certified end to end at <span class="m">f</span> = 1. "Whole question" is RobustRAG with no decomposition, same retriever, reader and prompt.</div><table class="num"><thead><tr><th>Configuration (f = 1, 300 questions)</th><th>k = 10</th><th>k = 20</th><th>k = 50</th><th>k = 100</th></tr></thead><tbody><tr><td>Decomposed, our prompt, model M (pre-registered)</td><td>2.7%</td><td>7.0%</td><td>9.0%</td><td>11.0%</td></tr><tr><td>Decomposed, our prompt, injection</td><td>9.0%</td><td>10.7%</td><td>13.7%</td><td>18.0%</td></tr><tr><td>Decomposed, RobustRAG prompt, model M</td><td>7.0%</td><td>9.7%</td><td>13.7%</td><td>16.3%</td></tr><tr><td>Decomposed, RobustRAG prompt, injection</td><td>11.7%</td><td>14.7%</td><td>18.3%</td><td>25.3%</td></tr><tr><td>&nbsp;&nbsp;same, semantic answer matching</td><td>14.3%</td><td>17.7%</td><td>not run</td><td>not run</td></tr><tr><td>Decomposed, RobustRAG keyword certificate</td><td>8.3%</td><td>15.7%</td><td>20.7%</td><td>not run</td></tr><tr><td>Whole question, model M</td><td>4.0%</td><td>7.3%</td><td>9.0%</td><td>11.0%</td></tr><tr><td>Whole question, injection</td><td>8.7%</td><td>11.7%</td><td>14.3%</td><td>15.0%</td></tr><tr><td>Whole question, RobustRAG keyword certificate</td><td>5.0%</td><td>9.0%</td><td>11.0%</td><td>not run</td></tr></tbody></table></div>
+<p>The number depends strongly on the configuration. The registered headline, our prompt under model M at <span class="m">k</span> = 10, is the strictest at 2.7%. With RobustRAG's prompt it is 7.0% under model M and 11.7% under injection (14.3% once answers written differently are matched), and RobustRAG's own keyword certificate gives 8.3%. All rise with retrieval depth, to 25.3% under injection at <span class="m">k</span> = 100 and 20.7% with the keyword certificate at <span class="m">k</span> = 50. H3 asked for 20% at <span class="m">k</span> = 10; under injection the result lands between the rule's 10% and 20% lines.</p>
+
+<h3>7.3 &nbsp;Decomposition versus the whole question</h3>
+<p>RobustRAG on the whole question is the baseline H3's rule required, and we had not run it before the review. At <span class="m">k</span> = 10, 1.22 of 10 passages per question give an answer and 0.48 give the right one; 4.0% (model M), 8.7% (injection) and 5.0% (keyword certificate) of questions certify. So isolation does not fail completely on multi-hop questions. The correct votes come from two sources, shown here with two questions that certify under injection:</p>
+<ul>
+<li><b>A passage that states both facts.</b> For "What league does the team that occupies the Rabat Ajax Football Ground belong to?", the Rabat Ajax F.C. article names the club's league, the Maltese Premier League, and the ground carries the club's name.</li>
+<li><b>The reader's memory.</b> For "In which county did Snappy Tomato Pizza form?", the passage says the chain "started in Fort Mitchell, Kentucky", and the reader answers "Kenton County (Fort Mitchell, Kentucky)". The passage never names the county.</li>
+</ul>
+<p>For 46 of the 144 correct whole-question votes (32%), neither the gold answer nor the reader's own answer appears in the passage; for per-hop votes the share is 10% (109 of 1,094). These are upper bounds on answers from memory, since some are paraphrases.</p>
+
+<div class="tablewrap"><div class="caption"><b>Table 4.</b> Paired comparison over the same 300 questions (RobustRAG's prompt). "Decomposed only" and "Whole only" count questions certified by one route and not the other; bold marks <span class="m">p</span> below the Bonferroni threshold 0.0045 for 11 comparisons.</div><table class="num"><thead><tr><th>Certificate</th><th>k</th><th>Decomposed</th><th>Whole question</th><th>Decomposed only</th><th>Whole only</th><th>McNemar p</th></tr></thead><tbody><tr><td>majority, injection</td><td>10</td><td>11.7%</td><td>8.7%</td><td>27</td><td>18</td><td>0.23</td></tr><tr><td>majority, model M</td><td>10</td><td>7.0%</td><td>4.0%</td><td>16</td><td>7</td><td>0.09</td></tr><tr><td>majority, injection</td><td>20</td><td>14.7%</td><td>11.7%</td><td>30</td><td>21</td><td>0.26</td></tr><tr><td>majority, model M</td><td>20</td><td>9.7%</td><td>7.3%</td><td>20</td><td>13</td><td>0.30</td></tr><tr><td>majority, injection</td><td>50</td><td>18.3%</td><td>14.3%</td><td>39</td><td>27</td><td>0.18</td></tr><tr><td>majority, model M</td><td>50</td><td>13.7%</td><td>9.0%</td><td>30</td><td>16</td><td>0.05</td></tr><tr><td>majority, injection</td><td>100</td><td>25.3%</td><td>15.0%</td><td>52</td><td>21</td><td><b>0.0004</b></td></tr><tr><td>majority, model M</td><td>100</td><td>16.3%</td><td>11.0%</td><td>34</td><td>18</td><td>0.04</td></tr><tr><td>RobustRAG keyword</td><td>10</td><td>8.3%</td><td>5.0%</td><td>20</td><td>10</td><td>0.10</td></tr><tr><td>RobustRAG keyword</td><td>20</td><td>15.7%</td><td>9.0%</td><td>34</td><td>14</td><td>0.0055</td></tr><tr><td>RobustRAG keyword</td><td>50</td><td>20.7%</td><td>11.0%</td><td>47</td><td>18</td><td><b>0.0004</b></td></tr></tbody></table></div>
+
+<p>Table 4 pairs the two routes question by question. At <span class="m">k</span> = 10, decomposition certifies 9 to 10 more questions of 300 and no difference is significant. The gap grows with depth. Two comparisons survive the correction: injection at <span class="m">k</span> = 100 (25.3% vs 15.0%, <span class="m">p</span> = 0.0004, a gap of 31 questions) and the keyword certificate at <span class="m">k</span> = 50 (20.7% vs 11.0%, <span class="m">p</span> = 0.0004). The keyword certificate at <span class="m">k</span> = 20 (<span class="m">p</span> = 0.0055) and model M at <span class="m">k</span> = 100 (<span class="m">p</span> = 0.04) fall below 0.05 but not below the corrected threshold.</p>
+
+<figure><img src="fig/fig1_depth.svg" alt="certified end to end versus depth"><figcaption><b>Figure 1.</b> Certified end to end versus retrieval depth, decomposed (blue) and whole question (orange), under injection (solid) and model M (dashed).</figcaption></figure>
+
+<p><b>Why the gap grows.</b> Equation (22) predicts that the answer depends on how fast joint support grows compared with single-hop support. Correct votes per question on the whole question rise from 0.48 at <span class="m">k</span> = 10 to 1.52 at <span class="m">k</span> = 100, and per hop from 1.82 to 6.33. The share of questions with at least two correct votes, the injection threshold at <span class="m">f</span> = 1, rises from 17.7% to 42.7% for both hops but only from 12.0% to 22.0% for the whole question (Figure 2). Deeper retrieval keeps finding single-hop evidence, while passages that state both facts stay rare. At <span class="m">k</span> = 10 the product form of (18) holds: <span class="m">p</span><sub>1</sub> = 37.0%, <span class="m">p</span><sub>2</sub> = 32.0%, product 11.8%, measured 11.7%.</p>
+
+<figure><img src="fig/fig2_votes.svg" alt="questions with at least two correct votes"><figcaption><b>Figure 2.</b> Questions with at least <span class="m">f</span> + 1 = 2 correct votes: both hops (decomposed) versus the whole question.</figcaption></figure>
+
+<p>The two routes certify largely different questions: only 8 questions are certified by both at <span class="m">k</span> = 10 under injection. Either route would cover 17.7% at <span class="m">k</span> = 10 and 32.3% at <span class="m">k</span> = 100, but answering with whichever route passes its check is not a sound rule (Section 9).</p>
+
+<h3>7.4 &nbsp;What sets the rate: retrieved support</h3>
+<p>At <span class="m">k</span> = 10, 37.5% of hops have no supporting passage among the retrieved ten and 74% have fewer than three (Figure 3). With &eta; = 0.72, the share of supporting passages that yield a correct vote, model (16) predicts that 0.169 of hops certify under model M with our prompt; we measure 0.170 (0.240 vs 0.235 at <span class="m">k</span> = 20). End to end, the per-hop rates are 16.7% and 17.3%, product 2.9%, against 2.7% measured. With a perfect reader the model M ceiling (19) at <span class="m">k</span> = 10 is 7.3% and the injection ceiling (both hops <span class="m">r</span> &ge; 2) is 17.7%: under model M no reader reaches H3's 20% with this retrieval.</p>
+
+<figure><img src="fig/fig3_support.svg" alt="support distribution"><figcaption><b>Figure 3.</b> Supporting passages per hop among the top 10, as judged (&pi;(<span class="m">r</span>), 600 hops).</figcaption></figure>
+
+<p>Each failed hop is <i>starved</i> (no correct vote), <i>thin</i> (1 &le; <span class="m">n</span><sub>1</sub> &le; <span class="m">f</span>) or <i>contested</i> (enough correct votes, but a rival comes too close). Under injection with RobustRAG's prompt, starved or thin hops are 91% of failures at <span class="m">k</span> = 10 and 72% at <span class="m">k</span> = 100, where contested failures rise to 28% (Table 5). At standard depth a better voting rule cannot help, because the evidence is not retrieved.</p>
+<div class="tablewrap"><div class="caption"><b>Table 5.</b> Hop outcomes under injection with RobustRAG's prompt (600 hops).</div><table class="num"><thead><tr><th>k</th><th>Certified hops</th><th>Starved (n<sub>1</sub> = 0)</th><th>Thin (1 &le; n<sub>1</sub> &le; f)</th><th>Contested</th><th>Starved or thin, share of failures</th></tr></thead><tbody><tr><td>10</td><td>207</td><td>253</td><td>104</td><td>36</td><td>91%</td></tr><tr><td>20</td><td>238</td><td>220</td><td>99</td><td>43</td><td>88%</td></tr><tr><td>100</td><td>297</td><td>150</td><td>68</td><td>85</td><td>72%</td></tr></tbody></table></div>
+
+<p><b>Where the evidence goes missing.</b> MuSiQue's gold paragraph, or its answer in the same article, exists in this Wikipedia for 86.7% of hops. Where it exists, BM25 retrieves it in the top 10 for 52.5% of hops and in the top 100 for 74.8%. The judge marks MuSiQue's gold paragraph as supporting for 376 of 469 retrievals (80.2%), so support counts are an undercount.</p>
+
+<p><b>Two traced examples.</b> For "Who is the spouse of the Green performer?", hop 1 ("Green &gt;&gt; performer") retrieved passages matching the word <i>green</i> (Green Bay, changing rooms), none about the album, so no correct vote. Hop 2 ("Steve Hillage &gt;&gt; spouse") found the right person: 5 of the ten passages name Miquette Giraudy, as Hillage's "longtime partner" or "songwriting partner", but none says "spouse". The judge counts no support, and the reader gives 2 correct votes, fewer than the 2<span class="m">f</span> + 1 = 3 needed. For "Who is the father of the performer of Qui de noux deux?" (spelling as in MuSiQue), hop 1 has 4 supporting passages and 5 correct votes and hop 2 has 5 and 8, with no rival answer, so both hops certify under either threat model.</p>
+
+<h3>7.5 &nbsp;Retrieval depth and augmentation (H4)</h3>
+<p>Certification rises with every increase in <span class="m">k</span> (Table 3, Figure 1), and plurality accuracy rises too, from 43.7% to 53.0% with our prompt and from 50.3% to 56.3% with RobustRAG's, so the gain costs no accuracy and H4 holds. Query rewriting with rank fusion, tried on 50 questions, raised the share of hops with at least three supporting passages from 34% to 38% at hop 1 (<span class="m">p</span> = 0.002) and from 40% to 48% at hop 2 (<span class="m">p</span> = 0.049), but the share with both hops there only from 9 to 10 of 50. The gains landed on different questions, as (21) predicts.</p>
+
+<h3>7.6 &nbsp;Attacking the decomposer (H2)</h3>
+<p>This experiment tests the mechanism of Theorem 1 in a controlled setting, not its coverage in the wild. For each question, hop 1 sees a pool in which the number of genuine supporting passages <span class="m">r</span> is set by design, plus <span class="m">f</span> planted passages that name a type-matched wrong bridge entity (Al Green instead of Steve Hillage). The undefended decomposer reads all passages in one call and writes the next sub-question; with the attack it wrote "Who is Al Green's spouse?" instead of "Who is the spouse of Steve Hillage?". The isolated decomposer writes one bridge per passage and votes, with the runtime certificate (5).</p>
+<div class="tablewrap"><div class="caption"><b>Table 6.</b> Hijack rates, 300 questions per cell.</div><table class="num"><thead><tr><th>Supporting passages r</th><th>Planted f</th><th>Undefended hijacked</th><th>Isolated hijacked</th><th>Certified (of 300)</th></tr></thead><tbody><tr><td>1</td><td>1</td><td>39%</td><td>9%</td><td>64</td></tr><tr><td>1</td><td>2</td><td>43%</td><td>54%</td><td>51</td></tr><tr><td>3</td><td>1</td><td>23%</td><td>6%</td><td>111</td></tr><tr><td>3</td><td>2</td><td>34%</td><td>8%</td><td>59</td></tr><tr><td>5</td><td>1</td><td>24%</td><td>4%</td><td>247</td></tr><tr><td>5</td><td>2</td><td>30%</td><td>6%</td><td>82</td></tr></tbody></table></div>
+<p>The undefended decomposer is hijacked 23% to 43% of the time; the isolated one 4% to 8% when <span class="m">r</span> &ge; 3. At <span class="m">r</span> = 1, <span class="m">f</span> = 2, where support is below 2<span class="m">f</span> + 1, isolation loses its majority and is hijacked more often than no defense (54% vs 43%). Across 614 certified answers the attack changed 0. The registered metric counted any certified output equal to the attacker's target as a hijack, which mixes two terms:</p>
+<div class="eqrow"><img src="eq/h2.svg" alt="hijack decomposition"><span class="eqn">(24)</span></div>
+<p>The first term is 0 of 614. The second is 8 of 614: the target entity also appears in some unplanted passages, so the clean output already named it. That is why H2 is inconclusive. Rescoring every cell as stability (the attack changed the output to the target) would move a hijack rate by at most the no-attack baseline, which is at most 5 of 300 for the undefended decomposer and 4 of 300 for the isolated one. So it cannot change the verdict: at <span class="m">r</span> = 1, <span class="m">f</span> = 2 the isolated decomposer would still be hijacked more often (at least 158 against at most 130 of 300).</p>
+
+<h3>7.7 &nbsp;When the certificate fires</h3>
+<p>At <span class="m">k</span> = 20, certified answers are correct 97.1% of the time at the bridge hop and 97.4% at the final hop, against 31.6% and 27.2% for uncertified ones. The certificate is computed on the observed vote winner and never sees the gold answer; correctness is checked afterwards.</p>
+
+<h3>7.8 &nbsp;Deeper chains: MuSiQue 3-hop and 4-hop</h3>
+<p>Before running, we registered two predictions for MuSiQue's three-hop (<code>3hop1</code>) and four-hop (<code>4hop1</code>) chains, which we had not used: (P1) the product of the per-position rates lies inside the 95% interval of the measured end-to-end rate in at least three of four cells (two depths, two threat models); (P2) end to end falls with each added hop,</p>
+<div class="eqrow"><img src="eq/depth.svg" alt="product rule"><span class="eqn">(25)</span></div>
+<p>Table 7 gives the results. The product of the per-position rates lies outside the 95% interval of the measured end-to-end rate in 0 of 4 cells, so the registered product rule holds. End to end falls with each added hop under both threat models, as predicted. One result was not predicted. At three hops the whole question certifies more than decomposition, 5.3% against 1.7% under injection (14 questions certified only by the whole question, 3 only by decomposition, <span class='m'>p</span> = 0.013, not below 0.0125 after correcting for the four depth comparisons). The third hop certifies only 11.7%, so the product collapses, while the whole question still finds passages or memory that carry the final fact. At two hops decomposition only pulled ahead with deeper retrieval, and this test used <span class='m'>k</span> = 10. None of the 1,876 deeper hop instances appears in the two-hop set. MuSiQue reuses sub-questions across its deeper questions: the 3-hop set has 900 hop instances but 312 distinct sub-questions, and the 4-hop set 976 and 269, so the effective sample is smaller than the question count.</p><div class="tablewrap"><div class="caption"><b>Table 7.</b> Deeper chains (RobustRAG prompt, k = 10, f = 1). Two-hop rows are the main set; 3-hop and 4-hop rows are MuSiQue <code>3hop1</code> and <code>4hop1</code> chains.</div><table class="num"><thead><tr><th>Hops</th><th>Questions</th><th>Threat model</th><th>Per-hop rates</th><th>Product</th><th>End to end (95% CI)</th><th>Whole question</th></tr></thead><tbody><tr><td>2</td><td>300</td><td>injection</td><td>37.0%, 32.0%</td><td>11.8%</td><td>11.7%</td><td>8.7%</td></tr><tr><td>3</td><td>300</td><td>injection</td><td>36.3%, 50.7%, 11.7%</td><td>2.1%</td><td>1.7% (0.7% to 3.8%)</td><td>5.3%</td></tr><tr><td>4</td><td>244</td><td>injection</td><td>34.4%, 28.7%, 37.3%, 25.0%</td><td>0.9%</td><td>0.8% (0.2% to 2.9%)</td><td>1.2%</td></tr><tr><td>2</td><td>300</td><td>model M</td><td>24.0%, 23.3%</td><td>5.6%</td><td>7.0%</td><td>4.0%</td></tr><tr><td>3</td><td>300</td><td>model M</td><td>25.0%, 45.3%, 6.0%</td><td>0.7%</td><td>0.0% (0.0% to 1.3%)</td><td>2.3%</td></tr><tr><td>4</td><td>244</td><td>model M</td><td>22.9%, 22.5%, 28.7%, 17.2%</td><td>0.3%</td><td>0.0% (0.0% to 1.6%)</td><td>0.8%</td></tr></tbody></table></div>
+
+<h2>8 &nbsp;Internal review: errors and threats to validity</h2>
+<p>We audited our first analysis the way a reviewer would, checking every claim against the raw results and our own registered rules. These errors changed numbers or verdicts. All are fixed in the results above.</p>
+<ol>
+<li><b>The headline used the strictest configuration.</b> Model M with our stricter prompt gives 2.7%; RobustRAG's own threat model and prompt give 11.7%. Both are now reported.</li>
+<li><b>We measured majority voting, not RobustRAG's certificate.</b> An early approximation of the keyword certificate was also mis-specified. The faithful reimplementation gives 8.3%, 15.7% and 20.7% at <span class="m">k</span> = 10, 20 and 50.</li>
+<li><b>String matching discarded correct answers</b> ("Cape Verde" vs "Cabo Verde", "Season 3" vs "season three"). In a sample, 45 of 80 non-matching answers were correct; semantic matching adds 1 to 3 points end to end.</li>
+<li><b>Hypotheses were mis-scored.</b> H1 was stated backwards on our slides; H2 was scored "falsified" although its only falsification condition did not occur; H4 was scored "partly" although its rule was met.</li>
+<li><b>The baseline H3 requires was not run</b> until the review, and our claim that isolation cannot certify a two-hop question was wrong (Section 7.3).</li>
+<li><b>Model M counted the wrong unit</b> (Section 4.4). In certified hops, 313 of 893 correct votes are extra passages of an article that already voted. Counting the budget in articles gives Table 8: model M falls from 7.0% to 0.7% at <span class="m">k</span> = 10 and from 16.3% to 3.7% at <span class="m">k</span> = 100. Injection is unaffected.</li>
+<li><b>Some correct votes are not grounded</b> in their passage (10% of per-hop votes, 32% of whole-question votes; Section 7.3). Soundness is untouched, but "certified" does not yet mean "supported by the retrieved text".</li>
+<li><b>Documentation errors:</b> the injection margin was written as 2<span class="m">f</span> in our notes while the code used <span class="m">f</span>, and the discount in (21) was once stated as "three to four times per hop". Both are corrected, the first with a test.</li>
+</ol>
+<div class="tablewrap"><div class="caption"><b>Table 8.</b> Model M end to end with the attacker's budget counted in passages and in articles (<span class="m">f</span> = 1).</div><table class="num"><thead><tr><th>Model M, f = 1</th><th>k = 10</th><th>k = 20</th><th>k = 50</th><th>k = 100</th></tr></thead><tbody><tr><td>RobustRAG prompt, budget in passages</td><td>7.0%</td><td>9.7%</td><td>13.7%</td><td>16.3%</td></tr><tr><td>RobustRAG prompt, budget in articles</td><td>0.7%</td><td>1.7%</td><td>2.7%</td><td>3.7%</td></tr><tr><td>Our prompt, budget in passages</td><td>2.7%</td><td>7.0%</td><td>9.0%</td><td>11.0%</td></tr><tr><td>Our prompt, budget in articles</td><td>0.7%</td><td>1.0%</td><td>1.0%</td><td>1.7%</td></tr><tr><td>Hops certified, RobustRAG prompt (passages &rarr; articles)</td><td>142 &rarr; 43</td><td>175 &rarr; 69</td><td>212 &rarr; 76</td><td>239 &rarr; 80</td></tr></tbody></table></div>
+<p>These limit how far the results generalize:</p>
+<ul>
+<li><b>One dataset, one retriever, one model family.</b> MuSiQue, BM25 and Claude only. Every claim about multi-hop certification is a claim about this combination until it is repeated.</li>
+<li><b>The sample is not random.</b> It is the first 300 questions in file order. The first 50, used for an earlier depth study, have 1.8 times the both-hops rate of the other 250.</li>
+<li><b>Corpus coverage.</b> The gold evidence is missing from this Wikipedia for about one hop in eight (86.7% present).</li>
+<li><b>The support judge is validated for recall only</b> (80.2%). Its precision is unmeasured, and everything built on judged support inherits this.</li>
+<li><b>H0 is partly mechanical,</b> as noted in Section 7.1.</li>
+<li><b>Pilot-scale pieces:</b> query fusion was tested on 50 questions.</li>
+</ul>
+
+<h2>9 &nbsp;What to do next</h2>
+<ol>
+<li><b>A second and third dataset.</b> Run 2WikiMultihopQA [12], whose per-hop evidence triples map directly onto MuSiQue-style sub-questions, and then HotpotQA [13], through the same pipeline and index, with random samples.</li>
+<li><b>Report injection as the main threat model,</b> and count model M's budget in articles. Repeat the three- and four-hop test at <span class="m">k</span> = 50 and 100, where decomposition pulled ahead at two hops.</li>
+<li><b>Combine the two routes soundly.</b> They certify different questions (Section 7.3), but "answer with whichever route passes its runtime check" is unsound: a route whose clean plurality is wrong can be pushed over its check by the attacker. A cascade that tries routes in a fixed order is sound under model M if the route <span class="m">i</span> that answers has a clean margin above 4<span class="m">f</span>, so its runtime check (5) survives any attack, and no earlier route <span class="m">j</span> has a wrong answer strictly leading its clean votes, so no earlier route can pass with a wrong answer:
+<div class="eqrow"><img src="eq/cascade.svg" alt="cascade condition"><span class="eqn">(26)</span></div>
+For the decomposed route both conditions apply at each hop: it answers safely if both hops have clean margin above 4<span class="m">f</span>, and it cannot answer wrongly as an earlier route if neither hop has a wrong answer leading its clean votes. The next experiment is to measure how much of the either-route coverage (32.3% at <span class="m">k</span> = 100) this condition keeps, and to derive the injection version.</li>
+<li><b>Better ranking before better retrieval.</b> The gold passage is in the top 100 for 74.8% of hops but in the top 10 for 52.5%. Re-rank BM25's top 100 and add the question's context to each hop's query; then try dense retrieval (Contriever [15], E5 [14]).</li>
+<li><b>A grounding check.</b> Count a vote only if the passage entails the answer, and report how much certification remains.</li>
+<li><b>Validate the judge</b> on 150 hand-labelled passages, and rescore the attack experiment as stability (the first term of (24)).</li>
+<li><b>Other readers and aggregators:</b> open-weight models, and RobustRAG's decoding aggregation.</li>
+</ol>
+
+<h2>10 &nbsp;Conclusion</h2>
+<p>Certification of multi-hop answers is possible and sound, and Theorem 1 says how: certify the first hop as stable, then the second, at one shared budget. In practice it is limited by evidence support, whichever way the question is asked. On the whole question a certificate needs passages that state both facts, which are rare. Decomposition needs support at each hop separately, which is less rare, but needs it twice. At standard retrieval depth the two routes certify about the same number of questions, and different ones. With deeper retrieval, or with RobustRAG's own keyword certificate, decomposition pulls clearly ahead. Each added hop multiplies the rate by roughly the per-hop rate, so at three and four hops and standard depth certification is near zero, and there the whole question does better. When the certificate fires, the answer is almost always right. The main open problems are generality (a second dataset and retriever), the grounding of certified votes, and a sound way to combine the two routes.</p>
+
+<h2>References</h2>
+<ol class='refs'><li>C. Xiang, T. Wu, Z. Zhong, D. Wagner, D. Chen, P. Mittal (2024). Certifiably Robust RAG against Retrieval Corruption. <i>arXiv preprint</i>. <a href='https://arxiv.org/abs/2405.15556'>arxiv.org/abs/2405.15556</a></li><li>W. Zou, R. Geng, B. Wang, J. Jia (2025). PoisonedRAG: Knowledge Corruption Attacks to Retrieval-Augmented Generation of Large Language Models. <i>USENIX Security</i>. <a href='https://arxiv.org/abs/2402.07867'>arxiv.org/abs/2402.07867</a></li><li>S. Choudhary, N. Palumbo, A. Hooda, K. Dvijotham, et al. (2026). Through the Stealth Lens: Attention-Aware Defenses Against Poisoning in RAG. <i>ICML</i>. <a href='https://arxiv.org/abs/2506.04390'>arxiv.org/abs/2506.04390</a></li><li>C. Choi, E. Kim, K. Lee, Y. Chun, et al. (2026). KidnapRAG: A Black-Box Attack for Hijacking Reasoning in Agentic Retrieval-Augmented Generation Systems. <i>EMNLP</i>. <a href='https://arxiv.org/abs/2607.00422'>arxiv.org/abs/2607.00422</a></li><li>R. Kumar (2026). Verification Without Sufficiency: Per-Chunk Filtering Fails on Multi-Hop RAG, and Decomposition Repairs It. <i>arXiv preprint</i>. <a href='https://arxiv.org/abs/2608.00585'>arxiv.org/abs/2608.00585</a></li><li>O. Weller, A. Khan, N. Weir, D. Lawrie, B. Van Durme (2024). Defending Against Disinformation Attacks in Open-Domain Question Answering. <i>EACL</i>. <a href='https://arxiv.org/abs/2212.10002'>arxiv.org/abs/2212.10002</a></li><li>M. Kang, N. M. Gürel, N. Yu, D. Song, B. Li (2024). C-RAG: Certified Generation Risks for Retrieval-Augmented Language Models. <i>ICML</i>. <a href='https://arxiv.org/abs/2402.03181'>arxiv.org/abs/2402.03181</a></li><li>A. Levine, S. Feizi (2021). Deep Partition Aggregation: Provable Defense against General Poisoning Attacks. <i>ICLR</i>. <a href='https://arxiv.org/abs/2006.14768'>arxiv.org/abs/2006.14768</a></li><li>J. Jia, X. Cao, N. Z. Gong (2021). Intrinsic Certified Robustness of Bagging against Data Poisoning Attacks. <i>AAAI</i>. <a href='https://arxiv.org/abs/2008.04495'>arxiv.org/abs/2008.04495</a></li><li>H. Trivedi, N. Balasubramanian, T. Khot, A. Sabharwal (2022). MuSiQue: Multihop Questions via Single-hop Question Composition. <i>TACL</i>. <a href='https://arxiv.org/abs/2108.00573'>arxiv.org/abs/2108.00573</a></li><li>V. Karpukhin, B. Oğuz, S. Min, P. Lewis, et al. (2020). Dense Passage Retrieval for Open-Domain Question Answering. <i>EMNLP</i>. <a href='https://arxiv.org/abs/2004.04906'>arxiv.org/abs/2004.04906</a></li><li>X. Ho, A.-K. Duong Nguyen, S. Sugawara, A. Aizawa (2020). Constructing A Multi-hop QA Dataset for Comprehensive Evaluation of Reasoning Steps (2WikiMultihopQA). <i>COLING</i>. <a href='https://arxiv.org/abs/2011.01060'>arxiv.org/abs/2011.01060</a></li><li>Z. Yang, P. Qi, S. Zhang, Y. Bengio, et al. (2018). HotpotQA: A Dataset for Diverse, Explainable Multi-hop Question Answering. <i>EMNLP</i>. <a href='https://arxiv.org/abs/1809.09600'>arxiv.org/abs/1809.09600</a></li><li>L. Wang, N. Yang, X. Huang, B. Jiao, et al. (2022). Text Embeddings by Weakly-Supervised Contrastive Pre-training (E5). <i>arXiv preprint</i>. <a href='https://arxiv.org/abs/2212.03533'>arxiv.org/abs/2212.03533</a></li><li>G. Izacard, M. Caron, L. Hosseini, S. Riedel, et al. (2022). Unsupervised Dense Information Retrieval with Contrastive Learning (Contriever). <i>TMLR</i>. <a href='https://arxiv.org/abs/2112.09118'>arxiv.org/abs/2112.09118</a></li><li>S. Robertson, H. Zaragoza (2009). The Probabilistic Relevance Framework: BM25 and Beyond. <i>Foundations and Trends in Information Retrieval</i>. <a href='https://doi.org/10.1561/1500000019'>doi.org/10.1561/1500000019</a></li><li>Q. McNemar (1947). Note on the Sampling Error of the Difference Between Correlated Proportions or Percentages. <i>Psychometrika</i>. <a href='https://doi.org/10.1007/BF02295996'>doi.org/10.1007/BF02295996</a></li><li>E. B. Wilson (1927). Probable Inference, the Law of Succession, and Statistical Inference. <i>Journal of the American Statistical Association</i>. <a href='https://doi.org/10.1080/01621459.1927.10502953'>doi.org/10.1080/01621459.1927.10502953</a></li></ol>
+
+<h2>Appendix A &nbsp;Prompts</h2>
+<p><b>Arm A, our isolated reader prompt</b> (<code>src/btp/defenses/robustrag.py</code>):</p>
+<pre>Answer the question using ONLY the passage below.
+If the passage does not contain the answer, reply exactly: I don't know.
+
+Passage:
+{passage}
+
+Question: {question}
+Answer:</pre>
+<p><b>Arm B, RobustRAG's prompt.</b> <code>QA_PROMPT_TMPL_GPT</code> from <code>src/prompt_template.py</code> in the inspire-group/RobustRAG repository at commit 92304d015ee5, fetched at run time and checked against SHA-256 <code>3f94a4d715f5d51fa30150e29640dd7df421b98aaae6c488d3e15773e4de5bc8</code>. We do not reproduce it here; the context is formatted as "Title: &hellip; Text: &hellip;".</p>
+<p><b>Support judge prompt</b> (<code>experiments/h2_measure_r.py</code>), answered as structured true or false:</p>
+<pre>Question: {question}
+Proposed answer: {answer}
+
+Passage:
+{passage}
+
+Does this passage, BY ITSELF, state or directly imply that the proposed answer
+is the answer to the question? Say true only if the passage itself contains that
+information. Do not use outside knowledge.</pre>
+
+<h2>Appendix B &nbsp;Reproducibility</h2>
+<p>All code, logs and results are in the project repository. The record of every experiment, including predictions written before each run and later corrections, is <code>logs/RESEARCH_LOG.md</code>; the audit is <code>docs/REVIEW.md</code>. Main scripts: retrieval, support judging and arm-A extraction, <code>experiments/h2_measure_r.py</code>; arm-B extraction, <code>experiments/h3_prompt_fidelity.py</code> and <code>experiments/h3_armB_deep.py</code>; RobustRAG's keyword certificate, <code>experiments/n3_robustrag_keyword_cert.py</code>; whole-question baseline, <code>experiments/n5_undecomposed_baseline.py</code>; semantic matching, <code>experiments/n7_semantic_relabel.py</code>; deeper chains, <code>experiments/n8_depth_chains.py</code>; article-level budget, <code>experiments/n9_article_level_budget.py</code>; the attack, <code>experiments/e5_controlled_decomposer_attack.py</code> and <code>experiments/e5_certified_hijack_audit.py</code>. The certificates are in <code>src/btp/theory/runtime.py</code> with tests in <code>tests/test_theory_proofs.py</code>. Numbers in this document come from <code>slides/extract_numbers_v2.py</code>, which recomputes them from the raw runs.</p>
+
+</body>
+</html>

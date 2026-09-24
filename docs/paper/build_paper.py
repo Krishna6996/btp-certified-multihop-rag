@@ -103,6 +103,12 @@ V["iso3_min"], V["iso3_max"] = P0(min(iso3)), P0(max(iso3))
 a12 = next(a for a in att if a["r"] == 1 and a["f"] == 2)
 V["iso_12"], V["van_12"] = P0(a12["iso"]), P0(a12["van"])
 V["attack_cert_total"], V["attack_stability_fail"], V["attack_preexisting"] = str(N["attack_cert_total"]), str(N["attack_stability_fail"]), str(N["attack_preexisting"])
+e5t = json.load(open(os.path.join(REPO, "results/e5/controlled_decomposer_attack_bait_typed_adaptive2_n300.json")))["table"]
+V["e5_base_v"] = str(max(c["vanilla_hijack"] for c in e5t if c["f"] == 0))
+V["e5_base_i"] = str(max(c["iso_hijack"] for c in e5t if c["f"] == 0))
+c12 = next(c for c in e5t if c["r"] == 1 and c["f"] == 2)
+V["e5_iso12_lb"] = str(c12["iso_hijack"] - next(c for c in e5t if c["r"] == 1 and c["f"] == 0)["iso_hijack"])
+V["e5_van12"] = str(c12["vanilla_hijack"])
 vh, vw, vhc = N["votes_hops"]["all"], N["votes_whole"]["all"], N["votes_hops"]["cert"]
 V["vh_votes"], V["vh_aabs"], V["vh_aabs_pct"] = f"{vh['votes']:,}", str(vh["answer_absent"]), P0(vh["answer_absent"] / vh["votes"])
 V["vw_votes"], V["vw_aabs"], V["vw_aabs_pct"] = str(vw["votes"]), str(vw["answer_absent"]), P0(vw["answer_absent"] / vw["votes"])
@@ -233,12 +239,26 @@ if D:
         f"end-to-end rate in {outside} of 4 cells, so the registered product rule {'fails' if outside >= 2 else 'holds'}. "
         + ("End to end falls with each added hop under both threat models, as predicted. " if p2 else
            "The predicted fall with each added hop does not hold under both threat models, so that prediction fails. ")
+        + (lambda x: f"One result was not predicted. At three hops the whole question certifies more than decomposition, "
+           f"{P(x['undecomposed'])} against {P(x['e2e'])} under injection ({x['undecomposed_only']} questions certified only by the whole question, "
+           f"{x['decomposed_only']} only by decomposition, <span class='m'>p</span> = {x['mcnemar_p']:.3f}"
+           + ("" if x["mcnemar_p"] < 0.05 / 4 else ", not below 0.0125 after correcting for the four depth comparisons")
+           + f"). The third hop certifies only {P(x['per_position'][2])}, so the product collapses, while the whole question still finds "
+           f"passages or memory that carry the final fact. At two hops decomposition only pulled ahead with deeper retrieval, and this "
+           f"test used <span class='m'>k</span> = 10. ")(Dd["3"]["I"])
+        + f"None of the {Dd['3']['hop_instances'] + Dd['4']['hop_instances']:,} deeper hop instances appears in the two-hop set. "
         + f"MuSiQue reuses sub-questions across its deeper questions: the 3-hop set has {Dd['3']['hop_instances']} hop instances "
         f"but {Dd['3']['unique_sub_questions']} distinct sub-questions, and the 4-hop set {Dd['4']['hop_instances']} and "
         f"{Dd['4']['unique_sub_questions']}, so the effective sample is smaller than the question count.</p>"
         f'<div class="tablewrap"><div class="caption"><b>Table 7.</b> Deeper chains (RobustRAG prompt, k = 10, f = 1). '
         f"Two-hop rows are the main set; 3-hop and 4-hop rows are MuSiQue <code>3hop1</code> and <code>4hop1</code> chains.</div>{V['tab_depth']}</div>")
+    V["abs_depth"] = (f" On MuSiQue's three- and four-hop chains the product rule, registered in advance, holds: certification falls to "
+                      f"{P(Dd['3']['I']['e2e'])} and {P(Dd['4']['I']['e2e'])} at <span class='m'>k</span> = 10, and at three hops the whole question certifies more than decomposition.")
+    V["contrib_depth"] = " The same product rule, registered in advance, predicts the three- and four-hop results."
+    V["concl_depth"] = (" Each added hop multiplies the rate by roughly the per-hop rate, so at three and four hops and standard depth certification is near zero, "
+                        "and there the whole question does better.")
 else:
+    V["abs_depth"] = V["contrib_depth"] = V["concl_depth"] = ""
     V["depth_text"] = ("<p>This experiment was still running when this draft was built; its results will be added in the "
                        "next version. No number from it is used anywhere in this draft.</p>")
 

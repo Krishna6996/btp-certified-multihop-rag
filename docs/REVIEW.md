@@ -142,7 +142,10 @@ predicts at 0.92.
 meant "the output equals the attacker's target". In 8 of 614 certified attacked
 cases the clean output was already the target entity (it also happens with no
 attacker). The theorem's claim, that an attack cannot change a certified
-answer, held in all 614.
+answer, held in all 614. Rescoring every cell as stability can move a hijack rate by at
+most the no-attack baseline (at most 5 of 300 undefended, 4 of 300 isolated), so it
+cannot change H2's verdict: at r = 1, f = 2 the isolated decomposer stays above
+the undefended one (at least 158 vs at most 130 of 300).
 
 **E14. Some correct votes do not come from the passage.** For 10% of per-hop
 correct votes and 32% of whole-question correct votes at k = 10, neither the
@@ -237,6 +240,14 @@ majority (54% hijacked vs 43% undefended).
 the per-hop gain, less when gains land on different questions. Query fusion
 raised hop 1 from 34% to 38% and hop 2 from 40% to 48% (support >= 3), and the
 both-hops rate from 9 to 10 of 50.
+
+**Deeper chains (N8-RESULT).** On 3-hop and 4-hop MuSiQue chains at k = 10 the
+registered product rule held in all four cells, and certification fell to 1.7%
+(three hops) and 0.8% (four hops) under injection. The whole question certified
+more at three hops (5.3% vs 1.7%, p = 0.013, not significant after correcting
+for four tests). The third hop certifies only 11.7%, so `E_h ~ prod p_i`
+collapses; the run used k = 10, where decomposition had no advantage at two
+hops either.
 
 ## 6. What holds up
 
