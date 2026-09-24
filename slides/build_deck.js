@@ -459,7 +459,7 @@ function stat(slide, x, y, w, h, big, label, bigColor = INK, bigSize = 44) {
     [pct0(N.support.starved_zero_judge), "of never-certified questions had zero supporting passages in their top 20"],
   ];
   t.forEach(([b, l], i) => stat(s, MX + i * 3.07, 1.75, 2.84, 2.55, b, l, i === 3 ? ORANGE_TXT : INK, i === 0 ? 34 : 44));
-  card(s, MX, 4.65, CW, 1.55);
+  card(s, MX, 4.65, CW, 1.3);
   s.addText([
     { text: "Retrieving deeper mostly adds passages that mention the answer without supporting the sub-question. ", options: { bold: true, color: INK } },
     { text: `Among retrieved passages that contain the answer, the share that actually support it falls from ${pct0(N.support.prec_top20)} in the top 20 to ${pct0(N.support.prec_deep)} in ranks 21 to 100. The corpus isn't short of answers. What's scarce is a passage that supports the specific sub-question, near the top of the ranking.` },
@@ -484,13 +484,13 @@ function stat(slide, x, y, w, h, big, label, bigColor = INK, bigSize = 44) {
   s.addText("The certificate never sees the gold answer. Correctness is checked afterwards, so this isn't circular.",
     txt({ x: rx, y: 2.95, w: rw, h: 0.75, fontSize: 13, color: MUTED }));
   card(s, rx, 3.85, rw, 2.9, ORANGE_T);
-  s.addText("UNDER ATTACK: DECOMPOSER HIJACKING", txt({ x: rx + 0.3, y: 4.02, w: rw - 0.6, h: 0.3, fontSize: 12, bold: true, color: ORANGE_TXT, charSpacing: 1.5 }));
+  s.addText(`UNDER ATTACK (${N.adv.n} QUESTIONS)`, txt({ x: rx + 0.3, y: 4.02, w: rw - 0.6, h: 0.3, fontSize: 12, bold: true, color: ORANGE_TXT, charSpacing: 1.5 }));
   s.addText([
-    { text: `An adaptive attacker hijacks the undefended decomposer's next question on ${pct0(N.adv.vanilla_min)} to ${pct0(N.adv.vanilla_max)} of questions. `, options: { breakLine: true } },
-    { text: `With isolated voting, ${N.adv.hijack_given_cert} of ${N.adv.cert_under_attack} certified queries under attack were hijacked.`, options: { bold: true, color: INK, breakLine: true } },
-    { text: N.adv.pilot ? `Pilot with ${N.adv.n} questions. The 300-question run is in progress.` : `${N.adv.n} questions.`, options: { color: MUTED, fontSize: 12 } },
-  ], txt({ x: rx + 0.3, y: 4.4, w: rw - 0.6, h: 2.25, fontSize: 14, paraSpaceAfter: 7 }));
-  s.addNotes("Here's the good news. When the certificate does fire, the answer is right about 97 percent of the time, against roughly 30 percent when it doesn't, and 45 percent for a plain majority vote. That's measured without the certificate ever seeing the gold answer. Under attack, in the pilot, an adaptive attacker could hijack the undefended decomposer's next question on a quarter to over half of questions, and none of the certified queries were hijacked. That pilot had 25 questions, so it's being rerun at 300 right now.");
+    { text: `An adaptive attacker hijacks the undefended decomposer's next question on ${pct0(N.adv.vanilla_min)} to ${pct0(N.adv.vanilla_max)} of questions. With isolated voting and at least 3 supporting passages, ${pct0(N.adv.iso_min_r3)} to ${pct0(N.adv.iso_max_r3)}.`, options: { breakLine: true } },
+    { text: `The attack changed ${N.adv.stability_failures} of ${N.adv.cert_under_attack} certified answers.`, options: { bold: true, color: INK, breakLine: true } },
+    { text: `${N.adv.preexisting_target} certified answers already named the attacker's entity before any attack. Our pre-registered metric counted those as hijacks.`, options: { color: MUTED, fontSize: 12 } },
+  ], txt({ x: rx + 0.3, y: 4.4, w: rw - 0.6, h: 2.3, fontSize: 14, paraSpaceAfter: 6 }));
+  s.addNotes("Here's the good news. When the certificate does fire, the answer is right about 97 percent of the time, against roughly 30 percent when it doesn't, and 45 percent for a plain majority vote. That's measured without the certificate ever seeing the gold answer. Under attack, on 300 questions, an adaptive attacker hijacks the undefended decomposer's next question on roughly a quarter to 43 percent of questions. With isolated voting and enough supporting passages that drops to under 10 percent. The key number: across 614 certified answers under attack, the attack changed none of them. Eight certified answers did name the attacker's entity, but they did so with no attack present at all, so the certificate held; our pre-registered metric just counted them as hijacks.");
 }
 
 // =================================================================== 17 SCOREBOARD
@@ -506,8 +506,8 @@ function stat(slide, x, y, w, h, big, label, bigColor = INK, bigSize = 44) {
      C(`AUROC ${N.h0.auroc_judge.toFixed(2)} with judged support, ${N.h0.auroc_R.toFixed(2)} with raw corpus counts`)],
     [C("H1", { bold: true }), C("Hop 1 is harder to certify than hop 2"), V("Falsified", ORANGE_T),
      C(`${pct0(N.h1.bridge)} vs ${pct0(N.h1.final)}, ratio ${N.h1.ratio.toFixed(2)}, 95% CI ${N.h1.ci[0].toFixed(2)} to ${N.h1.ci[1].toFixed(2)}`)],
-    [C("H2", { bold: true }), C("The decomposer can be attacked, and certification blocks it"), V("Confirmed (pilot)", BLUE_T),
-     C(N.adv.pilot ? `${N.adv.n}-question pilot; 300-question run in progress` : `${N.adv.n} questions`)],
+    [C("H2", { bold: true }), C("The decomposer can be attacked, and certification blocks it"), V("Falsified as written", ORANGE_T),
+     C(`Attack changed ${N.adv.stability_failures} of ${N.adv.cert_under_attack} certified answers, but the metric also counted ${N.adv.preexisting_target} answers wrong before the attack`)],
     [C("H3", { bold: true }), C("At least 20% certified end to end (f = 1, k = 10)"), V("Falsified", ORANGE_T),
      C(`${pct(N.h3.A[0])}; at most ${pct(N.h3.max_point)} at any depth`)],
     [C("H4", { bold: true }), C("Better retrieval is the lever"), V("Partly", TINT),
@@ -517,7 +517,7 @@ function stat(slide, x, y, w, h, big, label, bigColor = INK, bigSize = 44) {
     fontFace: BODY, border: { type: "solid", color: "FFFFFF", pt: 2 }, fill: { color: TINT }, margin: [0.05, 0.1, 0.05, 0.14] });
   s.addText("Thresholds were frozen before these experiments ran. Along the way we also retracted 8 of our own earlier claims after checking them. One example: a \"predictor\" scoring AUROC 0.999 turned out to be the certificate condition written a different way.",
     txt({ x: MX, y: 5.75, w: CW, h: 0.95, fontSize: 14, color: MUTED }));
-  s.addNotes("Here's the scoreboard against what we wrote down in advance. H0, that evidence in the retrieved set predicts certification, held strongly, while raw corpus counts are at chance. H1, that the first hop is the harder one, was wrong; they're about equal. H2 held in the pilot. H3, the headline, failed. H4 is partly true: retrieval matters, but per-hop gains don't add up. I'm also listing that we retracted our own claims eight times after checking them, because a negative result is only worth something if you trust the process.");
+  s.addNotes("Here's the scoreboard against what we wrote down in advance. H0, that evidence in the retrieved set predicts certification, held strongly, while raw corpus counts are at chance. H1, that the first hop is the harder one, was wrong; they're about equal. H2 is subtle. The attack never changed a certified answer, which is what the theorem promises, but the rule we wrote down counted answers that were already wrong before the attack, so by our own rule it fails. I'm reporting it as failed and saying why. H3, the headline, failed. H4 is partly true: retrieval matters, but per-hop gains don't add up. I'm also listing that we retracted our own claims eight times after checking them, because a negative result is only worth something if you trust the process.");
 }
 
 // =================================================================== 18 NEXT EXPERIMENTS
@@ -525,21 +525,21 @@ function stat(slide, x, y, w, h, big, label, bigColor = INK, bigSize = 44) {
   const s = pres.addSlide(); base(s); tag(s, "FUTURE WORK");
   title(s, "Next experiments, in priority order");
   const items = [
-    ["Adversarial evaluation at 300 questions", "Running now. The attack numbers so far come from a 25-question pilot."],
     ["Dense retrievers: Contriever, e5-large-v2", "If they put supporting passages in the top-k where BM25 doesn't, the bottleneck is a BM25 artifact. Needs the HPC cluster."],
     ["Two more datasets: 2WikiMultihopQA, HotpotQA", "Checks whether \"answer present, support missing\" holds generally or is specific to MuSiQue."],
     ["Retrieval aimed at both hops of the same question", "The one lever our results leave open, since separate per-hop gains don't add up."],
+    ["Attack study with RobustRAG's prompt", "It certifies more often than ours because it abstains less. Check whether planted passages also get more votes."],
     ["Open-weight models (Llama, Qwen)", "For the decomposer attack, where published attacks were run on open models."],
   ];
   items.forEach(([h, d], i) => {
     const y = 1.72 + i * 1.02;
-    card(s, MX, y, CW, 0.9, i === 1 ? BLUE_T : TINT);
+    card(s, MX, y, CW, 0.9, i === 0 ? BLUE_T : TINT);
     s.addShape(pres.shapes.OVAL, { x: MX + 0.25, y: y + 0.2, w: 0.5, h: 0.5, fill: { color: INK }, line: { color: INK, width: 0 } });
     s.addText(String(i + 1), txt({ x: MX + 0.25, y: y + 0.2, w: 0.5, h: 0.5, fontSize: 17, bold: true, color: "FFFFFF", align: "center", valign: "middle" }));
     s.addText(h, txt({ x: MX + 1.0, y: y + 0.12, w: 4.6, h: 0.66, fontSize: 16, bold: true, color: INK, valign: "middle" }));
     s.addText(d, txt({ x: MX + 5.7, y: y + 0.12, w: CW - 5.95, h: 0.66, fontSize: 14, color: TEXT, valign: "middle" }));
   });
-  s.addNotes("In priority order. First, the attack experiment at full scale, which is running. Second, and most important scientifically, dense retrievers: this is the one result that could overturn the main claim, if a neural retriever finds the supporting passages that BM25 misses. Third, two more datasets, so the claim isn't just about MuSiQue. Fourth, retrieval designed to help both hops of the same question at once, which is the only direction our results leave open. Fifth, open-weight models for the attack side.");
+  s.addNotes("In priority order. First, dense retrievers: this is the one result that could overturn the main claim, if a neural retriever finds the supporting passages that BM25 misses. Second, two more datasets, so the claim isn't just about MuSiQue. Third, retrieval designed to help both hops of the same question at once, which is the only direction our results leave open. Fourth, the attack study with RobustRAG's own prompt: it certifies more because it abstains less, and the same property might let planted passages vote more. Fifth, open-weight models for the attack side.");
 }
 
 // =================================================================== 19 TIMELINE
@@ -580,7 +580,7 @@ function stat(slide, x, y, w, h, big, label, bigColor = INK, bigSize = 44) {
   s.addText("Summary", txt({ x: 0.9, y: 0.85, w: 10, h: 0.8, fontFace: HEAD, fontSize: 36, bold: true, color: "FFFFFF" }));
   const pts = [
     "Theorem 1 makes certified isolation meaningful for two-hop questions, as long as hop 1 is certified before hop 2's question is written.",
-    `When the certificate fires, the answer is right about ${pct0(N.m7.hop1.cert)} of the time.`,
+    `When the certificate fires, the answer is right about ${pct0(N.m7.hop1.cert)} of the time, and across ${N.adv.cert_under_attack} certified answers under attack, the attack changed ${N.adv.stability_failures === 0 ? "none" : N.adv.stability_failures}.`,
     `It fires end to end on ${pct(N.h3.A[0])} of two-hop questions at the standard setting, and at most ${pct(N.h3.max_point)} at any depth we tried.`,
     "The limit is retrieval. Supporting passages for each sub-question rarely reach the top-k, and improving the hops separately barely helps.",
   ];

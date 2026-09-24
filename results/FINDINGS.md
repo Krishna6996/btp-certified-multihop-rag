@@ -25,7 +25,7 @@ Nothing here is estimated or extrapolated.
 |---|---|---|---|
 | **H0** | retrieved redundancy governs certification | **CONFIRMED** | AUROC **0.916** (r_judge), n=600 |
 | **H1** | bridge hop is harder than final hop | **FALSIFIED** | ratio **0.905**, CI [0.68, 1.19], direction reversed |
-| **H2** | decomposer attackable, certifiable in regime | **CONFIRMED in regime**, pilot n=25 | **0 hijacks on certified queries / 1,800 evals** |
+| **H2** | decomposer attackable, certifiable in regime | **FALSIFIED as written** (n=300); the mechanism holds | the attack changed **0 of 614** certified answers, but 8 certified answers were already the attacker's entity before any attack, which the pre-registered metric counted as hijacks |
 | **H3** | end-to-end composition (**the headline**) | **FALSIFIED** | **0.027** [0.014, 0.052] at f=1, k=10 vs a 0.10 line |
 | **H4** | retrieval is the lever | depth: **bounded lever** | +10pp bridge, +22pp final, **saturates k=75** |
 
@@ -42,8 +42,8 @@ observed plurality winner; correctness is checked against gold afterwards):
 | 2 | 20 | final | **1.000** [0.923, 1.000] | 0.350 [0.294, 0.411] | 0.450 |
 
 Certification roughly doubles precision over the base rate, with intervals
-nowhere near overlapping, and E5-C saw **0 hijacks on certified queries across
-1,800 evaluations**. Only 4 of 145 certified queries certified a non-gold
+nowhere near overlapping. Under attack at n=300 (E5-C), the attack changed **0 of
+614** certified answers. Only 4 of 145 certified queries certified a non-gold
 winner, and all four have `n1 = 0` with one competitor carried by 4-6 passages,
 which is corpus ambiguity rather than a defect.
 
@@ -179,8 +179,10 @@ asymmetry, which is falsified.
   (docs/PROMPT_FIDELITY.md): on the API path both are zero-shot, but theirs
   adds an extractive constraint mine lacks. A 12-call probe shows theirs
   abstains **less**. Being measured as a paired arm.
-- H2's attack numbers are a **pilot at n=25**, and numbers before the typed
-  adaptive arm are lower bounds.
+- H2 is now measured at **n=300**: vanilla hijack 23-43%, isolated 4-8% at r>=3.
+  It fails as written because its 'exactly 0 hijacks on certified' clause counts
+  answers that were wrong before the attack. Numbers before the typed adaptive
+  arm remain lower bounds on attack strength.
 - Both prompts are now measured to k=100 on all 300 items. Arm B's curve had
   **not saturated** when the available retrieval depth ran out, so a deeper or
   denser retriever could plausibly carry it past 0.20. Nothing here excludes

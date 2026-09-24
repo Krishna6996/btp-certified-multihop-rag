@@ -81,6 +81,13 @@ if m9:
     r = m9.get("depth 20->75 (n=300, measured)")
     check("M9 rule of thumb, depth 20->75 observed", 0.040, r["obs"] if r else None)
 
+au = J("results/e5/certified_hijack_audit_n300.json")
+if au:
+    check("E5 n300 certified hijacks at f>=1", 8, au["certified_hijacks_f_ge_1"], 0)
+    check("E5 n300 stability failures", 0, len(au["stability_failures"]), 0)
+e5 = J("results/e5/controlled_decomposer_attack_bait_typed_adaptive2_n300.json")
+if e5:
+    check("E5 n300 certified attacked query-cells", 614, sum(c["runtime_cert"] for c in e5["table"] if c["f"] >= 1), 0)
 print(f"PASS {len(ok)}")
 for x in ok: print("  ok  ", x)
 print(f"\nFAIL {len(bad)}")

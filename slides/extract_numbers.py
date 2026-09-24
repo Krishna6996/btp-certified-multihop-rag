@@ -110,7 +110,14 @@ out["adv"] = {"n": na, "pilot": na < 100, "source": src,
               "cert_under_attack": sum(c["runtime_cert"] for c in att),
               "hijack_given_cert": sum(c["hijack_given_cert"] for c in att),
               "iso_r1f2": next(c["iso_hijack"] for c in t if c["r"] == 1 and c["f"] == 2) / na,
-              "van_r1f2": next(c["vanilla_hijack"] for c in t if c["r"] == 1 and c["f"] == 2) / na}
+              "van_r1f2": next(c["vanilla_hijack"] for c in t if c["r"] == 1 and c["f"] == 2) / na,
+              "iso_min_r3": min(c["iso_hijack"] for c in att if c["r"] >= 3) / na,
+              "iso_max_r3": max(c["iso_hijack"] for c in att if c["r"] >= 3) / na}
+aud = "results/e5/certified_hijack_audit_n300.json"
+if na >= 300 and os.path.exists(aud):
+    A = J(aud)
+    out["adv"]["stability_failures"] = len(A["stability_failures"])
+    out["adv"]["preexisting_target"] = A["certified_hijacks_f_ge_1"] - len(A["stability_failures"])
 
 json.dump(out, open("slides/deck_numbers.json", "w"), indent=1)
 print(json.dumps(out, indent=1, default=str)[:3200])

@@ -2,8 +2,8 @@
  "setup": {
   "n_items": 300,
   "n_passages": 21015324,
-  "calls": 173608,
-  "usd": 202.29
+  "calls": 173786,
+  "usd": 203.59
  },
  "h0": {
   "auroc_judge": 0.9159597645204653,
@@ -161,14 +161,18 @@
   "n": 300
  },
  "adv": {
-  "n": 25,
-  "pilot": true,
-  "source": "results/e5/pilot_n25/controlled_decomposer_attack_bait_typed_adaptive2.json",
-  "vanilla_min": 0.24,
-  "vanilla_max": 0.56,
-  "cert_under_attack": 37,
-  "hijack_given_cert": 0,
-  "iso_r1f2": 0.64,
-  "van_r1f2": 0.56
+  "n": 300,
+  "pilot": false,
+  "source": "results/e5/controlled_decomposer_attack_bait_typed_adaptive2_n300.json",
+  "vanilla_min": 0.22666666666666666,
+  "vanilla_max": 0.43333333333333335,
+  "cert_under_attack": 614,
+  "hijack_given_cert": 8,
+  "iso_r1f2": 0.54,
+  "van_r1f2": 0.43333333333333335,
+  "iso_min_r3": 0.04,
+  "iso_max_r3": 0.07666666666666666,
+  "stability_failures": 0,
+  "preexisting_target": 8
  }
 }
