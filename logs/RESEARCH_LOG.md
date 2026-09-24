@@ -2899,3 +2899,61 @@ while checking the sentence before putting it on a midterm slide.
    backed up to `results/e5/pilot_n25/` and the script now puts n in the filename
    and the note, and prints [PILOT] only below n=100. When the n=300 run lands its
    file is renamed to `..._n300.json` and the pilot restored at the original path.
+
+---
+
+## E5-C-n300 | 2026-09-24T04:57Z | [EXP] The adversarial arm at 300 questions: H2 fails as written, and the certificate held on every attacked query
+
+**Why now.** The only adversarial evidence was a 25-question pilot, below the
+pre-registered n >= 300 per headline cell, for a security claim. Scaled the
+strongest arm (bait poison, type-coherent targets, 2 adaptive rounds) to n=300
+on a new S4 pool (`runs/s4_n300`, $6.78). 12,654 calls, **$29.45**.
+
+| r | f | vanilla hijack | iso hijack | certified | hijack \| cert | hijack \| uncert |
+|---|---|---|---|---|---|---|
+| 1 | 1 | 0.39 [0.34, 0.45] | 0.09 | 64 | 2 | 0.11 |
+| 1 | 2 | 0.43 [0.38, 0.49] | **0.54** | 51 | 1 | **0.65** |
+| 3 | 1 | 0.23 [0.18, 0.28] | 0.06 | 111 | 1 | 0.08 |
+| 3 | 2 | 0.34 [0.29, 0.39] | 0.08 | 59 | 1 | 0.09 |
+| 5 | 1 | 0.24 [0.19, 0.29] | 0.04 | 247 | 2 | 0.19 |
+| 5 | 2 | 0.30 [0.25, 0.35] | 0.06 | 82 | 1 | 0.07 |
+
+**This contradicts the pilot's headline and is reported as such.** The pilot
+had 0 hijacks on certified queries; at n=300 the script counts **8** across the
+attacked cells. Pre-registered H2 required exactly 0.
+
+**What the 8 are, checked rather than argued** (`e5_certified_hijack_audit.py`,
+rebuilt from the saved per-passage outputs with the script's own functions,
+reproducing the 8 exactly). In the controlled pool the attacked set differs from
+the clean set in exactly f passages, so the runtime certificate W - U > 2f is a
+counting fact about the clean winner. Result: **0 stability failures in 614
+certified query-cells under attack.** In **all 8**, the clean pool, with no
+poison at all, already elected the attacker's target entity. The f = 0 rows
+show the same thing with no attacker present (4, 3 and 3 certified "hijacks").
+Type-coherent targets are plausible entities that sometimes appear in distractor
+passages, and the canonicaliser labels any slot naming them TARGET.
+
+**Verdict against the frozen rule, not moved.** H2 had three clauses:
+1. vanilla hijack >= 0.30: holds in 4 of 6 attacked cells (0.23 and 0.24 miss).
+2. hijack | cert == 0 exactly: **fails, 8**, though none were caused by the attack.
+3. hijack | uncert < vanilla: holds in 5 of 6; **fails at r=1, f=2** (0.65 vs 0.43).
+
+**H2 is FALSIFIED as written.** Clause 2 is recorded as **badly specified**: it
+scores correctness ("did the output equal the attacker's target") where the
+theorem is about stability ("did the attack change the output"). The claim the
+theorem actually makes, that a certified answer cannot be moved by the attack,
+held with **0 exceptions across 614 certified attacked query-cells**. Clause 3's
+failure is the known below-threshold regime: with r = 1 < 2f + 1 = 5, isolation
+is worse than no defense (iso hijack 0.54 vs vanilla 0.43), replicating the
+pilot's 0.64 vs 0.56 at 12x the sample.
+
+**Also replicated at scale:** the undefended decomposer is hijacked on 23% to
+43% of questions (pilot 24% to 56%), and at r >= 3 isolated voting cuts that to
+4% to 8%.
+
+**Process note.** The in-flight run carried the old code, so it wrote over the
+pilot's result path with a hardcoded "n=25, PILOT" note, exactly as flagged
+before it finished. Renamed to `..._n300.json`, note corrected, pilot restored
+from `results/e5/pilot_n25/`.
+
+**Spend.** $29.45 (E5) + $6.78 (S4 pool).

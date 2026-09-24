@@ -25,3 +25,4 @@ smoke_fts5.db
 slides/node_modules/
 slides/*.pdf
 slides/render/
+slides/.venv-qa/
