@@ -3606,3 +3606,61 @@ from saved labels; no retrieval, no model calls.
   injection the check-then-fallback design adds at most 5 questions over
   decomposition alone at k = 10 and 20.
 - **0.7 Configuration spread**: reported, no prediction.
+
+## T0.1-RESULT | 2026-09-24T21:55Z | [EXP] Budget sweep f = 1, 2, 3: prediction A holds, B falsified narrowly
+
+`experiments/t01_budget_sweep.py` (loader `experiments/common_labels.py`,
+checked to reproduce 35/26, 49/25 and 2/16 exactly). Decomposed / whole, arm B:
+
+| | MuSiQue k=10 | MuSiQue k=100 | 2Wiki k=10 | 2Wiki k=100 |
+|---|---|---|---|---|
+| injection f=1 | 11.7 / 8.7 | 25.3 / 15.0 | 16.3 / 8.3 | 21.3 / 12.0 |
+| injection f=2 | 6.7 / 3.7 | 16.3 / 11.0 | 6.0 / 2.7 | 10.7 / 6.7 |
+| injection f=3 | 3.0 / 1.7 | 13.0 / 7.7 | 0.7 / 0.7 | 6.7 / 5.0 |
+| model M f=3 | 0.0 / 0.7 | 7.0 / 5.0 | 0.0 / 0.3 | 2.0 / 1.3 |
+| model M, articles, f=2 | 0.0 / 0.3 | 0.3 / 1.0 | 0.0 / 0.0 | 0.0 / 0.0 |
+
+- A (injection: decomposed >= whole at every f and k, both datasets): HOLDS.
+- B (k = 10, f = 3: both routes below 3% on both datasets): FALSIFIED, by the
+  smallest possible margin: MuSiQue decomposed is 9/300 = 3.0%.
+- Not predicted: under model M at f = 3 and small k the whole question edges
+  ahead (MuSiQue 0.0% vs 0.7% at k = 10, 2.0% vs 2.7% at k = 20). Counting the
+  model M budget in articles, certification is essentially zero from f = 2 on.
+- Deep retrieval keeps injection certification alive at larger budgets: 13.0%
+  (MuSiQue) and 6.7% (2Wiki) at f = 3, k = 100.
+- New library function `article_level_certified_fast` (greedy over articles
+  for each target; exact), property-tested against the enumeration on 4,000
+  random cases. 73 tests pass.
+
+## T0.2-T0.3-RESULT | 2026-09-24T22:10Z | [EXP] Clean depth test holds; the product rule breaks where consecutive hops share an article
+
+**0.2, same 244 `4hop1` chains cut to 2, 3 and 4 hops** (`t02_clean_depth.py`):
+
+| | 2 hops | 3 hops | 4 hops |
+|---|---|---|---|
+| injection k=10, measured / product | 9.0% / 9.9% | 1.6% / 3.7% | 0.8% / 0.9% |
+| model M k=10 | 7.4% / 5.2% | 1.6% / 1.5% | 0.0% / 0.3% |
+| injection k=50 | 15.6% / 18.4% | 10.7% / 8.6% | **6.6% / 2.8%** |
+| model M k=50 | 11.1% / 13.6% | 4.9% / 5.9% | 1.6% / 1.7% |
+
+C HOLDS: inside the 95% interval for every prefix at k = 10 under both
+models; outside at four hops, k = 50, injection. There, given the first three
+hops certified, the fourth certified 62% of the time against 33% overall.
+
+**0.3, overlap between adjacent hop lists** (`t03_hop_overlap.py`, injection):
+4-hop chains share an article between adjacent lists for 9% of pairs at k = 10
+and 27% at k = 50, so D HOLDS. E is FALSIFIED as registered: the overall
+correlation of adjacent outcomes at k = 50 is phi = -0.05, not positive. It
+hides two opposite parts: +0.27 for pairs whose lists share an article
+(n = 198) and -0.20 for pairs that do not (n = 534).
+
+**The mechanism, from a split of the chains** (not registered): at k = 50 all
+16 end-to-end certified 4-hop chains are among the 150 where some adjacent
+lists share an article (16/150 = 10.7% against a product of 4.0%); the 94
+chains with no shared article certify none (product 0.8%). One article that
+states two consecutive facts is retrieved for both hops and certifies both.
+On two-hop MuSiQue there is no such positive dependence (phi -0.13 even when
+lists share an article at k = 50); on 2Wiki it is +0.21 at k = 10.
+
+This matters for model M with the budget in articles: a shared article is one
+edit that can flip two hops at once. Under injection it is harmless.

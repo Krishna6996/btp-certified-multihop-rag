@@ -63,3 +63,11 @@ def test_summarize_reports_both_conditionings():
     assert s["n"] == 2
     assert s["vcr_unconditioned"] == 0.5
     assert s["vcr_given_cert"] == 1.0
+
+
+def test_canon_date_formats_agree():
+    from btp.metrics.dates import canon_date
+    assert canon_date("8 August 1975") == canon_date("August 8, 1975") == canon_date("1975-08-08") == "1975-08-08"
+    assert canon_date("19 November 1805") == canon_date("November 19th, 1805") == "1805-11-19"
+    assert canon_date("March 1927") == "1927-03"
+    assert canon_date("Kenton County") is None and canon_date("1983") is None

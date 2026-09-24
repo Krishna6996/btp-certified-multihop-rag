@@ -197,6 +197,36 @@ def article_level_certified(clean_labels: Sequence[Optional[Hashable]], groups: 
     return True
 
 
+def article_level_certified_fast(clean_labels: Sequence[Optional[Hashable]], groups: Sequence[Hashable],
+                                 target: Hashable, f: int) -> bool:
+    """Same answer as article_level_certified, without enumerating article sets.
+
+    For a fixed attacker target u, replacing every passage of article j with u
+    lowers N(target) - N(u) by damage_j(u) = (target votes in j) + (passages in
+    j) - (u votes in j), and the damages add across articles, so the attacker's
+    best set of f articles is the f largest damages. Choosing u as the competitor
+    is never worse for the attacker than leaving u's count alone, so checking
+    every rival (and a fresh label) as the target is exact.
+    """
+    from collections import defaultdict
+    pairs = list(zip(clean_labels, groups))
+    base = Counter(l for l, _ in pairs if l is not ABSTAIN)
+    g0 = base.get(target, 0)
+    if g0 == 0:
+        return False
+    per: Dict[Hashable, Counter] = defaultdict(Counter)
+    size: Counter = Counter()
+    for l, g in pairs:
+        per[g][l] += 1
+        size[g] += 1
+    fresh = object()
+    for u in [x for x in base if x != target] + [fresh]:
+        dmg = sorted((per[g][target] + size[g] - per[g][u] for g in per), reverse=True)
+        if g0 - base.get(u, 0) - sum(dmg[:f]) <= 0:
+            return False
+    return True
+
+
 def binomial_certification_probability(r: int, eta: float, f: int, n2: int = 0) -> float:
     """Proposition 4: P(Bin(r, eta) > 2f + n2), Model M, omega = 1."""
     from math import comb

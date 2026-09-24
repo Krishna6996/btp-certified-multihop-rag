@@ -470,3 +470,14 @@ def test_merging_articles_never_helps_certification():
         fine = list(range(k)); coarse = [i // 2 for i in range(k)]
         if article_level_certified(labels, coarse, "G", 1):
             assert article_level_certified(labels, fine, "G", 1)
+
+
+def test_fast_article_check_equals_enumeration():
+    import random
+    from btp.theory.runtime import article_level_certified, article_level_certified_fast, ABSTAIN
+    rng = random.Random(3)
+    for _ in range(4000):
+        k = rng.randint(1, 12); f = rng.randint(1, 3)
+        labels = [rng.choice(["G", "G", "x", "y", ABSTAIN]) for _ in range(k)]
+        groups = [rng.randint(0, max(1, k // 2)) for _ in range(k)]
+        assert article_level_certified_fast(labels, groups, "G", f) == article_level_certified(labels, groups, "G", f)
