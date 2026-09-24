@@ -254,7 +254,7 @@ TW = N.get("twowiki")
 V["tab_article_no"] = "11" if TW else "10"
 if TW:
     tks = list(TW["k"].keys()); c = TW["coverage"]
-    fp4 = lambda x: f"{x:.4f}" if x < 0.01 else (f"{x:.3f}" if x < 0.1 else f"{x:.2f}")
+    fp4 = lambda x: "&lt; 0.0001" if x < 0.0001 else (f"{x:.4f}" if x < 0.01 else (f"{x:.3f}" if x < 0.1 else f"{x:.2f}"))
     rows_tw = [[f"k = {k}", f"{P(TW['k'][k]['I']['e2e'])} ({P(TW['k'][k]['I']['e2e_wilson'][0])} to {P(TW['k'][k]['I']['e2e_wilson'][1])})",
                 P(TW["k"][k]["I"]["whole"]), fp4(TW["k"][k]["I"]["mcnemar_p"]), P(TW["k"][k]["M"]["e2e"]), P(TW["k"][k]["M"]["whole"]),
                 f"{P(TW['k'][k]['I']['p1'])} &times; {P(TW['k'][k]['I']['p2'])} = {P(TW['k'][k]['I']['product'])}"] for k in tks]
@@ -271,14 +271,23 @@ if TW:
                 + ("holds." if p1_ok else ("not yet testable: <span class='m'>k</span> = 100 needs the second extraction stage." if "100" not in tks else "fails.")),
                 f"W1-P2 (product rule): the product lies inside the 95% interval in {inside} of {len(cells)} cells measured"
                 + (", as predicted." if len(cells) == 4 and inside >= 3 else ("; the full test needs <span class='m'>k</span> = 100." if len(cells) < 4 else ", so it fails."))]
+    TK = N.get("twowiki_keyword")
+    if TK:
+        verdicts.append(f"RobustRAG's own keyword certificate (not registered, reported for comparison with MuSiQue): decomposed {P(TK['10']['dec'])} against "
+                        f"{P(TK['10']['und'])} for the whole question at <span class='m'>k</span> = 10 (McNemar <span class='m'>p</span> = {fp4(TK['10']['p'])}), "
+                        f"and {P(TK['20']['dec'])} against {P(TK['20']['und'])} at <span class='m'>k</span> = 20 (<span class='m'>p</span> = {fp4(TK['20']['p'])}).")
     if TW.get("dense"):
         dI = TW["dense"]["10"]["I"]
         verdicts.append(f"W1-P3 (dense re-ranking): decomposed certification under injection at <span class='m'>k</span> = 10 goes from {P(dI['dec_bm25'])} to {P(dI['dec_dense'])}, so it "
                         + ("holds." if dI["dec_dense"] > dI["dec_bm25"] else "fails."))
-    ratio_txt = "undefined" if h1["h1_ratio"] is None else f"{h1['h1_ratio']:.2f}"
-    verdicts.append(f"H1 on a second dataset: the ratio of certified rates (bridge over final) is {ratio_txt}"
-                    + (f" (bootstrap 95% interval {h1['h1_ci'][0]:.2f} to {h1['h1_ci'][1]:.2f})" if h1["h1_ci"] else "")
-                    + f" at <span class='m'>k</span> = {k0} under injection; the registered rule needs at least 1.5 with the interval excluding 1.")
+    def ratio_txt(x):
+        if x["h1_ratio"] is None:
+            return "undefined"
+        return f"{x['h1_ratio']:.2f}" + (f" (bootstrap 95% interval {x['h1_ci'][0]:.2f} to {x['h1_ci'][1]:.2f})" if x["h1_ci"] else "")
+    verdicts.append(f"H1 on a second dataset: the ratio of certified rates, bridge over final, at <span class='m'>k</span> = {k0} is "
+                    f"{ratio_txt(TW['k'][k0]['M'])} under model M, the registered model, and {ratio_txt(TW['k'][k0]['I'])} under injection. "
+                    "On MuSiQue it was 0.91, so which hop is harder depends on the dataset. H1's rule needs the effect on two datasets and two retrievers, "
+                    "so it stays falsified.")
     V["twowiki_section"] = (
         "<h3>7.11 &nbsp;A second dataset: 2WikiMultihopQA</h3>"
         f"<p>Every result above is on MuSiQue. We ran the same pipeline on 2WikiMultihopQA {cite_str('twowiki')}, with predictions registered before any retrieval or model call. "

@@ -370,9 +370,10 @@ if (N.twowiki) {
   BL(s, [
     `Pattern (W1-P1): decomposed ${allGe ? "at or above" : "not always above"} the whole question at every k measured; gap ${P(gap(k0))} at k = ${k0} and ${P(gap(kl))} at k = ${kl}.`,
     `Product rule (W1-P2): inside the 95% interval in ${inside} of ${cells} cells measured so far.`,
+    N.twowiki_keyword ? `RobustRAG's own keyword certificate: decomposed ${P(N.twowiki_keyword["10"].dec)} vs whole question ${P(N.twowiki_keyword["10"].und)} at k = 10 (p = ${fp(N.twowiki_keyword["10"].p)}), ${P(N.twowiki_keyword["20"].dec)} vs ${P(N.twowiki_keyword["20"].und)} at k = 20.` : "",
     t.dense ? `Dense re-ranking (W1-P3): decomposed ${P(t.dense["10"].I.dec_bm25)} → ${P(t.dense["10"].I.dec_dense)} at k = 10 (injection).` : "Dense re-ranking needs answers for all 100 passages (stage two).",
-    `H1 on a second dataset: bridge / final certified = ${t.k[k0].I.h1_ratio == null ? "n/a" : t.k[k0].I.h1_ratio.toFixed(2)} at k = ${k0} (injection), interval ${t.k[k0].I.h1_ci ? t.k[k0].I.h1_ci.map((v) => v.toFixed(2)).join(" to ") : "n/a"}.`,
-  ], { x: MX, y: 2.45 + 0.4 * (ks.length + 1) + 0.3, w: CW, h: 2.4, fontSize: 14 });
+    `H1 on a second dataset: bridge / final certified at k = ${k0} is ${t.k[k0].M.h1_ratio == null ? "n/a" : t.k[k0].M.h1_ratio.toFixed(2)} under model M (interval ${t.k[k0].M.h1_ci ? t.k[k0].M.h1_ci.map((v) => v.toFixed(2)).join(" to ") : "n/a"}), ${t.k[k0].I.h1_ratio == null ? "n/a" : t.k[k0].I.h1_ratio.toFixed(2)} under injection; on MuSiQue it was 0.91. Which hop is harder depends on the dataset.`,
+  ].filter(Boolean), { x: MX, y: 2.45 + 0.4 * (ks.length + 1) + 0.3, w: CW, h: 2.6, fontSize: 14 });
 }
 // ---------------------------------------------------------------- 17 binomial model
 {

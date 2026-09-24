@@ -3486,3 +3486,17 @@ retrieves such a passage in the top 10 for 359 (82.9%) and in the top 100 for
   On 2Wiki the bridge hop is easier; on MuSiQue it was not (0.91). H1's
   registered rule needs the ratio on two datasets and two retrievers, so it
   stays falsified; the difference between datasets is itself a finding.
+
+## W1-KEYWORD | 2026-09-24T15:40Z | [EXP, additional to W1-PREREG] RobustRAG's keyword certificate on 2WikiMultihopQA
+
+RobustRAG's own certificate (`n3`, faithful reimplementation, unchanged
+correctness check), same 300 random 2Wiki questions, stage-one answers, f = 1:
+
+| k | decomposed | whole question | decomposed only / whole only | McNemar p |
+|---|---|---|---|---|
+| 10 | 26/300 = 8.7% | 7/300 = 2.3% | 21 / 2 | 0.0001 |
+| 20 | 35/300 = 11.7% | 15/300 = 5.0% | 28 / 8 | 0.0012 |
+
+The whole-question run first failed on a missing `hop` field in the 2Wiki
+whole-question rows (the MuSiQue rows carry it); the field was added and only
+those two runs repeated. Cost $0.24 for the whole-question runs.

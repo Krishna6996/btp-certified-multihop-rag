@@ -88,7 +88,7 @@ if not args.dry:
                                      "passages": ret[hop["q"]]}) + "\n")
     with open(os.path.join(args.out, "rows_whole.jsonl"), "w") as fh:
         for it in items:
-            fh.write(json.dumps({"key": f"{it['qid']}|U", "qid": it["qid"], "sub_q": it["question"], "gold": it["hops"][1]["gold"],
+            fh.write(json.dumps({"key": f"{it['qid']}|U", "qid": it["qid"], "hop": 0, "sub_q": it["question"], "gold": it["hops"][1]["gold"],
                                  "passages": ret[it["question"]]}) + "\n")
 
 # ---------------------------------------------------------------- extraction, arm B, resumable
