@@ -185,8 +185,8 @@ interventions, two different samples, one mechanism.
 20->75 (0.042 predicted, 0.040 observed) and 75->100, over-predicting E7 by
 2.3x and under-predicting depth 10->20 by 1.7x, so it is a **scoping rule of
 thumb, not a law**. The usable consequence: at the measured `p ~= 0.3`,
-**an intervention must deliver per-hop gains three to four times the
-end-to-end gain it is sold on**, and clearing the pre-registered 0.20 line
+**each hop must improve by about `1/(2p)` ~= 1.7x the end-to-end gain it is sold on
+(both hops' gains summed, about `1/p` ~= 3.3x)**, and clearing the pre-registered 0.20 line
 needs per-hop certification to rise from about **0.31 to about 0.46**
 (agreeing with `sqrt(0.20) = 0.447` derived independently).
 

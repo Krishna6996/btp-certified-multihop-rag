@@ -2861,3 +2861,22 @@ or a dense retriever, could plausibly carry arm B past 0.20; nothing here
 excludes that, and it is precisely what the HPC dense arm tests.
 
 **Spend.** $12.15 this step. **Cumulative $167.36 of $500**, 152,433 calls.
+
+---
+
+## CORRECTION | 2026-09-24T04:38Z | M9's "three to four times" was ambiguous, and wrong as usually read
+
+The M9-quant entry says a conjunction "discounts per-hop gains by roughly
+`2p`" and concludes "an intervention must deliver per-hop improvements roughly
+three to four times the end-to-end improvement". Those two statements disagree
+under the natural reading. With both hops improving by `dp`,
+`dE ~= 2p * dp`, so **each hop** needs `dp = dE / (2p)`: about **1.7x** the
+end-to-end gain at p = 0.3, **2x** at p = 0.25. The "three to four times"
+figure is `1/p`, which is the ratio for the two hops' gains **summed**. The
+entry's own table (p = 0.25 needs +0.40 per hop for +0.20) already shows 2x.
+
+What does not change: the concrete requirement (per-hop certification from
+about 0.31 to about 0.46 to reach 0.20 end to end, matching sqrt(0.20)), the
+table, and the observed E7 discount, which was larger than the formula because
+the gains were anti-coincident. Wording fixed in the ledger and FINDINGS. Found
+while checking the sentence before putting it on a midterm slide.

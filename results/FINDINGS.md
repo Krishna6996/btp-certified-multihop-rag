@@ -123,8 +123,8 @@ A conjunction discounts per-hop gains by about `2p`. Checked against all four
 measured interventions; accurate on depth 20->75 (0.042 predicted, 0.040
 observed), over-predicting E7 by 2.3x and under-predicting depth 10->20 by 1.7x,
 so it **scopes an intervention, it does not score one**. At the measured
-`p ~= 0.3`, **an intervention must deliver per-hop gains three to four times the
-end-to-end gain it is sold on**, and clearing 0.20 needs per-hop certification
+`p ~= 0.3`, **each hop must improve by about 1.7x the end-to-end gain it is sold on
+(both hops summed, about 3.3x)**, and clearing 0.20 needs per-hop certification
 to rise from about **0.31 to about 0.46** (agreeing with `sqrt(0.20) = 0.447`
 derived independently).
 
