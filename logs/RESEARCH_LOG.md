@@ -3414,3 +3414,39 @@ question. With dense ordering, decomposition beats the whole question by 42 to
 single-fact sub-question finds single-fact passages; no ranking recovers
 passages that state both facts. Better ranking of the same candidates is a
 cheap lever, as the missing-evidence analysis predicted.
+
+## W1-PREREG | 2026-09-24T13:52Z | [PREREG] Second dataset: 2WikiMultihopQA, written before any retrieval or model call
+
+**Data.** 2WikiMultihopQA dev, downloaded with the user's permission from the
+official link in github.com/Alab-NII/2wikimultihop (`data.zip`, 246,135,840
+bytes, Apache-2.0). Of 12,576 dev questions, the `compositional` and `inference`
+types whose `evidences` form a clean two-triple chain number 6,433. Sample:
+300 of them drawn at random with seed 20260924 (MuSiQue used the first 300 in
+file order; this sample is random by design).
+
+**Protocol, identical to the MuSiQue main runs.** Sub-questions in triple form
+from the evidence chain (`s1 >> r1`, then `o1 >> r2` with the gold bridge
+substituted), RobustRAG's released prompt (arm B), claude-sonnet-5 at low
+effort, BM25 over the same 21,015,324-passage index, top-100 retrieved, f = 1,
+models M and I, plus RobustRAG on the whole question. Extraction in two stages:
+k = 20 first, then ranks 20 to 99 if stage one shows no pipeline fault.
+**Matching:** MuSiQue's normalized containment rule, plus one addition declared
+now because 9% of 2Wiki answers are dates: an answer that parses as a date is
+compared as a canonical date (so "August 8, 1975" matches "8 August 1975"), and
+date answers are merged the same way when counting rival votes.
+
+**Predictions.**
+- W1-P1 (the MuSiQue pattern replicates): under injection with majority
+  voting, decomposed >= whole question at every k in {10, 20, 50, 100}, and
+  the decomposed-minus-whole gap at k = 100 exceeds the gap at k = 10.
+- W1-P2 (product rule): at k = 10 and k = 100, under both models, the product
+  of the two per-hop rates lies inside the 95% Wilson interval of the measured
+  end-to-end rate in at least 3 of the 4 cells.
+- W1-P3 (better ranking): dense re-ranking of the saved top 100, as in N10,
+  raises decomposed certification under injection at k = 10. Falsified if it
+  does not rise.
+- No prediction on absolute rates: 2Wiki was built from a later Wikipedia than
+  DPR's December 2018 dump, so some evidence may be missing; coverage is
+  reported.
+- H1 is re-examined on this second dataset with its registered rule (ratio of
+  certified rates, bridge over final, >= 1.5 with the interval excluding 1).

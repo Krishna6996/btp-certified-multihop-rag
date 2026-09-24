@@ -25,3 +25,6 @@ smoke_fts5.db
 slides/node_modules/
 slides/render/
 slides/.venv-qa/
+
+# Downloaded datasets (large; re-download from the official links)
+data/2wiki/
