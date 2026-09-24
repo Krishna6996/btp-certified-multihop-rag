@@ -3286,3 +3286,49 @@ this test used k = 10, so the obvious next run is the same test at k = 50 and 10
 MuSiQue reuses sub-questions heavily at depth (312 distinct of 900 hop
 instances at three hops, 269 of 976 at four), so the effective sample is
 smaller than the question count.
+
+## N10-PREREG | 2026-09-24T11:27Z | [PREREG] Better ranking before better retrieval: dense re-ranking of BM25's top 100
+
+**Why.** MuSiQue's gold passage is in BM25's top 100 for 74.8% of hops but in the
+top 10 for 52.5% (N2), and at k = 10 most failed hops are starved or thin. If
+ranking is the bottleneck, re-ordering the same 100 candidates should raise
+certification at k = 10 with no new retrieval and no new model calls, since
+answers for all 100 passages are already saved (arm B, both routes).
+
+**Fixed before running.** Re-rank each hop's and each whole question's saved
+BM25 top-100 by BAAI/bge-small-en-v1.5 cosine similarity (CLS pooling,
+normalized, BGE's query instruction prefix), from the local model cache,
+forward pass written in plain torch because the local transformers install
+cannot load BERT; the implementation is cross-checked against
+torch.nn.TransformerEncoderLayer before use. Certification recomputed from the
+saved answers at k = 10, 20, 50 (k = 100 is the same set), f = 1, models M and
+I, RobustRAG's prompt, same string matching.
+
+**Predictions.**
+- R1: share of hops (with gold present) whose gold passage is in the top 10
+  rises above the BM25 value of 52.5%.
+- R2: decomposed end-to-end certification under injection at k = 10 rises by
+  at least 3 points above 11.7%. Falsified if it does not rise at all.
+- No directional prediction for the whole-question route; reported for the
+  paired comparison.
+
+## N8-K50-PREREG | 2026-09-24T11:27Z | [PREREG] Deeper chains with deeper retrieval (k = 50)
+
+**Why.** At two hops decomposition only pulled ahead of the whole question with
+deeper retrieval (N5-DEPTH), and N8 ran at k = 10, where the whole question won
+at three hops.
+
+**Fixed before running.** Same 300 `3hop1` and 244 `4hop1` items and protocol
+as N8. Re-retrieve the 1,096 distinct queries to top-100 (the top-20 prefix
+must match N8's retrieval exactly, or the saved answers are not reused);
+extract ranks 10 to 49 (43,840 calls, estimated $35); certify at k = 50.
+
+**Predictions.**
+- P3, product rule at k = 50: inside the 95% Wilson interval in at least 3 of
+  4 cells.
+- P4, decomposition recovers with depth: from k = 10 to k = 50 at three hops,
+  the decomposed end-to-end rate under injection rises by more points than the
+  whole-question rate. Falsified if the whole question's rise is at least as
+  large.
+- P5, depth cost at k = 50: three hops below the two-hop rate at k = 50 (18.3%
+  injection, 13.7% model M), four hops at or below three.
