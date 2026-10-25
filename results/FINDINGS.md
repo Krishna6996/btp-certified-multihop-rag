@@ -13,6 +13,26 @@
 
 # FINDINGS
 
+## Added 2026-10-25: what a deployment can verify, and one vote per article (RESEARCH_LOG T1-*)
+
+Free analyses of saved labels, registered in advance; all four predictions hold.
+
+- **Runtime verification.** Under injection, the coverage any sound runtime
+  check can guarantee under attack is exactly the model M offline set (proved;
+  checked in every cell). A check that also reads ranks k+1 to k+f attains it;
+  the plain check W - U > 2f keeps less than half at k = 10 (3.0% of 7.0% on
+  both datasets). On clean inputs the lookahead check certifies the full
+  injection rate (MuSiQue 12.0% vs 11.7%, 2Wiki 17.3% vs 16.3%, k = 10). This
+  corrects T0.4's "cannot tell at runtime which ones they are".
+- **One vote per article.** Under an article-level edit budget, deduplicating
+  each list by article certifies 4.7% vs 0.7% (MuSiQue, k = 10) and 11.7% vs
+  2.7% at k = 50; 2Wiki 2.0% vs 0.3%. Under injection with a document budget it
+  gives 9.3% (MuSiQue) and 5.7% (2Wiki) at k = 10, against the passage-budget
+  headline 11.7% and 16.3%.
+- **Independence of support.** At k = 100, 34.5% (MuSiQue) and 40.6% (2Wiki)
+  of gold votes are extra passages of an article that already voted; the median
+  hop's gold votes come from 2 articles (MuSiQue) and 1 (2Wiki).
+
 ## READ FIRST: neutral review, 2026-09-24
 
 The 2.7% headline below is the MOST PESSIMISTIC configuration (strictest
@@ -83,7 +103,7 @@ RESEARCH_LOG entries NEUTRAL-1 and NEUTRAL-2.
   difficulty.
 - **Tier 0 (free, RESEARCH_LOG T0-*):** configuration spread 0.7% to 14.3% on the
   same MuSiQue answers at k = 10; the deployable (runtime-checked) rate equals
-  model M's; decomposition >= whole question at f = 1..3 under injection; the
+  model M's (under attack; on clean inputs a lookahead check does better, see T1); decomposition >= whole question at f = 1..3 under injection; the
   product rule breaks at four hops, k = 50, where consecutive hops share an
   article; combining routes loses 2 to 3 questions on 2Wiki.
 - Details: RESEARCH_LOG N5-BASELINE, N5-DEPTH, N8-RESULT, N9-ARTICLE, N10-RESULT, N11, N8-K50-RESULT, W1-RESULT and W1-KEYWORD; docs/REVIEW.md E5, E13, E14.

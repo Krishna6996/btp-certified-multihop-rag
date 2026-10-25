@@ -3762,3 +3762,137 @@ our prompt on 2Wiki. **The same answers support any number from 0.7% to 14.3%
 (MuSiQue) and 0.3% to 16.3% (2Wiki).** Certified accuracy is not comparable
 across papers unless threat model, budget unit, prompt, matching, aggregation
 and offline-vs-runtime are all stated.
+
+## T1-PREREG | 2026-10-25T10:58Z | [PREREG] Two free analyses of saved labels: a runtime check that reads f more passages, and one vote per article
+
+Context: while answering the user's question about publishability, two ideas
+came up that the saved labels can test at no cost (no retrieval, no model
+calls). Written before any computation.
+
+**1. Lookahead runtime check (injection only).** A deployed system reads ranks
+1 to k + f and certifies its top-k plurality w only if, for every set S of at
+most f of those k + f passages, the strict plurality of the first k of the rest
+is still w. Sound under injection: the clean top k is the first k of the
+observed top k + f minus the planted passages, which are among them. Not sound
+under model M. Derived before running: (i) under the worst injection no sound
+runtime check certifies a question whose clean top-k margin is at most 2f (two
+corpora give the same observation), and the lookahead check certifies, under
+every injection, every question whose clean margin exceeds 2f (the window
+margin can drop by at most 2f); so the coverage any sound runtime check can
+guarantee under attack equals the model M offline set; (ii) the plain check
+W - U > 2f on the observed top k covers less under attack.
+
+Quantities, decomposed route (every hop) and whole question, k in {10, 20, 50},
+f = 1, both datasets, RobustRAG's prompt:
+(1) offline injection certificate; (2) k-window check on clean votes, certified
+and gold (equals model M); (3) lookahead check on clean votes, certified and
+gold (also at f = 2, 3); (4) k-window check, certified and gold under every
+single-passage injection (exhaustive: every position, every label); (5) the
+lookahead check, same.
+
+- Check of derivation (i), not a prediction: (5) equals (2) in every cell.
+- **T1-P1:** (3) closes at least half of the gap between (2) and (1), decomposed,
+  f = 1, at every k, on both datasets.
+- **T1-P2:** (4) is strictly below (2) in every decomposed cell.
+
+**2. One article, one vote.** Deduplicate each saved top-100 list by article,
+keeping each article's highest-ranked passage, take the first k articles, and
+certify with the budget counted in articles: injection (a planted article takes
+one slot) and model M (an edited article changes one vote). Compared with the
+passage lists: injection with the budget in passages (the current headline) and
+model M with the budget in articles (greedy exact, N9). Decomposed, f = 1.
+
+- **T1-P3:** deduplicated model M >= passage-list model M (articles) at every
+  k in {10, 20, 50}, on both datasets.
+- **T1-P4:** deduplicated injection < passage-list injection (passage budget) at
+  k = 10 on both datasets.
+- Reported, no prediction: per hop at k = 100, gold votes and the number of
+  distinct articles behind them; how deep the ranking must be read to collect k
+  articles.
+
+## T1-RESULT | 2026-10-25T11:00Z | [EXP] Under attack a deployment can guarantee exactly the model M set; one vote per article recovers much of the article-level collapse
+
+`experiments/t1_lookahead_dedup.py`, saved labels only (reproduces 11.7%, 8.7%,
+0.7% on MuSiQue and 16.3%, 8.3%, 0.3% on 2Wiki exactly; no MISSING labels in
+any top 100). New `lookahead_runtime_check` in `btp.theory.runtime`, tested
+against brute force (6,000 cases), for soundness under random injections
+(20,000) and for the coverage theorem at f = 1 and f = 2
+(`tests/test_lookahead.py`; 78 tests pass).
+
+**1. Runtime checks under injection, decomposed route, f = 1** (whole question
+and f = 2, 3 in `results/h2/t1_lookahead_dedup.json`):
+
+| | MuSiQue k=10 | k=20 | k=50 | 2Wiki k=10 | k=20 | k=50 |
+|---|---|---|---|---|---|---|
+| (1) offline injection | 11.7 | 14.7 | 18.3 | 16.3 | 19.3 | 20.0 |
+| (3) lookahead check, clean votes | 12.0 | 14.7 | 18.3 | 17.3 | 19.0 | 20.0 |
+| (2) k-window check, clean votes (= model M) | 7.0 | 9.7 | 13.7 | 7.0 | 8.7 | 9.3 |
+| (5) lookahead check, worst single injection | 7.0 | 9.7 | 13.7 | 7.0 | 8.7 | 9.3 |
+| (4) k-window check, worst single injection | 3.0 | 7.3 | 10.3 | 3.0 | 4.3 | 5.7 |
+
+- Check of derivation (i): (5) equals (2) in every cell, both routes, both
+  datasets. HOLDS.
+- T1-P1 HOLDS: on clean votes the lookahead check closes the whole gap to the
+  offline injection rate (it passes it slightly on 2Wiki at k = 10; the two
+  conditions are not nested).
+- T1-P2 HOLDS: under the worst single injection the plain check keeps 3.0% of
+  7.0% at k = 10 on both datasets.
+
+**The result, proved before running and checked above.** Injection, budget f;
+m is the clean top-k margin of the gold answer over its strongest rival (or a
+fresh label). (a) If m <= 2f, an attacker who plants f rival passages at the
+top produces an observation that a second world also produces: the same list
+in which f of the gold passages are the planted ones. That world's clean answer
+is not gold, so no sound runtime check can certify the question under this
+attack. (b) If m > 2f, under every injection and every S the lookahead window
+differs from the clean top k in at most f passages, so its margin falls by at
+most 2f and the check certifies gold. So the coverage any sound runtime check
+can guarantee under attack is exactly the model M offline set, and reading f
+extra passages attains it; the plain check needs about 4f (THEORY Corollary 2a).
+
+**Correction to T0.4.** T0.4 said a system that checks its own lead certifies
+the model M number "because the two conditions coincide on clean votes", and
+that injection's higher rates describe a system that "cannot tell at runtime
+which ones they are". The first holds only for the plain k-window check. The
+second is wrong on clean inputs: with f passages of lookahead the system can
+tell for nearly all of them (12.0% vs 11.7%). What survives, now proved and
+tight: under attack, the attacker can force abstention down to exactly the
+model M set, and no sound check prevents it. Slide 17's note and the paper's
+matching sentence need this wording.
+
+**2. One vote per article, decomposed route, f = 1:**
+
+| | MuSiQue k=10 | k=20 | k=50 | 2Wiki k=10 | k=20 | k=50 |
+|---|---|---|---|---|---|---|
+| passages, injection, budget in passages (headline) | 11.7 | 14.7 | 18.3 | 16.3 | 19.3 | 20.0 |
+| one per article, injection, budget in articles | 9.3 | 12.3 | 16.3 | 5.7 | 6.7 | 7.0 |
+| passages, model M, budget in articles (N9) | 0.7 | 1.7 | 2.7 | 0.3 | 0.3 | 0.3 |
+| one per article, model M, budget in articles | 4.7 | 7.7 | 11.7 | 2.0 | 2.3 | 3.0 |
+
+- T1-P3 HOLDS: under an article-level edit budget, one vote per article
+  certifies 4.7% vs 0.7% (MuSiQue, k = 10) and 11.7% vs 2.7% at k = 50; on 2Wiki
+  2.0% vs 0.3% and 3.0% vs 0.3%.
+- T1-P4 HOLDS: with the injection budget counted in documents, one vote per
+  article certifies less than the passage-budget headline at k = 10: 9.3% vs
+  11.7% (MuSiQue), 5.7% vs 16.3% (2Wiki).
+- Why 2Wiki falls so far: at k = 100 the median hop's gold votes come from one
+  article (MuSiQue: two). Passages of an article that already voted are 34.5% of
+  gold votes on MuSiQue and 40.6% on 2Wiki. Hops with 3 or more gold votes:
+  49.2% and 41.2%; with 3 or more distinct gold articles: 41.5% and 28.5%.
+- Cost: 10 distinct articles need reading to median rank 13 (MuSiQue) and 14
+  (2Wiki); 50 need about rank 70, and 98 and 94 of the 900 lists have fewer than
+  50 articles in their top 100, so the k = 50 one-per-article rows are slightly
+  understated.
+- Caveats: an article votes with its highest-ranked passage only. The design
+  must deduplicate by source identity, not title text, or a planted document
+  carrying a gold article's title could evict it. Under model M, one vote per
+  article also covers edits that re-rank the article (each edit moves the
+  margin by at most 2), which the passage-level greedy check does not model, so
+  the comparison favours the passage lists.
+
+**What it means.** Two choices that certified-RAG numbers make without saying
+so, the unit that casts a vote and whether the certificate can be checked at
+runtime, move the guarantee by large factors on the same answers. Under a
+document-level attacker, the honest k = 10 figures are 9.3% (MuSiQue) and 5.7%
+(2Wiki) for a system that always answers under injection, and 4.7% / 2.0%
+under edits.

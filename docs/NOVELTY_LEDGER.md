@@ -212,6 +212,33 @@ k=75 and k=100.
 fault, because R counts the string anywhere. The claim is a lower bound on
 corpus limitation, nothing more.
 
+### M11. Guaranteed runtime coverage under injection equals the model M set **[MINE-CANDIDATE, novelty sweep not run]**
+
+Refines M1. Under injection with budget f, no sound runtime check can certify,
+under the worst attack, a question whose clean top-k margin is at most 2f
+(indistinguishability: planting f rival passages gives an observation that a
+second world, with f gold passages planted instead, also gives). A check that
+reads ranks k+1 to k+f certifies every question with margin above 2f under
+every attack. So the bound is tight and attained; M1's plain check needs about
+4f. Measured (T1-RESULT): at k = 10 the plain check keeps 3.0% of the 7.0%
+model M set under the worst single injection on both datasets; on clean
+inputs the lookahead check certifies 12.0% (MuSiQue) and 17.3% (2Wiki), the
+offline injection level. The proof technique is the standard two-worlds
+argument from distributed-computing lower bounds.
+
+### M12. One vote per article (match the vote to the attacker's unit) **[MINE-CANDIDATE, novelty sweep not run]**
+
+Deduplicate the ranking by source, one vote per article. Sound under an
+article- or document-level budget for both injection (one slot per planted
+document) and edits (one vote per edited article, re-ranking included).
+Measured (T1-RESULT): article-level edits 4.7% vs 0.7% (MuSiQue, k = 10),
+11.7% vs 2.7% (k = 50); 2Wiki 2.0% vs 0.3%. Under injection with a document
+budget it is the honest number: 9.3% / 5.7% at k = 10. Related idea in another
+field: Sybil resistance counts identities, not messages (Douceur 2002).
+Open: reading each article's retrieved passages together (one call per
+article) instead of its top passage only; an adaptive attacker against the
+deduplication (title collisions, many planted documents).
+
 ---
 
 ## 3. RETRACTED. Claimed, then withdrawn.

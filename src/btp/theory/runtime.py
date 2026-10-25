@@ -232,3 +232,54 @@ def binomial_certification_probability(r: int, eta: float, f: int, n2: int = 0) 
     from math import comb
     return sum(comb(r, i) * eta ** i * (1 - eta) ** (r - i)
                for i in range(2 * f + n2 + 1, r + 1))
+
+
+# ---------------------------------------------------------------------------
+# Runtime check with lookahead (injection only)
+# ---------------------------------------------------------------------------
+
+def lookahead_runtime_check(observed_labels: Sequence[Optional[Hashable]], k: int, f: int):
+    """Runtime check under INJECTION that also reads ranks k+1 .. k+f.
+
+    The system answers with w, the strict plurality of the observed top k, and
+    certifies it only if for every set S of at most f passages among the
+    observed top k+f, the strict plurality of the first k of the rest is w.
+
+    Sound under injection: planted passages only push benign ones down, so the
+    clean top k equals the first k of (observed top k+f minus the planted
+    passages), and the planted passages are among the k+f read whenever they
+    reach the top k. NOT sound under model M (in-place edits displace nothing).
+
+    Returns (certified, w). Exact without enumerating S: for a fixed rival u,
+    only the counts matter, so the adversary's choice reduces to how many w, u
+    and other votes S removes from the top k, plus which tail passages S skips.
+    Tested against brute-force enumeration.
+    """
+    from itertools import combinations
+    obs = list(observed_labels)
+    if len(obs) < k + f:
+        raise ValueError("lookahead needs k + f observed labels")
+    top, tail = obs[:k], obs[k:k + f]
+    w = plurality(top)
+    if w is None:
+        return False, None
+    c = Counter(l for l in top if l is not ABSTAIN)
+    cw = c[w]
+    fresh = object()
+    rivals = sorted({l for l in top + tail if l is not ABSTAIN and l != w}, key=repr) + [fresh]
+    for u in rivals:
+        cu = c.get(u, 0)
+        n_other = k - cw - cu
+        for s in range(f + 1):
+            for t in range(f - s + 1):
+                for T in combinations(range(len(tail)), t):
+                    fill = [tail[i] for i in range(len(tail)) if i not in T][:s]
+                    fw = sum(1 for x in fill if x == w)
+                    fu = sum(1 for x in fill if x == u)
+                    for a in range(min(s, cw) + 1):
+                        for b in range(min(s - a, cu) + 1):
+                            if s - a - b > n_other:
+                                continue
+                            if cu - b + fu >= cw - a + fw:
+                                return False, w
+    return True, w
