@@ -59,9 +59,11 @@ and chaining them, and what limits it.
 ## Not in git, and how to get it
 
 - **`runs/` and `data/2wiki/dev.json`** (about 540 MB): every saved model answer and
-  retrieval list, plus the 2Wiki dev set. They're shared separately as a
-  `btp-runs` tarball; unpack it at the repository root. Every analysis reads from
-  these files. (2Wiki's official download is `data.zip` from
+  retrieval list, plus the 2Wiki dev set. They're one tarball (143 MB) in this
+  repo's GitHub release `runs-2026-11-17`. Unpack it at the repository root:
+  `gh release download runs-2026-11-17 --repo Krishna6996/btp-certified-multihop-rag`,
+  then `tar -xzf btp-runs-2026-11-17.tar.gz`. Every analysis reads from these
+  files. (2Wiki's official download is `data.zip` from
   github.com/Alab-NII/2wikimultihop.)
 - **`data/wiki/psgs_fts5.db`** (24 GB): the BM25 index over DPR's 21,015,324
   Wikipedia passages, needed only for new retrieval. Download
