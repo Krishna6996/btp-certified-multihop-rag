@@ -3974,3 +3974,25 @@ Counting a gold vote only when the independent judge accepted its passage:
 closed-book run (T2-2) are paused. The first 20-call probe failed before
 reaching the model ("Refresh token expired" on the `ant` login), so nothing was
 spent. Both resume once the user renews the login.
+
+## T2-AMEND | 2026-11-17T17:39Z | [PREREG AMENDMENT] Census candidate rule corrected before any reading
+
+A check of zero-candidate hops, before any census passage was read, found two
+bugs in `t2_census_candidates.py`:
+- the tokenizer dropped letters outside Latin-1, so "Ștefan Emilian" and
+  "Călin Peter Netzer" became fragments that could never match;
+- for MuSiQue the subject came from the gold paragraph's title, which is
+  sometimes another article ("Tihomir of Serbia >> followed by" had the subject
+  "Stracimir Zavidović").
+
+Fixed: Unicode word tokens; the subject is any of the sub-question's own entity
+(left of ">>"), the paragraph title, or, for natural-language sub-questions, its
+capitalised words after the first; answers "City, Region" also try "City".
+Restated candidate-level bounds (both hops with 3 or more candidate articles):
+MuSiQue 157/300 (52.3%, was 46.3%), 2Wiki 82/300 (27.3%, was 24.7%); with 2 or
+more: 204/300 (68.0%) and 142/300 (47.3%). Zero-candidate hops: 24 and 67. New
+reads: 27,232 (estimated $25.05).
+
+Predictions unchanged in substance. T2-P1 was defined against the candidate
+bound, so its thresholds move with it: the read-vote chain ceiling must be at
+most 42.3% (MuSiQue) and 17.3% (2Wiki). T2-P2 and T2-P3 are unchanged.

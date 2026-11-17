@@ -29,14 +29,38 @@ STOP = set("a an the of in on at to for and or by with from is was de la le du d
 MONTHS = "January February March April May June July August September October November December".split()
 
 
+TOKEN = re.compile(r"[^\W_]+")          # Unicode letters and digits, as FTS5's unicode61 tokenizer sees them
+
+
 def words(s):
     s = re.sub(r"\([^)]*\)", " ", s)
-    return [w for w in re.findall(r"[0-9A-Za-zÀ-ÿ]+", s) if w.lower() not in STOP]
+    return [w for w in TOKEN.findall(s) if w.lower() not in STOP]
 
 
 def phrase(s):
-    toks = re.findall(r"[0-9A-Za-zÀ-ÿ]+", s)
+    toks = TOKEN.findall(s)
     return '"' + " ".join(toks).replace('"', '""') + '"' if toks else None
+
+
+def subject_alternatives(sub_q, subject):
+    """Word lists, any one of which marks a passage as being about the hop's subject.
+
+    'X >> relation': X itself (the paragraph title can be a different article), plus the
+    title. A natural-language sub-question: the paragraph title, plus the question's
+    capitalised words after the first."""
+    alts = []
+    if ">>" in sub_q:
+        alts.append(words(sub_q.split(">>")[0]))
+    alts.append(words(subject))
+    if ">>" not in sub_q:
+        caps = [w for w in TOKEN.findall(sub_q)[1:] if w[:1].isupper() and w.lower() not in STOP]
+        if caps:
+            alts.append(caps)
+    out = []
+    for a in alts:
+        if a and a not in out:
+            out.append(a)
+    return out
 
 
 def date_variants(a):
@@ -81,17 +105,19 @@ def main():
         ans = []
         for g in golds:
             ans.append(g)
+            if "," in g and len(g.split(",")[0].strip()) >= 3:
+                ans.append(g.split(",")[0])          # "Victorville, California" -> "Victorville"
             if dates:
                 ans += date_variants(g)
         aph = sorted({p for p in (phrase(a) for a in ans if len(a.strip()) >= 2) if p})
-        sw = words(subject) or words(sub_q.split(">>")[0])
-        if not aph or not sw:
+        alts = subject_alternatives(sub_q, subject)
+        if not aph or not alts:
             rec = {"dataset": ds, "key": key, "sub_q": sub_q, "subject": subject, "golds": golds,
                    "query": None, "n_candidates": 0, "capped": False, "candidates": []}
             empty += 1
         else:
-            subj = " AND ".join(phrase(w) for w in sw)
-            query = f"({' OR '.join(aph)}) AND {subj}"
+            subj = " OR ".join("(" + " AND ".join(phrase(w) for w in a) + ")" for a in alts)
+            query = f"({' OR '.join(aph)}) AND ({subj})"
             cur.execute("SELECT count(*) FROM psgs WHERE psgs MATCH ?", (query,))
             n = int(cur.fetchone()[0])
             cur.execute("SELECT rowid, title FROM psgs WHERE psgs MATCH ? ORDER BY rank LIMIT ?", (query, CAP))
