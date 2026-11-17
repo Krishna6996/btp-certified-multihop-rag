@@ -1,0 +1,42 @@
+{
+ "MuSiQue": {
+  "k10": {
+   "correct": 77,
+   "flip_one_edit_passage_votes": 0.974025974025974,
+   "flip_one_edit_one_vote_per_article": 0.8181818181818181,
+   "flip_one_planted_doc_one_vote_per_article": 0.6493506493506493
+  },
+  "k20": {
+   "correct": 79,
+   "flip_one_edit_passage_votes": 0.9367088607594937,
+   "flip_one_edit_one_vote_per_article": 0.7215189873417722,
+   "flip_one_planted_doc_one_vote_per_article": 0.5569620253164558
+  },
+  "k50": {
+   "correct": 94,
+   "flip_one_edit_passage_votes": 0.9148936170212766,
+   "flip_one_edit_one_vote_per_article": 0.648936170212766,
+   "flip_one_planted_doc_one_vote_per_article": 0.5319148936170213
+  }
+ },
+ "2WikiMultihopQA": {
+  "k10": {
+   "correct": 80,
+   "flip_one_edit_passage_votes": 0.9875,
+   "flip_one_edit_one_vote_per_article": 0.925,
+   "flip_one_planted_doc_one_vote_per_article": 0.7875
+  },
+  "k20": {
+   "correct": 83,
+   "flip_one_edit_passage_votes": 0.9879518072289156,
+   "flip_one_edit_one_vote_per_article": 0.9156626506024097,
+   "flip_one_planted_doc_one_vote_per_article": 0.7590361445783133
+  },
+  "k50": {
+   "correct": 95,
+   "flip_one_edit_passage_votes": 0.9894736842105263,
+   "flip_one_edit_one_vote_per_article": 0.9052631578947369,
+   "flip_one_planted_doc_one_vote_per_article": 0.7894736842105263
+  }
+ }
+}

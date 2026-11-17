@@ -3996,3 +3996,22 @@ reads: 27,232 (estimated $25.05).
 Predictions unchanged in substance. T2-P1 was defined against the candidate
 bound, so its thresholds move with it: the read-vote chain ceiling must be at
 most 42.3% (MuSiQue) and 17.3% (2Wiki). T2-P2 and T2-P3 are unchanged.
+
+## T2-EDIT | 2026-11-17T17:41Z | [ANALYSIS, not preregistered] One edited article flips almost every correct multi-hop answer
+
+`experiments/t2_single_edit.py` re-expresses existing certificates (no new
+measurement): among questions whose decomposed pipeline is correct (gold
+plurality at both hops), the share NOT certified against one edited article.
+The article-level check is exact, so this is the share where some single-article
+edit changes or blocks the answer. Same for one planted document.
+
+| correct answers, f = 1 | MuSiQue k=10 | k=20 | k=50 | 2Wiki k=10 | k=20 | k=50 |
+|---|---|---|---|---|---|---|
+| correct, of 300 | 77 | 79 | 94 | 80 | 83 | 95 |
+| one edited article, passage votes | 97.4% | 93.7% | 91.5% | 98.8% | 98.8% | 98.9% |
+| one edited article, one vote per article | 81.8% | 72.2% | 64.9% | 92.5% | 91.6% | 90.5% |
+| one planted document, one vote per article | 64.9% | 55.7% | 53.2% | 78.8% | 75.9% | 78.9% |
+
+Reading: for nearly every answer the pipeline gets right, a single edit is
+enough to change it or stop it from being certified. One vote per article is
+the difference between "almost all" and "most".
