@@ -1,93 +1,101 @@
-# Sub-question hijacking against decompose-then-certify RAG
+# Certified robustness for multi-hop RAG
 
-BTP, Krishna Goel, IIT Delhi. Advisor: Prof. Sougata Mukherjea.
+B.Tech Project, Department of Electrical Engineering, IIT Delhi.
+Krishna Goel (2023EE30213) and Naman Sharma (2023EE10728). Advisor: Prof. Sougata Mukherjea.
 
-**One sentence.** Certified RAG defenses fail on multi-hop questions, the field's
-fix is to decompose into single-hop sub-questions and certify each, and the
-component that writes those sub-questions reads attacker-controlled retrieved
-text, so the certificate ends up correctly certifying the attacker's question.
+## What this is
 
-Terminology: **sub-question hijacking**, not "decomposition attack" (that name
-is taken by DecompBench, arXiv 2606.13994, and means the opposite thing).
+A RAG system answers a question from passages it retrieves, so anyone who can
+plant or edit documents can try to steer the answer. RobustRAG's defense
+answers from each passage separately and takes a vote, which gives a
+certificate: if the right answer leads by more than 2f votes, no attacker who
+controls f passages can change it. We study whether that guarantee extends to
+multi-hop questions (two facts from different places) by certifying each hop
+and chaining them, and what limits it.
 
-## Status
+## Where things stand
 
-**Nothing has been run. No number in this repo is measured.** `docs/PROTOCOL.md`
-is a plan, `docs/RELATED_WORK.md` is literature, `results/FINDINGS.md` records
-only literature findings so far.
-
-The GPU code paths in `src/btp/` have never been executed. Module logic
-(metrics, placeholder resolution, dedupe) is unit tested; everything touching
-torch, faiss or a model is unvalidated.
+- Certified end to end at k = 10, f = 1, under injection: 11.7% on MuSiQue and
+  16.3% on 2WikiMultihopQA (300 questions each). Decomposing beats RobustRAG on
+  the whole question, significantly on 2Wiki at every depth.
+- Failures are mostly missing evidence (91% at k = 10). When the certificate
+  fires the answer is right about 97% of the time, and our attack changed 0 of
+  614 certified answers.
+- Counting the attacker's budget in articles instead of passages drops
+  certification about tenfold; one vote per article recovers part of it
+  (4.7% vs 0.7% on MuSiQue).
+- Under attack, a deployed system can guarantee exactly the model M set, and a
+  check that reads f extra passages attains it.
+- The same saved answers support any figure from 0.7% to 14.3%, depending on
+  conventions papers rarely state.
 
 ## Read first
 
-1. `docs/PROTOCOL.md` section 0. Three findings that reshaped the plan, including
-   two that may kill the headline experiment.
-2. `docs/READING_LIST.md` tier 0. Three items, this week.
-3. `docs/RELATED_WORK.md` section 7. The benchmark-validity problem.
+1. `docs/GUIDE.md`: the project, every term and statistic in plain words, the
+   papers we build on, paper ideas, and the plan.
+2. `slides/btp_midterm.pdf`: the midterm deck (38 slides; the `.pptx` is next to it).
+3. `docs/paper/paper.pdf`: a paper-style write-up of the same results.
+4. `results/FINDINGS.md` (top block), then `logs/RESEARCH_LOG.md` from
+   `T0-PREREG` onward. The log is the authoritative record.
+5. `docs/THEORY.md` (the certificates and Theorem 1), `docs/REVIEW.md` (our own
+   reviewer-style audit) and `docs/NOVELTY_LEDGER.md` (what's ours and what's
+   prior work).
 
-## Week 1
+## Repository map
 
-Two experiments, both of which can end the project early and cheaply. That is
-the point of running them first.
+| Path | What's there |
+|---|---|
+| `src/btp/` | The library. `theory/runtime.py` holds every certificate (offline, runtime, article-level, lookahead). |
+| `experiments/` | One script per experiment, named after its log entry (`n5_`, `w1_`, `t01_` to `t07_`, `t1_`). `common_labels.py` loads every experiment's saved answers in one shape. |
+| `tests/` | 78 tests, including proofs checked by enumeration. |
+| `results/` | Derived summaries (JSON) that the deck and paper read. |
+| `logs/RESEARCH_LOG.md` | Every prediction, written before running, and every result, in order. |
+| `slides/` | Deck source (`build_deck.js`), numbers (`extract_numbers_v2.py` writes `deck_v2.json`), deck files. |
+| `docs/paper/` | Paper builder (`build_paper.py`) and PDF. |
+| `docs/judge_validation/` | The 150-passage sheet we still have to label by hand. |
+| `data/musique_ans_v1.0_dev.jsonl` | The MuSiQue dev set. |
+| `prof_baseline.py`, `CLAUDE.md` | The advisor's original Self-RAG baseline (fixed) and the original brief. `docs/INITIAL_README.md` is the README from before any experiment ran. |
+
+## Not in git, and how to get it
+
+- **`runs/` and `data/2wiki/dev.json`** (about 540 MB): every saved model answer and
+  retrieval list, plus the 2Wiki dev set. They're shared separately as a
+  `btp-runs` tarball; unpack it at the repository root. Every analysis reads from
+  these files. (2Wiki's official download is `data.zip` from
+  github.com/Alab-NII/2wikimultihop.)
+- **`data/wiki/psgs_fts5.db`** (24 GB): the BM25 index over DPR's 21,015,324
+  Wikipedia passages, needed only for new retrieval. Download
+  `psgs_w100.tsv.gz` (4.7 GB) from
+  https://dl.fbaipublicfiles.com/dpr/wikipedia_split/psgs_w100.tsv.gz into
+  `data/wiki/`, then run
+  `python scripts/build_fts5_wiki.py --gz data/wiki/psgs_w100.tsv.gz --db data/wiki/psgs_fts5.db`
+  (about 28 minutes on a laptop).
+
+## Running the analyses
+
+Analyses of saved answers need no API key and no index, only Python 3.12 with
+three packages:
 
 ```bash
-make install
-python -m btp.data.musique --check $SCRATCH/data/musique_ans_v1.0_dev.jsonl
-sbatch scripts/hpc/ea1.slurm
+python3.12 -m venv .venv-api
+.venv-api/bin/pip install anthropic==1.7.0 numpy==1.26.4 pytest==8.3.4
+PYTHONPATH=src .venv-api/bin/python -m pytest -q tests
+PYTHONPATH=src .venv-api/bin/python experiments/t1_lookahead_dedup.py
 ```
 
-- **EA1, abstention probe** (`experiments/ea1_abstention_probe.py`). Can a
-  RobustRAG group ever answer a single-hop sub-question at all? ICML 2026 reports
-  that under per-passage isolation on HotpotQA "individual responses are always
-  'I don't know'". If that reproduces, no certificate can fire and the thesis is
-  unmeasurable. Two days.
-- **EA2, judgment variance** (`experiments/ea2_judgment_variance.py`). Zero GPU,
-  pure post-processing on cached baseline records. Bounds the entire `w^IsSUP`
-  sweep from above. If near zero, the workshop experiment is a flat line by
-  construction, and that is itself the finding.
+Experiments that call Claude go through `scripts/with_env.sh`, which uses an
+active `ant` login or `ANTHROPIC_API_KEY` from `.env` (copy `.env.example`).
+Never commit `.env`. The full research stack (torch, dense retrieval) is
+`make install`.
 
-## Layout
+House rules: every number comes from a saved run, predictions go into the log
+before running, contradictions get reported at once, and seeds are fixed
+(`src/btp/seed.py`).
 
-```
-src/btp/
-  models/       backbone interface; yes_no is logit-based, not substring match
-  data/         MuSiQue loader with per-hop paragraph_support_idx annotations
-  retrieval/    BGE + BM25 + cross-encoder, with the BGE query prefix applied
-  defenses/     isolate-then-aggregate at omega=1
-  decompose/    the four arms: Self-Ask, template, question-only, gold
-  attacks/      poison construction (not yet written)
-  metrics/      EM/F1, and CERT / VACUOUS / VCR / DFR definitions
-experiments/    one script per protocol experiment, writes JSONL to runs/
-scripts/hpc/    SLURM templates and cluster notes
-runs/           raw per-question outputs, gitignored
-results/        derived summaries and FINDINGS.md, tracked
-```
+## Open items
 
-## Rules
-
-- Never fabricate, mock, estimate or placeholder a number. If it has not run,
-  say it has not run.
-- Aggregate metrics are derived from JSONL, never printed inline as results.
-- Cache raw booleans, never pre-weighted scores. That is what makes weight
-  sweeps free.
-- Seed everything. Use `btp.seed.dedupe`, never `list(set(...))`.
-- Contradicting results get reported in the same turn. Do not tune parameters
-  until they agree.
-- One line per experiment in `results/FINDINGS.md`: what ran, what came out,
-  what it means.
-
-## Known scope limits, stated deliberately
-
-- `CERT` is **our** deployment-time certificate definition. RobustRAG ships none:
-  its Section IV-D says certification "operates on benign passages, requires the
-  reference answer" and is "different from the inference algorithms we will
-  deploy in the wild". Any writeup must present CERT as ours or it is a strawman.
-- omega = 1 only. The released repo has 3 commits, no license, and does not
-  contain v2's omega > 1 generalization.
-- The MuSiQue field names in `data/musique.py` are from the published format and
-  have not been checked against a real download. Run `--check` first.
-- `defenses/robustrag.py`'s isolated-generation prompt is a reconstruction and
-  has not been diffed against the released prompt. EA1's abstention rate is very
-  sensitive to it.
+- Label `docs/judge_validation/sheet.csv` (instructions in its README).
+- Erratum: slide 17's note and the paper say a deployed system "cannot tell at
+  runtime" which injection-certified questions it covers. `T1-RESULT` in the log
+  corrects this; the deck and paper still carry the old wording.
+- Next experiments and open decisions: `docs/GUIDE.md`, section 9.

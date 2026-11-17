@@ -70,7 +70,7 @@ const chartBase = (o) => Object.assign({
   T(s, "Krishna Goel", { x: MX, y: 4.3, w: 3.0, h: 0.45, fontSize: 20, bold: true });
   T(s, "Entry No. 2023EE30213", { x: MX + 3.0, y: 4.3, w: 6.0, h: 0.45, fontSize: 20 });
   T(s, "Naman Sharma", { x: MX, y: 4.8, w: 3.0, h: 0.45, fontSize: 20, bold: true });
-  T(s, "Entry No. ____________________", { x: MX + 3.0, y: 4.8, w: 6.0, h: 0.45, fontSize: 20 });
+  T(s, "Entry No. 2023EE10728", { x: MX + 3.0, y: 4.8, w: 6.0, h: 0.45, fontSize: 20 });
   T(s, "Advisor: Prof. Sougata Mukherjea", { x: MX, y: 5.55, w: 9, h: 0.4, fontSize: 18 });
   T(s, "Department of Electrical Engineering, IIT Delhi", { x: MX, y: 6.0, w: 9, h: 0.4, fontSize: 16, color: MUTED });
 }

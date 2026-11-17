@@ -28,3 +28,6 @@ slides/.venv-qa/
 
 # Downloaded datasets (large; re-download from the official links)
 data/2wiki/
+
+# Share bundles made for collaborators (not part of the repo)
+share/
