@@ -381,3 +381,56 @@ workshop has a later date.
 
 **Still to decide**: the first venue, the two approvals, budget or HPC for the
 generality runs, and the BTP final evaluation date.
+
+## 10. Update, 17 November: a limit for every defense, and how often Wikipedia meets it
+
+**New results (all free, logged as T2-*):**
+
+- **A bound for any defense** (`docs/THEORY.md` section 13). A guarantee that a
+  system can check at runtime, under the worst attack, needs at least 2f + 1
+  independent sources for the answer, whatever the aggregation rule. It is the
+  classical honest-majority bound, so the theorem alone is modest, but it turns
+  a corpus measurement into a limit for every defense and every retriever.
+- **The census, before any reading.** Only 52.3% of MuSiQue questions and 27.3%
+  of 2Wiki questions have 3 or more Wikipedia articles containing both the
+  subject and the answer at both hops. So at least about half of MuSiQue and
+  three quarters of 2Wiki cannot be runtime-certified against one edited article
+  by any defense over this Wikipedia. Reading the candidates will tighten this.
+- **Grounded votes.** 25.3% of correct votes come from passages the independent
+  judge didn't accept as stating the fact; counting only supported votes drops
+  certification from 11.7% to 8.3% (MuSiQue, k = 10, injection).
+- **One edit is enough.** Among correct answers at k = 10, editing a single
+  article can change or block 97.4% (MuSiQue) and 98.8% (2Wiki); with one vote
+  per article, 81.8% and 92.5%.
+
+**The paper this points to.** Working title: "How many sources does a
+guarantee need? Certified RAG on multi-hop questions."
+
+1. Threat model and certificates, with the attacker's unit made explicit.
+2. Theorem 2 (no defense beats 2f + 1 independent sources) and Theorem 1
+   (composition across hops).
+3. The census: how often Wikipedia supplies 2f + 1 independent sources per hop,
+   which is a ceiling for any retriever and any defense.
+4. What BM25 + RobustRAG reach against that ceiling, with one vote per article
+   and the lookahead check as the constructive pieces.
+5. What certificates actually count: grounded votes and closed-book knowledge.
+6. Single-edit fragility, and the reporting checklist.
+
+**Waiting on**:
+
+- the census reads (27,232 calls, about $25) and the closed-book run (about
+  $1.6), which need the `ant` login renewed;
+- the open-weights reader on PADUM (Qwen3-8B, about 1.5 to 2 GPU-hours), which
+  needs the HPC login;
+- reading each article as one unit, and an adaptive attack on one vote per
+  article.
+
+**New ideas, ranked:**
+
+1. Treat the model's own knowledge as a source the attacker can't edit (cheap
+   once the closed-book run exists).
+2. Report certified coverage against the census ceiling, and release the
+   per-hop source counts as a resource for other certified-RAG papers.
+3. Other-language Wikipedias as independent sources, to raise the ceiling.
+4. Signed snapshots as provenance.
+5. An adaptive attack on one vote per article.
