@@ -3896,3 +3896,81 @@ runtime, move the guarantee by large factors on the same answers. Under a
 document-level attacker, the honest k = 10 figures are 9.3% (MuSiQue) and 5.7%
 (2Wiki) for a system that always answers under injection, and 4.7% / 2.0%
 under edits.
+
+## T2-PREREG | 2026-11-17T17:26Z | [PREREG] Corpus census, closed-book knowledge, and grounded votes
+
+**Why.** A defense-agnostic version of T1's lower bound (written up in
+THEORY.md section 13 with this entry): for any defense that returns the
+unanimous answer when every source agrees, a runtime-verifiable certificate
+against f edited sources needs at least 2f + 1 independent sources for the
+answer; under injection the same holds for any defense that follows strict
+majorities. It is the classical honest-majority bound (breakdown point), stated
+for RAG. What makes it worth having is a measurement of how often a corpus
+supplies 2f + 1 independent sources, for every hop, whatever the retriever.
+
+**1. Census (T2-1).** For all 600 MuSiQue hops and all 600 2Wiki hops,
+candidates are every passage in the 21,015,324-passage index whose title + text
+contains an answer phrase (aliases; for 2Wiki dates also "D Month YYYY",
+"Month D YYYY" and the year) and every content word of the subject's title
+(`experiments/t2_census_candidates.py`, FTS5, no model calls; at most 200 per
+hop by bm25, 69 hops capped and flagged). Each candidate is read in isolation
+with RobustRAG's prompt and the hop's sub-question, exactly as in the saved
+runs (saved answers reused where the passage was already read: 6,586 reused,
+23,746 new calls, estimated $21.85). Per hop: N_c = gold-voting passages,
+A_c = distinct articles among them.
+
+Known before registering (candidate sets only, no reader output): hops with at
+most 2 candidate articles: MuSiQue 186/600 (34 with no candidate at all), 2Wiki
+336/600 (84 with none). Questions whose two hops both have 3 or more candidate
+articles: MuSiQue 139/300 (46.3%), 2Wiki 74/300 (24.7%); 2 or more: 188/300
+(62.7%) and 131/300 (43.7%). These are upper bounds on the read-vote ceilings.
+
+- **T2-P1:** the read-vote chain ceiling for runtime-verifiable certification at
+  f = 1 against article edits (both hops A_c >= 3) is at least 10 points below
+  the candidate-level bound on both datasets (below 36.3% and 14.7%).
+- **T2-P2:** retrieval leaves headroom: the MuSiQue chain ceiling is at least
+  twice the best deployable rate measured so far under article edits (one vote
+  per article, model M, k = 50: 11.7%), i.e. at least 23.4%.
+- **T2-P3:** 2Wiki is more corpus-limited than MuSiQue: the share of hops with
+  A_c <= 2 is at least 15 points higher on 2Wiki.
+
+**2. Closed-book knowledge (T2-2).** The same reader answers every whole question
+and every hop sub-question with no passage (1,800 calls, about $1.6), with the
+"X >> relation" notation explained in the prompt. A question is "known" if the
+closed-book whole-question answer matches gold.
+
+- **T2-P4:** on both datasets, decomposed certification under injection at
+  k = 10 is at least twice as high on known questions as on unknown ones.
+
+**3. Grounded votes (T2-3, free).** On MuSiQue at k = 10 and 20, where the
+independent judge labelled every passage, count a gold vote only if the judge
+says the passage supports the answer (other gold votes become abstentions).
+
+- **T2-P5:** grounded decomposed certification under injection at k = 10 is at
+  least 20% lower than the ungrounded 11.7% (at most 9.4%).
+
+## T2-3-RESULT | 2026-11-17T17:33Z | [EXP] A quarter of correct votes come from passages that don't state the fact
+
+`experiments/t2_grounded.py` (free; MuSiQue hops, judge labels for the top 20).
+Counting a gold vote only when the independent judge accepted its passage:
+
+| decomposed, f = 1 | k = 10 | k = 20 |
+|---|---|---|
+| injection, all votes | 11.7% | 14.7% |
+| injection, grounded votes | 8.3% | 11.3% |
+| model M, all votes | 7.0% | 9.7% |
+| model M, grounded votes | 4.0% | 6.7% |
+| gold votes dropped | 277 of 1,094 (25.3%) | 467 of 1,639 (28.5%) |
+
+- **T2-P5 HOLDS**: 11.7% -> 8.3% under injection at k = 10 (a 29% relative drop).
+- The judge's recall on MuSiQue's gold paragraphs is 0.80 and its precision is
+  unmeasured (the hand-labelling sheet), so the truth lies between the two rows;
+  the grounded row is the stricter reading, not an exact correction.
+- Reading: certificates partly count votes the model produced from its own
+  knowledge or a loose reading of the passage. T2-2 (closed-book) will say how
+  much of certification sits on facts the model already knows.
+
+**Also recorded (17 Nov, not a result):** the paid census reads (T2-1) and the
+closed-book run (T2-2) are paused. The first 20-call probe failed before
+reaching the model ("Refresh token expired" on the `ant` login), so nothing was
+spent. Both resume once the user renews the login.

@@ -15,6 +15,26 @@ and were wrong; they have been replaced.
 | GPU request | `-l select=1:ncpus=8:ngpus=1:mem=48G` | |
 | Phase-2 nodes | add `:centos=skylake` | |
 
+## Updated 17 November 2026 (from IITD's HPC site and a login attempt)
+
+- **Login**: `ssh ee3230213@hpc.iitd.ac.in`, only from the IITD network or VPN.
+  The login nodes' host keys changed after your last login: both now offer
+  ED25519 `SHA256:C1JhCX8XSx7r3gu2OluIUnpFx6wwR9EViKLQysqId0A`. Remove the old
+  entries with `ssh-keygen -R hpc.iitd.ac.in` and accept the new key only after
+  checking that fingerprint (a labmate who logged in recently, or the HPC helpdesk).
+- **Project**: `-P` defaults to your department code (`-P ee`); use your
+  supervisor's project instead if one was created. Jobs are charged to it:
+  standard queue about Rs 1 per GPU-hour on PADUM, Rs 1.5 on PARAM Pragya.
+- **GPUs**: PADUM IceLake nodes have 2 x A100 40 GB (`centos=icelake`), SkyLake
+  nodes 2 x V100 32 GB (`centos=skylake`); Haswell's K40s are too old.
+  PARAM Pragya (Sonipat, inaugurated August 2026) has 50 nodes with 8 x A100 80 GB.
+- **Internet**: compute nodes have none; login nodes reach it only after you log
+  in to the IITD proxy with lynx (your credentials). So model weights and Python
+  wheels are prepared on the Mac and copied with `scripts/hpc/sync_to_padum.sh`.
+- **Software**: the site's PyTorch modules are 1.x, too old for current models;
+  we bring our own environment. `scripts/hpc/probe_login.sh` prints the OS, glibc
+  and Python versions that decide which builds can run.
+
 ## The GPU question, which you must settle before anything else
 
 PADUM has K40 nodes as well as newer ones. **K40 is compute capability 3.5.**

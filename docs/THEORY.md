@@ -470,3 +470,67 @@ decomposition at all.
 | H1 (asymmetry) | bridge/final certifiable-fraction ratio CI including 1 |
 | H3 (headline) | end-to-end certified accuracy < 10% |
 | the whole programme | `r_ret < 3` on an OPEN corpus across retrievers and `k` up to 100. Then the paper is "Where Certificates Cannot Live" |
+
+---
+
+## 13. A bound for every defense: verification needs 2f + 1 independent sources
+
+Added 2026-11-17 (registered with T2-PREREG). T1 showed that for plurality
+voting, the coverage a runtime check can guarantee under attack is exactly the
+model M set. This section removes the plurality assumption.
+
+**Setting.** An *evidence set* E is the collection of sources a defense reads;
+the source is the attacker's unit (an article under edits, a document under
+injection). A defense D maps an evidence set to an answer or ⊥. A runtime
+certifier C maps an observed evidence set E' to {0, 1}; it is **sound** if
+C(E') = 1 implies D(E') = D(E) for every clean E from which an attack of budget
+f produces E'.
+
+- **Unanimity-faithful:** if every source that supports some answer supports a,
+  then D(E) = a.
+- **Majority-faithful:** if a strict majority of the sources that support some
+  answer support a, then D(E) = a; and on a tie between the top two answers, D
+  returns neither of them (ties are conceded, as plurality does).
+
+**THEOREM 2.** Let s sources in E support a* and none support a rival.
+
+(a) Edits. If D is unanimity-faithful and s <= 2f, some attack of budget f
+produces an E' on which every sound certifier returns 0.
+
+(b) Injection. If D is majority-faithful and s <= 2f, the same holds when the
+attacker can only add sources, and therefore also when added sources displace
+honest ones.
+
+So a guarantee that the system can check at runtime, under the worst attack,
+needs at least 2f + 1 independent sources for the answer, whatever the
+aggregation rule: voting, keyword aggregation, attention-based filtering, or an
+embedding-geometry consensus. Plurality voting with the lookahead check
+(T1-RESULT) attains the bound.
+
+*Proof of (a).* Edit min(f, s) of the a*-sources to support a rival u, giving
+E'. Let E'' be E' with the other s - min(f, s) <= f a*-sources also edited to u.
+E' is reachable from E with f edits and from E'' with at most f edits. Every
+supporting source of E'' supports u, so D(E'') = u, while D(E) = a*. If
+C(E') = 1, soundness gives D(E') = a* and D(E') = u at once. ∎
+
+*Proof of (b).* Add f sources supporting u, giving E'. Let E'' be E' without
+f of the a*-sources (all of them if s < f). E' is E'' plus f added sources. In
+E'', a* has s - f <= f supporters and u has f, so u wins strictly or the top two
+tie, and either way D(E'') is not a*. The contradiction is the same as in (a).
+Displacement only removes honest sources, so it cannot help the defender. ∎
+
+**What the theorem does not cover.** Anything the attacker cannot touch is
+outside the evidence set: the model's own knowledge, or sources whose integrity
+is checked (signed snapshots). Those act as extra sources the attacker cannot
+edit, which is why provenance and parametric knowledge change the bound; T2-2
+measures how much of our certification comes from the second.
+
+**Prior work.** This is the honest-majority requirement behind breakdown points
+in robust statistics (Hampel 1971, Annals of Mathematical Statistics 42(6),
+doi 10.1214/aoms/1177693054) and behind Byzantine lower bounds (Lamport,
+Shostak and Pease 1982), stated for RAG defenses. Closest in the RAG
+literature: SMSR (arXiv 2606.12703) proves that no provenance-free
+retrieval-time filter can certify against adaptive injection in agent memory,
+and RAGSentinel (arXiv 2608.23965) assumes an honest majority. The new part is
+the measurement it calls for: how often a real corpus supplies 2f + 1
+independent sources (T2-1, the census).

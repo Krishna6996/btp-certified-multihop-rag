@@ -1,0 +1,18 @@
+#!/bin/bash
+### T3: the isolated reads with an open-weights reader (one A100 on PADUM's IceLake nodes).
+### Submit from $BTP_ROOT:  qsub -P <project> -v MODEL_DIR=$SCRATCH/btp/models/Qwen3-8B scripts/hpc/t3_open_reader.pbs
+### Resumable: rerunning skips prompts already answered.
+#PBS -N t3_open_reader
+#PBS -l select=1:ncpus=8:ngpus=1:mem=64G:centos=icelake
+#PBS -l walltime=02:00:00
+#PBS -j oe
+
+cd "${PBS_O_WORKDIR:-$HOME/btp}"
+export BTP_ROOT="$PWD"
+source scripts/hpc/env.sh
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1     # compute nodes have no internet
+nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv
+python - <<'EOF'
+import torch; print("torch", torch.__version__, "cuda", torch.version.cuda, "capability", torch.cuda.get_device_capability(0))
+EOF
+python experiments/t3_open_reader.py run --model "${MODEL_DIR:?set MODEL_DIR}" --out runs/t3_open
