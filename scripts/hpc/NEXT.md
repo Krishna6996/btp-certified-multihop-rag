@@ -7,8 +7,9 @@ are not using for BTP work. The user is asking the BTP supervisor for one.
 ## Already on the cluster
 
 - Code in `~/btp`, with `runs/` linked to `/scratch/ee/btech/ee3230213/btp/runs`.
-- Reader weights (Qwen3-8B) streaming to `/scratch/ee/btech/ee3230213/btp/models`, pinned
-  to one revision and checked by SHA-256 (`scripts/hpc/stream_hf_model.py`).
+- Reader weights (Qwen3-8B) at `/scratch/ee/btech/ee3230213/btp/models/Qwen3-8B`: 14 files,
+  revision b968826d9c46dd6066d109eabc6255188de91218, each large file checked by SHA-256
+  (`scripts/hpc/stream_hf_model.py`). Scratch auto-deletes old files, so re-verify before use.
 
 Retriever and reranker comparisons are dropped from the project (decision of 22 Nov):
 they would not change the paper's result. No such models are being transferred.
@@ -20,8 +21,9 @@ they would not change the paper's result. No such models are being transferred.
    an older driver cannot run, so this decides the builds.
 2. **Python environment**: stream the matching wheels (198 packages, about 4.2 GB for
    vLLM 0.34) and build `~/btp/.venv` on Python 3.11 with no internet.
-3. **Open reader (T3 prompts)**: rebuild the prompts from the T2 census plan, then run
-   Qwen3-8B on every saved list and census candidate, as a second reader family.
+3. **Open reader**: run `experiments/t3_open_reader.py prepare` on the Mac, sync the prompts,
+   then run Qwen3-8B on every saved list, the census reads and the T4 planted chunks. This is
+   the second reader family the paper lists as its main missing check.
 
 Ask the user before any step above about 2 GPU-hours.
 

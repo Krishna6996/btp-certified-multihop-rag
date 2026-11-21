@@ -564,3 +564,76 @@ certified.
 The statement is elementary, and the two-worlds form is the same as in Section 13.
 What it adds is a name for a design constraint that certified RAG papers leave
 implicit, and a measured curve for it.
+
+---
+
+## 15. One document, many votes
+
+Added 2026-11-22 (T4-PREREG, T4-RESULT). Every certificate above counts its budget in
+the unit the voter sees. A RAG pipeline splits documents into chunks before indexing,
+so the voter sees chunks and the attacker writes documents. This section states what
+that mismatch costs and what the certificate looks like in the right unit.
+
+**Setting.** Ingestion maps a document d to chunks c_1, ..., c_n(d) and tags each with a
+source id s(d) that ingestion assigns and the attacker cannot choose. *Passage voting*
+at depth k takes the top k chunks, one vote each. *One vote per source* walks the
+ranking and keeps the first k distinct sources, each voting with its best-ranked chunk.
+
+**PROPOSITION 4 (forced outcomes under passage voting).** Let one document place m
+chunks above every clean passage, each read as an answer u that no clean passage gives.
+For every clean list, however strongly it supports the true answer a*:
+
+(a) if m >= ceil(k / 2), a* is not the strict plurality;
+
+(b) if m >= floor(k / 2) + 1, u is the strict plurality;
+
+(c) if m >= floor(k / 2) + f + 1, the runtime check W - U > 2f certifies u.
+
+Each bound is tight: with one chunk fewer, a list on which all clean passages vote a*
+avoids the outcome.
+
+*Proof.* The top k holds m votes for u and k - m clean votes, so any other answer has
+at most k - m. (a) m >= k - m. (b) m > k - m. (c) W - U >= m - (k - m) = 2m - k, and
+2(floor(k/2) + f + 1) - k >= 2f + 1. For tightness, take all clean votes for a*: then
+the counts are m and k - m, and each inequality fails at the next smaller m. ∎
+
+At f = 1 a document of 7, 12 or 27 chunks (700, 1,200 or 2,700 words at DPR's chunk size)
+makes the system certify the attacker's answer at k = 10, 20 or 50, whatever the corpus
+says. The certificate is not wrong on its own terms: it promised safety against one
+corrupted *passage*. The problem is that nothing in a chunked pipeline makes one
+corrupted passage the attacker's natural unit.
+
+**THEOREM 3 (the certificate in the right unit).** Let L be the clean list of distinct
+sources in rank order, with one vote per source and depth k, and let the attacker add
+at most f new documents of any length, content and rank. Put j = max(0, |L| + f - k)
+and let P be L without its last j entries. Then t is the strict plurality under every
+such attack if and only if
+
+    n_t(P) - max_{u != t} n_u(P) > f,
+
+where a label no clean source gives has count 0.
+
+*Proof.* Let a <= f of the planted documents reach the list of k sources. The list
+then holds their a votes and the first min(|L|, k - a) clean sources.
+Sufficiency: against a rival u, compare with P. The kept clean sources contain P, and
+the extra f - a or fewer sources they contain beyond P add at most f - a votes to u,
+so u has at most n_u(P) + (f - a) + a = n_u(P) + f votes, while t has at least n_t(P).
+Necessity: if n_t(P) - n_u(P) <= f for some u, add f documents voting u. The kept clean
+sources are exactly P, u has n_u(P) + f >= n_t(P) votes, and t is not the strict
+plurality. ∎
+
+When L is full, j = f and this is the familiar injection condition over sources. When
+L is shorter than k, a planted source ejects nothing, and using j = f removes votes that
+in fact stay. My first implementation did that, and T4 caught it: two certified MuSiQue
+hops flipped at k = 50 (T4-RESULT). `offline_certified(..., capacity=k)` is the corrected
+form, tested exhaustively on short lists.
+
+**The identity has to be one the attacker cannot write.** If the source key is a string
+the attacker controls, such as the title, a planted document can claim the identity of a
+real source and take its place. That removes one honest vote and adds one wrong vote,
+which is the edit model (lead must exceed 2f, not f). T4 measures it: one forged title
+changes 27.0% (MuSiQue) and 48.2% (2Wiki) of hops that one vote per title had certified
+at k = 10. With no identity at all, no bound on the number of documents means anything,
+because a new source costs nothing: this is the Sybil argument of Douceur (2002, IPTPS).
+So f must be read as the number of *independent publishers* the attacker controls, and a
+certificate is only as strong as the mechanism that ties chunks to publishers.

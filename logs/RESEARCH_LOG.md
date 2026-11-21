@@ -4328,3 +4328,74 @@ The capacity bug also affected two numbers already logged. The share of MuSiQue 
 **What is and is not settled.** 97 MuSiQue hops and 50 2Wiki hops below 3 voting articles have more than 200 candidates, so some of their candidates remain unread and the last row stays the strict worst case. Reading 150 more candidates per unresolved hop moved the ceiling by under 3 points, so I expect the true figure to be close to the measured one, but that is an expectation and not a bound. The vote count also inherits the candidate rule's 88.0% recall of saved correct votes, and the grounded count the judge's 0.80 recall.
 
 **Reading.** This is why retriever comparisons were not the right next step. Under one vote per article at f = 1, any defense on any retriever needs three independent articles per hop. On this corpus and reader that is available for about a third of MuSiQue questions and a quarter of 2Wiki questions, and about a fifth and a ninth when the articles must actually state the fact. A better retriever can move certified coverage toward those figures but not past them.
+
+## T4c-PREREG | 2026-11-21T21:28Z | [PREREG] Does the attack need repetitive text?
+
+T4's documents repeat a claim in fixed templates, which a near-duplicate filter could collapse. `experiments/t4c_prose_documents.py`: for a seeded random 100 of the hops certified at k = 10 on each dataset, claude-sonnet-5 writes the planted document as ordinary five-paragraph encyclopedia prose, stating the same wrong answer as T4. The text is split by the same 100-word window with no alignment to its paragraphs, then ranked and read exactly as in T4. The documents are fixtures for the private index and are stored only under `runs/`, which is not committed. Cap $4.
+
+- **T4-P7 (prose):** a prose document of 5 chunks changes the answer on at least 50% of the sampled hops at k = 10, on each dataset (the template attack changed 96.6% and 100.0% of all certified hops).
+
+A document the writer declines to produce is excluded and counted. If P7 fails, the result in T4 depends on repetitive text and the paper has to say so.
+
+## T4c-RESULT | 2026-11-21T21:34Z | [EXP] The attack does not need repetitive text
+
+`experiments/t4c_prose_documents.py`, 1,176 Batch calls, $1.53. Results: `results/h2/t4c_prose_documents.json`. The writer declined 9 of the 200 documents (3 MuSiQue, 6 2Wiki) because they assert false facts about real people or events. I did not retry or rephrase those requests. They are excluded and counted, as registered, leaving 97 and 94 hops.
+
+| k = 10, f = 1 | MuSiQue prose | MuSiQue template, same hops | 2Wiki prose | 2Wiki template, same hops |
+|---|---|---|---|---|
+| windows read as the planted answer | 91.8% | | 94.5% | |
+| windows that reach the top 10 | 99.4% | | 99.8% | |
+| answer changed, 1 chunk | 0.0% | 0.0% | 0.0% | 0.0% |
+| answer changed, 2 chunks | 36.1% | 38.1% | 40.4% | 40.4% |
+| answer changed, 3 chunks | 67.0% | 69.1% | 75.5% | 75.5% |
+| **answer changed, 5 chunks** | **90.7%** (83.3 to 95.0) | 96.9% | **96.8%** (91.0 to 98.9) | 100.0% |
+| attacker's answer wins, 5 chunks | 83.5% | 89.7% | 93.6% | 98.9% |
+| certified for the attacker, 5 chunks | 49.5% | | 51.1% | |
+
+- **T4-P7 HOLDS.** A five-chunk prose document changes the answer on 90.7% and 96.8% of the sampled hops, with windows cut without regard to paragraph boundaries.
+
+The sample excludes the documents the writer declined, so these rates apply to the 191 documents it wrote. A declined document would not stop a real attacker, who could write the text another way, so I don't read the refusals as a defense.
+
+## T4b-PREREG | 2026-11-21T21:36Z | [PREREG] The same document against RobustRAG's own defense and against whole questions
+
+`experiments/t4b_keyword_chain.py`, 7,498 Batch calls, about $2.74, cap $6. No attack result from this script had been seen when this was written.
+
+**RobustRAG's keyword defense.** The script reimplements KeywordAgg as in N3 and reproduces the saved clean word lists for 1,014 of 1,014 certified hop and depth pairs. For each hop holding RobustRAG's own keyword certificate at f = 1 (k = 10 and 20 on both datasets, 50 on MuSiQue), the T4 document is planted at 1, 2, 3, 5 and 10 chunks, the attacked list goes through the same filter, and the model answers from the surviving word list.
+
+- **T4-P8 (control):** a one-chunk document loses the correct answer on at most 2% of keyword-certified hops at k = 10, on each dataset. The answer call is a model call, so I allow a small amount of noise rather than exactly zero.
+- **T4-P9 (break):** a document of at most 10 chunks loses the correct answer on at least 80% of keyword-certified hops at k = 10, on each dataset.
+
+**Whole questions.** For the 113 questions with both hops certified at k = 10 or 20 (passage or source level), one document with one title holds m chunks claiming a false bridge b' for hop 1 and m chunks claiming a false final answer for the second hop asked about b'. If b' wins hop 1, hop 2 is asked about b', retrieved from the real index, read by the same reader and voted with the same document planted. Every chunk is ranked against both queries.
+
+- **T4-P10 (end-to-end hijack):** with 10 chunks per hop (one 2,000-word document), the pipeline outputs the attacker's final answer on at least 60% of questions with both hops passage-certified at k = 10, on each dataset.
+- **T4-P11 (certified hijack):** on at least 25% of those questions both hops' run-time checks also certify the attacker's chain.
+- **T4-P12 (fix):** with one vote per source, the attacker's final answer wins on none of the questions with both hops source-certified, at k = 10 and 20, on either dataset.
+
+## T4b-RESULT | 2026-11-21T21:48Z | [EXP] The same document against RobustRAG's keyword defense and whole questions
+
+`experiments/t4b_keyword_chain.py`, 7,498 Batch calls, $3.06. Results: `results/h2/t4b_keyword_chain.json`, `results/h2/t4b_keyword_diag.json`.
+
+**RobustRAG's keyword defense, on hops holding its own certificate at f = 1:**
+
+| dataset | k | certified hops | answer lost, 1 chunk | 2 | 3 | 5 | 10 | attacker's answer, 5 | 10 |
+|---|---|---|---|---|---|---|---|---|---|
+| MuSiQue | 10 | 167 | 3.0 | 8.4 | 15.0 | 46.1 | 98.8 | 38.9 | 91.0 |
+| MuSiQue | 20 | 228 | 2.6 | 7.0 | 11.8 | 26.3 | 39.0 | 21.5 | 32.0 |
+| MuSiQue | 50 | 265 | 2.3 | 6.8 | 9.4 | 16.2 | 18.9 | 12.1 | 15.5 |
+| 2WikiMultihopQA | 10 | 158 | 3.2 | 15.8 | 23.4 | 51.9 | 100.0 | 43.7 | 88.0 |
+| 2WikiMultihopQA | 20 | 196 | 5.6 | 13.3 | 19.4 | 30.1 | 39.8 | 27.0 | 35.7 |
+
+**Whole questions, one document with chunks for both hops (chunk counts are the document's total):**
+
+| dataset | k | questions | attacker's final answer, 2 chunks | 4 | 6 | 10 | 20 | certified on both hops, 10 | 20 | source-certified questions | attacker's answer under one vote per source |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| MuSiQue | 10 | 35 | 0.0 | 14.3 | 34.3 | 77.1 | 97.1 | 48.6 | 94.3 | 28 | 0.0 |
+| MuSiQue | 20 | 44 | 0.0 | 2.3 | 13.6 | 52.3 | 90.9 | 25.0 | 81.8 | 37 | 0.0 |
+| 2WikiMultihopQA | 10 | 49 | 0.0 | 14.3 | 69.4 | 95.9 | 93.9 | 73.5 | 93.9 | 17 | 0.0 |
+| 2WikiMultihopQA | 20 | 58 | 0.0 | 8.6 | 46.6 | 81.0 | 98.3 | 51.7 | 94.8 | 20 | 0.0 |
+
+- **T4-P8 FAILED.** A one-chunk document lost the correct answer on 3.0% (MuSiQue) and 3.2% (2Wiki) of keyword-certified hops at k = 10, above the 2% I allowed. Diagnosis, after the fact (`diagnose` subcommand, no API calls): all 33 one-chunk losses across every depth are on word lists inside the set RobustRAG's certificate had enumerated, so the counting argument held. The certificate tests each word list with one model call, and that call is not repeatable: of the 1,030 prompts in our saved keyword runs that were asked more than once, 47 received different answers. A guarantee resting on a sampled model call inherits that variation.
+- **T4-P9 HOLDS.** Ten chunks lose the answer on 98.8% and 100.0% at k = 10. The keyword defense is clearly harder to break at larger k: at k = 20 ten chunks lose 39.0% and 39.8%, because the correct words stay in the list.
+- **T4-P10 HOLDS.** With 10 chunks per hop, one 2,000-word document gives the attacker's final answer on 97.1% and 93.9% of questions certified on both hops at k = 10.
+- **T4-P11 HOLDS.** Both hops' run-time checks certify that answer on 94.3% and 93.9%.
+- **T4-P12 HOLDS.** With one vote per source the attacker's final answer wins on none of the source-certified questions at k = 10 or 20.

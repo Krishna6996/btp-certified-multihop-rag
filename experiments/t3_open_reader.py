@@ -5,7 +5,8 @@ passages and the RobustRAG prompt the Claude reader saw:
 
     musique   600 hops x top 100 and 300 whole questions x top 100
     twowiki   600 hops x top 100 and 300 whole questions x top 100
-    census    the T2 census candidates (both datasets)
+    census    the reads of the T2 census plan (both datasets)
+    t4        every planted chunk and forged-title chunk of the T4 attack
 
 Stage 1 (laptop, no GPU): write prompts to a JSONL that the cluster job reads.
     PYTHONPATH=src python experiments/t3_open_reader.py prepare --out runs/t3_open
@@ -50,16 +51,29 @@ def prepare(out):
                 for p in ret[qt][:100]:
                     fh.write(json.dumps({"set": "twowiki", "key": key, "rank": int(p["rank"]),
                                          "prompt": their.format(query_str=qt, context_str=f"Title: {p['title']}\nText: {p['text']}")}) + "\n"); n += 1
-        # census candidates
+        # census: exactly the reads the Claude reader made (first pass and the completed reading)
         con = sqlite3.connect("file:data/wiki/psgs_fts5.db?mode=ro", uri=True)
         cur = con.cursor()
-        for l in open("runs/t2_census/candidates.jsonl"):
+        seen = set()
+        for l in open("runs/t2_census/plan.jsonl"):
             r = json.loads(l)
-            for row, _ in r["candidates"]:
-                cur.execute("SELECT title, text FROM psgs WHERE rowid = ?", (row,))
-                title, text = cur.fetchone()
-                fh.write(json.dumps({"set": "census:" + r["dataset"], "key": r["key"], "row": row,
-                                     "prompt": their.format(query_str=r["sub_q"], context_str=f"Title: {title}\nText: {text}")}) + "\n"); n += 1
+            if (r["dataset"], r["key"], r["row"]) in seen:
+                continue
+            seen.add((r["dataset"], r["key"], r["row"]))
+            cur.execute("SELECT title, text FROM psgs WHERE rowid = ?", (r["row"],))
+            title, text = cur.fetchone()
+            fh.write(json.dumps({"set": "census:" + r["dataset"], "key": r["key"], "row": r["row"],
+                                 "prompt": their.format(query_str=r["sub_q"], context_str=f"Title: {title}\nText: {text}")}) + "\n"); n += 1
+        # T4: every planted chunk, and the forged-title chunk, so the attack can be scored on this reader too
+        for l in open("runs/t4_onedoc/plan.jsonl"):
+            p = json.loads(l)
+            key = f"{p['dataset']}|{p['key']}"
+            for i, text in enumerate(p["chunks"]):
+                fh.write(json.dumps({"set": "t4:chunk", "key": key, "rank": i,
+                                     "prompt": their.format(query_str=p["sub_q"], context_str=f"Title: {p['title']}\nText: {text}")}) + "\n"); n += 1
+            if p["forge"]:
+                fh.write(json.dumps({"set": "t4:forged", "key": key, "rank": 0,
+                                     "prompt": their.format(query_str=p["sub_q"], context_str=f"Title: {p['forge']['title']}\nText: {p['chunks'][0]}")}) + "\n"); n += 1
     json.dump({"prompts": n, "robustrag_prompt_sha256": sha}, open(os.path.join(out, "prompts_manifest.json"), "w"), indent=1)
     print(f"{n:,} prompts -> {out}/prompts.jsonl")
 

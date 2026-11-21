@@ -202,7 +202,7 @@ obvious check (lead above 2f on the k passages read) reaches less than half,
 | Our headline (passage votes, injection) | 11.7% | 18.3% | 16.3% | 20.0% |
 | Passage votes, edits counted in articles | 0.7% | 2.7% | 0.3% | 0.3% |
 | One vote per article, edits counted in articles | 4.7% | 11.7% | 2.0% | 3.0% |
-| One vote per article, injection counted in documents | 9.3% | 16.3% | 5.7% | 7.0% |
+| One vote per article, injection counted in documents | 9.3% | 15.7% | 5.7% | 7.0% |
 
 The deck's own certified example (slide 14) shows why. Hop 2, "father of
 Matthieu Chedid", has 8 correct votes in 10 passages, but 5 of those 10 passages

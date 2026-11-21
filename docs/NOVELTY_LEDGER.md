@@ -39,6 +39,12 @@ survives checks so far, not yet through the forward-citation sweep),
 | P22 | Provable filtering under an honest-majority assumption | RAGSentinel, arXiv 2608.23965; ReliabilityRAG, arXiv 2509.23519 (maximum independent set weighted by rank) |
 | P23 | Redundancy across passages, measured for retrieval evaluation (atomic facts; no security angle) | RARE, arXiv 2604.19047 |
 | P24 | Metric for how far misleading context moves a model from its correct closed-book answer | arXiv 2606.07783 |
+| P25 | Chunking weakens most poisoning attacks; chunk-robust poison (CRCP). Measures best-chunk retention, no certificate | Nie et al., arXiv 2606.11265 |
+| P26 | Chunk size and overlap as factors in poisoning; no aggregation defense tested | Pereira et al., arXiv 2606.12469 |
+| P27 | **Closest to T4.** Splits drafts into sub-documents and notes that RobustRAG's assumption (fewer than k/2 malicious among the top k) is violated in its setting. Measures attack success, not certified answers, and gives no source-level certificate | CamoDocs, Jung et al., arXiv 2608.28389 |
+| P28 | Several coordinated documents seize the top k | Coverage Is Not Containment, arXiv 2608.16044; Divide and Doubt, arXiv 2609.27090 |
+| P29 | One unchunked planted document against a RobustRAG-style defense: 43.0 / 39.0 / 20.0% success | MONOLOGUE, Zhao et al., arXiv 2610.34829 |
+| P30 | Provenance weighting without a formal guarantee; honest majority of sources | TriShieldRAG, arXiv 2607.23838; SecureCollaRAG, arXiv 2608.04366 |
 
 ---
 
@@ -242,8 +248,9 @@ Measured (T1-RESULT): article-level edits 4.7% vs 0.7% (MuSiQue, k = 10),
 budget it is the honest number: 9.3% / 5.7% at k = 10. Related idea in another
 field: Sybil resistance counts identities, not messages (Douceur 2002).
 Open: reading each article's retrieved passages together (one call per
-article) instead of its top passage only; an adaptive attacker against the
-deduplication (title collisions, many planted documents).
+article) instead of its top passage only. The adaptive attacker is now done
+(T4: title collisions; M18). The document-injection figure at k = 50 on
+MuSiQue is 15.7% after the short-list correction.
 
 ### M13. Runtime verification needs 2f + 1 independent sources, for any defense **[MINE-CANDIDATE, modest]**
 
@@ -251,12 +258,12 @@ THEORY section 13. This is the classical honest-majority (breakdown point) bound
 stated for RAG, so it cannot carry a paper alone. Its value is that it makes a
 corpus measurement apply to every aggregation rule. P21 and P22 are the neighbours.
 
-### M14. Corpus census of independent sources per hop **[MINE-CANDIDATE, running]**
+### M14. Corpus census of independent sources per hop **[MINE-CANDIDATE, done]**
 
 T2-1. No paper found that measures, for certified RAG, how many independent articles
 state each fact. P23 measures redundancy for a different purpose. The first version
 of the census claimed a hard upper bound and that claim was withdrawn (CORRECTION,
-2026-11-22); the rebuilt census reports a bracket with a measured recall.
+2026-11-22); the rebuilt census reports a bracket with a measured recall. Final (T2-FINAL): both hops have 3+ voting articles on 33.7% of MuSiQue and 24.0% of 2Wiki questions, 22.3% and 11.0% when the articles must state the fact.
 
 ### M15. Certificates concentrate on facts the model already knows **[NARROWED BY P19]**
 
@@ -271,6 +278,14 @@ T3. No paper found that puts the closed-book answer inside a certified bound.
 `anchored_certified` is exact for both threat models. The tension it exposes, between
 resisting attacks and accepting real updates, is already named by P20; Proposition 3
 is an elementary formal statement of it and the measured curve is the contribution.
+
+### M17. A passage budget does not bound a document attacker, measured on certified answers **[MINE-CANDIDATE, narrowed by P27]**
+
+T4. RobustRAG's text, read in full including appendices, counts passages everywhere and never considers several passages from one source. One planted document of 5 chunks changes 96.6% (MuSiQue) and 100% (2Wiki) of hops certified at f = 1, k = 10; 10 chunks get the run-time check to certify the attacker's answer on 98.1% and 100%. Proposition 4 in THEORY section 15: floor(k/2) + f + 1 top-ranked chunks force a false certificate on any evidence (elementary, tested exhaustively). The observation that RobustRAG's assumption can be exceeded is P27's; what appears to be ours is the measurement on certified answers, the false certificate, and the forced-outcome bound. T4c shows the attack does not need repetitive text.
+
+### M18. The exact certificate for one vote per source, including short lists **[MINE-CANDIDATE, modest]**
+
+THEORY section 15, Theorem 3. Exact for any list length, tested by enumeration. The short-list term is not cosmetic: without it two certified hops flipped in T4. One vote per source held in every cell of the attack, and a forged title defeats one vote per title on 27.0% and 48.2% of hops, so the guarantee depends on authenticated source identity (the Sybil argument, Douceur 2002).
 
 ---
 

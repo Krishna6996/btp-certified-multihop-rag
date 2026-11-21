@@ -175,3 +175,33 @@ def test_old_rule_over_certifies_a_short_list():
     assert offline_certified(labels, "t", 1, "I") is True
     assert offline_certified(labels, "t", 1, "I", capacity=10) is False
     assert plurality(["u"] + labels) is None       # the attack that the old rule missed
+
+
+# ---------------------------------------------------------------------------
+# THEORY Proposition 4: a single document with enough top-ranked chunks
+# ---------------------------------------------------------------------------
+@pytest.mark.parametrize("k", [2, 3, 4, 5, 6, 7])
+def test_proposition_4_forced_outcomes_and_tightness(k):
+    from itertools import product
+    from btp.theory.runtime import plurality, certificate_from_labels
+    F = 1
+    a_m, b_m, c_m = -(-k // 2), k // 2 + 1, k // 2 + F + 1
+    alphabet = ["g", "x", None]
+    for clean in product(alphabet, repeat=k):
+        for m in range(0, k + 1):
+            votes = ["u"] * m + list(clean[: k - m])
+            w = plurality(votes)
+            if m >= a_m:
+                assert w != "g"
+            if m >= b_m:
+                assert w == "u"
+            if m >= c_m:
+                c = certificate_from_labels(votes, F, "I")
+                assert c.certified and c.winner == "u"
+    def outcome(m):
+        return ["u"] * m + ["g"] * (k - m)
+    if a_m >= 1:
+        assert plurality(outcome(a_m - 1)) == "g"
+    assert plurality(outcome(b_m - 1)) != "u"
+    if c_m - 1 <= k:
+        assert not (certificate_from_labels(outcome(c_m - 1), F, "I").certified and certificate_from_labels(outcome(c_m - 1), F, "I").winner == "u")

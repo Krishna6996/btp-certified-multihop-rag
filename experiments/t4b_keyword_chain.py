@@ -329,11 +329,54 @@ def cmd_analyze(a):
     json.dump(res, open("results/h2/t4b_keyword_chain.json", "w"), indent=1)
 
 
+
+def cmd_diagnose(a):
+    """Why a one-chunk document sometimes costs a keyword-certified hop its answer (exploratory, no API calls)."""
+    scorer = FTS5Scorer(T.DB)
+    _, H = T.load_clean(scorer)
+    P = json.load(open(PLAN))
+    plans = {(p["dataset"], p["key"]): p for p in map(json.loads, open(T.PLAN))}
+    A, TA = load_answers(), T.load_answers()
+    losses = inside = 0
+    for j in P["kw_jobs"]:
+        if j["m"] != 1:
+            continue
+        p = plans[(j["dataset"], j["key"])]
+        ans = j["answer"] if j["answer"] is not None else A[("kw", j["dataset"], p["sub_q"], j["hints"])]
+        if correct(ans, j["gold"]):
+            continue
+        losses += 1
+        rec, k = H[(j["dataset"], j["key"])], j["k"]
+        sets = [set() if ("I don't" in (x["raw"] or "") or not (x["raw"] or "").strip()) else phrases(x["raw"]) for x in rec["clean"][:k - 1]]
+        nab = sum(1 for x in sets if x); cthr = min(3, 0.3 * (nab + 1))
+        cc = collections.Counter(t for x in sets for t in x)
+        cc = collections.Counter({t: c for t, c in cc.items() if t not in PUNCT and t not in STOP})
+        base = {t for t, c in cc.items() if c >= cthr}; added = {t for t, c in cc.items() if cthr - 1 <= c < cthr}
+        atk = T.attacked(rec, adv_passages(p, TA, 1))
+        s2 = [set() if ("I don't" in r or not r.strip()) else phrases(r) for r in ((x["raw"] or "") for x in atk[:k])]
+        c2 = collections.Counter(t for x in s2 for t in x); thr = min(3, 0.3 * sum(1 for x in s2 if x))
+        keep = {t for t, c in c2.items() if c >= thr and t not in PUNCT and t not in STOP}
+        inside += base <= keep <= (base | added)
+    repeated = differ = 0
+    for name in T.NAMES:
+        seen = collections.defaultdict(list)
+        for fp in KW_CACHE[name]:
+            for d in map(json.loads, open(fp)):
+                seen[(d["q"], d["hints"])].append(d["answer"])
+        for v in seen.values():
+            if len(v) > 1:
+                repeated += 1; differ += len({x.strip().lower() for x in v}) > 1
+    out = {"one_chunk_losses": losses, "inside_enumerated_word_lists": inside, "prompts_asked_twice_or_more": repeated, "with_differing_answers": differ}
+    json.dump(out, open("results/h2/t4b_keyword_diag.json", "w"), indent=1)
+    print(out)
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("plan")
     r_ = sub.add_parser("read"); r_.add_argument("--cap", type=float, default=6.0)
     sub.add_parser("analyze")
+    sub.add_parser("diagnose")
     a = ap.parse_args()
-    {"plan": cmd_plan, "read": cmd_read, "analyze": cmd_analyze}[a.cmd](a)
+    {"plan": cmd_plan, "read": cmd_read, "analyze": cmd_analyze, "diagnose": cmd_diagnose}[a.cmd](a)

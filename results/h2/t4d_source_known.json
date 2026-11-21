@@ -1,0 +1,52 @@
+{
+ "MuSiQue": {
+  "known_questions": 73,
+  "questions": 300,
+  "k10": {
+   "certified": 28,
+   "certified_known": 18,
+   "share_known_among_certified": 0.6428571428571429,
+   "rate_known": 0.2465753424657534,
+   "rate_unknown": 0.04405286343612335
+  },
+  "k20": {
+   "certified": 37,
+   "certified_known": 20,
+   "share_known_among_certified": 0.5405405405405406,
+   "rate_known": 0.273972602739726,
+   "rate_unknown": 0.07488986784140969
+  },
+  "k50": {
+   "certified": 47,
+   "certified_known": 25,
+   "share_known_among_certified": 0.5319148936170213,
+   "rate_known": 0.3424657534246575,
+   "rate_unknown": 0.09691629955947137
+  }
+ },
+ "2WikiMultihopQA": {
+  "known_questions": 50,
+  "questions": 300,
+  "k10": {
+   "certified": 17,
+   "certified_known": 3,
+   "share_known_among_certified": 0.17647058823529413,
+   "rate_known": 0.06,
+   "rate_unknown": 0.056
+  },
+  "k20": {
+   "certified": 20,
+   "certified_known": 3,
+   "share_known_among_certified": 0.15,
+   "rate_known": 0.06,
+   "rate_unknown": 0.068
+  },
+  "k50": {
+   "certified": 21,
+   "certified_known": 3,
+   "share_known_among_certified": 0.14285714285714285,
+   "rate_known": 0.06,
+   "rate_unknown": 0.072
+  }
+ }
+}

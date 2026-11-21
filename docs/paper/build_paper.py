@@ -1,4 +1,7 @@
-"""Build the paper-style write-up, docs/paper/paper.pdf, from saved results.
+"""Build the full technical report, docs/paper/technical_report.pdf, from saved results.
+
+This is the long record of the project through T1. The focused paper is built by
+docs/paper/build_main.py into docs/paper/paper.pdf.
 
 Every number comes from slides/deck_v2.json (recomputed from raw runs by
 slides/extract_numbers_v2.py), from results files, or from the cost ledgers.
@@ -491,12 +494,12 @@ if "[[T:" in out:
     raise SystemExit("unnumbered table reference: " + re.search(r"\[\[T:\w+\]\]", out).group(0))
 if "—" in out or "–" in out:
     raise SystemExit("em or en dash found in the output")
-html_path = os.path.join(HERE, "paper.html")
+html_path = os.path.join(HERE, "technical_report.html")
 open(html_path, "w").write(out)
 
 # ------------------------------------------------------------------ pdf via headless Chrome
 chrome = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
-pdf_path = os.path.join(HERE, "paper.pdf")
+pdf_path = os.path.join(HERE, "technical_report.pdf")
 import time
 if os.path.exists(pdf_path):
     os.remove(pdf_path)

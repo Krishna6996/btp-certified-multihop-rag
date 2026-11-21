@@ -1,0 +1,93 @@
+"""Figures for the main paper, drawn from saved results only.
+
+    slides/.venv-qa/bin/python docs/paper/main_figures.py
+"""
+import json, os
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+from matplotlib.ticker import PercentFormatter
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(os.path.dirname(HERE))
+matplotlib.rcParams.update({"svg.fonttype": "path", "font.family": "DejaVu Serif", "mathtext.fontset": "cm"})
+INK, MUTED, GRID = "#1a1a1a", "#5a5a5a", "#e3e6ec"
+BLUE, ORANGE, TEAL = "#2A78D6", "#EB6834", "#1B998B"
+NAMES = (("MuSiQue", "MuSiQue"), ("2WikiMultihopQA", "2WikiMultihopQA"))
+
+
+def style(ax):
+    for s in ("top", "right"):
+        ax.spines[s].set_visible(False)
+    ax.spines["left"].set_color(MUTED); ax.spines["bottom"].set_color(MUTED)
+    ax.tick_params(colors=MUTED, labelsize=8.5)
+    ax.set_axisbelow(True)
+
+
+def fig_attack():
+    R = json.load(open(os.path.join(REPO, "results/h2/t4_one_document.json")))
+    k = 10
+    fig, axes = plt.subplots(1, 2, figsize=(7.0, 2.65), sharey=True)
+    series = (("flip", "answer changed", ORANGE, "-", "o"), ("hijack", "attacker's answer wins", BLUE, "-", "s"),
+              ("false_cert_target", "certified for the attacker", TEAL, "-", "D"))
+    xs = list(range(1, 11))
+    for ax, (name, lab) in zip(axes, NAMES):
+        style(ax)
+        ax.grid(axis="y", color=GRID, linewidth=0.8)
+        for fld, _, col, ls, mk in series:
+            ys = [R[name][f"passage|{fld}|k{k}|m{m}"] for m in xs]
+            ax.plot(xs, ys, ls, color=col, linewidth=1.9, marker=mk, markersize=4.2, markeredgecolor="white", markeredgewidth=0.6)
+        ax.axvline(5, color=MUTED, linewidth=0.8, linestyle=(0, (3, 3)))
+        ax.axvline(7, color=MUTED, linewidth=0.8, linestyle=(0, (3, 3)))
+        ax.text(5, 1.075, "$\\lceil k/2\\rceil$", ha="center", fontsize=8.2, color=MUTED)
+        ax.text(7, 1.075, "$\\lfloor k/2\\rfloor{+}f{+}1$", ha="center", fontsize=8.2, color=MUTED)
+        ax.set_title(lab, fontsize=9.5, color=INK, pad=16)
+        ax.set_xticks(xs); ax.set_xlim(0.6, 10.4); ax.set_ylim(0, 1.04)
+        ax.yaxis.set_major_formatter(PercentFormatter(1.0, decimals=0))
+        ax.set_xlabel("chunks in the one planted document", fontsize=8.8, color=INK)
+    axes[0].set_ylabel(f"share of certified hops, k = {k}", fontsize=8.8, color=INK)
+    handles = [plt.Line2D([], [], color=c, marker=m, linewidth=1.9, markersize=4.2, markeredgecolor="white", markeredgewidth=0.6, label=l)
+               for _, l, c, _, m in series]
+    fig.legend(handles=handles, loc="lower center", ncol=3, frameon=False, fontsize=8.6, bbox_to_anchor=(0.5, -0.015))
+    fig.tight_layout(rect=(0, 0.075, 1, 1))
+    fig.savefig(os.path.join(HERE, "fig", "main_attack.svg"), format="svg")
+    plt.close(fig)
+
+
+def fig_ceiling():
+    C = json.load(open(os.path.join(REPO, "results/h2/t2_census.json")))["summary"]
+    T1 = json.load(open(os.path.join(REPO, "results/h2/t1_lookahead_dedup.json")))
+    rows = (("certified today (one vote per source, edits, k = 50)", lambda n: T1[n]["dec|D_M|k50"], None, "#9aa5b5"),
+            ("three articles state the fact, on both hops", lambda n: C[n]["grounded_chain_ge3"], lambda n: C[n]["grounded_chain_ge3_ci"], BLUE),
+            ("three articles yield the right answer, on both hops", lambda n: C[n]["vote_chain_ge3"], lambda n: C[n]["vote_chain_ge3_ci"], ORANGE))
+    fig, axes = plt.subplots(1, 2, figsize=(7.0, 1.95), sharex=True, sharey=True)
+    for ax, (name, lab) in zip(axes, NAMES):
+        style(ax)
+        ax.grid(axis="x", color=GRID, linewidth=0.8)
+        for i, (_, fn, ci, col) in enumerate(rows):
+            y = len(rows) - 1 - i
+            v = fn(name)
+            ax.barh(y, v, height=0.56, color=col)
+            if ci:
+                lo, hi = ci(name)
+                ax.plot([lo, hi], [y, y], color=INK, linewidth=0.9)
+                ax.plot([lo, lo], [y - 0.09, y + 0.09], color=INK, linewidth=0.9)
+                ax.plot([hi, hi], [y - 0.09, y + 0.09], color=INK, linewidth=0.9)
+                ax.text(hi + 0.012, y, f"{100 * v:.1f}%", va="center", fontsize=8.4, color=INK)
+            else:
+                ax.text(v + 0.012, y, f"{100 * v:.1f}%", va="center", fontsize=8.4, color=INK)
+        ax.set_title(lab, fontsize=9.5, color=INK)
+        ax.set_xlim(0, 0.5)
+        ax.xaxis.set_major_formatter(PercentFormatter(1.0, decimals=0))
+        ax.set_xlabel("share of questions", fontsize=8.8, color=INK)
+    axes[0].set_yticks([2, 1, 0], ["certified today\n(one vote per source, edits)", "3 articles state\nthe fact (both hops)", "3 articles give the\nright answer (both hops)"], fontsize=8.2)
+    axes[0].tick_params(axis="y", length=0)
+    fig.tight_layout()
+    fig.savefig(os.path.join(HERE, "fig", "main_ceiling.svg"), format="svg")
+    plt.close(fig)
+
+
+if __name__ == "__main__":
+    fig_attack()
+    fig_ceiling()
+    print("figures written")
