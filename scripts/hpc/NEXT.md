@@ -1,4 +1,41 @@
-# What to run on PADUM, and why, as of 2026-09-22
+# What to run on PADUM, as of 2026-11-22
+
+**Blocked on one thing: a project to charge.** The account's only project is an
+expired course allocation (`col7341.ee3230213.course`, end date 2026-05-10), which we
+are not using for BTP work. The user is asking the BTP supervisor for one.
+
+## Already on the cluster
+
+- Code in `~/btp`, with `runs/` linked to `/scratch/ee/btech/ee3230213/btp/runs`.
+- Model weights streaming to `/scratch/ee/btech/ee3230213/btp/models`, pinned to one
+  revision and checked by SHA-256 (`scripts/hpc/stream_hf_model.py`):
+  reader Qwen3-8B; retrievers Qwen3-Embedding-8B, BGE-M3, E5-large-v2, Contriever;
+  rerankers Qwen3-Reranker-4B, BGE-reranker-v2-m3, mxbai-rerank-large-v2, ms-marco-MiniLM.
+
+## Order of work once a project exists
+
+1. **Two-minute GPU check** on the debug queue for `amdepyc`, `icelake` and `skylake`:
+   GPU model, driver and CUDA version. Current vLLM needs torch 2.14 on CUDA 13, which
+   an older driver cannot run, so this decides the builds.
+2. **Python environment**: stream the matching wheels (198 packages, about 4.2 GB for
+   vLLM 0.34) and build `~/btp/.venv` on Python 3.11 with no internet.
+3. **Open reader (T3 prompts)**: rebuild the prompts from the T2 census plan, then run
+   Qwen3-8B on every saved list and census candidate.
+4. **Retrieval ladder**, each step registered in the log before it runs, and scored
+   by certified coverage against the census ceiling rather than by recall alone:
+   - BM25 (done), then exact dense search over all 21,015,324 passages with each encoder;
+   - hybrid: reciprocal rank fusion of BM25 and dense;
+   - cross-encoder reranking of the top 1,000 with each reranker (public benchmarks
+     disagree on the best one, so all four are tested on our questions);
+   - one passage per article on top of the best ranking;
+   - query rewriting for the "X >> relation" hops.
+
+Ask the user before any step above about 2 GPU-hours. Planning estimate for the whole
+ladder, with a second reader and new datasets: 150 to 200 GPU-hours.
+
+---
+
+# Earlier queue (2026-09-22), kept for reference
 
 Everything that can run without a cluster has run. This is the queue, ordered
 by what it would change about the paper, not by what is easy.
