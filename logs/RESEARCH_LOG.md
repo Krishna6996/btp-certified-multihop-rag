@@ -4051,3 +4051,41 @@ answers correctly (`experiments/t2_single_edit.py`, rerun):
 | one vote per article: correct of 300 | 66 | 71 | 81 | 69 | 69 | 73 |
 | one edited article, one vote per article (was 81.8, 72.2, 64.9, 92.5, 91.6, 90.5) | 78.8% | 67.6% | 56.8% | 91.3% | 89.9% | 87.7% |
 | one planted document, one vote per article (was 64.9, 55.7, 53.2, 78.8, 75.9, 78.9) | 57.6% | 47.9% | 39.5% | 75.4% | 71.0% | 71.2% |
+
+## T2-2-RESULT | 2026-11-21T19:58Z | [EXP] Certificates concentrate on facts the model already knows; T2-P4 falsified on 2Wiki
+
+`experiments/t2_closed_book.py`: 1,800 closed-book calls, $0.67, no failures.
+
+| decomposed, f = 1 | MuSiQue | 2Wiki |
+|---|---|---|
+| whole questions answered correctly with no passage | 24.3% (73/300) | 16.7% (50/300) |
+| hops answered correctly with no passage | 47.2% | 35.3% |
+| certified, injection, k = 10: known / unknown questions | 24.7% / 7.5% | 24.0% / 14.8% |
+| certified, model M, k = 10: known / unknown | 17.8% / 3.5% | 12.0% / 6.0% |
+| certified, injection, k = 100: known / unknown | 45.2% / 18.9% | 38.0% / 18.0% |
+
+- **T2-P4 FALSIFIED.** Known questions certify at least twice as often under
+  injection at k = 10 on MuSiQue (3.3 times) but not on 2Wiki (1.6 times).
+
+**Why, from `experiments/t2_memory_split.py` (not preregistered, free).** Per hop,
+injection, f = 1, k = 10:
+
+| hops | MuSiQue known | MuSiQue unknown | 2Wiki known | 2Wiki unknown |
+|---|---|---|---|---|
+| hops | 283 | 317 | 212 | 388 |
+| correct votes per hop | 2.75 | 0.99 | 2.46 | 1.24 |
+| correct votes whose passage lacks the answer string | 21.7% | 12.7% | 19.7% | 12.9% |
+| certified, all votes | 51.9% | 18.9% | 55.7% | 28.4% |
+| certified, only votes whose passage has the answer | 44.5% | 18.0% | 50.0% | 25.5% |
+| certified, only votes the judge accepts | 42.8% | 15.5% | not judged | not judged |
+
+Votes from memory account for part of the gap and evidence for most of it: facts
+the model knows are also stated in more retrieved passages, and the gap survives
+grounding. This is an association; popularity is the likely common cause.
+
+**Where the protection lands, k = 10, injection.** Known hops are 47.2% of hops and
+71.0% of certified hops on MuSiQue (35.3% and 51.8% on 2Wiki). Known questions are
+24.3% of questions and 51.4% of certified questions on MuSiQue (18 of 35), and
+16.7% and 24.5% on 2Wiki (12 of 49). On the questions where retrieval is needed
+because the model cannot answer alone, decomposed certification at k = 10 is 7.5%
+(MuSiQue) and 14.8% (2Wiki) under injection, 3.5% and 6.0% under model M.
