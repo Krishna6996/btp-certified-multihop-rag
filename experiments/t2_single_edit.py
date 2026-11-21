@@ -33,7 +33,7 @@ for ds in (cl.musique(), cl.twowiki()):
             return article_level_certified_fast([l for l, _ in pairs], [t for _, t in pairs], "GOLD", 1)
         cert_pass = sum(all(art(key) for key in ds["chain"][q]) for q in correct)
         cert_dedup = sum(all(offline_certified(dedup(ds, key)[:k], "GOLD", 1, "M") for key in ds["chain"][q]) for q in correct_d)
-        cert_inj = sum(all(offline_certified(dedup(ds, key)[:k], "GOLD", 1, "I") for key in ds["chain"][q]) for q in correct_d)
+        cert_inj = sum(all(offline_certified(dedup(ds, key)[:k], "GOLD", 1, "I", capacity=k) for key in ds["chain"][q]) for q in correct_d)
         n, nd = len(correct), len(correct_d)
         r[f"k{k}"] = {"correct_passage_votes": n, "correct_one_vote_per_article": nd,
                       "flip_one_edit_passage_votes": 1 - cert_pass / n,

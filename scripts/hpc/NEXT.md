@@ -7,10 +7,11 @@ are not using for BTP work. The user is asking the BTP supervisor for one.
 ## Already on the cluster
 
 - Code in `~/btp`, with `runs/` linked to `/scratch/ee/btech/ee3230213/btp/runs`.
-- Model weights streaming to `/scratch/ee/btech/ee3230213/btp/models`, pinned to one
-  revision and checked by SHA-256 (`scripts/hpc/stream_hf_model.py`):
-  reader Qwen3-8B; retrievers Qwen3-Embedding-8B, BGE-M3, E5-large-v2, Contriever;
-  rerankers Qwen3-Reranker-4B, BGE-reranker-v2-m3, mxbai-rerank-large-v2, ms-marco-MiniLM.
+- Reader weights (Qwen3-8B) streaming to `/scratch/ee/btech/ee3230213/btp/models`, pinned
+  to one revision and checked by SHA-256 (`scripts/hpc/stream_hf_model.py`).
+
+Retriever and reranker comparisons are dropped from the project (decision of 22 Nov):
+they would not change the paper's result. No such models are being transferred.
 
 ## Order of work once a project exists
 
@@ -20,22 +21,15 @@ are not using for BTP work. The user is asking the BTP supervisor for one.
 2. **Python environment**: stream the matching wheels (198 packages, about 4.2 GB for
    vLLM 0.34) and build `~/btp/.venv` on Python 3.11 with no internet.
 3. **Open reader (T3 prompts)**: rebuild the prompts from the T2 census plan, then run
-   Qwen3-8B on every saved list and census candidate.
-4. **Retrieval ladder**, each step registered in the log before it runs, and scored
-   by certified coverage against the census ceiling rather than by recall alone:
-   - BM25 (done), then exact dense search over all 21,015,324 passages with each encoder;
-   - hybrid: reciprocal rank fusion of BM25 and dense;
-   - cross-encoder reranking of the top 1,000 with each reranker (public benchmarks
-     disagree on the best one, so all four are tested on our questions);
-   - one passage per article on top of the best ranking;
-   - query rewriting for the "X >> relation" hops.
+   Qwen3-8B on every saved list and census candidate, as a second reader family.
 
-Ask the user before any step above about 2 GPU-hours. Planning estimate for the whole
-ladder, with a second reader and new datasets: 150 to 200 GPU-hours.
+Ask the user before any step above about 2 GPU-hours.
 
 ---
 
-# Earlier queue (2026-09-22), kept for reference
+# Earlier queue (2026-09-22), kept for reference only
+
+The retriever items below (Priorities 1 and 3) are no longer planned.
 
 Everything that can run without a cluster has run. This is the queue, ordered
 by what it would change about the paper, not by what is easy.

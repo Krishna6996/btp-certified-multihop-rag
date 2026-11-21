@@ -83,6 +83,25 @@ def cmd_plan(a):
     print(f"{n:,} reads planned at up to {a.per_hop} per hop -> {OUT}/plan.jsonl")
 
 
+def cmd_extend(a):
+    """T2-AMEND-3: add every remaining candidate of hops below 3 voting articles to the plan."""
+    recs, _, saved, _ = load()
+    answers = load_answers()
+    n = hops = 0
+    with open(f"{OUT}/plan.jsonl", "a") as fh:
+        for r in recs:
+            votes = hop_votes(r, saved, answers)
+            gold = {t for _, t, l in votes if l == "GOLD"}
+            if len(gold) >= 3:
+                continue
+            read = {row for row, _, _ in votes}
+            rem = [(row, t) for row, t in read_order(r["candidates"]) if row not in read and t not in gold]
+            hops += bool(rem)
+            for row, t in rem[: a.per_hop]:
+                fh.write(json.dumps({"dataset": r["dataset"], "key": r["key"], "row": row, "title": t, "sub_q": r["sub_q"]}) + "\n"); n += 1
+    print(f"{n:,} reads added to {OUT}/plan.jsonl for {hops} hops; ${n * (READ_TOKENS[0] + 5 * READ_TOKENS[1]) / 1e6:.2f} at Batch prices")
+
+
 def state():
     return json.load(open(STATE)) if os.path.exists(STATE) else {"batches": []}
 
@@ -302,6 +321,7 @@ if __name__ == "__main__":
     pl = sub.add_parser("plan"); pl.add_argument("--report", action="store_true"); pl.add_argument("--per-hop", type=int, default=30)
     ru = sub.add_parser("run"); ru.add_argument("--cap-read", type=float, default=14.5); ru.add_argument("--probe", type=int, default=0)
     ru.add_argument("--cap-total", type=float, default=25.0); ru.add_argument("--judge-rounds", type=int, default=6)
+    ex = sub.add_parser("extend"); ex.add_argument("--per-hop", type=int, default=200)
     sub.add_parser("analyze")
     a = ap.parse_args()
-    {"plan": cmd_plan, "run": cmd_run, "analyze": cmd_analyze}[a.cmd](a)
+    {"plan": cmd_plan, "run": cmd_run, "extend": cmd_extend, "analyze": cmd_analyze}[a.cmd](a)

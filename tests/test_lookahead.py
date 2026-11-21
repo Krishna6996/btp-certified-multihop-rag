@@ -2,6 +2,8 @@
 coverage theorem stated in RESEARCH_LOG T1-PREREG."""
 import os, random, sys
 from itertools import combinations
+
+import pytest
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 from btp.theory.runtime import (lookahead_runtime_check, plurality, offline_certified,  # noqa: E402
                                 certificate_from_labels, ABSTAIN)
@@ -136,3 +138,40 @@ def test_anchored_with_zero_weight_is_the_plain_certificate():
         labels = [rng.choice(["G", "G", "x", "y", ABSTAIN]) for _ in range(k)]
         for model in ("I", "M"):
             assert anchored_certified(labels, rng.choice(["G", "x", ABSTAIN]), 0, "G", f, model) == offline_certified(labels, "G", f, model)
+
+
+# ---------------------------------------------------------------------------
+# Injection when the list can be shorter than k (found by the T4 attack)
+# ---------------------------------------------------------------------------
+def _attacks(labels, f, k, universe):
+    """Every way to insert f labels at any ranks, keeping the top k."""
+    from itertools import combinations, product
+    n = len(labels) + f
+    for pos in combinations(range(n), f):
+        for vals in product(universe, repeat=f):
+            out, it, iv = [], iter(labels), iter(vals)
+            for i in range(n):
+                out.append(next(iv) if i in pos else next(it))
+            yield out[:k]
+
+
+@pytest.mark.parametrize("k", [3, 4, 5, 6])
+@pytest.mark.parametrize("f", [1, 2])
+def test_injection_with_capacity_is_exact_on_short_lists(k, f):
+    from itertools import product
+    from btp.theory.runtime import offline_certified, plurality
+    alphabet = ["t", "u", None]
+    universe = ["t", "u", "v", None]               # v is a label no clean passage holds
+    for L in range(0, k + 1):
+        for labels in product(alphabet, repeat=L):
+            labels = list(labels)
+            holds = plurality(labels[:k]) == "t" and all(plurality(a) == "t" for a in _attacks(labels, f, k, universe))
+            assert offline_certified(labels, "t", f, "I", capacity=k) == holds, (labels, k, f)
+
+
+def test_old_rule_over_certifies_a_short_list():
+    from btp.theory.runtime import offline_certified, plurality
+    labels = ["t", "t", "t", "u", "u"]             # 5 sources, k = 10: nothing is ejected
+    assert offline_certified(labels, "t", 1, "I") is True
+    assert offline_certified(labels, "t", 1, "I", capacity=10) is False
+    assert plurality(["u"] + labels) is None       # the attack that the old rule missed

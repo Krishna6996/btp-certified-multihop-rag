@@ -19,7 +19,7 @@
    "correct_one_vote_per_article": 81,
    "flip_one_edit_passage_votes": 0.9148936170212766,
    "flip_one_edit_one_vote_per_article": 0.5679012345679013,
-   "flip_one_planted_doc_one_vote_per_article": 0.3950617283950617
+   "flip_one_planted_doc_one_vote_per_article": 0.41975308641975306
   }
  },
  "2WikiMultihopQA": {

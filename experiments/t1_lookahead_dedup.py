@@ -79,7 +79,7 @@ for ds in (cl.musique(), cl.twowiki()):
             pairs = [(l, t) for _, t, l in ds["lists"][key][:k] if l != cl.MISSING]
             hop[key]["P_Mart"] = article_level_certified_fast([l for l, _ in pairs], [t for _, t in pairs], "GOLD", 1)
             dl = [l for l, _ in D[key][:k]]
-            hop[key]["D_I"] = offline_certified(dl, "GOLD", 1, "I")
+            hop[key]["D_I"] = offline_certified(dl, "GOLD", 1, "I", capacity=k)  # a list of distinct articles can be shorter than k
             hop[key]["D_M"] = offline_certified(dl, "GOLD", 1, "M")
         for route in ("dec", "whole"):
             for m in hop[keys[0]]:

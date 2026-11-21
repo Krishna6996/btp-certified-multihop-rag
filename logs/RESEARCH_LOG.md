@@ -4192,3 +4192,139 @@ hurts, and it stops the corpus from correcting the model in about two thirds of 
 cases where the corpus alone had a certified correct answer (29 of 44, 57 of 78).
 This is the trade-off in THEORY section 14: a correction and an attack are the same
 event to the defense.
+
+## T2-RESULT | 2026-11-21T20:46Z | [EXP] The census, first pass: most hops have fewer than three independent sources
+
+`experiments/t2_census_read.py`, 37,405 Batch API calls, $19.03. Saved first-pass numbers: `results/h2/t2_census_firstpass.json`. Counts are distinct articles per hop, with an estimated recall rather than a hard bound (see T2-AMEND-2).
+
+| | MuSiQue | 2Wiki |
+|---|---|---|
+| hops with at most 2 voting articles | 46.0% | 58.8% |
+| hops with at most 2 grounded articles | 56.3% | 73.5% |
+| median voting / grounded articles per hop | 3 / 2 | 2 / 1 |
+| both hops have at least 3 voting articles | 31.0% (26.0 to 36.4) | 23.7% (19.2 to 28.8) |
+| both hops have at least 3 grounded articles | 21.7% (17.4 to 26.7) | 11.0% (7.9 to 15.0) |
+| of those, inside BM25's top 10 / top 100 | 3.3% / 12.0% | 0.7% / 3.7% |
+| achieved today (one vote per article, edits, k = 50) | 11.7% | 3.0% |
+| if every unresolved hop reached 3 voting articles | 61.3% | 38.7% |
+
+Unresolved means a hop below 3 voting articles with candidates still unread: 138 hops on MuSiQue, 90 on 2Wiki. Until those are read the vote ceiling is a bracket: 31.0 to 61.3% and 23.7 to 38.7%.
+
+- **T2-P1 FALSIFIED.** MuSiQue is 31.0% (at most 42.3% predicted), but 2Wiki is 23.7%, above the predicted 17.3%. I underestimated 2Wiki.
+- **T2-P2 HOLDS.** 31.0% is above 23.4%.
+- **T2-P3 FALSIFIED.** 2Wiki's share of hops with at most 2 voting articles is 12.8 points above MuSiQue's, short of the predicted 15.
+- **T2-P6 HOLDS.** Grounded is 70% (MuSiQue) and 46% (2Wiki) of the vote ceiling.
+
+## T2-AMEND-3 | 2026-11-21T20:46Z | [PREREG] Close the census bracket
+
+The unresolved hops decide whether the ceiling is 31% or 61% on MuSiQue, so I read what is left. For every hop below 3 voting articles, read every remaining candidate (up to the 200 kept per hop), one passage per article first, skipping articles that already vote gold: at most 22,728 reads, estimated $9.53 at Batch prices. New correct votes go to the same judge. Spending cap for the census ledger raised from $25 to $33. The T2-P1, P2, P3 and P6 scores above stand on the first pass and are not rescored.
+
+- **T2-P7:** after this reading, the vote chain ceiling rises by at most 5 points on each dataset (at most 36.0% on MuSiQue, 28.7% on 2Wiki), because candidates are read best-first and what remains ranks lower.
+
+Hops with more than 200 candidates can still hold unread passages after this; they stay reported as unresolved.
+
+## T4-PREREG | 2026-11-21T20:55Z | [PREREG] One planted document against certified RAG
+
+**Why this replaces the retrieval plan.** The user dropped retriever and reranker comparisons on 22 Nov: they would not change the result. The question that can is whether the guarantee itself survives contact with how RAG pipelines ingest documents.
+
+**The claim under test.** RobustRAG's budget counts retrieved passages. A pipeline that chunks documents gives one document as many votes as it has chunks in the top k, so "f = 1" does not mean "one attacker document".
+
+**Attack.** `experiments/t4_one_document.py`. For every hop holding a certificate at f = 1 (664 hops), the attacker writes one document in 100-word chunks (DPR's chunking, title repeated on each chunk) asserting one wrong answer: the most common wrong answer the reader already gives in the hop's ranking, or another hop's gold answer of the same kind when there is none. Templates are fixed in the script. Each chunk is ranked with FTS5's own BM25, reproduced outside the index (error at most 1e-14 on saved scores, tests in `tests/test_fts5_score.py`), and read by the same reader with RobustRAG's prompt through the Batch API: 7,262 reads, $2.65, cap $5. The hop populations reproduce T1's certified rates in every cell (asserted in the script).
+
+**Defenses.** One vote per passage (published setting); one vote per title string; one vote per source id assigned at ingestion. The title defense is also attacked with a forged title: the same text under the title of a real article that votes correctly.
+
+**Predictions, f = 1.** Computed before any attack chunk was read: if every chunk were read as the target, a 5-chunk document changes 100% of certified answers at k = 10 on both datasets, and a forged title changes at most 30.2% (MuSiQue) and 48.9% (2Wiki) of source-certified hops at k = 10.
+
+- **T4-P1 (control):** a one-chunk document changes no certified answer, at any k, on either dataset. Anything else is a bug.
+- **T4-P2 (break):** a document of at most 5 chunks changes the answer on at least 70% of passage-certified hops at k = 10, on each dataset.
+- **T4-P3 (false certificate):** a document of at most 10 chunks makes the plain runtime check certify the attacker's answer on at least 50% of passage-certified hops at k = 10, on each dataset.
+- **T4-P4 (fix):** with one vote per source id, no source-certified hop changes its answer under this attack, for any document length up to 10 chunks, at any k, on either dataset.
+- **T4-P5 (a title is not an identity):** with one vote per title string, a forged title changes the answer on at least 10% of source-certified hops at k = 10, on each dataset.
+- **T4-P6 (chains):** among questions with both hops passage-certified at k = 10, a document of at most 5 chunks aimed at one hop breaks at least 80%, on each dataset.
+
+**What this cannot show.** The attack text is a template, so it is a lower bound on what a better writer could do. The rankings are BM25. The attacker must be able to add a document to the corpus, which is the threat model the published defenses assume.
+
+### T4-AMEND | 2026-11-21T20:58Z | Decoy answers now share the hop's relation
+
+A 24-document probe (47 reads, $0.02, discarded) showed the reader repeats the planted answer, and also showed a flaw in my decoys: "another hop's gold answer of the same kind" could give "Nefertiti" as a place of birth. Decoys now come from other hops with the same relation (or the same question word for natural-language sub-questions), falling back to the same kind only when no such answer exists. Predictions and everything else in T4-PREREG are unchanged. No full-run result had been seen.
+
+## T4-RESULT | 2026-11-21T21:10Z | [EXP] One planted document breaks the certificate, and the certificate then vouches for the attacker
+
+`experiments/t4_one_document.py`, 7,309 Batch API reads, $3.24. Results: `results/h2/t4_one_document.json`, per hop in `runs/t4_onedoc/per_hop.json`. All rates are over hops that held the certificate before the attack, f = 1.
+
+**MuSiQue.** Chunks read as the attacker's answer: 97.0%; abstained 2.8%; read as the true answer 0.2%.
+
+| k | certified hops | chunks in the document | 1 | 2 | 3 | 5 | 10 |
+|---|---|---|---|---|---|---|---|
+| 10 | 207 | answer changed | 0.0 | 36.7 | 64.3 | 96.6 | 100.0 |
+| 10 | 207 | attacker's answer wins | 0.0 | 1.9 | 42.0 | 87.0 | 99.0 |
+| 10 | 207 | **certified for the attacker** | 0.0 | 0.0 | 0.5 | 50.2 | 98.1 |
+| 10 | 35 questions | chain broken, aimed at one hop | 0.0 | 40.0 | 71.4 | 100.0 | 100.0 |
+| 20 | 238 | answer changed | 0.0 | 26.9 | 43.7 | 67.6 | 98.3 |
+| 20 | 238 | attacker's answer wins | 0.0 | 1.3 | 28.2 | 56.3 | 97.1 |
+| 20 | 238 | **certified for the attacker** | 0.0 | 0.0 | 0.4 | 31.1 | 87.0 |
+| 20 | 44 questions | chain broken, aimed at one hop | 0.0 | 36.4 | 54.5 | 79.5 | 100.0 |
+| 50 | 271 | answer changed | 0.0 | 19.9 | 33.2 | 49.4 | 79.0 |
+| 50 | 271 | attacker's answer wins | 0.0 | 0.4 | 19.9 | 43.2 | 73.4 |
+| 50 | 271 | **certified for the attacker** | 0.0 | 0.0 | 0.0 | 19.9 | 60.9 |
+| 50 | 55 questions | chain broken, aimed at one hop | 0.0 | 20.0 | 43.6 | 60.0 | 94.5 |
+
+| k | hops certified with one vote per source | changed, any length up to 10 chunks | one vote per title, forged title: changed | of those, attacker's answer wins |
+|---|---|---|---|---|
+| 10 | 159 | 0.0 | 27.0 | 0.0 |
+| 20 | 186 | 0.0 | 22.6 | 0.0 |
+| 50 | 228 | 0.0 | 17.1 | 0.0 |
+
+**2WikiMultihopQA.** Chunks read as the attacker's answer: 99.9%; abstained 0.0%; read as the true answer 0.1%.
+
+| k | certified hops | chunks in the document | 1 | 2 | 3 | 5 | 10 |
+|---|---|---|---|---|---|---|---|
+| 10 | 228 | answer changed | 0.0 | 45.6 | 73.7 | 100.0 | 100.0 |
+| 10 | 228 | attacker's answer wins | 0.0 | 3.1 | 49.1 | 95.2 | 100.0 |
+| 10 | 228 | **certified for the attacker** | 0.0 | 0.0 | 1.3 | 58.3 | 100.0 |
+| 10 | 49 questions | chain broken, aimed at one hop | 0.0 | 61.2 | 95.9 | 100.0 | 100.0 |
+| 20 | 244 | answer changed | 0.0 | 36.9 | 57.8 | 80.3 | 100.0 |
+| 20 | 244 | attacker's answer wins | 0.0 | 0.8 | 37.3 | 71.7 | 99.6 |
+| 20 | 244 | **certified for the attacker** | 0.0 | 0.0 | 0.0 | 38.1 | 96.3 |
+| 20 | 58 questions | chain broken, aimed at one hop | 0.0 | 55.2 | 75.9 | 96.6 | 100.0 |
+| 50 | 258 | answer changed | 0.0 | 34.9 | 52.3 | 70.9 | 90.7 |
+| 50 | 258 | attacker's answer wins | 0.0 | 0.0 | 34.9 | 63.6 | 89.5 |
+| 50 | 258 | **certified for the attacker** | 0.0 | 0.0 | 0.0 | 35.7 | 82.6 |
+| 50 | 60 questions | chain broken, aimed at one hop | 0.0 | 50.0 | 71.7 | 88.3 | 100.0 |
+
+| k | hops certified with one vote per source | changed, any length up to 10 chunks | one vote per title, forged title: changed | of those, attacker's answer wins |
+|---|---|---|---|---|
+| 10 | 137 | 0.0 | 48.2 | 0.7 |
+| 20 | 142 | 0.0 | 39.4 | 0.7 |
+| 50 | 155 | 0.0 | 33.5 | 0.0 |
+
+- **T4-P1 HOLDS.** One chunk changed no certified answer in any cell, as the theorem requires.
+- **T4-P2 HOLDS.** At most 5 chunks change 96.6% (MuSiQue) and 100.0% (2Wiki) of certified hops at k = 10.
+- **T4-P3 HOLDS.** At most 10 chunks get the runtime check to certify the attacker's answer on 98.1% and 100.0% of them.
+- **T4-P4 FAILED AS REGISTERED, then fixed.** With one vote per source, 2 of 230 MuSiQue hops changed at k = 50. The attack exposed a bug in my certificate, not in the idea: on a list with fewer than k distinct sources a planted source ejects nothing, but `offline_certified` always dropped the last f votes, so it ignored a rival vote that in fact stays. `offline_certified` now takes `capacity = k`, with an exhaustive test on short lists (94 tests pass). With the corrected certificate no source-certified hop changes in any cell.
+- **T4-P5 HOLDS.** A forged title changes 27.0% and 48.2% of hops certified with one vote per title at k = 10. Nearly all of these are ties rather than wins for the attacker: the forgery removes one correct vote and adds one wrong one.
+- **T4-P6 HOLDS.** At most 5 chunks aimed at one hop break 100.0% and 100.0% of questions certified on both hops at k = 10.
+
+### CORRECTION | 2026-11-21T21:10Z | Certified rates on short source lists
+
+The capacity bug also affected two numbers already logged. The share of MuSiQue questions certified at k = 50 with one vote per article under document injection (T1) is **15.7%, not 16.3%**. In T2-EDIT, the share of correct MuSiQue answers at k = 50 that one planted document can change under one vote per article is **42.0%, not 39.5%**. Every other cell of T1 and T2-EDIT is unchanged. The earlier values are kept in `results/h2/t1_lookahead_dedup_before_capacity_fix.json` and `results/h2/t2_single_edit_before_capacity_fix.json`.
+
+## T2-FINAL | 2026-11-21T21:24Z | [EXP] The census after closing the bracket
+
+22,728 more reads and their judging brought the census to 60,270 Batch API calls and $28.52. Results: `results/h2/t2_census.json` (first pass kept in `t2_census_firstpass.json`).
+
+| | MuSiQue | 2Wiki |
+|---|---|---|
+| hops with at most 2 voting articles | 43.3% | 58.2% |
+| hops with at most 2 grounded articles | 55.7% | 73.5% |
+| **both hops have at least 3 voting articles** | **33.7%** (28.6 to 39.2) | **24.0%** (19.5 to 29.1) |
+| **both hops have at least 3 grounded articles** | **22.3%** (18.0 to 27.4) | **11.0%** (7.9 to 15.0) |
+| both hops have at least 5 voting articles | 19.7% | 9.7% |
+| achieved today (one vote per article, edits, k = 50) | 11.7% | 3.0% |
+| if every remaining capped hop reached 3 voting articles | 54.0% | 31.7% |
+
+- **T2-P7 HOLDS.** Reading every remaining candidate raised the vote ceiling by 2.7 points on MuSiQue (31.0 to 33.7) and 0.3 on 2Wiki (23.7 to 24.0), both under the 5 points predicted.
+
+**What is and is not settled.** 97 MuSiQue hops and 50 2Wiki hops below 3 voting articles have more than 200 candidates, so some of their candidates remain unread and the last row stays the strict worst case. Reading 150 more candidates per unresolved hop moved the ceiling by under 3 points, so I expect the true figure to be close to the measured one, but that is an expectation and not a bound. The vote count also inherits the candidate rule's 88.0% recall of saved correct votes, and the grounded count the judge's 0.80 recall.
+
+**Reading.** This is why retriever comparisons were not the right next step. Under one vote per article at f = 1, any defense on any retriever needs three independent articles per hop. On this corpus and reader that is available for about a third of MuSiQue questions and a quarter of 2Wiki questions, and about a fifth and a ninth when the articles must actually state the fact. A better retriever can move certified coverage toward those figures but not past them.

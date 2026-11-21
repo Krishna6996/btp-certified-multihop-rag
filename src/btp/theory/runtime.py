@@ -151,11 +151,20 @@ def bucket_of(passage_id: str, k_configured: int, omega: int) -> int:
 # ---------------------------------------------------------------------------
 
 def offline_certified(clean_labels: Sequence[Optional[Hashable]], target: Hashable,
-                      f: int, model: str) -> bool:
-    """Proposition 1's table, omega = 1. `clean_labels` is in RANK order."""
+                      f: int, model: str, capacity: Optional[int] = None) -> bool:
+    """Proposition 1's table, omega = 1. `clean_labels` is in RANK order.
+
+    capacity is the number of votes the system keeps (k). Under injection a planted
+    passage ejects the lowest-ranked vote only when the list is full, so a list of
+    length L loses max(0, L + f - capacity) votes. Pass it whenever the list can be
+    shorter than k, as a list of distinct sources can: dropping f votes from a short
+    list removes rivals that in fact stay, and over-certifies. None means the list is
+    full (L = k), the setting of Proposition 1.
+    """
     m = MODEL_ALIASES[model]
     if m == "I":
-        pool = list(clean_labels)[: max(0, len(clean_labels) - f)]
+        ejected = f if capacity is None else max(0, len(clean_labels) + f - capacity)
+        pool = list(clean_labels)[: max(0, len(clean_labels) - ejected)]
     else:
         pool = list(clean_labels)
     c = Counter(l for l in pool if l is not ABSTAIN)
