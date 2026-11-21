@@ -9,31 +9,34 @@ and were wrong; they have been replaced.
 |---|---|---|
 | Scheduler | PBS Pro | `qsub`, `#PBS` directives, `$PBS_O_WORKDIR` |
 | Project code | **required** | `qsub -P <project>` or the job is rejected |
-| `$HOME` | 30 GB | HuggingFace caches will blow it. Everything goes to scratch |
-| `$SCRATCH` | 200 TB, **auto-deletes** | models must be re-downloadable, results copied back |
+| `$HOME` | 100 GB | Caches still go to scratch |
+| `$SCRATCH` | 50 TB quota, **auto-deletes** | models must be re-copyable, results copied back |
 | Queues | default, plus `-q high` | `high` needs a funded-project allocation |
 | GPU request | `-l select=1:ncpus=8:ngpus=1:mem=48G` | |
 | Phase-2 nodes | add `:centos=skylake` | |
 
-## Updated 17 November 2026 (from IITD's HPC site and a login attempt)
+## Checked on the cluster, 22 November 2026
 
-- **Login**: `ssh ee3230213@hpc.iitd.ac.in`, only from the IITD network or VPN.
-  The login nodes' host keys changed after your last login: both now offer
-  ED25519 `SHA256:C1JhCX8XSx7r3gu2OluIUnpFx6wwR9EViKLQysqId0A`. Remove the old
-  entries with `ssh-keygen -R hpc.iitd.ac.in` and accept the new key only after
-  checking that fingerprint (a labmate who logged in recently, or the HPC helpdesk).
-- **Project**: `-P` defaults to your department code (`-P ee`); use your
-  supervisor's project instead if one was created. Jobs are charged to it:
-  standard queue about Rs 1 per GPU-hour on PADUM, Rs 1.5 on PARAM Pragya.
-- **GPUs**: PADUM IceLake nodes have 2 x A100 40 GB (`centos=icelake`), SkyLake
-  nodes 2 x V100 32 GB (`centos=skylake`); Haswell's K40s are too old.
-  PARAM Pragya (Sonipat, inaugurated August 2026) has 50 nodes with 8 x A100 80 GB.
-- **Internet**: compute nodes have none; login nodes reach it only after you log
-  in to the IITD proxy with lynx (your credentials). So model weights and Python
-  wheels are prepared on the Mac and copied with `scripts/hpc/sync_to_padum.sh`.
-- **Software**: the site's PyTorch modules are 1.x, too old for current models;
-  we bring our own environment. `scripts/hpc/probe_login.sh` prints the OS, glibc
-  and Python versions that decide which builds can run.
+- **Login**: `ssh ee3230213@hpc.iitd.ac.in`, only from the IITD network or VPN. The
+  login nodes' host keys were replaced after the user's last login; the current
+  ED25519 key is `SHA256:C1JhCX8XSx7r3gu2OluIUnpFx6wwR9EViKLQysqId0A`.
+- **System**: RHEL 9.6, glibc 2.34, system Python 3.11 (no pip), PBS Pro.
+- **Storage**: `$HOME` = `/home/ee/btech/ee3230213`, 100 GB. `$SCRATCH` =
+  `/scratch/ee/btech/ee3230213`, 50 TB, old files are auto-deleted.
+- **Project**: `-P ee` is rejected ("project with ee is not found"). `amgr login`
+  then `amgr ls project` lists one project for this account:
+  `col7341.ee3230213.course`, balance 500. It is a course allocation, so research
+  jobs need the user's decision, or a project from the BTP supervisor.
+- **Charges** (IITD users, per GPU card-hour): standard queue Rs 1 on PADUM, Rs 1.5 on
+  PARAM Pragya; high queue Rs 5.
+- **GPU nodes** (`centos=` selector): `amdepyc` 3 nodes x 8 GPUs, `icelake` 16 x 2 (A100
+  40 GB), `skylake` 15 x 1 and 20 x 2 (V100 32 GB), `haswell` many (K40, too old).
+  The `debug` queue allows up to 30 minutes.
+- **Internet**: none from login or compute nodes without the IITD proxy (pypi.org and
+  huggingface.co both fail). Wheels and model weights come from the Mac through
+  `scripts/hpc/sync_to_padum.sh`.
+- **Software**: the site's PyTorch modules are 1.x, too old for current models, so we
+  bring a Python 3.11 environment.
 
 ## The GPU question, which you must settle before anything else
 
