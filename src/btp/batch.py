@@ -116,23 +116,28 @@ def collect(batch_id: str, ledger=None, model: str = "", tag: str = ""
             ) -> Dict[str, BatchOutcome]:
     """Fetch results, keyed by custom_id. Order is not meaningful."""
     out: Dict[str, BatchOutcome] = {}
-    for r in _client().messages.batches.results(batch_id):
+    usages = []
+    client = _client()          # keep a reference: a temporary client is closed mid-stream
+    for r in client.messages.batches.results(batch_id):
         t = r.result.type
         if t == "succeeded":
             msg = r.result.message
             if msg.stop_reason == "refusal":
+                usages.append(msg.usage)
                 out[r.custom_id] = BatchOutcome(r.custom_id, None, "errored",
                                                 error="refusal")
                 continue
             text = next((b.text for b in msg.content if b.type == "text"), "")
             usage = msg.usage.model_dump() if hasattr(msg.usage, "model_dump") else None
-            if ledger is not None and model:
-                ledger.record(model, msg.usage, tag=tag, batch=True)
+            usages.append(msg.usage)
             out[r.custom_id] = BatchOutcome(r.custom_id, text.strip(), "succeeded",
                                             usage=usage)
         else:
             err = getattr(getattr(r.result, "error", None), "type", None)
             out[r.custom_id] = BatchOutcome(r.custom_id, None, t, error=err)
+    if ledger is not None and model:    # only after the whole stream, so a retry cannot double-count
+        for u in usages:
+            ledger.record(model, u, tag=tag, batch=True)
     return out
 
 

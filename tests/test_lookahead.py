@@ -82,3 +82,57 @@ def test_robust_lookahead_coverage_equals_model_M_f2_small():
                 [[(p, x), (q, y)] for p in range(k + 2) for q in range(p + 1, k + 2) for x in labs for y in labs]
         robust = all(lookahead_runtime_check(inject(clean, J), k, 2) == (True, "G") for J in cases)
         assert robust == offline_certified(clean[:k], "G", 2, "M"), (clean, k)
+
+
+# ---------------------------------------------------------------------------
+# A trusted vote the attacker cannot change
+# ---------------------------------------------------------------------------
+from btp.theory.runtime import anchored_certified, weighted_winner  # noqa: E402
+
+
+def _attacks_edit(labels, f, labs):
+    n = len(labels)
+    for size in range(f + 1):
+        for S in combinations(range(n), size):
+            def rec(i, cur):
+                if i == len(S):
+                    yield list(cur); return
+                for x in labs:
+                    cur[S[i]] = x
+                    yield from rec(i + 1, cur)
+            yield from rec(0, list(labels))
+
+
+def _attacks_inject(labels, f, labs):
+    k = len(labels)
+    yield list(labels)
+    if f >= 1:
+        for p in range(k):
+            for x in labs:
+                one = (labels[:p] + [x] + labels[p:])[:k]
+                yield one
+                if f >= 2:
+                    for q in range(k):
+                        for y in labs:
+                            yield (one[:q] + [y] + one[q:])[:k]
+
+
+def test_anchored_certificate_is_exact():
+    rng = random.Random(21)
+    for _ in range(2500):
+        k = rng.randint(1, 5); f = rng.randint(1, 2); w = rng.randint(0, 3)
+        labels = [rng.choice(["G", "G", "x", "y", ABSTAIN]) for _ in range(k)]
+        memory = rng.choice(["G", "x", "z", ABSTAIN])
+        labs = ["G", "x", "y", "z", "fresh", ABSTAIN]
+        for model, attacks in (("M", _attacks_edit), ("I", _attacks_inject)):
+            brute = all(weighted_winner(a, memory, w) == "G" for a in attacks(labels, f, labs))
+            assert anchored_certified(labels, memory, w, "G", f, model) == brute, (labels, memory, w, f, model)
+
+
+def test_anchored_with_zero_weight_is_the_plain_certificate():
+    rng = random.Random(22)
+    for _ in range(4000):
+        k = rng.randint(1, 10); f = rng.randint(1, 3)
+        labels = [rng.choice(["G", "G", "x", "y", ABSTAIN]) for _ in range(k)]
+        for model in ("I", "M"):
+            assert anchored_certified(labels, rng.choice(["G", "x", ABSTAIN]), 0, "G", f, model) == offline_certified(labels, "G", f, model)

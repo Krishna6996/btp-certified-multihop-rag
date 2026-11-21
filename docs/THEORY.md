@@ -534,3 +534,33 @@ retrieval-time filter can certify against adaptive injection in agent memory,
 and RAGSentinel (arXiv 2608.23965) assumes an honest majority. The new part is
 the measurement it calls for: how often a real corpus supplies 2f + 1
 independent sources (T2-1, the census).
+
+---
+
+## 14. A correction and an attack look the same
+
+Added 2026-11-22 (T3-PREREG, T3-RESULT). Section 13 noted that a source the attacker
+cannot touch changes the bound. The model's own closed-book answer m is such a
+source. This section states what using it costs.
+
+**PROPOSITION 3.** Let a defense D take the model's answer m and retrieved evidence
+E, and answer m when E is empty. Suppose s sources can correct the model: whenever E
+is exactly s sources supporting some a != m, D(m, E) = a. Then an attacker who plants
+s documents on a question with no other evidence changes D's answer from m to a.
+
+*Proof.* The planted evidence is the same input as a genuine correction, so D returns
+a, while on the clean corpus it returns m. ∎
+
+So the number of sources needed to correct the model cannot exceed the attacker's
+budget and still be safe: a defense certified against f planted documents on such a
+question cannot be corrected by f or fewer genuine sources. Weighting the model's
+answer by w moves a system along this trade-off without escaping it. T3-RESULT
+measures the two sides: at w = 2 and k = 10 under injection, certified coverage on
+questions the model already knows rises to 86.3% (MuSiQue) and 90.0% (2Wiki), the
+questions that need retrieval stay at 6.6% and fall to 8.0%, and 29 of 44 and 57 of 78
+hops on which the corpus alone certified a correction of a wrong memory stop being
+certified.
+
+The statement is elementary, and the two-worlds form is the same as in Section 13.
+What it adds is a name for a design constraint that certified RAG papers leave
+implicit, and a measured curve for it.

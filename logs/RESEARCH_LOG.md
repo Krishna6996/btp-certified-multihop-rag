@@ -4089,3 +4089,106 @@ grounding. This is an association; popularity is the likely common cause.
 16.7% and 24.5% on 2Wiki (12 of 49). On the questions where retrieval is needed
 because the model cannot answer alone, decomposed certification at k = 10 is 7.5%
 (MuSiQue) and 14.8% (2Wiki) under injection, 3.5% and 6.0% under model M.
+
+## T3-PREREG | 2026-11-21T20:00Z | [PREREG] The model's own answer as a vote the attacker cannot touch
+
+Free (saved votes and the T2-2 closed-book answers). Written before computing.
+
+**Idea.** Theorem 2 excludes sources the attacker cannot touch. The reader's
+closed-book answer m is one: poisoning the corpus does not change it. Give m a
+weight of w votes in the election, and certify exactly: under injection the
+attacker adds f votes and pushes out the bottom f; under edits it changes any f
+passages, and m stays. The price is that a wrong memory now needs more than w
+extra corpus votes to be overruled, which is the same threshold an attacker faces:
+a defense that lets s sources override the model's answer also lets s planted
+sources do so.
+
+**Quantities**, decomposed route, f = 1, k in {10, 20}, w in {0, 1, 2, 3}, both
+datasets, injection and model M: (a) certified and correct end to end; (b) per hop,
+the share certified for its weighted winner, and precision P(winner is gold |
+certified); (c) "corrections lost": hops the corpus alone certifies for gold while
+the closed-book answer is wrong, and how many of them stop certifying at each w.
+
+- **T3-P1:** at w = 1, certified and correct end to end under injection at k = 10
+  rises by at least 5 points on both datasets.
+- **T3-P2:** hop precision under injection at k = 10 is at least 3 points lower at
+  w = 2 than at w = 0 on both datasets.
+- **T3-P3:** the gain in certified and correct from w = 0 to w = 2 (injection,
+  k = 10) is at least three times larger on questions whose two hops the model
+  both knows than on questions with at least one hop it does not, on both datasets.
+
+## T2-AMEND-2 | 2026-11-21T20:02Z | [PREREG AMENDMENT] Census rebuilt: two counts, a wider rule, one passage per article first
+
+Written after the correction above and before any census passage was read.
+
+**Candidate rule v3** (`experiments/t2_census_candidates.py`): a passage must contain
+an answer anchor (the answer or an alias as a phrase, "City" for "City, Region",
+date forms, or the answer's rarest word) and a subject anchor (the sub-question's
+entity, the gold paragraph's title or, for natural-language sub-questions, its
+capitalised words; each as all its words or its rarest word). Calibrated on a
+random 240 hops against labels that already existed: it finds 220 of 226
+judge-accepted passages (97.3%) and 1,146 of 1,302 saved correct votes (88.0%),
+against 82.7% and 66.6% for the previous rule. All 1,200 hops: 104,174 candidates
+at up to 200 per hop, 371 hops capped.
+
+**Read plan.** One passage per article first, then second passages, up to 50 new
+reads per hop: 34,084 reads through the Batch API, saved answers reused.
+
+**Two counts per hop, which bracket the corpus ceiling.**
+- A_vote: distinct articles with a passage the isolated reader answers correctly
+  (saved top-100 votes included, so it cannot fall below what was measured).
+- A_grounded: the same, keeping only passages the independent judge accepts. The
+  judge is the H2 judge unchanged (claude-opus-5, low effort, same prompt and
+  schema); its MuSiQue top-20 labels are reused, and it stops at 5 accepted
+  articles for a hop.
+
+**Spending caps:** reader $14.50; census total $25.00.
+
+**Scoring.** T2-P1: the vote chain ceiling (both hops A_vote >= 3) is at most 42.3%
+on MuSiQue and 17.3% on 2Wiki (thresholds unchanged from T2-AMEND). T2-P2: the
+MuSiQue vote chain ceiling is at least 23.4%. T2-P3 unchanged, on A_vote. New,
+**T2-P6:** the grounded chain ceiling is at most 75% of the vote chain ceiling on
+both datasets.
+
+**What this cannot show.** Neither count is a hard bound. A_vote includes votes from
+the model's memory. A_grounded inherits the judge's measured recall of 0.80 and the
+rule's 97.3%. Hops under 3 articles that still have unread candidates are reported
+separately, along with the chain share if every one of them reached 3.
+
+## T3-RESULT | 2026-11-21T20:05Z | [EXP] Trusting the model's own answer buys certificates only where retrieval was not needed
+
+`experiments/t3_memory_anchor.py` (free). `anchored_certified` is exact for both
+threat models, tested against exhaustive attack enumeration; that test caught two
+edge-case bugs in my first version (very short lists), fixed before any result was
+computed. 80 tests pass. Closed-book answers per hop: MuSiQue 283 right, 197 wrong,
+120 "I don't know"; 2Wiki 212, 270, 118.
+
+Decomposed route, f = 1, k = 10, injection. Each cell is w = 0 / 1 / 2 / 3:
+
+| | MuSiQue | 2Wiki |
+|---|---|---|
+| certified and correct, all 300 | 11.7 / 18.3 / 26.0 / 26.3% | 16.3 / 16.0 / 21.7 / 21.3% |
+| questions with both hops known (73; 50) | 27.4 / 52.1 / 86.3 / 93.2% | 38.0 / 58.0 / 90.0 / 96.0% |
+| all other questions (227; 250) | 6.6 / 7.5 / 6.6 / 4.8% | 12.0 / 7.6 / 8.0 / 6.4% |
+| hop coverage | 37.7 / 43.8 / 59.5 / 69.5% | 42.7 / 41.2 / 59.0 / 66.3% |
+| hop precision, P(winner is gold given certified) | 91.6 / 92.8 / 80.1 / 71.2% | 89.1 / 87.4 / 71.2 / 61.6% |
+| corrections lost (the corpus alone certifies gold, memory is wrong) | 0 / 18 / 29 / 36 of 44 | 0 / 39 / 57 / 71 of 78 |
+
+Under edits (model M) the pattern is the same: at w = 2, both-known questions reach
+75.3% (MuSiQue) and 86.0% (2Wiki), the others 4.8% and 5.2%, hop precision falls
+from 95.9% to 81.2% and from 89.7% to 71.3%, and 10 of 23 and 21 of 30 corrections
+are lost.
+
+- **T3-P1 FALSIFIED.** w = 1 adds 6.7 points on MuSiQue and -0.3 on 2Wiki, where the
+  model is wrong more often than right on the hops it answers (270 wrong, 212 right).
+- **T3-P2 HOLDS.** Hop precision at w = 2 is 11.5 (MuSiQue) and 17.9 (2Wiki) points
+  below w = 0.
+- **T3-P3 HOLDS.** From w = 0 to 2 the both-known questions gain 58.9 and 52.0
+  points, the others 0.0 and -4.0.
+
+**Reading.** A protected vote does raise certified coverage, entirely on questions
+the model could answer alone. On questions that need retrieval it adds nothing or
+hurts, and it stops the corpus from correcting the model in about two thirds of the
+cases where the corpus alone had a certified correct answer (29 of 44, 57 of 78).
+This is the trade-off in THEORY section 14: a correction and an attack are the same
+event to the defense.

@@ -178,6 +178,8 @@ def cmd_run(a):
             (store_answers if b["kind"] == "read" else store_verdicts)(res)
     their, sha = fetch_their_prompt()
     plan = [json.loads(l) for l in open(f"{OUT}/plan.jsonl")]
+    if a.probe:
+        plan = plan[: a.probe]
     for attempt in range(3):
         answers = load_answers()
         todo = [p for p in plan if (p["dataset"], p["key"], p["row"]) not in answers]
@@ -191,6 +193,10 @@ def cmd_run(a):
         store_answers(run_batch("read", calls, ids, READER, "t2_census_read", READ_TOKENS, ledger, a.cap_read))
     answers = load_answers()
     print(f"reader answers: {len(answers):,} of {len(plan):,}; spent ${ledger.total():.2f}", flush=True)
+    if a.probe:
+        for p in plan[:8]:
+            print(" ", p["sub_q"][:50], "|", p["title"][:30], "|", repr(answers.get((p["dataset"], p["key"], p["row"])))[:50])
+        return
     by = {(r["dataset"], r["key"]): r for r in recs}
     for rnd in range(a.judge_rounds):
         verdicts = load_verdicts()
@@ -294,7 +300,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
     pl = sub.add_parser("plan"); pl.add_argument("--report", action="store_true"); pl.add_argument("--per-hop", type=int, default=30)
-    ru = sub.add_parser("run"); ru.add_argument("--cap-read", type=float, default=14.0)
+    ru = sub.add_parser("run"); ru.add_argument("--cap-read", type=float, default=14.5); ru.add_argument("--probe", type=int, default=0)
     ru.add_argument("--cap-total", type=float, default=25.0); ru.add_argument("--judge-rounds", type=int, default=6)
     sub.add_parser("analyze")
     a = ap.parse_args()

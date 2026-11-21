@@ -283,3 +283,50 @@ def lookahead_runtime_check(observed_labels: Sequence[Optional[Hashable]], k: in
                             if cu - b + fu >= cw - a + fw:
                                 return False, w
     return True, w
+
+
+# ---------------------------------------------------------------------------
+# A trusted vote the corpus attacker cannot change
+# ---------------------------------------------------------------------------
+
+def weighted_winner(labels: Sequence[Optional[Hashable]], memory: Optional[Hashable], w: int) -> Optional[Hashable]:
+    """Strict plurality when `memory` also holds w votes. None on a tie or no votes."""
+    c = Counter(l for l in labels if l is not ABSTAIN)
+    if memory is not ABSTAIN and w > 0:
+        c[memory] += w
+    if not c:
+        return None
+    ranked = c.most_common(2)
+    if len(ranked) > 1 and ranked[0][1] == ranked[1][1]:
+        return None
+    return ranked[0][0]
+
+
+def anchored_certified(clean_labels: Sequence[Optional[Hashable]], memory: Optional[Hashable], w: int,
+                       target: Hashable, f: int, model: str) -> bool:
+    """Does `target` stay the strict weighted plurality under every attack of budget f?
+
+    `memory` is the model's closed-book answer, worth w votes, which poisoning the
+    corpus cannot change. Exact for both models (tested against enumeration):
+
+      injection: the attacker adds f votes for one rival and the bottom f passages
+                 leave, so count the top k - f and require a lead over every rival > f.
+      edits:     each edit of a target vote swings the lead by 2 and any other edit by 1,
+                 and passages already voting for the rival cannot add to it.
+    """
+    m = MODEL_ALIASES[model]
+    labels = list(clean_labels)
+    j = min(f, len(labels))                              # an attacker cannot place more than k passages
+    pool = labels[: len(labels) - j] if m == "I" else labels
+    c = Counter(l for l in pool if l is not ABSTAIN)
+    score = lambda x: c.get(x, 0) + (w if x == memory and memory is not ABSTAIN else 0)
+    fresh = object()
+    rivals = [x for x in set(c) | ({memory} if memory is not ABSTAIN else set()) if x != target] + [fresh]
+
+    def need(u):
+        if m == "I":
+            return j
+        n_t, n_u = c.get(target, 0), c.get(u, 0)
+        hit = min(f, n_t)                                # edits of target votes swing the lead by 2
+        return 2 * hit + min(f - hit, len(labels) - n_t - n_u)   # other edits by 1, while passages remain
+    return all(score(target) - score(u) > need(u) for u in rivals)
