@@ -33,6 +33,12 @@ survives checks so far, not yet through the forward-citation sweep),
 | P16 | Monitoring a decomposition is near-chance | Factor(U,T): AUROC 0.52 on decompositions vs 0.96 on assembled solutions |
 | P17 | Multi-hop benchmarks are shortcut-solvable | DiRe, EMNLP 2020, arXiv 2005.00789; MuSiQue, TACL 2022 |
 | P18 | Leave-one-out / counterfactual poison detection | RAGuard ZKIP arXiv 2607.26339; COMA arXiv 2608.17960; ContextCite; TracLLM |
+| P19 | **Defense evaluations are inflated by what the model already knows.** Splits retrieval-redundant from retrieval-dependent tasks; defenses recover 26.45% less on the latter ("Internal Fallback Effect") | Zhou, Chen, Zou, "The Retrieval-Robustness Paradox", NeurIPS 2026 workshop poster, neurips.cc/virtual/2026/178250. Only the abstract has been read; whether a certified defense was evaluated is not stated there |
+| P20 | **Balancing resistance to attacks against real knowledge updates**, with a Bayesian memory node on a min-cut document graph (memory of earlier answers, empirical) | RADAR, Chen et al., ICML 2026 |
+| P21 | No provenance-free retrieval-time filter can certify against adaptive injection (agent memory); signed writes plus ablation voting | SMSR, arXiv 2606.12703 |
+| P22 | Provable filtering under an honest-majority assumption | RAGSentinel, arXiv 2608.23965; ReliabilityRAG, arXiv 2509.23519 (maximum independent set weighted by rank) |
+| P23 | Redundancy across passages, measured for retrieval evaluation (atomic facts; no security angle) | RARE, arXiv 2604.19047 |
+| P24 | Metric for how far misleading context moves a model from its correct closed-book answer | arXiv 2606.07783 |
 
 ---
 
@@ -238,6 +244,33 @@ field: Sybil resistance counts identities, not messages (Douceur 2002).
 Open: reading each article's retrieved passages together (one call per
 article) instead of its top passage only; an adaptive attacker against the
 deduplication (title collisions, many planted documents).
+
+### M13. Runtime verification needs 2f + 1 independent sources, for any defense **[MINE-CANDIDATE, modest]**
+
+THEORY section 13. This is the classical honest-majority (breakdown point) bound
+stated for RAG, so it cannot carry a paper alone. Its value is that it makes a
+corpus measurement apply to every aggregation rule. P21 and P22 are the neighbours.
+
+### M14. Corpus census of independent sources per hop **[MINE-CANDIDATE, running]**
+
+T2-1. No paper found that measures, for certified RAG, how many independent articles
+state each fact. P23 measures redundancy for a different purpose. The first version
+of the census claimed a hard upper bound and that claim was withdrawn (CORRECTION,
+2026-11-22); the rebuilt census reports a bracket with a measured recall.
+
+### M15. Certificates concentrate on facts the model already knows **[NARROWED BY P19]**
+
+T2-2. The general point, that robustness evaluations are flattered by the model's
+own knowledge, is P19 and must be cited as such. What may remain ours is the
+certified, per-hop version: known questions are 24.3% of MuSiQue and 51.4% of its
+certified questions. Read P19's full text before claiming even that.
+
+### M16. The model's answer as a protected vote, with an exact certificate **[MINE-CANDIDATE, narrowed by P20]**
+
+T3. No paper found that puts the closed-book answer inside a certified bound.
+`anchored_certified` is exact for both threat models. The tension it exposes, between
+resisting attacks and accepting real updates, is already named by P20; Proposition 3
+is an elementary formal statement of it and the measured curve is the contribution.
 
 ---
 
