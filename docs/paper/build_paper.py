@@ -396,6 +396,7 @@ else:
                        "next version. No number from it is used anywhere in this draft.</p>")
 
 # ------------------------------------------------------------------ Tier 0 content
+T1 = json.load(open(os.path.join(REPO, "results/h2/t1_lookahead_dedup.json")))
 SP7, BUD, CD, OV, ST, C6 = N["t07_spread"], N["t01_budget"], N["t02_clean_depth"], N["t03_overlap"], N["t05_stability"], N["t06_cascade"]
 mus = sorted([r for r in SP7 if r["dataset"] == "MuSiQue"], key=lambda r: r["k10"]); tws = [r for r in SP7 if r["dataset"] == "2Wiki"]
 V["spread_lo"], V["spread_hi"] = P(mus[0]["k10"]), P(mus[-1]["k10"])
@@ -404,8 +405,12 @@ V["spread_text"] = (
     f"only the stated choices differ. At <span class='m'>k</span> = 10 the figure ranges from {P(mus[0]['k10'])} to {P(mus[-1]['k10'])} on MuSiQue "
     f"and from {P(min(r['k10'] for r in tws))} to {P(max(r['k10'] for r in tws))} on 2WikiMultihopQA. One row deserves a note. A deployed system cannot see the gold answer, "
     "so to know that its output is certified it must check its own lead, <span class='m'>W</span> &minus; <span class='m'>U</span> &gt; 2<span class='m'>f</span>. "
-    "On clean votes that condition coincides with the modification-model certificate, so the certified rate such a system can claim at run time is the model M figure. "
-    "The higher injection figures describe a system that always answers with its majority: it is provably right on those questions, but it cannot tell which ones they are. "
+    "On clean votes that condition coincides with the modification-model certificate. Under injection a system can do better on clean inputs by also reading ranks "
+    "<span class='m'>k</span>+1 to <span class='m'>k</span>+<span class='m'>f</span>, because the passages a planted one would have pushed out are then in view: "
+    f"this lookahead check passes on {P(T1['MuSiQue']['dec|la_clean|k10'])} of MuSiQue questions at <span class='m'>k</span> = 10, against {P(T1['MuSiQue']['dec|off_I|k10'])} for the offline injection certificate. "
+    "Under attack the limit is the model M figure. If the clean lead is at most 2<span class='m'>f</span>, a second corpus in which <span class='m'>f</span> of the correct passages are the planted ones produces the same observation, "
+    "so no sound run-time check can certify the answer. The lookahead check attains this limit "
+    f"({P(T1['MuSiQue']['dec|la_robust|k10'])} under the worst single injection), while the plain check keeps {P(T1['MuSiQue']['dec|kw_robust|k10'])}. "
     "Certified accuracy is not comparable across papers unless the threat model, its budget unit, the prompt, the matching, the aggregation and offline-versus-runtime are all stated.</p>"
     "<div class='tablewrap'><div class='caption'><b>Table [[T:spread]].</b> One set of saved answers (MuSiQue, decomposed, <span class='m'>f</span> = 1), many certified numbers.</div>"
     + table(["Configuration", "k = 10", "k = 20"], [[r["config"], P(r["k10"]), P(r["k20"])] for r in mus], "num") + "</div>")

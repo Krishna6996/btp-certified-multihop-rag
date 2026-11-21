@@ -274,7 +274,7 @@ if (N.t07_spread) {
   const s = slide("One set of answers, many certified numbers", "Every number on this slide comes from the same saved answers. Only the stated choices differ: the threat model and whether its budget counts passages or articles, the prompt, how answers are matched, how votes are aggregated, and whether the number is offline or what a deployed system can check. The spread is twentyfold, so certified accuracy is not comparable across papers unless all of these are stated.");
   TABLE(s, [["MuSiQue, decomposed, f = 1 (same saved answers)", "k = 10", "k = 20"]].concat(rowsS.map((r) => [r.config, P(r.k10), P(r.k20)])),
     [9.3, 1.4, 1.43], { rowH: 0.36, y: 1.3, fontSize: 12 });
-  T(s, `Same answers, ${P(rowsS[0].k10)} to ${P(rowsS[rowsS.length - 1].k10)} at k = 10 (2WikiMultihopQA: ${P(lo)} to ${P(hi)}). A deployed system that checks its own lead (W − U > 2f) certifies exactly the model M number; injection's higher figures hold for a system that always answers, which cannot tell at runtime which answers are certified.`,
+  T(s, `Same answers, ${P(rowsS[0].k10)} to ${P(rowsS[rowsS.length - 1].k10)} at k = 10 (2WikiMultihopQA: ${P(lo)} to ${P(hi)}). A deployed system that checks its own lead (W − U > 2f) certifies exactly the model M number. Reading f extra passages recovers the injection rate on clean inputs; under attack, no sound runtime check can guarantee more than the model M set.`,
     { x: MX, y: 1.3 + 0.36 * (rowsS.length + 1) + 0.2, w: CW, h: 1.2, fontSize: 14 });
 }
 if (N.t01_budget) {

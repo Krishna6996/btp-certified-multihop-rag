@@ -4015,3 +4015,39 @@ edit changes or blocks the answer. Same for one planted document.
 Reading: for nearly every answer the pipeline gets right, a single edit is
 enough to change it or stop it from being certified. One vote per article is
 the difference between "almost all" and "most".
+
+## CORRECTION | 2026-11-21T19:54Z | Two claims from 17 November were wrong
+
+**1. The census "upper bound".** T2-PREREG and T2-AMEND called the candidate-level
+counts upper bounds, and `docs/GUIDE.md` concluded that at least about half of
+MuSiQue and three quarters of 2Wiki cannot be runtime-certified against one edited
+article by any defense. That conclusion is withdrawn. The rule assumed a passage
+can vote for the gold answer only if it contains the answer phrase and the
+subject, and the saved runs contradict it:
+
+- 1,127 of 3,800 saved correct votes on MuSiQue (29.7%) and 795 of 2,306 on 2Wiki
+  (34.5%) come from passages outside the candidate set;
+- 4 MuSiQue and 16 2Wiki questions already have 3 or more correct-voting articles
+  at both hops in their saved top 100 while sitting under the "bound";
+- the rule found 1,240 of the 1,503 passages the independent judge accepted
+  (82.5%), because it required the full answer phrase ("River Thames" misses "the
+  Thames").
+
+Of the 310 out-of-candidate correct votes in the top 20 of uncapped MuSiQue hops,
+254 come from passages without the answer string (the judge accepted 87 of those),
+so part of what a vote-based certificate counts is the model's memory or a loose
+string match (`matches` accepts either string containing the other). Theorem 2 is
+unaffected: it is about sources that support the answer. What changes is that a
+single candidate count cannot serve as its ceiling. See T2-AMEND-2.
+
+**2. T2-EDIT, one-vote columns.** They divided by questions the *passage-vote*
+system answers correctly. Scored on the questions the one-vote system itself
+answers correctly (`experiments/t2_single_edit.py`, rerun):
+
+| correct answers, f = 1 | MuSiQue k=10 | k=20 | k=50 | 2Wiki k=10 | k=20 | k=50 |
+|---|---|---|---|---|---|---|
+| passage votes: correct of 300 | 77 | 79 | 94 | 80 | 83 | 95 |
+| one edited article, passage votes (unchanged) | 97.4% | 93.7% | 91.5% | 98.8% | 98.8% | 98.9% |
+| one vote per article: correct of 300 | 66 | 71 | 81 | 69 | 69 | 73 |
+| one edited article, one vote per article (was 81.8, 72.2, 64.9, 92.5, 91.6, 90.5) | 78.8% | 67.6% | 56.8% | 91.3% | 89.9% | 87.7% |
+| one planted document, one vote per article (was 64.9, 55.7, 53.2, 78.8, 75.9, 78.9) | 57.6% | 47.9% | 39.5% | 75.4% | 71.0% | 71.2% |

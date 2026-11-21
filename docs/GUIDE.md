@@ -391,17 +391,20 @@ generality runs, and the BTP final evaluation date.
   independent sources for the answer, whatever the aggregation rule. It is the
   classical honest-majority bound, so the theorem alone is modest, but it turns
   a corpus measurement into a limit for every defense and every retriever.
-- **The census, before any reading.** Only 52.3% of MuSiQue questions and 27.3%
-  of 2Wiki questions have 3 or more Wikipedia articles containing both the
-  subject and the answer at both hops. So at least about half of MuSiQue and
-  three quarters of 2Wiki cannot be runtime-certified against one edited article
-  by any defense over this Wikipedia. Reading the candidates will tighten this.
+- **The census (corrected 22 November).** An earlier version of this guide said
+  that at least about half of MuSiQue and three quarters of 2Wiki cannot be
+  certified by any defense. That was wrong. The candidate rule behind it missed
+  17% of the passages the independent judge accepts and a third of the saved
+  correct votes, and 20 questions already beat the supposed bound. The census has
+  been rebuilt to measure two counts per hop: articles that produce a correct
+  vote, and articles whose passage the judge accepts as stating the fact. See
+  `T2-AMEND-2` and the results in the research log.
 - **Grounded votes.** 25.3% of correct votes come from passages the independent
   judge didn't accept as stating the fact; counting only supported votes drops
   certification from 11.7% to 8.3% (MuSiQue, k = 10, injection).
 - **One edit is enough.** Among correct answers at k = 10, editing a single
-  article can change or block 97.4% (MuSiQue) and 98.8% (2Wiki); with one vote
-  per article, 81.8% and 92.5%.
+  article can change or block 97.4% (MuSiQue) and 98.8% (2Wiki). With one vote
+  per article, scored on the answers that design gets right, it's 78.8% and 91.3%.
 
 **The paper this points to.** Working title: "How many sources does a
 guarantee need? Certified RAG on multi-hop questions."
@@ -410,7 +413,8 @@ guarantee need? Certified RAG on multi-hop questions."
 2. Theorem 2 (no defense beats 2f + 1 independent sources) and Theorem 1
    (composition across hops).
 3. The census: how often Wikipedia supplies 2f + 1 independent sources per hop,
-   which is a ceiling for any retriever and any defense.
+   an estimate of the ceiling for any retriever and any defense (it has a measured
+   recall, so it is not a hard bound).
 4. What BM25 + RobustRAG reach against that ceiling, with one vote per article
    and the lookahead check as the constructive pieces.
 5. What certificates actually count: grounded votes and closed-book knowledge.

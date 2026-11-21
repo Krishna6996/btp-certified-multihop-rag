@@ -97,7 +97,8 @@ before running, contradictions get reported at once, and seeds are fixed
 ## Open items
 
 - Label `docs/judge_validation/sheet.csv` (instructions in its README).
-- Erratum: slide 17's note and the paper say a deployed system "cannot tell at
+- Erratum: slide 17 of the presented deck says a deployed system "cannot tell at
   runtime" which injection-certified questions it covers. `T1-RESULT` in the log
-  corrects this; the deck and paper still carry the old wording.
+  corrects this. The paper and the deck's source are fixed; the presented
+  `.pptx` and `.pdf` keep the old wording until the deck is next rebuilt.
 - Next experiments and open decisions: `docs/GUIDE.md`, section 9.
