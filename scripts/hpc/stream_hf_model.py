@@ -15,7 +15,7 @@ Needs the shared SSH connection described in scripts/hpc/sync_to_padum.sh.
 import json, os, shlex, subprocess, sys, time, urllib.request
 
 USER = os.environ.get("HPC_USER", "ee3230213")
-HOST = "hpc.iitd.ac.in"
+HOST = os.environ.get("HPC_HOST", "hpc.iitd.ac.in")       # HPC_HOST=pragya.iitd.ac.in for PARAM Pragya
 SCRATCH = f"/scratch/ee/btech/{USER}/btp/models"
 SSH = ["ssh", "-o", f"ControlPath={os.path.expanduser('~')}/.ssh/cm-{USER}@{HOST}:22", "-o", "BatchMode=yes", f"{USER}@{HOST}"]
 SKIP = (".gitattributes",)

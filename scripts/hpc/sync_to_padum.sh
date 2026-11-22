@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Copy committed code and job inputs from this Mac to PADUM over an SSH connection
+# Copy committed code and job inputs from this Mac to the cluster (PADUM, or Pragya with HPC_HOST) over an SSH connection
 # that is already open (it reuses that connection, so it never asks for a password).
 #
 # Open the connection once, typing your password yourself:
@@ -9,7 +9,7 @@
 #   bash scripts/hpc/sync_to_padum.sh --prompts        # also the T3 prompts
 #   bash scripts/hpc/sync_to_padum.sh DIR [DIR ...]    # also copy these local dirs to $SCRATCH/btp/models
 set -euo pipefail
-U="${HPC_USER:-ee3230213}"; H="hpc.iitd.ac.in"
+U="${HPC_USER:-ee3230213}"; H="${HPC_HOST:-hpc.iitd.ac.in}"       # HPC_HOST=pragya.iitd.ac.in for PARAM Pragya
 CP="$HOME/.ssh/cm-$U@$H:22"
 SSH=(ssh -o "ControlPath=$CP" -o BatchMode=yes)
 "${SSH[@]}" -O check "$U@$H" 2>/dev/null || { echo "No open SSH connection to $H. Open one first (see the top of this file)." >&2; exit 1; }

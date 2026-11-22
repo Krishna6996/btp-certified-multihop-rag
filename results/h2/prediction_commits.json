@@ -236,32 +236,32 @@
   "commit": "9adc61a",
   "date": "2026-11-22",
   "result_entry": "B1-RESULT",
-  "result_commit": null,
-  "committed_before_result": null
+  "result_commit": "8e313ab",
+  "committed_before_result": true
  },
  "B1-P2": {
   "entry": "B1-PREREG",
   "commit": "9adc61a",
   "date": "2026-11-22",
   "result_entry": "B1-RESULT",
-  "result_commit": null,
-  "committed_before_result": null
+  "result_commit": "8e313ab",
+  "committed_before_result": true
  },
  "B1-P3": {
   "entry": "B1-PREREG",
   "commit": "9adc61a",
   "date": "2026-11-22",
   "result_entry": "B1-RESULT",
-  "result_commit": null,
-  "committed_before_result": null
+  "result_commit": "8e313ab",
+  "committed_before_result": true
  },
  "B1-P4": {
   "entry": "B1-PREREG",
   "commit": "9adc61a",
   "date": "2026-11-22",
   "result_entry": "B1-RESULT",
-  "result_commit": null,
-  "committed_before_result": null
+  "result_commit": "8e313ab",
+  "committed_before_result": true
  },
  "B6-P1": {
   "entry": "B6-PREREG",

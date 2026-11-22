@@ -1,4 +1,22 @@
-# What to run on PADUM, as of 2026-11-22
+# What to run on the cluster, as of 2026-11-22
+
+**The BTP project is `vizanalytics.spons` on PARAM Pragya.** Prof. Mukherjea asked the HPC team on 22 Nov to add 2023EE30213 and 2023EE10728. Membership is not confirmed until `amgr ls project` lists it. Do not use the course project `col7341.ee3230213.course`.
+
+Pragya is a separate login, `pragya.iitd.ac.in` (PBS Pro; 50 nodes, each 2 x EPYC 7763, 1 TB RAM, 8 x A100 80 GB SXM; Rs 1.50 per GPU-hour on the standard queue). Its host keys, seen identically from the Mac and from a PADUM login node on 22 Nov:
+- ED25519 `SHA256:zAR6A+I0bNKey7Co2xgFT+BOg6Nvt/KinhLiddsL8Ck`
+- RSA `SHA256:X1Xeyd0MKELduqCY+HkSIGQO029vXSDjGzxrXJsGSvc`
+
+The user opens the connection and types the password and `amgr login` themselves:
+
+```
+ssh -o ControlMaster=auto -o ControlPath=~/.ssh/cm-%r@%h:%p -o ControlPersist=12h ee3230213@pragya.iitd.ac.in
+```
+
+Then set `HPC_HOST=pragya.iitd.ac.in` for `sync_to_padum.sh` and `stream_hf_model.py`. Still to check on Pragya: whether `$HOME` and `/scratch` are shared with PADUM (the Qwen3-8B weights are on PADUM scratch), GPU driver and CUDA version, and the queues.
+
+---
+
+# Notes from PADUM, 2026-11-22
 
 **Blocked on one thing: a project to charge.** The account's only project is an
 expired course allocation (`col7341.ee3230213.course`, end date 2026-05-10), which we
