@@ -347,3 +347,12 @@ for n in (MU, TW):
         h = z * math.sqrt(p_ * (1 - p_) / _nw + z * z / (4 * _nw * _nw)) / d
         return max(0.0, c - h), min(1.0, c + h)
     V[f"pr_a5lo_{s}"], V[f"pr_a5hi_{s}"] = P(_ci(_w["flip|m5"])[0]), P(_ci(_w["flip|m5"])[1])
+
+C2 = _opt("results/h2/c2_truth_rule.json")
+if C2 and "all_hops" in C2.get(f"{MU}|k10", {}):
+    for n in (MU, TW):
+        s_ = SHORT[n]; x = C2[f"{n}|k10"]
+        V[f"c2_n_{s_}"] = str(x["all_hops"]["truth_rule_certifies_attacker"]["n"])
+        V[f"c2_tr_{s_}"], V[f"c2_rt_{s_}"] = P(x["all_hops"]["truth_rule_certifies_attacker"]["rate"]), P(x["all_hops"]["runtime_check_certifies_attacker"]["rate"])
+        V[f"c2_trlo_{s_}"], V[f"c2_trhi_{s_}"] = P(x["all_hops"]["truth_rule_certifies_attacker"]["ci"][0]), P(x["all_hops"]["truth_rule_certifies_attacker"]["ci"][1])
+        V[f"c2_clean_{s_}"] = P(x["clean"]["certifies_judge_rejected"]["rate"])

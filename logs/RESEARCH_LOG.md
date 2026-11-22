@@ -4785,3 +4785,20 @@ No model calls. Output: `results/h2/c3_census_dedup.json`.
 **Prediction.** C3-P4 held: the 3+ rows do not change. Only 16 MuSiQue hops and 8 2Wiki hops have any pair of supporting articles above the threshold, and none of those merges takes a question below three. This measures textual near-duplication only. Articles that state the same fact in different words, or that copied from one another and were then edited, still count separately.
 
 The blind sheet of 200 items is at `docs/judge_validation/census_sheet.csv` and is waiting for the two annotators. C3-P1 to P3 are not scored yet.
+
+## C2-RESULT | 2026-11-22T07:52:01Z | [EXP] The f + 1 rule certifies the attacker on about one hop in seven
+
+Cost $1.90 (judge and reader calls for the 541 hops T4 had not planned). Outputs: `results/h2/c2_truth_rule.json`, `experiments/c2_truth_rule.py`, `runs/c2_truth/`. Every one of the 1,200 hops has a plantable target.
+
+| dataset | k | all hops | f + 1 rule certifies the attacker | run-time check certifies the attacker | T4 hops | f + 1 rule | run-time check | clean, no attacker: f + 1 rule certifies a judge-rejected answer |
+|---|---|---|---|---|---|---|---|---|
+| MuSiQue | 10 | 600 | 13.7% (11.1 to 16.6) | 0.2% (0.0 to 0.9) | 338 | 3.6% | 0.0% | 1.0% (0.5 to 2.2) |
+| MuSiQue | 20 | 600 | 13.5% (11.0 to 16.5) | 0.5% (0.2 to 1.5) | 338 | 3.0% | 0.0% | 2.0% (1.1 to 3.5) |
+| 2WikiMultihopQA | 10 | 600 | 14.0% (11.5 to 17.0) | 0.7% (0.3 to 1.7) | 321 | 5.0% | 0.0% | 2.2% (1.3 to 3.7) |
+| 2WikiMultihopQA | 20 | 600 | 15.0% (12.4 to 18.1) | 1.5% (0.8 to 2.8) | 321 | 5.6% | 0.0% | 3.3% (2.2 to 5.1) |
+
+**Predictions.** **C2-P1 failed:** on the T4 hops at k = 10 the rule certifies the attacker on 3.6% and 5.0%, below the 10% predicted. **C2-P2 failed:** with no attacker it certifies a judge-rejected answer on 1.0% and 2.2% of hops, below the 5% predicted. C2b-P1 held: over all hops it certifies the attacker on 13.7% and 14.0%. C2b-P2 held: that is at least five times the run-time check, which certifies the attacker on 0.2% and 0.7%.
+
+**Against the parked note.** The note reports 18.5% and 17.0% for the truth-based rule and 2.3% and 2.5% for the run-time check. The note is not in this repository, so I can't tell where the protocols differ. These runs agree on the direction and on a large gap, and give smaller rates for both rules. The paper uses only the figures above.
+
+**Reading.** Assuming honest sources are right would lower the evidence needed from three sources to two, but one planted document plus one honest passage that yields the same wrong answer then passes the check on about one hop in seven. That is the measured reason for keeping the stricter notion of stability.
