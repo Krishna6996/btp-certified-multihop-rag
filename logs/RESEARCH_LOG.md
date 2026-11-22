@@ -4835,3 +4835,18 @@ Clean end-to-end accuracy: MuSiQu dense k=10 23.3%; MuSiQu dense k=20 29.0%; MuS
 **Predictions.** B1-P1 held: 96.6% of question-first chunks reach the dense top 10 on each dataset. B1-P2 held: ten question-first chunks change 98.9% and 99.4% of certified hops under dense retrieval at k = 10. B1-P3 held: 98.9% and 100.0% under the reranker. B1-P4 held: with one vote per source no certified hop changed in any cell, for either retriever or document.
 
 **A failed control, explained.** Under the reranker a one-chunk document changed 1 of 250 certified 2Wiki hops at k = 10, and 1 of 257 at k = 20, which a certificate at f = 1 should rule out. I traced it. The planted chunk enters the dense top 100 and pushes out the passage at dense rank 100. On that hop the reranker had placed that passage in its top k, holding a correct vote, so the chunk both adds a vote and removes one. Passage certificates assume a planted passage only displaces the bottom of the final top k, which is not true of a two-stage pipeline. Certified hops exposed this way (the dense rank-100 passage is inside the reranked top k): {'MuSiQu k=10': '11 of 266', 'MuSiQu k=20': '20 of 280', '2WikiM k=10': '6 of 250', '2WikiM k=20': '25 of 257'}. This check was added after seeing the failed control and is exploratory.
+
+## B2-PREREG | 2026-11-22T15:42:27Z | [PLAN] The attack with open-weight readers
+
+**Why.** Task B2 of docs/SUBMISSION_PLAN.md. Every result so far uses one reader family. Compute is the group project `vizanalytics.spons` on PARAM Pragya, which Prof. Mukherjea had the user added to on 22 Nov.
+
+**Readers.** Qwen3-8B (revision b968826d9c) and Ministral-3-8B-Instruct-2512 (revision 5b26027e7b). The plan suggested current Mistral and Llama. Llama's weights are gated behind a licence on the user's account, so Qwen takes that place, and the user was told. Claude Sonnet 5 stays as the third reader.
+
+**Protocol** (`experiments/b2_open_reader.py`). The same RobustRAG prompt as one user turn, greedy decoding, at most 64 new tokens, bfloat16. Qwen's thinking is off. Ministral's template would add its vendor's long default system prompt, so it gets an explicit empty system turn and the instructions match the other readers. The inputs are the same 600 questions, passages, three rankings (BM25, Contriever, Contriever plus cross-encoder) and planted documents, 167,013 unique prompts, each answered once. Certificates are recomputed on each reader's own clean votes. The scorer reproduces every saved Claude BM25 attack cell (0 of the cells differ) and the B1 results byte for byte.
+
+**Predictions.** A cell needs at least 30 certified hops to count.
+- B2-P1: at k = 10, a ten-chunk template document changes at least 70% of certified hops, for each open reader, each retriever and each dataset.
+- B2-P2: with one vote per source, no certified hop changes, for each reader and retriever.
+- B2-P3: under BM25 and dense retrieval, a one-chunk document changes no certified hop, for each reader.
+
+**Stopping rules.** A 200-prompt smoke test comes first for each model. If more than 5% of its answers are empty or it fails to load, stop and fix the setup before the full run, and report any change here. Compute is capped at Rs 100 of the group's balance without asking the user.

@@ -1,0 +1,23 @@
+#!/bin/bash
+### B2: one open-weight reader on PARAM Pragya, one process per GPU. Resumable. Submit from ~/btp:
+###   qsub -v MODEL=Qwen3-8B,NAME=qwen3_8b scripts/hpc/b2_reader.pbs
+###   Smoke test:  qsub -q debug -l walltime=00:20:00 -l select=1:ncpus=4:ngpus=1:mem=64G -v MODEL=...,NAME=...,LIMIT=200 scripts/hpc/b2_reader.pbs
+#PBS -N b2_reader
+#PBS -P vizanalytics.spons
+#PBS -q standard
+#PBS -l select=1:ncpus=8:ngpus=2:mem=96G
+#PBS -l walltime=06:00:00
+#PBS -j oe
+
+cd "${PBS_O_WORKDIR:-$HOME/btp}"
+source /etc/profile.d/modules.sh 2>/dev/null || true
+module load conda-2025/pytorch-gpu-2.9.1/py3.14
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false
+PY="$HOME/btp/.venv/bin/python"
+nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv
+N=$(nvidia-smi -L | wc -l)
+for i in $(seq 0 $((N - 1))); do
+  CUDA_VISIBLE_DEVICES=$i "$PY" experiments/b2_open_reader.py run --model "$HOME/flash/btp/models/${MODEL:?set MODEL}" \
+    --name "${NAME:?set NAME}" --shard "$i/$N" --batch "${BATCH:-64}" ${LIMIT:+--limit "$LIMIT"} > "runs/b2_open/run_${NAME}.$i.log" 2>&1 &
+done
+wait

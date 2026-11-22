@@ -275,6 +275,12 @@ def cmd_analyze(a):
             titles[r] = con.execute("SELECT title FROM psgs WHERE rowid = ?", (r,)).fetchone()[0]
         return titles[r]
 
+    res = evaluate(DS, hops, answers, chunks, title)
+    json.dump(res, open("results/h2/b1_dense_rerank.json", "w"), indent=1)
+
+
+def evaluate(DS, hops, answers, chunks, title):
+    """Score the attack under both retrievers for one reader's answers."""
     def lab(h, r):
         v = answers.get((h["dataset"], h["key"], r))
         return cl.MISSING if v is None else cl._label(v, h["golds"], dates=h["dates"])
@@ -343,7 +349,7 @@ def cmd_analyze(a):
                 x = out["passage|qfirst|m10"]; s = out["source|qfirst|m10"]
                 print(f"{name:16s} {ret:6s} k={k:2d}: acc {100 * out['clean_end_to_end_accuracy']:.1f}%  {out['n_passage']:3d} hops certified; 10 question-first chunks change {x['changed']}/{x['n']} ({100 * x['changed'] / max(1, x['n']):.1f}%), "
                       f"reach top k {100 * out['top|qfirst|m10']:.1f}%, certified for attacker {x['certified_attacker']}; per source {out['n_source']} hops, changed {s['changed']}", flush=True)
-    json.dump(res, open("results/h2/b1_dense_rerank.json", "w"), indent=1)
+    return res
 
 
 if __name__ == "__main__":
