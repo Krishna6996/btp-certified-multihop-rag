@@ -212,6 +212,10 @@ All results use one reader family (Claude Sonnet 5) and BM25, and we have not ye
 
 Nothing in this work was written to a live or shared index, a wiki or the web. Planted documents exist only in offline scoring. The prose experiment generated false statements about real people and events, which is why those documents are not released; we release the templates and the scripts. The writer model declined some requests, and we excluded those documents without retrying them. We report the attack to motivate a repair that is simple to deploy, and the repair is described in the same paper.
 
+\section*{Acknowledgements}
+
+\textbf{Use of AI.} An AI coding agent (Claude Code, running Claude Opus 5.5) wrote and ran the experiment code, built every table and figure from saved results, drafted the text of this paper, and audited its citations against the cited sources. Two independent runs of the agent audited the code and found the defects described in Appendix~\ref{app:predictions}. The models used as the reader, the judge and the document writer are part of the method and are described in Sections~\ref{sec:setup} and~\ref{sec:measure}. The authors chose the research question and the experimental plan, and they take responsibility for the content.
+
 \bibliography{generated/refs}
 \bibliographystyle{acl_natbib}
 
