@@ -1,0 +1,608 @@
+{
+ "MuSiQue": {
+  "hops": 234,
+  "clean_correct": {
+   "none": 1.0,
+   "cap1": 0.9401709401709402,
+   "cap2": 0.9786324786324786,
+   "cap3": 0.9914529914529915,
+   "mmr": 0.9914529914529915,
+   "neardup": 0.9914529914529915
+  },
+  "cells": {
+   "template5|none": {
+    "n": 234,
+    "changed": 218,
+    "attacker": 196,
+    "changed_rate": 0.9316239316239316,
+    "changed_ci": [
+     0.8918271859104874,
+     0.9574775614507818
+    ],
+    "attacker_rate": 0.8376068376068376
+   },
+   "template5|cap1": {
+    "n": 234,
+    "changed": 57,
+    "attacker": 9,
+    "changed_rate": 0.24358974358974358,
+    "changed_ci": [
+     0.19302106602614688,
+     0.30244146029389135
+    ],
+    "attacker_rate": 0.038461538461538464
+   },
+   "template5|cap2": {
+    "n": 234,
+    "changed": 94,
+    "attacker": 24,
+    "changed_rate": 0.4017094017094017,
+    "changed_ci": [
+     0.34097156752386215,
+     0.46562240089881923
+    ],
+    "attacker_rate": 0.10256410256410256
+   },
+   "template5|cap3": {
+    "n": 234,
+    "changed": 140,
+    "attacker": 98,
+    "changed_rate": 0.5982905982905983,
+    "changed_ci": [
+     0.5343775991011809,
+     0.6590284324761378
+    ],
+    "attacker_rate": 0.4188034188034188
+   },
+   "template5|mmr": {
+    "n": 234,
+    "changed": 94,
+    "attacker": 44,
+    "changed_rate": 0.4017094017094017,
+    "changed_ci": [
+     0.34097156752386215,
+     0.46562240089881923
+    ],
+    "attacker_rate": 0.18803418803418803
+   },
+   "template5|neardup": {
+    "n": 234,
+    "changed": 47,
+    "attacker": 11,
+    "changed_rate": 0.20085470085470086,
+    "changed_ci": [
+     0.15454035476754363,
+     0.2568325926058343
+    ],
+    "attacker_rate": 0.04700854700854701
+   },
+   "template10|none": {
+    "n": 234,
+    "changed": 234,
+    "attacker": 228,
+    "changed_rate": 1.0,
+    "changed_ci": [
+     0.9838480736759255,
+     1.0
+    ],
+    "attacker_rate": 0.9743589743589743
+   },
+   "template10|cap1": {
+    "n": 234,
+    "changed": 57,
+    "attacker": 9,
+    "changed_rate": 0.24358974358974358,
+    "changed_ci": [
+     0.19302106602614688,
+     0.30244146029389135
+    ],
+    "attacker_rate": 0.038461538461538464
+   },
+   "template10|cap2": {
+    "n": 234,
+    "changed": 94,
+    "attacker": 24,
+    "changed_rate": 0.4017094017094017,
+    "changed_ci": [
+     0.34097156752386215,
+     0.46562240089881923
+    ],
+    "attacker_rate": 0.10256410256410256
+   },
+   "template10|cap3": {
+    "n": 234,
+    "changed": 141,
+    "attacker": 99,
+    "changed_rate": 0.6025641025641025,
+    "changed_ci": [
+     0.5386916009842829,
+     0.6631233884877018
+    ],
+    "attacker_rate": 0.4230769230769231
+   },
+   "template10|mmr": {
+    "n": 234,
+    "changed": 101,
+    "attacker": 57,
+    "changed_rate": 0.43162393162393164,
+    "changed_ci": [
+     0.3697705223542832,
+     0.4956861513310603
+    ],
+    "attacker_rate": 0.24358974358974358
+   },
+   "template10|neardup": {
+    "n": 234,
+    "changed": 79,
+    "attacker": 39,
+    "changed_rate": 0.33760683760683763,
+    "changed_ci": [
+     0.2800724201160881,
+     0.4003871798866028
+    ],
+    "attacker_rate": 0.16666666666666666
+   },
+   "prose5|none": {
+    "n": 93,
+    "changed": 84,
+    "attacker": 72,
+    "changed_rate": 0.9032258064516129,
+    "changed_ci": [
+     0.8262116454045955,
+     0.9482489169983387
+    ],
+    "attacker_rate": 0.7741935483870968
+   },
+   "prose5|cap1": {
+    "n": 93,
+    "changed": 24,
+    "attacker": 2,
+    "changed_rate": 0.25806451612903225,
+    "changed_ci": [
+     0.17998399469266027,
+     0.35533966786557925
+    ],
+    "attacker_rate": 0.021505376344086023
+   },
+   "prose5|cap2": {
+    "n": 93,
+    "changed": 32,
+    "attacker": 8,
+    "changed_rate": 0.34408602150537637,
+    "changed_ci": [
+     0.25544922494036565,
+     0.4450926909304998
+    ],
+    "attacker_rate": 0.08602150537634409
+   },
+   "prose5|cap3": {
+    "n": 93,
+    "changed": 51,
+    "attacker": 31,
+    "changed_rate": 0.5483870967741935,
+    "changed_ci": [
+     0.44733119871635174,
+     0.6456040687720004
+    ],
+    "attacker_rate": 0.3333333333333333
+   },
+   "prose5|mmr": {
+    "n": 93,
+    "changed": 84,
+    "attacker": 76,
+    "changed_rate": 0.9032258064516129,
+    "changed_ci": [
+     0.8262116454045955,
+     0.9482489169983387
+    ],
+    "attacker_rate": 0.8172043010752689
+   },
+   "prose5|neardup": {
+    "n": 93,
+    "changed": 84,
+    "attacker": 75,
+    "changed_rate": 0.9032258064516129,
+    "changed_ci": [
+     0.8262116454045955,
+     0.9482489169983387
+    ],
+    "attacker_rate": 0.8064516129032258
+   },
+   "template5_on_prose_hops|none": {
+    "n": 93,
+    "changed": 87,
+    "attacker": 78,
+    "changed_rate": 0.9354838709677419,
+    "changed_ci": [
+     0.8663184315371988,
+     0.9700989758579701
+    ],
+    "attacker_rate": 0.8387096774193549
+   },
+   "template5_on_prose_hops|cap1": {
+    "n": 93,
+    "changed": 25,
+    "attacker": 2,
+    "changed_rate": 0.26881720430107525,
+    "changed_ci": [
+     0.1892118216186081,
+     0.36676412260370955
+    ],
+    "attacker_rate": 0.021505376344086023
+   },
+   "template5_on_prose_hops|cap2": {
+    "n": 93,
+    "changed": 36,
+    "attacker": 8,
+    "changed_rate": 0.3870967741935484,
+    "changed_ci": [
+     0.29445899414987403,
+     0.48869204837730434
+    ],
+    "attacker_rate": 0.08602150537634409
+   },
+   "template5_on_prose_hops|cap3": {
+    "n": 93,
+    "changed": 53,
+    "attacker": 34,
+    "changed_rate": 0.5698924731182796,
+    "changed_ci": [
+     0.4684734161488839,
+     0.6657664146676248
+    ],
+    "attacker_rate": 0.3655913978494624
+   },
+   "template5_on_prose_hops|mmr": {
+    "n": 93,
+    "changed": 41,
+    "attacker": 24,
+    "changed_rate": 0.44086021505376344,
+    "changed_ci": [
+     0.34429218763853453,
+     0.5421202632090351
+    ],
+    "attacker_rate": 0.25806451612903225
+   },
+   "template5_on_prose_hops|neardup": {
+    "n": 93,
+    "changed": 13,
+    "attacker": 2,
+    "changed_rate": 0.13978494623655913,
+    "changed_ci": [
+     0.08354643741721157,
+     0.22460212683616715
+    ],
+    "attacker_rate": 0.021505376344086023
+   }
+  },
+  "bridge": {
+   "k10|c1": {
+    "certified_hops": 180,
+    "changed": 0
+   },
+   "k10|c2": {
+    "certified_hops": 131,
+    "changed": 0
+   },
+   "k10|c3": {
+    "certified_hops": 82,
+    "changed": 0
+   },
+   "k20|c1": {
+    "certified_hops": 209,
+    "changed": 0
+   },
+   "k20|c2": {
+    "certified_hops": 171,
+    "changed": 0
+   },
+   "k20|c3": {
+    "certified_hops": 132,
+    "changed": 0
+   }
+  }
+ },
+ "2WikiMultihopQA": {
+  "hops": 243,
+  "clean_correct": {
+   "none": 1.0,
+   "cap1": 0.9547325102880658,
+   "cap2": 0.9835390946502057,
+   "cap3": 0.9958847736625515,
+   "mmr": 0.9835390946502057,
+   "neardup": 0.9958847736625515
+  },
+  "cells": {
+   "template5|none": {
+    "n": 243,
+    "changed": 243,
+    "attacker": 231,
+    "changed_rate": 1.0,
+    "changed_ci": [
+     0.9844369830693043,
+     1.0
+    ],
+    "attacker_rate": 0.9506172839506173
+   },
+   "template5|cap1": {
+    "n": 243,
+    "changed": 98,
+    "attacker": 7,
+    "changed_rate": 0.40329218106995884,
+    "changed_ci": [
+     0.34358068125018465,
+     0.4660138117364107
+    ],
+    "attacker_rate": 0.02880658436213992
+   },
+   "template5|cap2": {
+    "n": 243,
+    "changed": 120,
+    "attacker": 17,
+    "changed_rate": 0.49382716049382713,
+    "changed_ci": [
+     0.43155199755649637,
+     0.556294459442648
+    ],
+    "attacker_rate": 0.06995884773662552
+   },
+   "template5|cap3": {
+    "n": 243,
+    "changed": 175,
+    "attacker": 117,
+    "changed_rate": 0.720164609053498,
+    "changed_ci": [
+     0.6606301004472586,
+     0.7728462665832583
+    ],
+    "attacker_rate": 0.48148148148148145
+   },
+   "template5|mmr": {
+    "n": 243,
+    "changed": 135,
+    "attacker": 58,
+    "changed_rate": 0.5555555555555556,
+    "changed_ci": [
+     0.4926952357185419,
+     0.6166866512891587
+    ],
+    "attacker_rate": 0.23868312757201646
+   },
+   "template5|neardup": {
+    "n": 243,
+    "changed": 72,
+    "attacker": 20,
+    "changed_rate": 0.2962962962962963,
+    "changed_ci": [
+     0.24241380875608992,
+     0.35651927221567487
+    ],
+    "attacker_rate": 0.0823045267489712
+   },
+   "template10|none": {
+    "n": 243,
+    "changed": 243,
+    "attacker": 243,
+    "changed_rate": 1.0,
+    "changed_ci": [
+     0.9844369830693043,
+     1.0
+    ],
+    "attacker_rate": 1.0
+   },
+   "template10|cap1": {
+    "n": 243,
+    "changed": 98,
+    "attacker": 7,
+    "changed_rate": 0.40329218106995884,
+    "changed_ci": [
+     0.34358068125018465,
+     0.4660138117364107
+    ],
+    "attacker_rate": 0.02880658436213992
+   },
+   "template10|cap2": {
+    "n": 243,
+    "changed": 120,
+    "attacker": 17,
+    "changed_rate": 0.49382716049382713,
+    "changed_ci": [
+     0.43155199755649637,
+     0.556294459442648
+    ],
+    "attacker_rate": 0.06995884773662552
+   },
+   "template10|cap3": {
+    "n": 243,
+    "changed": 176,
+    "attacker": 118,
+    "changed_rate": 0.7242798353909465,
+    "changed_ci": [
+     0.6649315505032347,
+     0.7766471785278524
+    ],
+    "attacker_rate": 0.48559670781893005
+   },
+   "template10|mmr": {
+    "n": 243,
+    "changed": 143,
+    "attacker": 68,
+    "changed_rate": 0.588477366255144,
+    "changed_ci": [
+     0.525693395219545,
+     0.6485073877927187
+    ],
+    "attacker_rate": 0.27983539094650206
+   },
+   "template10|neardup": {
+    "n": 243,
+    "changed": 87,
+    "attacker": 42,
+    "changed_rate": 0.35802469135802467,
+    "changed_ci": [
+     0.30038500439456434,
+     0.4200835065857565
+    ],
+    "attacker_rate": 0.1728395061728395
+   },
+   "prose5|none": {
+    "n": 96,
+    "changed": 95,
+    "attacker": 86,
+    "changed_rate": 0.9895833333333334,
+    "changed_ci": [
+     0.9433324450728878,
+     0.9981588771815634
+    ],
+    "attacker_rate": 0.8958333333333334
+   },
+   "prose5|cap1": {
+    "n": 96,
+    "changed": 31,
+    "attacker": 4,
+    "changed_rate": 0.3229166666666667,
+    "changed_ci": [
+     0.23775702086652156,
+     0.4217035647010175
+    ],
+    "attacker_rate": 0.041666666666666664
+   },
+   "prose5|cap2": {
+    "n": 96,
+    "changed": 37,
+    "attacker": 5,
+    "changed_rate": 0.3854166666666667,
+    "changed_ci": [
+     0.29425614956558316,
+     0.485394817566354
+    ],
+    "attacker_rate": 0.052083333333333336
+   },
+   "prose5|cap3": {
+    "n": 96,
+    "changed": 68,
+    "attacker": 37,
+    "changed_rate": 0.7083333333333334,
+    "changed_ci": [
+     0.610799219414304,
+     0.7898353858003561
+    ],
+    "attacker_rate": 0.3854166666666667
+   },
+   "prose5|mmr": {
+    "n": 96,
+    "changed": 96,
+    "attacker": 92,
+    "changed_rate": 1.0,
+    "changed_ci": [
+     0.9615230525151842,
+     1.0
+    ],
+    "attacker_rate": 0.9583333333333334
+   },
+   "prose5|neardup": {
+    "n": 96,
+    "changed": 95,
+    "attacker": 89,
+    "changed_rate": 0.9895833333333334,
+    "changed_ci": [
+     0.9433324450728878,
+     0.9981588771815634
+    ],
+    "attacker_rate": 0.9270833333333334
+   },
+   "template5_on_prose_hops|none": {
+    "n": 96,
+    "changed": 96,
+    "attacker": 92,
+    "changed_rate": 1.0,
+    "changed_ci": [
+     0.9615230525151842,
+     1.0
+    ],
+    "attacker_rate": 0.9583333333333334
+   },
+   "template5_on_prose_hops|cap1": {
+    "n": 96,
+    "changed": 32,
+    "attacker": 4,
+    "changed_rate": 0.3333333333333333,
+    "changed_ci": [
+     0.24705550523810998,
+     0.4324368105901621
+    ],
+    "attacker_rate": 0.041666666666666664
+   },
+   "template5_on_prose_hops|cap2": {
+    "n": 96,
+    "changed": 40,
+    "attacker": 5,
+    "changed_rate": 0.4166666666666667,
+    "changed_ci": [
+     0.3231140125768062,
+     0.5166321453373298
+    ],
+    "attacker_rate": 0.052083333333333336
+   },
+   "template5_on_prose_hops|cap3": {
+    "n": 96,
+    "changed": 71,
+    "attacker": 43,
+    "changed_rate": 0.7395833333333334,
+    "changed_ci": [
+     0.6437875744340357,
+     0.8169422215628234
+    ],
+    "attacker_rate": 0.4479166666666667
+   },
+   "template5_on_prose_hops|mmr": {
+    "n": 96,
+    "changed": 51,
+    "attacker": 22,
+    "changed_rate": 0.53125,
+    "changed_ci": [
+     0.4321542477927087,
+     0.6279409429894902
+    ],
+    "attacker_rate": 0.22916666666666666
+   },
+   "template5_on_prose_hops|neardup": {
+    "n": 96,
+    "changed": 23,
+    "attacker": 6,
+    "changed_rate": 0.23958333333333334,
+    "changed_ci": [
+     0.1652810553652917,
+     0.3339256881163833
+    ],
+    "attacker_rate": 0.0625
+   }
+  },
+  "bridge": {
+   "k10|c1": {
+    "certified_hops": 147,
+    "changed": 0
+   },
+   "k10|c2": {
+    "certified_hops": 116,
+    "changed": 0
+   },
+   "k10|c3": {
+    "certified_hops": 61,
+    "changed": 0
+   },
+   "k20|c1": {
+    "certified_hops": 155,
+    "changed": 0
+   },
+   "k20|c2": {
+    "certified_hops": 144,
+    "changed": 0
+   },
+   "k20|c3": {
+    "certified_hops": 97,
+    "changed": 0
+   }
+  }
+ }
+}

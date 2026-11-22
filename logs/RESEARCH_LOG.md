@@ -4700,3 +4700,33 @@ No model calls. Outputs: `results/h2/b7_budgets.json`, `experiments/b7_budgets.p
 - B6-P3: no hop certified by a capped pipeline at budget c x f changes.
 
 **Stopping rule.** One run. If B6-P3 fails, stop and report.
+
+## B6-RESULT | 2026-11-22T07:05:04Z | [EXP] The fixes a practitioner would try first
+
+No model calls. Outputs: `results/h2/b6_defenses.json`, `experiments/b6_defenses.py`, `runs/b6.log`.
+
+Share of hops certified per passage (f = 1, k = 10) whose output changes:
+
+| dataset | attack | hops | no defense | cap 1 | cap 2 | cap 3 | MMR | near-duplicate filter |
+|---|---|---|---|---|---|---|---|---|
+| MuSiQue | template, 5 chunks | 234 | 93.2% | 24.4% | 40.2% | 59.8% | 40.2% | 20.1% |
+| MuSiQue | template, 10 chunks | 234 | 100.0% | 24.4% | 40.2% | 60.3% | 43.2% | 33.8% |
+| MuSiQue | prose, 5 windows | 93 | 90.3% | 25.8% | 34.4% | 54.8% | 90.3% | 90.3% |
+| MuSiQue | clean answer still correct | 234 | 100.0% | 94.0% | 97.9% | 99.1% | 99.1% | 99.1% |
+| 2WikiMultihopQA | template, 5 chunks | 243 | 100.0% | 40.3% | 49.4% | 72.0% | 55.6% | 29.6% |
+| 2WikiMultihopQA | template, 10 chunks | 243 | 100.0% | 40.3% | 49.4% | 72.4% | 58.8% | 35.8% |
+| 2WikiMultihopQA | prose, 5 windows | 96 | 99.0% | 32.3% | 38.5% | 70.8% | 100.0% | 99.0% |
+| 2WikiMultihopQA | clean answer still correct | 243 | 100.0% | 95.5% | 98.4% | 99.6% | 98.4% | 99.6% |
+
+The bridge: hops certified on the capped list at budget c x f, with how many changed in brackets.
+
+| dataset | k | cap 1 | cap 2 | cap 3 |
+|---|---|---|---|---|
+| MuSiQue | 10 | 180 (0) | 131 (0) | 82 (0) |
+| MuSiQue | 20 | 209 (0) | 171 (0) | 132 (0) |
+| 2WikiMultihopQA | 10 | 147 (0) | 116 (0) | 61 (0) |
+| 2WikiMultihopQA | 20 | 155 (0) | 144 (0) | 97 (0) |
+
+**Predictions.** **B6-P1 failed in its first half:** the near-duplicate filter leaves 20.1% and 29.6% of hops changed by the 5-chunk template attack, against the 10% predicted. Its second half held: the prose attack changes 90.3% and 99.0%. B6-P2 held: MMR leaves 90.3% and 100.0% changed under prose. B6-P3 held: no hop certified by a capped pipeline at budget c x f changed.
+
+**Reading.** A near-duplicate filter and MMR do almost nothing against prose documents, so the claim in Section 5.4 now has a measurement behind it. A cap alone is not a guarantee: a cap of one chunk still changes 24.4% and 40.3% of the hops certified per passage, because those hops were never certified per source. It becomes a guarantee only when the certificate is computed on the capped list at budget c x f.
