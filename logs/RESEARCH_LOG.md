@@ -4744,3 +4744,15 @@ The bridge: hops certified on the capped list at budget c x f, with how many cha
 - C2-P2: on clean lists at k = 10, with no attacker, the truth rule certifies a judge-rejected answer on at least 5% of hops, on each dataset.
 
 **Stopping rule.** Judge calls capped at $1.50. One run.
+
+## C2b-PREREG | 2026-11-22T07:09:07Z | [PLAN] The f + 1 rule on all hops
+
+**Why.** The first C2 run covers only the 659 hops T4 attacked, which are hops holding some certificate, so they have strong correct evidence. On that population the f + 1 rule certified the attacker on 3.6% (MuSiQue) and 5.0% (2Wiki) at k = 10, below the 10% in C2-P1, and on clean lists it certified a judge-rejected answer on 1.0% and 1.8%, below the 5% in C2-P2. Both predictions failed as registered and stay failed. A run-time rule is applied to every hop, so its safety has to be measured on all of them.
+
+**Protocol.** Extend the attack to the 541 hops T4 did not plan. Targets come from the same procedure (the reader's own wrong answers first, then other hops' correct answers for the same relation, and the first candidate the frozen judge would not accept). The document is built from the same ten templates. With one vote per source only its best-ranked chunk votes, so only that chunk is read, once, with the frozen reader and prompt. Then all 1,200 hops are scored at k = 10 and 20 under the f + 1 rule and the run-time check.
+
+**Predictions.**
+- C2b-P1: over all hops at k = 10, the f + 1 rule certifies the attacker's answer on at least 10% of hops, on each dataset.
+- C2b-P2: it does so at least five times as often as the run-time check, on each dataset.
+
+**Stopping rule.** Judge and reader calls capped at $3 in total. One run.

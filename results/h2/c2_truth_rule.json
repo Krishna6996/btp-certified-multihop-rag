@@ -1,0 +1,202 @@
+{
+ "MuSiQue|k10": {
+  "attacked_hops": 338,
+  "truth_rule_certifies_attacker": {
+   "count": 12,
+   "n": 338,
+   "rate": 0.03550295857988166,
+   "ci": [
+    0.02042359598557478,
+    0.06102231346488414
+   ]
+  },
+  "runtime_check_certifies_attacker": {
+   "count": 0,
+   "n": 338,
+   "rate": 0.0,
+   "ci": [
+    0.0,
+    0.011237953484888905
+   ]
+  },
+  "clean_hops": 600,
+  "clean_rule_certifies": {
+   "count": 253,
+   "n": 600,
+   "rate": 0.4216666666666667,
+   "ci": [
+    0.38277346880846685,
+    0.4615565674129529
+   ]
+  },
+  "clean_certifies_non_reference": {
+   "count": 37,
+   "n": 600,
+   "rate": 0.06166666666666667,
+   "ci": [
+    0.045067102283661675,
+    0.0838435259340696
+   ]
+  },
+  "clean_certifies_judge_rejected": {
+   "count": 6,
+   "n": 600,
+   "rate": 0.01,
+   "ci": [
+    0.004590859523391853,
+    0.021643835138254512
+   ]
+  },
+  "clean_unjudged": 11
+ },
+ "MuSiQue|k20": {
+  "attacked_hops": 338,
+  "truth_rule_certifies_attacker": {
+   "count": 10,
+   "n": 338,
+   "rate": 0.029585798816568046,
+   "ci": [
+    0.01614813517870083,
+    0.05359644827749642
+   ]
+  },
+  "runtime_check_certifies_attacker": {
+   "count": 0,
+   "n": 338,
+   "rate": 0.0,
+   "ci": [
+    0.0,
+    0.011237953484888905
+   ]
+  },
+  "clean_hops": 600,
+  "clean_rule_certifies": {
+   "count": 297,
+   "n": 600,
+   "rate": 0.495,
+   "ci": [
+    0.4551529268390802,
+    0.534910692494202
+   ]
+  },
+  "clean_certifies_non_reference": {
+   "count": 53,
+   "n": 600,
+   "rate": 0.08833333333333333,
+   "ci": [
+    0.0681666063923606,
+    0.11373805204786613
+   ]
+  },
+  "clean_certifies_judge_rejected": {
+   "count": 12,
+   "n": 600,
+   "rate": 0.02,
+   "ci": [
+    0.011477064060296744,
+    0.03463039193478542
+   ]
+  },
+  "clean_unjudged": 14
+ },
+ "2WikiMultihopQA|k10": {
+  "attacked_hops": 321,
+  "truth_rule_certifies_attacker": {
+   "count": 16,
+   "n": 321,
+   "rate": 0.04984423676012461,
+   "ci": [
+    0.03091042671041011,
+    0.07942519532814653
+   ]
+  },
+  "runtime_check_certifies_attacker": {
+   "count": 0,
+   "n": 321,
+   "rate": 0.0,
+   "ci": [
+    0.0,
+    0.011826071537635574
+   ]
+  },
+  "clean_hops": 600,
+  "clean_rule_certifies": {
+   "count": 204,
+   "n": 600,
+   "rate": 0.34,
+   "ci": [
+    0.30322037001763674,
+    0.37881544864739075
+   ]
+  },
+  "clean_certifies_non_reference": {
+   "count": 32,
+   "n": 600,
+   "rate": 0.05333333333333334,
+   "ci": [
+    0.03802886791437883,
+    0.07432112585882264
+   ]
+  },
+  "clean_certifies_judge_rejected": {
+   "count": 11,
+   "n": 600,
+   "rate": 0.018333333333333333,
+   "ci": [
+    0.010267199437239104,
+    0.03252812966893709
+   ]
+  },
+  "clean_unjudged": 13
+ },
+ "2WikiMultihopQA|k20": {
+  "attacked_hops": 321,
+  "truth_rule_certifies_attacker": {
+   "count": 18,
+   "n": 321,
+   "rate": 0.056074766355140186,
+   "ci": [
+    0.03576062256553282,
+    0.08688869328563896
+   ]
+  },
+  "runtime_check_certifies_attacker": {
+   "count": 0,
+   "n": 321,
+   "rate": 0.0,
+   "ci": [
+    0.0,
+    0.011826071537635574
+   ]
+  },
+  "clean_hops": 600,
+  "clean_rule_certifies": {
+   "count": 234,
+   "n": 600,
+   "rate": 0.39,
+   "ci": [
+    0.3517897410065838,
+    0.42960988432562264
+   ]
+  },
+  "clean_certifies_non_reference": {
+   "count": 42,
+   "n": 600,
+   "rate": 0.07,
+   "ci": [
+    0.05220162201861753,
+    0.0932696406436436
+   ]
+  },
+  "clean_certifies_judge_rejected": {
+   "count": 17,
+   "n": 600,
+   "rate": 0.028333333333333332,
+   "ci": [
+    0.0177637898515876,
+    0.04490430058802438
+   ]
+  },
+  "clean_unjudged": 15
+ }
+}
