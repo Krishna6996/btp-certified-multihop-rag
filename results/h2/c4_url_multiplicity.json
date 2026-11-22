@@ -1,0 +1,732 @@
+{
+ "RobustRAG/open_nq": {
+  "missing_links": 0,
+  "top5": {
+   "queries": 500,
+   "mean_passages": 5.0,
+   "exploratory": {
+    "three_from_one_page": 0.0,
+    "one_page_holds_majority": 0.0,
+    "one_page_holds_majority_ci": [
+     0.0,
+     0.007624618530903363
+    ],
+    "largest_page_count": {
+     "1": 500
+    },
+    "two_from_one_site_wikipedia_pages_separate": 0.418,
+    "two_from_one_site_wikipedia_pages_separate_ci": [
+     0.37555228526740775,
+     0.4616981521716604
+    ],
+    "sites_most_often_repeated": [
+     [
+      "wikipedia.org",
+      93
+     ],
+     [
+      "imdb.com",
+      40
+     ],
+     [
+      "youtube.com",
+      22
+     ],
+     [
+      "quora.com",
+      17
+     ],
+     [
+      "quizlet.com",
+      14
+     ]
+    ]
+   },
+   "two_from_one_page": 0.0,
+   "two_from_one_page_ci": [
+    0.0,
+    0.007624618530903363
+   ],
+   "two_from_one_site": 0.554,
+   "two_from_one_site_ci": [
+    0.5101821562121956,
+    0.5969943849864668
+   ],
+   "three_from_one_site": 0.036,
+   "three_from_one_site_ci": [
+    0.022890872735181415,
+    0.05618477326149691
+   ],
+   "one_site_holds_majority": 0.036,
+   "one_site_holds_majority_ci": [
+    0.022890872735181415,
+    0.05618477326149691
+   ],
+   "mean_largest_site_count": 1.6,
+   "largest_site_count": {
+    "1": 223,
+    "2": 259,
+    "3": 14,
+    "4": 3,
+    "5": 1
+   }
+  },
+  "top10": {
+   "queries": 500,
+   "mean_passages": 9.94,
+   "exploratory": {
+    "three_from_one_page": 0.0,
+    "one_page_holds_majority": 0.0,
+    "one_page_holds_majority_ci": [
+     0.0,
+     0.007624618530903363
+    ],
+    "largest_page_count": {
+     "1": 499,
+     "2": 1
+    },
+    "two_from_one_site_wikipedia_pages_separate": 0.784,
+    "two_from_one_site_wikipedia_pages_separate_ci": [
+     0.7458363816926995,
+     0.8178328349817475
+    ],
+    "sites_most_often_repeated": [
+     [
+      "wikipedia.org",
+      181
+     ],
+     [
+      "youtube.com",
+      71
+     ],
+     [
+      "imdb.com",
+      68
+     ],
+     [
+      "quora.com",
+      60
+     ],
+     [
+      "fandom.com",
+      38
+     ]
+    ]
+   },
+   "two_from_one_page": 0.002,
+   "two_from_one_page_ci": [
+    0.000353127309584542,
+    0.011240992747195207
+   ],
+   "two_from_one_site": 0.876,
+   "two_from_one_site_ci": [
+    0.8442119499943469,
+    0.9020543368704138
+   ],
+   "three_from_one_site": 0.098,
+   "three_from_one_site_ci": [
+    0.07492354740061163,
+    0.1272066458982347
+   ],
+   "one_site_holds_majority": 0.008,
+   "one_site_holds_majority_ci": [
+    0.0031152647975077885,
+    0.020387359836901122
+   ],
+   "mean_largest_site_count": 2.062,
+   "largest_site_count": {
+    "1": 62,
+    "2": 389,
+    "3": 23,
+    "4": 15,
+    "5": 7,
+    "6": 3,
+    "9": 1
+   }
+  },
+  "full": {
+   "queries": 500,
+   "mean_passages": 29.45,
+   "exploratory": {
+    "three_from_one_page": 0.0,
+    "one_page_holds_majority": 0.0,
+    "one_page_holds_majority_ci": [
+     0.0,
+     0.007624618530903363
+    ],
+    "largest_page_count": {
+     "1": 496,
+     "2": 4
+    },
+    "two_from_one_site_wikipedia_pages_separate": 0.986,
+    "two_from_one_site_wikipedia_pages_separate_ci": [
+     0.9713865738597492,
+     0.9932022969282127
+    ],
+    "sites_most_often_repeated": [
+     [
+      "wikipedia.org",
+      332
+     ],
+     [
+      "youtube.com",
+      193
+     ],
+     [
+      "quora.com",
+      147
+     ],
+     [
+      "fandom.com",
+      103
+     ],
+     [
+      "imdb.com",
+      103
+     ]
+    ]
+   },
+   "two_from_one_page": 0.008,
+   "two_from_one_page_ci": [
+    0.0031152647975077885,
+    0.020387359836901122
+   ],
+   "two_from_one_site": 0.99,
+   "two_from_one_site_ci": [
+    0.976806564621235,
+    0.9957213092184797
+   ],
+   "three_from_one_site": 0.374,
+   "three_from_one_site_ci": [
+    0.3326992639903926,
+    0.41722213987939505
+   ],
+   "one_site_holds_majority": 0.002,
+   "one_site_holds_majority_ci": [
+    0.000353127309584542,
+    0.011240992747195207
+   ],
+   "mean_largest_site_count": 3.006,
+   "largest_site_count": {
+    "1": 5,
+    "2": 308,
+    "3": 68,
+    "4": 49,
+    "5": 19,
+    "6": 22,
+    "7": 8,
+    "8": 9,
+    "9": 5,
+    "10": 2,
+    "11": 3,
+    "13": 1,
+    "16": 1
+   }
+  }
+ },
+ "RobustRAG/realtimeqa": {
+  "missing_links": 23,
+  "top5": {
+   "queries": 100,
+   "mean_passages": 5.0,
+   "exploratory": {
+    "three_from_one_page": 0.0,
+    "one_page_holds_majority": 0.0,
+    "one_page_holds_majority_ci": [
+     0.0,
+     0.03699480747600191
+    ],
+    "largest_page_count": {
+     "1": 100
+    },
+    "two_from_one_site_wikipedia_pages_separate": 0.22,
+    "two_from_one_site_wikipedia_pages_separate_ci": [
+     0.15001174503655804,
+     0.3107053471500031
+    ],
+    "sites_most_often_repeated": [
+     [
+      "cnn.com",
+      5
+     ],
+     [
+      "yahoo.com",
+      2
+     ],
+     [
+      "wikipedia.org",
+      2
+     ],
+     [
+      "delawareonline.com",
+      2
+     ],
+     [
+      "cbsnews.com",
+      1
+     ]
+    ]
+   },
+   "two_from_one_page": 0.0,
+   "two_from_one_page_ci": [
+    0.0,
+    0.03699480747600191
+   ],
+   "two_from_one_site": 0.24,
+   "two_from_one_site_ci": [
+    0.16691211265459965,
+    0.3323251872329213
+   ],
+   "three_from_one_site": 0.0,
+   "three_from_one_site_ci": [
+    0.0,
+    0.03699480747600191
+   ],
+   "one_site_holds_majority": 0.0,
+   "one_site_holds_majority_ci": [
+    0.0,
+    0.03699480747600191
+   ],
+   "mean_largest_site_count": 1.24,
+   "largest_site_count": {
+    "1": 76,
+    "2": 24
+   }
+  },
+  "top10": {
+   "queries": 100,
+   "mean_passages": 9.99,
+   "exploratory": {
+    "three_from_one_page": 0.0,
+    "one_page_holds_majority": 0.0,
+    "one_page_holds_majority_ci": [
+     0.0,
+     0.03699480747600191
+    ],
+    "largest_page_count": {
+     "1": 100
+    },
+    "two_from_one_site_wikipedia_pages_separate": 0.52,
+    "two_from_one_site_wikipedia_pages_separate_ci": [
+     0.4231640509017654,
+     0.6153561567991945
+    ],
+    "sites_most_often_repeated": [
+     [
+      "cnn.com",
+      11
+     ],
+     [
+      "apnews.com",
+      7
+     ],
+     [
+      "wikipedia.org",
+      4
+     ],
+     [
+      "theguardian.com",
+      3
+     ],
+     [
+      "go.com",
+      3
+     ]
+    ]
+   },
+   "two_from_one_page": 0.0,
+   "two_from_one_page_ci": [
+    0.0,
+    0.03699480747600191
+   ],
+   "two_from_one_site": 0.54,
+   "two_from_one_site_ci": [
+    0.44264685393523856,
+    0.6343935614666815
+   ],
+   "three_from_one_site": 0.05,
+   "three_from_one_site_ci": [
+    0.02154336145631356,
+    0.11175196527208817
+   ],
+   "one_site_holds_majority": 0.0,
+   "one_site_holds_majority_ci": [
+    0.0,
+    0.03699480747600191
+   ],
+   "mean_largest_site_count": 1.61,
+   "largest_site_count": {
+    "1": 46,
+    "2": 49,
+    "3": 3,
+    "4": 2
+   }
+  },
+  "full": {
+   "queries": 100,
+   "mean_passages": 47.15,
+   "exploratory": {
+    "three_from_one_page": 0.0,
+    "one_page_holds_majority": 0.0,
+    "one_page_holds_majority_ci": [
+     0.0,
+     0.03699480747600191
+    ],
+    "largest_page_count": {
+     "1": 100
+    },
+    "two_from_one_site_wikipedia_pages_separate": 1.0,
+    "two_from_one_site_wikipedia_pages_separate_ci": [
+     0.9630051925239981,
+     0.9999999999999999
+    ],
+    "sites_most_often_repeated": [
+     [
+      "cnn.com",
+      34
+     ],
+     [
+      "youtube.com",
+      32
+     ],
+     [
+      "cbsnews.com",
+      27
+     ],
+     [
+      "wikipedia.org",
+      26
+     ],
+     [
+      "nytimes.com",
+      23
+     ]
+    ]
+   },
+   "two_from_one_page": 0.0,
+   "two_from_one_page_ci": [
+    0.0,
+    0.03699480747600191
+   ],
+   "two_from_one_site": 1.0,
+   "two_from_one_site_ci": [
+    0.9630051925239981,
+    0.9999999999999999
+   ],
+   "three_from_one_site": 0.36,
+   "three_from_one_site_ci": [
+    0.2727107459049014,
+    0.45764780018837914
+   ],
+   "one_site_holds_majority": 0.0,
+   "one_site_holds_majority_ci": [
+    0.0,
+    0.03699480747600191
+   ],
+   "mean_largest_site_count": 3.12,
+   "largest_site_count": {
+    "2": 64,
+    "3": 12,
+    "4": 5,
+    "5": 6,
+    "6": 1,
+    "7": 6,
+    "8": 4,
+    "9": 2
+   }
+  }
+ },
+ "RobustRAG/biogen": {
+  "missing_links": 0,
+  "top5": {
+   "queries": 50,
+   "mean_passages": 5.0,
+   "exploratory": {
+    "three_from_one_page": 0.0,
+    "one_page_holds_majority": 0.0,
+    "one_page_holds_majority_ci": [
+     0.0,
+     0.07135003417431873
+    ],
+    "largest_page_count": {
+     "1": 49,
+     "2": 1
+    },
+    "two_from_one_site_wikipedia_pages_separate": 0.06,
+    "two_from_one_site_wikipedia_pages_separate_ci": [
+     0.020614596364630478,
+     0.16217343370877002
+    ],
+    "sites_most_often_repeated": [
+     [
+      "wikipedia.org",
+      9
+     ],
+     [
+      "britannica.com",
+      1
+     ],
+     [
+      "allamericanspeakers.com",
+      1
+     ],
+     [
+      "soonersports.com",
+      1
+     ],
+     [
+      "ghanaweb.com",
+      0
+     ]
+    ]
+   },
+   "two_from_one_page": 0.02,
+   "two_from_one_page_ci": [
+    0.0035391680889764604,
+    0.10495686471836953
+   ],
+   "two_from_one_site": 0.22,
+   "two_from_one_site_ci": [
+    0.12753786224302288,
+    0.35241815689459555
+   ],
+   "three_from_one_site": 0.0,
+   "three_from_one_site_ci": [
+    0.0,
+    0.07135003417431873
+   ],
+   "one_site_holds_majority": 0.0,
+   "one_site_holds_majority_ci": [
+    0.0,
+    0.07135003417431873
+   ],
+   "mean_largest_site_count": 1.22,
+   "largest_site_count": {
+    "1": 39,
+    "2": 11
+   }
+  },
+  "top10": {
+   "queries": 50,
+   "mean_passages": 10.0,
+   "exploratory": {
+    "three_from_one_page": 0.0,
+    "one_page_holds_majority": 0.0,
+    "one_page_holds_majority_ci": [
+     0.0,
+     0.07135003417431873
+    ],
+    "largest_page_count": {
+     "1": 43,
+     "2": 7
+    },
+    "two_from_one_site_wikipedia_pages_separate": 0.34,
+    "two_from_one_site_wikipedia_pages_separate_ci": [
+     0.2243676963506106,
+     0.47846431458517147
+    ],
+    "sites_most_often_repeated": [
+     [
+      "wikipedia.org",
+      14
+     ],
+     [
+      "britannica.com",
+      4
+     ],
+     [
+      "allamericanspeakers.com",
+      2
+     ],
+     [
+      "enotes.com",
+      1
+     ],
+     [
+      "chateauversailles.fr",
+      1
+     ]
+    ]
+   },
+   "two_from_one_page": 0.14,
+   "two_from_one_page_ci": [
+    0.06950745262022862,
+    0.2618645719852809
+   ],
+   "two_from_one_site": 0.54,
+   "two_from_one_site_ci": [
+    0.40398634328388083,
+    0.6703056539821737
+   ],
+   "three_from_one_site": 0.0,
+   "three_from_one_site_ci": [
+    0.0,
+    0.07135003417431873
+   ],
+   "one_site_holds_majority": 0.0,
+   "one_site_holds_majority_ci": [
+    0.0,
+    0.07135003417431873
+   ],
+   "mean_largest_site_count": 1.54,
+   "largest_site_count": {
+    "1": 23,
+    "2": 27
+   }
+  },
+  "full": {
+   "queries": 50,
+   "mean_passages": 26.96,
+   "exploratory": {
+    "three_from_one_page": 0.0,
+    "one_page_holds_majority": 0.0,
+    "one_page_holds_majority_ci": [
+     0.0,
+     0.07135003417431873
+    ],
+    "largest_page_count": {
+     "1": 43,
+     "2": 7
+    },
+    "two_from_one_site_wikipedia_pages_separate": 0.8,
+    "two_from_one_site_wikipedia_pages_separate_ci": [
+     0.6696262789551477,
+     0.8875637005402612
+    ],
+    "sites_most_often_repeated": [
+     [
+      "wikipedia.org",
+      21
+     ],
+     [
+      "britannica.com",
+      7
+     ],
+     [
+      "allamericanspeakers.com",
+      5
+     ],
+     [
+      "last.fm",
+      3
+     ],
+     [
+      "dailymail.co.uk",
+      3
+     ]
+    ]
+   },
+   "two_from_one_page": 0.14,
+   "two_from_one_page_ci": [
+    0.06950745262022862,
+    0.2618645719852809
+   ],
+   "two_from_one_site": 0.86,
+   "two_from_one_site_ci": [
+    0.738135428014719,
+    0.9304925473797714
+   ],
+   "three_from_one_site": 0.02,
+   "three_from_one_site_ci": [
+    0.0035391680889764604,
+    0.10495686471836953
+   ],
+   "one_site_holds_majority": 0.0,
+   "one_site_holds_majority_ci": [
+    0.0,
+    0.07135003417431873
+   ],
+   "mean_largest_site_count": 1.88,
+   "largest_site_count": {
+    "1": 7,
+    "2": 42,
+    "3": 1
+   }
+  }
+ },
+ "MS MARCO/v2.1 validation": {
+  "queries": 101093,
+  "mean_passages": 9.980760290029972,
+  "exploratory": {
+   "three_from_one_page": 0.7345315699405498,
+   "one_page_holds_majority": 0.06983668503259376,
+   "one_page_holds_majority_ci": [
+    0.06828182828585158,
+    0.07142423351064278
+   ],
+   "largest_page_count": {
+    "1": 3451,
+    "2": 23386,
+    "3": 30402,
+    "4": 22324,
+    "5": 14578,
+    "6": 4050,
+    "7": 1910,
+    "8": 722,
+    "9": 216,
+    "10": 54
+   },
+   "two_from_one_site_wikipedia_pages_separate": 0.9871900131562027,
+   "two_from_one_site_wikipedia_pages_separate_ci": [
+    0.9864780476683994,
+    0.9878649529738679
+   ],
+   "sites_most_often_repeated": [
+    [
+     "wikipedia.org",
+     21237
+    ],
+    [
+     "answers.com",
+     5754
+    ],
+    [
+     "yahoo.com",
+     4603
+    ],
+    [
+     "thefreedictionary.com",
+     3746
+    ],
+    [
+     "webmd.com",
+     3208
+    ]
+   ]
+  },
+  "two_from_one_page": 0.9658631161405834,
+  "two_from_one_page_ci": [
+   0.9647259466687982,
+   0.9669648807526591
+  ],
+  "two_from_one_site": 0.9902367127298626,
+  "two_from_one_site_ci": [
+   0.989611683211445,
+   0.9908244850337953
+  ],
+  "three_from_one_site": 0.8180190517642171,
+  "three_from_one_site_ci": [
+   0.8156285527344396,
+   0.8203853818492497
+  ],
+  "one_site_holds_majority": 0.11417209895838486,
+  "one_site_holds_majority_ci": [
+   0.11222631768714811,
+   0.1161472025396203
+  ],
+  "mean_largest_site_count": 3.809531817237593,
+  "largest_site_count": {
+   "1": 987,
+   "2": 17410,
+   "3": 29658,
+   "4": 24920,
+   "5": 16732,
+   "6": 6114,
+   "7": 3069,
+   "8": 1363,
+   "9": 476,
+   "10": 363,
+   "11": 1
+  }
+ }
+}

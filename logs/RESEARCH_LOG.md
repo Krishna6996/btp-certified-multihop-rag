@@ -4637,3 +4637,18 @@ Cost $0.65. Outputs: `results/h2/a2_reader_noise.json`, `runs/a2_noise/`.
 - C4-P3: in MS MARCO, at least 10% of queries have two or more passages from one page.
 
 **Stopping rule.** One pass over each file. The result goes in the paper whichever way it comes out.
+
+## C4-RESULT | 2026-11-22T06:58:30Z | [EXP] Search results often return several passages from one source
+
+No model calls. Outputs: `results/h2/c4_url_multiplicity.json`, `experiments/c4_url_multiplicity.py`.
+
+| data | queries | two or more passages from one page | two or more from one site | same, each Wikipedia page counted separately (exploratory) | one site holds a majority |
+|---|---|---|---|---|---|
+| RobustRAG open_nq, top 10 | 500 | 0.2% (0.0 to 1.1) | 87.6% (84.4 to 90.2) | 78.4% | 0.8% |
+| RobustRAG realtimeqa, top 10 | 100 | 0.0% (0.0 to 3.7) | 54.0% (44.3 to 63.4) | 52.0% | 0.0% |
+| RobustRAG biogen, top 10 | 50 | 14.0% (7.0 to 26.2) | 54.0% (40.4 to 67.0) | 34.0% | 0.0% |
+| MS MARCO v2.1 validation | 101,093 | 96.6% (96.5 to 96.7) | 99.0% (99.0 to 99.1) | 98.7% | 11.4% |
+
+**Predictions.** C4-P1 held: in RobustRAG's released top 10, two or more passages come from one site on at least 54% of queries in each file. **C4-P2 failed:** page repeats are at most 0.2% on open_nq and 0% on realtimeqa, but 14.0% on biogen against the 10% predicted. C4-P3 held: 96.6% of MS MARCO queries have two or more passages from one page.
+
+**What this means for the paper, and what it does not.** RobustRAG's own released results are nearly one passage per page, so its evaluation mostly satisfies a page-level reading of its budget. The paper must not imply otherwise. The mismatch there is at the level of sites, and a site is only an attacker's unit when the attacker controls that site, which is not true of most of the repeated domains (Wikipedia, YouTube, CNN). MS MARCO's Bing passages do repeat pages on nearly every query, and one page holds a majority of the passages on 7.0% of queries. The page-separated Wikipedia column and the page-majority figure were added after seeing the first output and are exploratory.
