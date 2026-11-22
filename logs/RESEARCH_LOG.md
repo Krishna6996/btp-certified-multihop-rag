@@ -4802,3 +4802,7 @@ Cost $1.90 (judge and reader calls for the 541 hops T4 had not planned). Outputs
 **Against the parked note.** The note reports 18.5% and 17.0% for the truth-based rule and 2.3% and 2.5% for the run-time check. The note is not in this repository, so I can't tell where the protocols differ. These runs agree on the direction and on a large gap, and give smaller rates for both rules. The paper uses only the figures above.
 
 **Reading.** Assuming honest sources are right would lower the evidence needed from three sources to two, but one planted document plus one honest passage that yields the same wrong answer then passes the check on about one hop in seven. That is the measured reason for keeping the stricter notion of stability.
+
+## B1-AMEND | 2026-11-22T08:58:59Z | [PLAN] Two-stage reading to stay under the cap
+
+Reading every candidate passage and every planted chunk for all 1,200 hops is 56,414 calls, estimated at $20.59, above the $20 cap in B1-PREREG. Planted chunks only matter on hops certified before the attack, so reading now runs in two stages. Stage 1 reads what decides which hops are certified under either retriever at k = 10 and 20 (36,402 calls, estimated at $13.29). Stage 2 reads the planted chunks, and the extra reranker candidates that planted chunks can promote, only for hops certified somewhere. Populations, measures, predictions and the cap are unchanged, and no B1 attack result has been seen. The scan covered all 21,015,324 passages, and 200 passages re-encoded from our index matched the published vectors (mean cosine 0.9999991).

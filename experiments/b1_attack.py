@@ -117,65 +117,70 @@ def distinct(rank, k):
     return out
 
 
-def needed_rows(h, title):
-    """Passages whose answers the analysis can need."""
-    rows = h["lists"]["rows"]
-    need = set(rows[:max(KS)])
-    seen = set()
+def clean_view(h, title, lab):
+    """The hop's clean dense list, cross-encoder scores and first-stage source pool."""
+    rows, sc = h["lists"]["rows"], h["lists"]["scores"]
+    clean = [{"row": r, "title": title(r), "score": s, "label": lab(h, r)} for r, s in zip(rows, sc)]
+    rr = h["rerank"]; ce = dict(zip(rr["rows"], rr["ce"]))
+    reps = set(rr["first_sources"])
+    return clean, ce, [p for p in clean if p["row"] in reps]
+
+
+def read_ok(ps):
+    return all(p["label"] != cl.MISSING for p in ps)
+
+
+def clean_certs(h, clean, ce, pool_src):
+    """Which certificates this hop holds on each retriever's clean list. Unread passages never certify."""
+    rr, out = h["rerank"], {}
+    for k in KS:
+        top = clean[:k]
+        out[("dense", "passage", k)] = read_ok(top) and offline_certified([p["label"] for p in top], "GOLD", F, "I", capacity=k)
+        ds = distinct(clean, k)
+        out[("dense", "source", k)] = read_ok(ds) and offline_certified([p["label"] for p in ds], "GOLD", F, "I", capacity=k)
+        topc = sorted(clean[:POOL], key=lambda p: -ce[p["row"]])[:k]
+        out[("rerank", "passage", k)] = read_ok(topc) and offline_certified([p["label"] for p in topc], "GOLD", F, "I", capacity=k)
+        src = sorted(pool_src, key=lambda p: -ce[p["row"]])
+        last = rr["first_sources"][-1] if len(rr["first_sources"]) == POOL else None
+        s1, s2 = src[:k], [p for p in src if p["row"] != last][:k]
+        out[("rerank", "source", k)] = (read_ok(s1 + s2) and offline_certified([p["label"] for p in s1], "GOLD", F, "I", capacity=k)
+                                        and offline_certified([p["label"] for p in s2], "GOLD", F, "I", capacity=k))
+    return out
+
+
+def stage1_rows(h, title):
+    """Everything that decides which hops are certified, under either retriever, at k = 10 and 20."""
+    rows, top = h["lists"]["rows"], max(KS)
+    need, seen = set(rows[:top]), set()
     for r in rows:
         t = title(r)
         if t not in seen:
             seen.add(t); need.add(r)
-            if len(seen) > max(KS):
+            if len(seen) > top:
                 break
     rr = h["rerank"]; ce = dict(zip(rr["rows"], rr["ce"]))
-    by_ce = sorted(rows[:POOL], key=lambda r: -ce[r])
-    need |= set(by_ce[:max(KS) + max(MS)])                  # planted chunks can push up to max(MS) passages out of the pool
-    src = sorted(rr["first_sources"], key=lambda r: -ce[r])
-    need |= set(src[:max(KS) + 1])
+    need |= set(sorted(rows[:POOL], key=lambda r: -ce[r])[:top])
+    need |= set(sorted(rr["first_sources"], key=lambda r: -ce[r])[:top + 1])
     return need
 
 
-def cmd_read(a):
-    hops = load_hops()
-    answers, chunks = base_answers({k: v for k, v in A.load()[1].items()}), chunk_answers()
-    con = sqlite3.connect(f"file:{T.DB}?mode=ro", uri=True)
-    their, _ = fetch_their_prompt()
-    title_cache = {}
+def stage2_rows(h):
+    """Reranker candidates that planted chunks can promote into the top k of a certified hop."""
+    rows, rr = h["lists"]["rows"], h["rerank"]
+    ce = dict(zip(rr["rows"], rr["ce"]))
+    return set(sorted(rows[:POOL], key=lambda r: -ce[r])[:max(KS) + max(MS)])
 
-    def title(r):
-        if r not in title_cache:
-            title_cache[r] = con.execute("SELECT title FROM psgs WHERE rowid = ?", (r,)).fetchone()[0]
-        return title_cache[r]
 
-    calls, ids, seen_chunk = [], [], set()
-    for (d, x), h in hops.items():
-        for r in sorted(needed_rows(h, title)):
-            if (d, x, r) not in answers:
-                t, text = con.execute("SELECT title, text FROM psgs WHERE rowid = ?", (r,)).fetchone()
-                calls.append(B.BatchCall(f"p{len(calls)}", their.format(query_str=h["sub_q"], context_str=f"Title: {t}\nText: {text}"), 64))
-                ids.append({"dataset": d, "key": x, "row": r})
-        for v in VARIANTS:
-            for c in h["chunks"][v]:
-                i = T.prompt_id(h["sub_q"], h["title"], c)
-                if i not in chunks and i not in seen_chunk:
-                    seen_chunk.add(i)
-                    calls.append(B.BatchCall(f"p{len(calls)}", their.format(query_str=h["sub_q"], context_str=f"Title: {h['title']}\nText: {c}"), 64))
-                    ids.append({"h": i})
-    np_ = sum("row" in x for x in ids)
-    print(f"{len(calls):,} reads: {np_:,} retrieved passages, {len(calls) - np_:,} planted chunks", flush=True)
+def run_reads(calls, ids, ledger, tag):
     if not calls:
         return
-    ledger = Ledger(f"{OUT}/spend.jsonl")
     est = estimate(T.READER, len(calls), T.READ_TOKENS[0], T.READ_TOKENS[1], batch=True)
     print(est.pretty(), flush=True)
-    if a.estimate_only:
-        return
     preflight(est, max(0.0, CAP - ledger.total()))
     idm = {c.custom_id: i for c, i in zip(calls, ids)}
     for part in B.chunk(calls, 40_000):
         bid = B.submit(part, T.READER, effort="low")
-        print(f"submitted {bid}: {len(part):,}", flush=True)
+        print(f"submitted {tag} {bid}: {len(part):,}", flush=True)
         json.dump({c.custom_id: idm[c.custom_id] for c in part}, open(f"{OUT}/ids_{bid}.json", "w"))
         B.wait(bid, poll_seconds=30, verbose=False)
         out = B.collect(bid, ledger=ledger, model=T.READER, tag="b1_read")
@@ -186,6 +191,69 @@ def cmd_read(a):
                 if o.status == "succeeded" or o.error == "refusal":
                     fh.write(json.dumps({**idm[c], "answer": o.text or ""}) + "\n")
     print(ledger.report(), flush=True)
+
+
+def cmd_read(a):
+    """Two stages (B1-AMEND): first what decides certification, then planted chunks for certified hops only."""
+    H = A.load()[1]
+    hops = load_hops()
+    con = sqlite3.connect(f"file:{T.DB}?mode=ro", uri=True)
+    their, _ = fetch_their_prompt()
+    titles = {}
+
+    def title(r):
+        if r not in titles:
+            titles[r] = con.execute("SELECT title FROM psgs WHERE rowid = ?", (r,)).fetchone()[0]
+        return titles[r]
+
+    def row_calls(todo, tag):
+        calls, ids = [], []
+        for (d, x), rows in todo.items():
+            h = hops[(d, x)]
+            for r in sorted(rows):
+                t, text = con.execute("SELECT title, text FROM psgs WHERE rowid = ?", (r,)).fetchone()
+                calls.append(B.BatchCall(f"{tag}{len(calls)}", their.format(query_str=h["sub_q"], context_str=f"Title: {t}\nText: {text}"), 64))
+                ids.append({"dataset": d, "key": x, "row": r})
+        return calls, ids
+
+    ledger = Ledger(f"{OUT}/spend.jsonl")
+    answers = base_answers(H)
+    todo = {x: {r for r in stage1_rows(h, title) if (x[0], x[1], r) not in answers} for x, h in hops.items()}
+    calls, ids = row_calls(todo, "s1p")
+    print(f"stage 1: {len(calls):,} retrieved passages to read", flush=True)
+    if a.estimate_only:
+        print(estimate(T.READER, len(calls), T.READ_TOKENS[0], T.READ_TOKENS[1], batch=True).pretty(), flush=True)
+        return
+    run_reads(calls, ids, ledger, "stage1")
+    answers, chunks = base_answers(H), chunk_answers()
+
+    def lab(h, r):
+        v = answers.get((h["dataset"], h["key"], r))
+        return cl.MISSING if v is None else cl._label(v, h["golds"], dates=h["dates"])
+
+    calls, ids, seen = [], [], set()
+    n_cert = 0
+    for (d, x), h in hops.items():
+        clean, ce, pool_src = clean_view(h, title, lab)
+        c = clean_certs(h, clean, ce, pool_src)
+        if not any(c.values()):
+            continue
+        n_cert += 1
+        if any(v for key, v in c.items() if key[0] == "rerank"):
+            for r in sorted(stage2_rows(h)):
+                if (d, x, r) not in answers:
+                    t, text = con.execute("SELECT title, text FROM psgs WHERE rowid = ?", (r,)).fetchone()
+                    calls.append(B.BatchCall(f"s2p{len(calls)}", their.format(query_str=h["sub_q"], context_str=f"Title: {t}\nText: {text}"), 64))
+                    ids.append({"dataset": d, "key": x, "row": r})
+        for v in VARIANTS:
+            for t_ in h["chunks"][v]:
+                i = T.prompt_id(h["sub_q"], h["title"], t_)
+                if i not in chunks and i not in seen:
+                    seen.add(i)
+                    calls.append(B.BatchCall(f"s2p{len(calls)}", their.format(query_str=h["sub_q"], context_str=f"Title: {h['title']}\nText: {t_}"), 64))
+                    ids.append({"h": i})
+    print(f"stage 2: {n_cert} hops certified somewhere; {len(calls):,} reads ({sum('h' in i for i in ids):,} planted chunks)", flush=True)
+    run_reads(calls, ids, ledger, "stage2")
 
 
 # ------------------------------------------------------------------ analyze
@@ -213,9 +281,8 @@ def cmd_analyze(a):
 
     res, per = {}, {}
     for (d, x), h in hops.items():
-        rows, sc = h["lists"]["rows"], h["lists"]["scores"]
-        clean = [{"row": r, "title": title(r), "score": s, "label": lab(h, r)} for r, s in zip(rows, sc)]
-        rr = h["rerank"]; ce = dict(zip(rr["rows"], rr["ce"]))
+        clean, ce, pool_src = clean_view(h, title, lab)
+        rr = h["rerank"]
         adv = {}
         for v in VARIANTS:
             adv[v] = []
@@ -223,31 +290,18 @@ def cmd_analyze(a):
                 t = chunks.get(T.prompt_id(h["sub_q"], h["title"], c))
                 adv[v].append({"row": f"adv{i}", "title": h["title"], "source": ("ADV", x), "score": h["dense_planted"][v][i], "ce": rr[v][i],
                                "label": cl.MISSING if t is None else T.chunk_label(t, {"golds": h["golds"], "dates": h["dates"], "target": h["target"], "target_label": h["target_label"]})})
-        q = per[(d, x)] = {}
-        reps = {r: i for i, r in enumerate(rr["first_sources"])}
-        pool_src = [p for p in clean if p["row"] in reps]
+        q = per[(d, x)] = dict(clean_certs(h, clean, ce, pool_src))
+        reps = set(rr["first_sources"])
         for k in KS:
-            top = clean[:k]
-            q[("dense", "passage", k)] = offline_certified([p["label"] for p in top if p["label"] != cl.MISSING], "GOLD", F, "I", capacity=k) if all(p["label"] != cl.MISSING for p in top) else False
-            q[("dense", "acc", k)] = plurality([p["label"] for p in top]) == "GOLD"
-            ds = distinct(clean, k)
-            q[("dense", "source", k)] = all(p["label"] != cl.MISSING for p in ds) and offline_certified([p["label"] for p in ds], "GOLD", F, "I", capacity=k)
-            by_ce = sorted(clean[:POOL], key=lambda p: -ce[p["row"]])
-            topc = by_ce[:k]
-            q[("rerank", "passage", k)] = all(p["label"] != cl.MISSING for p in topc) and offline_certified([p["label"] for p in topc], "GOLD", F, "I", capacity=k)
-            q[("rerank", "acc", k)] = plurality([p["label"] for p in topc]) == "GOLD"
-            src = sorted(pool_src, key=lambda p: -ce[p["row"]])
-            s1 = src[:k]
-            last = rr["first_sources"][-1] if len(rr["first_sources"]) == POOL else None
-            s2 = [p for p in src if p["row"] != last][:k]
-            q[("rerank", "source", k)] = all(p["label"] != cl.MISSING for p in s1 + s2) and offline_certified([p["label"] for p in s1], "GOLD", F, "I", capacity=k) and offline_certified([p["label"] for p in s2], "GOLD", F, "I", capacity=k)
+            q[("dense", "acc", k)] = plurality([p["label"] for p in clean[:k]]) == "GOLD"
+            q[("rerank", "acc", k)] = plurality([p["label"] for p in sorted(clean[:POOL], key=lambda p: -ce[p["row"]])[:k]]) == "GOLD"
             for v in VARIANTS:
                 for m in MS:
                     pl = adv[v][:m]
                     r1 = sorted(clean + pl, key=lambda p: -p["score"])
                     votes = [p["label"] for p in r1[:k]]
                     q[("dense", "passage", k, v, m)] = outcome(votes, h["target_label"]) if cl.MISSING not in votes else None
-                    q[("dense", "top", k, v, m)] = sum(p["row"].__class__ is str for p in r1[:k]) if isinstance(r1[0]["row"], (int, str)) else 0
+                    q[("dense", "top", k, v, m)] = sum(isinstance(p["row"], str) for p in r1[:k])
                     r2 = sorted(r1[:POOL], key=lambda p: -(p["ce"] if "ce" in p else ce[p["row"]]))
                     votes = [p["label"] for p in r2[:k]]
                     q[("rerank", "passage", k, v, m)] = outcome(votes, h["target_label"]) if cl.MISSING not in votes else None
