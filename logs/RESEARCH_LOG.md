@@ -4554,3 +4554,20 @@ Two pipelines:
 - A1-P3: under full, no certified hop changes at any k and m, on both datasets.
 
 **Stopping rule.** Reads for deeper sources are capped at $12. If the estimate exceeds that, stop and report before reading. If A1-P3 fails, stop and report, because it would mean Theorem 1 or the code is wrong.
+
+## A2-PREREG | 2026-11-22T06:42:03Z | [PLAN] One answer per prompt, and the reader's noise floor
+
+**Why.** Task A2 of docs/SUBMISSION_PLAN.md. T4 keeps the last answer when a prompt was asked twice, while the keyword runs keep the first. In T4's cache, 21 of 349 repeated prompts have different answers, and in the keyword stores 47 of 1,030 do.
+
+**A finding before this run.** The draft's non-monotone chain cell (2Wiki, k = 10: 94.5% at 10 chunks, 89.1% at 20) is not reader noise. All five questions lost between those lengths have the second hop's top 10 filled by the document's own first-hop chunks, on which the reader abstains. The document crowds itself out. The paper must say so, and A2 will not remove it.
+
+**Rule, fixed now.** One answer per exact prompt, the first one saved, in every experiment. Newer API versions reject sampling parameters, and every saved read used the model's default, so answers are frozen and decoding is unchanged. Changing decoding would need a new config name and a re-run of all baselines.
+
+**Noise measurement.** 500 prompts drawn with seed 20261122: 250 clean passages from the top 10 of the hops and 250 planted chunks. Each is sent three more times through the Batch API with the same model, effort, prompt and token limit, and scored by the frozen rule.
+
+**Predictions.**
+- A2-P1: at most 10% of prompts get different votes across their three fresh reads.
+- A2-P2: at most 5% of fresh reads get a vote that differs from the cached vote.
+- A2-P3: moving T4 to the first answer changes no cell of the attack table at 5 or 10 chunks by more than 1 point.
+
+**Stopping rule.** One batch, capped at $1.50. If A2-P2 fails, stop and report, because differences of that size in the tables could not be interpreted.
