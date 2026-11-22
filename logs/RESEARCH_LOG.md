@@ -4537,3 +4537,20 @@ Minor: the candidate rule's recall was calibrated before the label fix, so it is
 With each word list scored by the answer the certificate saw, a one-chunk document costs no keyword-certified hop its answer at any depth. My explanation of T4-P8 in T4b-RESULT was wrong: the audit found that none of the 33 first-run losses was on a word list actually tested for its own hop.
 
 **Older predictions after the label fix.** Rerunning the scripts that print a verdict changes one earlier outcome: T0.2's prediction C (the product rule holds for every prefix at k = 10) now fails, because model M on the first two hops certifies 9.8% against a product of 5.7%. T0.1 A and B, T0.3 D and E, T0.6 G, N8 P1 and P2, N10 R1 and R2, and T3-P1 to P3 keep their outcomes. W1 and the H-series verdicts were not individually rescored.
+
+## A1-PREREG | 2026-11-22T06:38:50Z | [PLAN] Crowd-out test for one vote per source
+
+**Why.** Task A1 of docs/SUBMISSION_PLAN.md. The T4 analysis merges planted chunks into the saved clean ranking and keeps every clean passage, so planted chunks never push clean passages out of a fixed retrieval pool. A deployed system asks the index for the top N passages and groups them afterwards, and a long document can fill that pool.
+
+**Protocol.** Population: every hop holding the source-level certificate at f = 1 for k in {10, 20, 50}, as in T4. Attack: the T4 planted document extended to m in {20, 50, 100, 150} chunks. Chunks past the tenth repeat the ten rotations, with the exact BM25 score and the saved reader answer of the identical chunk, so the attack needs no new reader calls.
+
+Two pipelines:
+- `pool100`: merge at exact scores, keep the top 100 passages, then take the first k distinct sources.
+- `full`: take the first k distinct sources from the full ranking. Clean sources beyond the saved top 100 come from the FTS5 index and are read with the same reader and prompt.
+
+**Predictions.**
+- A1-P1: under pool100 at m = 150, at least 80% of source-certified hops at k = 10 change, on both datasets.
+- A1-P2: under pool100 at m = 20, at most 5% of source-certified hops at k = 10 change, on both datasets.
+- A1-P3: under full, no certified hop changes at any k and m, on both datasets.
+
+**Stopping rule.** Reads for deeper sources are capped at $12. If the estimate exceeds that, stop and report before reading. If A1-P3 fails, stop and report, because it would mean Theorem 1 or the code is wrong.
