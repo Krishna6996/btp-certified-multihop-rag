@@ -1,12 +1,13 @@
 [
  {
   "key": "robustrag",
-  "short": "Xiang et al., 2024",
+  "short": "Xiang et al., 2026",
   "authors": "C. Xiang, T. Wu, Z. Zhong, D. Wagner, D. Chen, P. Mittal",
-  "year": 2024,
+  "year": 2026,
   "title": "Certifiably Robust RAG against Retrieval Corruption",
-  "venue": "arXiv preprint",
-  "url": "https://arxiv.org/abs/2405.15556"
+  "venue": "IEEE Conference on Secure and Trustworthy Machine Learning (SaTML)",
+  "url": "https://arxiv.org/abs/2405.15556",
+  "pages": "392-410"
  },
  {
   "key": "poisonedrag",
@@ -40,7 +41,7 @@
   "short": "Ho et al., 2020",
   "authors": "X. Ho, A.-K. Duong Nguyen, S. Sugawara, A. Aizawa",
   "year": 2020,
-  "title": "Constructing A Multi-hop QA Dataset for Comprehensive Evaluation of Reasoning Steps (2WikiMultihopQA)",
+  "title": "Constructing A Multi-hop QA Dataset for Comprehensive Evaluation of Reasoning Steps",
   "venue": "COLING",
   "url": "https://arxiv.org/abs/2011.01060"
  },
@@ -77,7 +78,7 @@
   "authors": "Z. Shen, B. Imana, T. Wu, C. Xiang, P. Mittal, A. Korolova",
   "year": 2025,
   "title": "ReliabilityRAG: Effective and Provably Robust Defense for RAG-based Web-Search",
-  "venue": "arXiv preprint",
+  "venue": "Advances in Neural Information Processing Systems (NeurIPS)",
   "url": "https://arxiv.org/abs/2509.23519"
  },
  {
@@ -95,8 +96,9 @@
   "authors": "Y. Quan, A. Gao, Y. Xia, et al.",
   "year": 2026,
   "title": "RAGSentinel: Certifiable Geometric Consensus for Robust Retrieval-Augmented Generation",
-  "venue": "arXiv preprint",
-  "url": "https://arxiv.org/abs/2608.23965"
+  "venue": "EMNLP",
+  "url": "https://aclanthology.org/2026.emnlp-main.546/",
+  "pages": "12549-12575"
  },
  {
   "key": "smsr",
@@ -113,8 +115,9 @@
   "authors": "J. Jung, H. Zheng, H. Jang, J. Song, B. Chen, J. Lee",
   "year": 2026,
   "title": "CamoDocs: A Poisoning Attack Against Retrieval-Augmented Language Models Using Camouflaged Documents",
-  "venue": "arXiv preprint",
-  "url": "https://arxiv.org/abs/2608.28389"
+  "venue": "EMNLP",
+  "url": "https://aclanthology.org/2026.emnlp-main.477/",
+  "pages": "10954-10979"
  },
  {
   "key": "crcp",
@@ -157,7 +160,7 @@
   "short": "",
   "authors": "P. K. Pathak, T. K. Sharma",
   "year": 2026,
-  "title": "Coverage Is Not Containment: A Fundamental Limit of Admission-Time Defenses Against Coordinated Poisoning",
+  "title": "Coverage Is Not Containment: A Fundamental Limit of Admission-Time Defenses Against Coordinated Poisoning of Vector Retrieval",
   "venue": "arXiv preprint",
   "url": "https://arxiv.org/abs/2608.16044"
  },
@@ -176,8 +179,9 @@
   "authors": "Z. Wang, D. He, Z. Zhang, et al.",
   "year": 2026,
   "title": "Combating Knowledge Corruption in Agent Systems: A Byzantine-Tolerant Secure Collaborative RAG Framework",
-  "venue": "arXiv preprint",
-  "url": "https://arxiv.org/abs/2608.04366"
+  "venue": "Proceedings of the ACM Web Conference (WWW)",
+  "url": "https://doi.org/10.1145/3774904.3792200",
+  "pages": "2661-2672"
  },
  {
   "key": "radar",
@@ -203,8 +207,9 @@
   "authors": "H. Cho, J.-Y. Lee",
   "year": 2026,
   "title": "RARE: Redundancy-Aware Retrieval Evaluation Framework for High-Similarity Corpora",
-  "venue": "arXiv preprint",
-  "url": "https://arxiv.org/abs/2604.19047"
+  "venue": "ACL",
+  "url": "https://aclanthology.org/2026.acl-long.923/",
+  "pages": "20160-20185"
  },
  {
   "key": "sybil",
@@ -216,15 +221,6 @@
   "url": "https://doi.org/10.1007/3-540-45748-8_24"
  },
  {
-  "key": "hampel",
-  "short": "",
-  "authors": "F. R. Hampel",
-  "year": 1971,
-  "title": "A General Qualitative Definition of Robustness",
-  "venue": "The Annals of Mathematical Statistics",
-  "url": "https://doi.org/10.1214/aoms/1177693054"
- },
- {
   "key": "byzantine",
   "short": "",
   "authors": "L. Lamport, R. Shostak, M. Pease",
@@ -232,5 +228,60 @@
   "title": "The Byzantine Generals Problem",
   "venue": "ACM Transactions on Programming Languages and Systems",
   "url": "https://doi.org/10.1145/357172.357176"
+ },
+ {
+  "key": "pandey",
+  "short": "Pandey et al., 2026",
+  "authors": "A. Pandey, A. Jain, L. Chen, C. Maple, C. Panchev",
+  "year": 2026,
+  "title": "Certified Multi-Source Integrity for Structured Agent Actions",
+  "venue": "Proceedings of the Fourth UK AI Conference, PMLR 348",
+  "pages": "134-147",
+  "url": "https://arxiv.org/abs/2609.34245"
+ },
+ {
+  "key": "coordguard",
+  "short": "Li et al., 2026",
+  "authors": "Z. Li, Q. Guo, J. Xu",
+  "year": 2026,
+  "title": "Consistency Is the Attack Surface: Detecting Coordinated Retrieval Poisoning with Embedding Geometry",
+  "venue": "arXiv preprint",
+  "url": "https://arxiv.org/abs/2610.24834"
+ },
+ {
+  "key": "toxicrag",
+  "short": "Lu et al., 2026",
+  "authors": "H. Lu, J. Li, X. Zhu, X. Li",
+  "year": 2026,
+  "title": "ToxicRAG: Compromising Retrieval-Augmented Generation Systems via Single-Shot Knowledge Poisoning Attacks",
+  "venue": "arXiv preprint",
+  "url": "https://arxiv.org/abs/2609.11082"
+ },
+ {
+  "key": "ragshield",
+  "short": "Patil, 2026",
+  "authors": "K. Patil",
+  "year": 2026,
+  "title": "RAGShield: Detecting Numerical Claim Manipulation in Government RAG Systems",
+  "venue": "arXiv preprint",
+  "url": "https://arxiv.org/abs/2604.00387"
+ },
+ {
+  "key": "rankingnot",
+  "short": "Kumar and Sahaym, 2026",
+  "authors": "P. Kumar, A. Sahaym",
+  "year": 2026,
+  "title": "Ranking Is Not Deciding: Benchmark Shortcuts and Operating-Point Collapse in Query-Time RAG Poisoning Defenses",
+  "venue": "arXiv preprint",
+  "url": "https://arxiv.org/abs/2610.33849"
+ },
+ {
+  "key": "illusory",
+  "short": "Ghassabi et al., 2026",
+  "authors": "M. Ghassabi, A. Ebrahimi, S. Hakim, H. B. Kashani, Z. Zojaji, A. M. Fard",
+  "year": 2026,
+  "title": "Illusory Truth or Salient Anomaly? Model-Dependent Responses to Repeated Poisoned Passages in RAG-Style Contexts",
+  "venue": "arXiv preprint",
+  "url": "https://arxiv.org/abs/2610.41012"
  }
 ]
