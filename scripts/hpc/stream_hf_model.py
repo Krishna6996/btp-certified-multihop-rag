@@ -16,7 +16,7 @@ import json, os, shlex, subprocess, sys, time, urllib.request
 
 USER = os.environ.get("HPC_USER", "ee3230213")
 HOST = os.environ.get("HPC_HOST", "hpc.iitd.ac.in")       # HPC_HOST=pragya.iitd.ac.in for PARAM Pragya
-SCRATCH = f"/scratch/ee/btech/{USER}/btp/models"
+SCRATCH = os.environ.get("HPC_MODELS", f"/scratch/ee/btech/{USER}/btp/models")       # Pragya: ~/flash/btp/models, as an absolute path
 SSH = ["ssh", "-o", f"ControlPath={os.path.expanduser('~')}/.ssh/cm-{USER}@{HOST}:22", "-o", "BatchMode=yes", f"{USER}@{HOST}"]
 SKIP = (".gitattributes",)
 LIST_ONLY = "--list" in sys.argv
@@ -26,6 +26,7 @@ def wanted(sib):
     """Weights, configs and tokenizers only: no ONNX/OpenVINO/TF exports or duplicate .bin weights."""
     names = [x["rfilename"] for x in sib]
     has_st = any(n.endswith(".safetensors") for n in names)
+    has_shards = any(n.startswith("model-") and n.endswith(".safetensors") for n in names)
     out = []
     for x in sib:
         n, l = x["rfilename"], x["rfilename"].lower()
@@ -33,6 +34,8 @@ def wanted(sib):
                                              "imgs/", "images/", "assets/", ".png", ".jpg", ".jpeg", ".gif", ".webp", ".pdf")):
             continue
         if has_st and "pytorch_model" in l and l.endswith(".bin"):
+            continue
+        if has_shards and l.startswith("consolidated"):       # Mistral repos ship the same weights twice
             continue
         out.append(x)
     return out
@@ -73,18 +76,29 @@ def main(repo):
             print(f"  ok already: {f}", flush=True)
             continue
         url = f"https://huggingface.co/{repo}/resolve/{rev}/{f}"
-        for attempt in range(1, 4):
+        for attempt in range(1, 13):                          # a dropped connection resumes from the bytes already on the cluster
             t0 = time.time()
-            cur = subprocess.Popen(["curl", "-sSL", "--fail", "--retry", "3", url], stdout=subprocess.PIPE)
-            put = subprocess.run(SSH + [f"mkdir -p {parent} && cat > {path}.part && mv {path}.part {path}"], stdin=cur.stdout)
-            cur.stdout.close()
-            cur.wait()
-            if cur.returncode == 0 and put.returncode == 0 and ok():
-                print(f"  done: {f} ({size / 1e9:.2f} GB, {size / 1e6 / max(1, time.time() - t0):.0f} MB/s)", flush=True)
+            offset = int(remote(f"stat -c %s {path}.part 2>/dev/null || echo 0", check=False) or 0)
+            if offset > size:
+                remote(f"rm -f {path}.part"); offset = 0
+            finish = f"if [ \"$(stat -c %s {path}.part)\" = \"{size}\" ]; then mv {path}.part {path}; fi"
+            if offset == size:
+                remote(finish); code, sent = 0, 0
+            else:
+                cur = subprocess.Popen(["curl", "-sSL", "--fail", "--retry", "3"] + (["-r", f"{offset}-"] if offset else []) + [url], stdout=subprocess.PIPE)
+                put = subprocess.run(SSH + [f"mkdir -p {parent} && cat >> {path}.part && {finish}"], stdin=cur.stdout)
+                cur.stdout.close()
+                cur.wait()
+                code, sent = cur.returncode or put.returncode, size - offset
+            if code == 0 and ok():
+                print(f"  done: {f} ({size / 1e9:.2f} GB, {sent / 1e6 / max(1, time.time() - t0):.1f} MB/s)", flush=True)
                 break
-            print(f"  retry {attempt}: {f} (curl {cur.returncode}, ssh {put.returncode})", flush=True)
+            if str(size) == remote(f"stat -c %s {path} 2>/dev/null || echo -1", check=False):
+                remote(f"rm -f {path}")                       # complete but failed its checksum: start this file again
+            print(f"  retry {attempt}: {f} (exit {code}, resuming from {remote(f'stat -c %s {path}.part 2>/dev/null || echo 0', check=False)} bytes)", flush=True)
+            time.sleep(10)
         else:
-            sys.exit(f"FAILED after 3 attempts: {f}")
+            sys.exit(f"FAILED after 12 attempts: {f}")
     remote(f"cat > {shlex.quote(dest + '/DOWNLOAD_MANIFEST.json')} <<'EOF'\n" + json.dumps({"repo": repo, "revision": rev, "files": len(files), "bytes": total}) + "\nEOF")
     print(f"verified {len(files)} files of {repo} at revision {rev}", flush=True)
 
