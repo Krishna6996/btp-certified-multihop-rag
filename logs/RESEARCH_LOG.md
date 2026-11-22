@@ -4756,3 +4756,19 @@ The bridge: hops certified on the capped list at budget c x f, with how many cha
 - C2b-P2: it does so at least five times as often as the run-time check, on each dataset.
 
 **Stopping rule.** Judge and reader calls capped at $3 in total. One run.
+
+## C3-PREREG | 2026-11-22T07:31:41Z | [PLAN] Validating the census
+
+**Why.** Task C3 of docs/SUBMISSION_PLAN.md. The census depends on a model judge whose precision against people has not been measured, and it counts every article as independent.
+
+**Hand labels** (`experiments/c3_census_validation.py sheet`, `docs/judge_validation/census_sheet.csv`). 200 (hop, passage) pairs drawn with seed 20261122 from the census judge's verdicts, 50 in each cell of dataset by decision, shuffled, with the decisions kept out of the sheet. Two people label independently. No model labels them.
+
+**Predictions on the hand labels**, scored once both are done, on items where both people agree.
+- C3-P1: the judge's precision on "yes" is at least 85% on each dataset.
+- C3-P2: at most 25% of its "no" decisions are ones people call "yes", on each dataset.
+- C3-P3: agreement between the two people, Cohen's kappa, is at least 0.70.
+
+**Near-duplicate articles** (`dedup`). Articles supporting a hop are joined when the passages that gave the vote have 5-word shingle Jaccard at least 0.5, the threshold fixed in B6, and each group counts once.
+- C3-P4: counting near-duplicates once lowers the 3+ row by at most 3 points, for both the voting and the grounded counts, on each dataset.
+
+**Stopping rule.** One pass. The sheet is not regenerated after anyone starts labelling.
