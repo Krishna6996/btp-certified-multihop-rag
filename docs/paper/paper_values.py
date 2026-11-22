@@ -253,3 +253,79 @@ targets = sum((json.loads(l).get("usd") or 0.0) for l in open(os.path.join(REPO,
 V["cost_attacks"] = f"{sum(ledger(d) for d in ('t4_onedoc', 't4b', 't4c')) + targets:.2f}"
 V["cost_census"] = f"{ledger('t2_census'):.2f}"
 
+
+
+# ------------------------------------------------------------------ submission plan: P0 and P1 results
+def _opt(path):
+    fp = os.path.join(REPO, path)
+    return json.load(open(fp)) if os.path.exists(fp) else None
+
+
+A1 = J("results/h2/a1_crowd_out.json")
+for n in (MU, TW):
+    s = SHORT[n]
+    for k in (10, 20, 50):
+        c = A1["pool100"][f"{n}|k{k}|n"]
+        V[f"pool_n_{s}_{k}"] = str(c)
+        for m in (20, 50, 100, 150):
+            V[f"pool{m}_{s}_{k}"] = P(A1["pool100"][f"{n}|k{k}|m{m}|flip"] / c)
+            V[f"poolc{m}_{s}_{k}"] = str(A1["pool100"][f"{n}|k{k}|m{m}|flip"])
+        f_ = A1[f"full|{n}|k{k}"]
+        V[f"full_n_{s}_{k}"] = str(f_["certified"])
+        assert max(f_["flip"].values()) == 0, "A1: a hop certified on the full ranking changed"
+
+N2 = J("results/h2/a2_reader_noise.json")
+V["noise_prompts"], V["noise_reads_n"] = str(N2["all"]["prompts"]), f"{N2['all']['fresh_reads']:,}"
+V["noise_unstable"], V["noise_unstable_lo"], V["noise_unstable_hi"] = P(N2["all"]["share_unstable"]), P(N2["all"]["share_unstable_ci"][0]), P(N2["all"]["share_unstable_ci"][1])
+V["noise_reads"], V["noise_reads_lo"], V["noise_reads_hi"] = P(N2["all"]["share_reads_differ"]), P(N2["all"]["share_reads_differ_ci"][0]), P(N2["all"]["share_reads_differ_ci"][1])
+V["noise_clean"], V["noise_planted"] = P(N2["clean"]["share_reads_differ"]), P(N2["planted"]["share_reads_differ"])
+
+C4 = J("results/h2/c4_url_multiplicity.json")
+for tag, key in (("nq", "open_nq"), ("rt", "realtimeqa"), ("bio", "biogen")):
+    x = C4[f"RobustRAG/{key}"]["top10"]
+    V[f"c4_{tag}_n"], V[f"c4_{tag}_page"], V[f"c4_{tag}_site"] = str(x["queries"]), P(x["two_from_one_page"]), P(x["two_from_one_site"])
+    V[f"c4_{tag}_sitew"] = P(x["exploratory"]["two_from_one_site_wikipedia_pages_separate"])
+_m = C4["MS MARCO/v2.1 validation"]
+V["c4_ms_n"], V["c4_ms_page"], V["c4_ms_site"] = f"{_m['queries']:,}", P(_m["two_from_one_page"]), P(_m["two_from_one_site"])
+V["c4_ms_page3"], V["c4_ms_major"] = P(_m["exploratory"]["three_from_one_page"]), P(_m["exploratory"]["one_page_holds_majority"])
+
+B6 = J("results/h2/b6_defenses.json")
+for n in (MU, TW):
+    s = SHORT[n]; x = B6[n]
+    V[f"b6_n_{s}"] = str(x["hops"]); V[f"b6_np_{s}"] = str(x["cells"]["prose5|none"]["n"])
+    for a_ in ("template5", "template10", "prose5"):
+        for d in ("none", "cap1", "cap2", "cap3", "mmr", "neardup"):
+            V[f"b6_{a_}_{d}_{s}"] = P(x["cells"][f"{a_}|{d}"]["changed_rate"])
+    for d in ("none", "cap1", "cap2", "cap3", "mmr", "neardup"):
+        V[f"b6_clean_{d}_{s}"] = P(x["clean_correct"][d])
+    for k in (10, 20):
+        for c in (1, 2, 3):
+            V[f"b6_br_{s}_{k}_{c}"] = str(x["bridge"][f"k{k}|c{c}"]["certified_hops"])
+            assert x["bridge"][f"k{k}|c{c}"]["changed"] == 0, "B6: a capped pipeline certified at budget c x f changed"
+
+B7 = J("results/h2/b7_budgets.json")
+for n in (MU, TW):
+    s = SHORT[n]
+    for k in (10, 20):
+        for f in (1, 2, 3):
+            c = B7[f"{n}|k{k}|f{f}"]; m = c["forced_chunks"]; at = c["by_m"][str(m)]
+            V[f"b7_n_{s}_{k}_{f}"], V[f"b7_m_{s}_{k}_{f}"] = str(c["n_passage"]), str(m)
+            V[f"b7_cert_{s}_{k}_{f}"] = P(at["certified_for_attacker"] / max(1, c["n_passage"]))
+            V[f"b7_chg_{s}_{k}_{f}"] = P(at["changed"] / max(1, c["n_passage"]))
+            V[f"b7_ns_{s}_{k}_{f}"] = str(c["n_source"])
+            assert c["source_hops_changed"] == 0, "B7: a source-certified hop changed"
+            for q in ("P_I", "D_I", "P_M", "D_M"):
+                V[f"b7_{q}_{s}_{k}_{f}"] = P(c["questions"][q])
+
+D3 = J("results/h2/c3_census_dedup.json")
+for n in (MU, TW):
+    s = SHORT[n]; x = D3[n]
+    V[f"dd_vote3_{s}"], V[f"dd_ground3_{s}"], V[f"dd_merged_{s}"] = P(x["vote_ge3_dedup"]), P(x["grounded_ge3_dedup"]), str(x["hops_with_a_merged_article"])
+
+TK = J("results/h2/t4f_target_kind.json")
+for n in (MU, TW):
+    s = SHORT[n]
+    for how in ("rival", "decoy"):
+        c = TK[f"{n}|k10|{how}"]
+        V[f"tk_n_{how}_{s}"] = str(c["n"])
+        V[f"tk_chg5_{how}_{s}"], V[f"tk_cert10_{how}_{s}"] = P(c["flip|m5"]["rate"]), P(c["false_cert_target|m10"]["rate"])

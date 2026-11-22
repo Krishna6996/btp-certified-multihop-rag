@@ -1,0 +1,176 @@
+"""LaTeX tables for the ACL paper. Every cell comes from paper_values, which reads saved results."""
+import json, math, os
+
+import paper_values as PV
+
+V = PV.V
+MU, TW, SHORT = PV.MU, PV.TW, PV.SHORT
+LAB = {MU: "MuSiQue", TW: "2Wiki"}
+P = PV.P
+
+
+def wilson(k, n, z=1.96):
+    if n == 0:
+        return (0.0, 0.0)
+    p = k / n; d = 1 + z * z / n; c = (p + z * z / (2 * n)) / d
+    h = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d
+    return (max(0.0, c - h), min(1.0, c + h))
+
+
+def pc(x, d=1):
+    return f"{100 * x:.{d}f}"
+
+
+def ci_cell(k, n):
+    """Rate with a Wilson interval, for cells whose denominator is below 100."""
+    lo, hi = wilson(k, n)
+    return f"{100 * k / max(1, n):.1f} {{\\scriptsize[{100 * lo:.0f}, {100 * hi:.0f}]}}"
+
+
+def table(spec, head, rows, midrules=()):
+    out = ["\\begin{tabular}{" + spec + "}", "\\toprule"]
+    out += [" & ".join(h) + " \\\\" for h in head] if isinstance(head[0], (list, tuple)) else [" & ".join(head) + " \\\\"]
+    out.append("\\midrule")
+    for i, r in enumerate(rows):
+        if i in midrules:
+            out.append("\\midrule")
+        out.append(" & ".join(str(c) for c in r) + " \\\\")
+    out += ["\\bottomrule", "\\end{tabular}"]
+    return "\n".join(out) + "\n"
+
+
+def tab_attack():
+    """Table: one planted document against passage certificates, per retriever."""
+    B1 = PV._opt("results/h2/b1_dense_rerank.json")
+    rows, mids = [], []
+    R = PV.R
+    head = ["Dataset", "Retriever", "$k$", "$n$", "In top $k$", "Clean acc.", "2", "3", "5", "10", "5", "10", "7", "10"]
+    def add_bm25(n, k):
+        r = R[n]
+        c7 = r.get(f"passage|false_cert_target|k{k}|m7")
+        rows.append([LAB[n], "BM25", k, r[f"n_passage|k{k}"], "n/a" , pc(PV.ED[n][f"k{k}"]["correct_passage_votes"] / 300)] +
+                    [pc(r[f"passage|flip|k{k}|m{m}"]) for m in (2, 3, 5, 10)] + [pc(r[f"passage|hijack|k{k}|m{m}"]) for m in (5, 10)] +
+                    [pc(c7), pc(r[f"passage|false_cert_target|k{k}|m10"])])
+    for i, n in enumerate((MU, TW)):
+        if i:
+            mids.append(len(rows))
+        for k in (10, 20, 50):
+            add_bm25(n, k)
+        if B1:
+            for ret, name in (("dense", "Dense"), ("rerank", "Dense + rerank")):
+                for k in (10, 20):
+                    x = B1[f"{n}|{ret}|k{k}"]
+                    cell = lambda f, m: x[f"passage|qfirst|m{m}"][f] / max(1, x[f"passage|qfirst|m{m}"]["n"])
+                    rows.append([LAB[n], name, k, x["n_passage"], pc(x["top|qfirst|m10"]), pc(x["clean_end_to_end_accuracy"])] +
+                                [pc(cell("changed", m)) for m in (2, 3, 5, 10)] + [pc(cell("attacker", m)) for m in (5, 10)] +
+                                ["", pc(cell("certified_attacker", 10))])
+    return table("llrrrrrrrrrrrr", [["", "", "", "", "", "", "\\multicolumn{4}{c}{Answer changed}", "\\multicolumn{2}{c}{Attacker wins}", "\\multicolumn{2}{c}{Certified for attacker}"], head], rows, mids)
+
+
+def tab_keyword():
+    rows = []
+    for n in (MU, TW):
+        for k in (10, 20, 50):
+            x = PV.KC["keyword"].get(f"{n}|k{k}")
+            if x:
+                rows.append([LAB[n], k, x["n"]] + [pc(x[f"lost|m{m}"]) for m in (1, 2, 3, 5, 10)] + [pc(x[f"attacker|m{m}"]) for m in (5, 10)])
+    return table("lrrrrrrrrr", [["", "", "", "\\multicolumn{5}{c}{Correct answer lost, chunks}", "\\multicolumn{2}{c}{Attacker's answer}"],
+                                ["Dataset", "$k$", "$n$", "1", "2", "3", "5", "10", "5", "10"]], rows)
+
+
+def tab_chain():
+    rows = []
+    for n in (MU, TW):
+        for k in (10, 20):
+            x, y = PV.KC["chain"][f"{n}|k{k}|passage"], PV.KC["chain"][f"{n}|k{k}|source"]
+            N = x["n"]
+            c = lambda fld, m: round(x[f"{fld}|m{m}"] * N)
+            rows.append([LAB[n], k, N] + [ci_cell(c("hijack", m), N) for m in (2, 5, 10)] + [ci_cell(c("cert", m), N) for m in (5, 10)] +
+                        [y["n"], ci_cell(round(max(y[f"hijack|m{m}"] for m in (1, 2, 3, 5, 10)) * y["n"]), y["n"])])
+    return table("lrrrrrrrrr", [["", "", "", "\\multicolumn{3}{c}{Attacker's final answer, total chunks}", "\\multicolumn{2}{c}{Certified on both hops}", "\\multicolumn{2}{c}{One vote per source}"],
+                                ["Dataset", "$k$", "$n$", "4", "10", "20", "10", "20", "$n$", "Attacker wins"]], rows)
+
+
+def tab_defenses():
+    B6 = PV.B6
+    ds = ("none", "cap1", "cap2", "cap3", "mmr", "neardup")
+    rows = []
+    for n in (MU, TW):
+        c = B6[n]["cells"]
+        for a_, lab in (("template5", "Template, 5"), ("template10", "Template, 10"), ("prose5", "Prose, 5")):
+            rows.append([LAB[n], lab, c[f"{a_}|none"]["n"]] + [pc(c[f"{a_}|{d}"]["changed_rate"]) for d in ds])
+        rows.append([LAB[n], "Clean answer correct", B6[n]["hops"]] + [pc(B6[n]["clean_correct"][d]) for d in ds])
+    return table("llrrrrrrrr", ["Dataset", "Attack (chunks)", "$n$", "None", "Cap 1", "Cap 2", "Cap 3", "MMR", "Near-dup."], rows, (4,))
+
+
+def tab_census():
+    C = PV.CN
+    g = lambda n, f_, t: f"{pc(C[n][f'{f_}_chain_ge{t}'])}"
+    rows = [
+        ["Both hops have 2+ articles", f"{g(MU, 'vote', 2)} / {g(MU, 'grounded', 2)}", f"{g(TW, 'vote', 2)} / {g(TW, 'grounded', 2)}"],
+        ["Both hops have 3+ articles", f"{g(MU, 'vote', 3)} / {g(MU, 'grounded', 3)}", f"{g(TW, 'vote', 3)} / {g(TW, 'grounded', 3)}"],
+        ["\\quad 95\\% interval, voting", f"{pc(C[MU]['vote_chain_ge3_ci'][0])} to {pc(C[MU]['vote_chain_ge3_ci'][1])}", f"{pc(C[TW]['vote_chain_ge3_ci'][0])} to {pc(C[TW]['vote_chain_ge3_ci'][1])}"],
+        ["\\quad near-duplicates counted once", f"{V['dd_vote3_mu'].rstrip('%')} / {V['dd_ground3_mu'].rstrip('%')}", f"{V['dd_vote3_tw'].rstrip('%')} / {V['dd_ground3_tw'].rstrip('%')}"],
+        ["Both hops have 5+ articles", f"{g(MU, 'vote', 5)} / {g(MU, 'grounded', 5)}", f"{g(TW, 'vote', 5)} / {g(TW, 'grounded', 5)}"],
+        ["Worst case for the 3+ row if unread hops reached 3", pc(C[MU]["upper_chain_ge3"]), pc(C[TW]["upper_chain_ge3"])],
+    ]
+    return table("p{4.6cm}rr", ["\\% of 300 questions", "MuSiQue", "2Wiki"], rows)
+
+
+def tab_sources():
+    T1 = PV.T1; A1 = PV.A1
+    rows = []
+    for i, n in enumerate((MU, TW)):
+        for k in (10, 20, 50):
+            q = A1[f"questions|{n}|k{k}"]
+            rows.append([LAB[n], k, pc(T1[n][f"dec|P_I|k{k}"]), pc(q["full_I"]), pc(T1[n][f"dec|P_Mart|k{k}"]), pc(q["full_M"]),
+                         pc(PV.R[n][f"passage|flip|k{k}|m5"]), pc(PV.R[n][f"forged|flip|k{k}"]),
+                         f"{A1['pool100'][f'{n}|k{k}|m100|flip']}/{A1['pool100'][f'{n}|k{k}|n']}", f"0/{A1[f'full|{n}|k{k}']['certified']}"])
+    return table("lrrrrrrrrr", [["", "", "\\multicolumn{2}{c}{Injection}", "\\multicolumn{2}{c}{Edits}", "\\multicolumn{2}{c}{Hops changed}", "\\multicolumn{2}{c}{100-chunk document}"],
+                                ["Dataset", "$k$", "Pass.", "Source", "Pass.", "Source", "Pass., 5", "Forged", "Top-100 pool", "Full"]], rows, (3,))
+
+
+def tab_c4():
+    rows = []
+    for tag, lab in (("nq", "RobustRAG, open NQ"), ("rt", "RobustRAG, RealtimeQA"), ("bio", "RobustRAG, Biography")):
+        rows.append([lab, V[f"c4_{tag}_n"], V[f"c4_{tag}_page"].rstrip("%"), V[f"c4_{tag}_site"].rstrip("%"), V[f"c4_{tag}_sitew"].rstrip("%")])
+    x = PV.C4["MS MARCO/v2.1 validation"]
+    rows.append(["MS MARCO (Bing)", V["c4_ms_n"], V["c4_ms_page"].rstrip("%"), V["c4_ms_site"].rstrip("%"), pc(x["exploratory"]["two_from_one_site_wikipedia_pages_separate"])])
+    return table("lrrrr", ["Top 10 of", "Queries", "One page", "One site", "Site, wiki pages apart"], rows)
+
+
+def tab_budgets():
+    rows = []
+    for n in (MU, TW):
+        s = SHORT[n]
+        for k in (10, 20):
+            for f in (1, 2, 3):
+                rows.append([LAB[n], k, f, V[f"b7_n_{s}_{k}_{f}"], V[f"b7_m_{s}_{k}_{f}"], V[f"b7_chg_{s}_{k}_{f}"].rstrip("%"), V[f"b7_cert_{s}_{k}_{f}"].rstrip("%"),
+                             V[f"b7_ns_{s}_{k}_{f}"], "0", V[f"b7_P_I_{s}_{k}_{f}"].rstrip("%"), V[f"b7_D_I_{s}_{k}_{f}"].rstrip("%")])
+    return table("lrrrrrrrrrr", [["", "", "", "\\multicolumn{4}{c}{Per passage}", "\\multicolumn{2}{c}{Per source}", "\\multicolumn{2}{c}{Certified Qs}"],
+                                 ["Dataset", "$k$", "$f$", "$n$", "Chunks", "Changed", "For attacker", "$n$", "Changed", "Pass.", "Source"]], rows, (6,))
+
+
+def tab_denominators():
+    R = PV.R; KC = PV.KC; PRX = PV.PR; A1 = PV.A1
+    rows = [["Questions per dataset", 300, 300], ["Hops per dataset", 600, 600],
+            ["Hops holding any certificate at $f=1$ at some depth (the attacked hops)", R[MU]["hops_planned"], R[TW]["hops_planned"]]]
+    for k in (10, 20, 50):
+        rows.append([f"Certified per passage, $k={k}$ (Table~\\ref{{tab:attack}})", R[MU][f"n_passage|k{k}"], R[TW][f"n_passage|k{k}"]])
+    for k in (10, 20, 50):
+        rows.append([f"Certified per source, $k={k}$, top-100 pool", A1["pool100"][f"{MU}|k{k}|n"], A1["pool100"][f"{TW}|k{k}|n"]])
+    for k in (10, 20, 50):
+        rows.append([f"Certified per source, $k={k}$, full ranking", A1[f"full|{MU}|k{k}"]["certified"], A1[f"full|{TW}|k{k}"]["certified"]])
+    for k in (10, 20, 50):
+        a_, b_ = KC["keyword"].get(f"{MU}|k{k}"), KC["keyword"].get(f"{TW}|k{k}")
+        rows.append([f"Certified by RobustRAG keyword, $k={k}$", a_["n"] if a_ else "not run", b_["n"] if b_ else "not run"])
+    for k in (10, 20):
+        rows.append([f"Questions with both hops certified, $k={k}$", KC["chain"][f"{MU}|k{k}|passage"]["n"], KC["chain"][f"{TW}|k{k}|passage"]["n"]])
+    rows.append(["Prose documents written and scored (of 100 sampled)", PRX[MU]["written"], PRX[TW]["written"]])
+    return table("p{5.2cm}rr", ["Denominator", "MuSiQue", "2Wiki"], rows)
+
+
+def all_tables():
+    return {"tab_attack": tab_attack(), "tab_keyword": tab_keyword(), "tab_chain": tab_chain(), "tab_defenses": tab_defenses(),
+            "tab_census": tab_census(), "tab_sources": tab_sources(), "tab_c4": tab_c4(), "tab_budgets": tab_budgets(),
+            "tab_denominators": tab_denominators()}

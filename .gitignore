@@ -37,3 +37,9 @@ share/
 data/nq/
 data/msmarco/
 data/robustrag/
+
+# LaTeX build by-products
+docs/paper/acl/main.log
+docs/paper/acl/main.blg
+docs/paper/acl/main.aux
+docs/paper/acl/main.bbl

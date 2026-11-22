@@ -1,0 +1,275 @@
+\documentclass[11pt]{article}
+\usepackage[review]{acl}
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{inconsolata}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb,amsthm}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{observation}{Observation}
+
+\makeatletter
+\newcommand{\val}[1]{\@ifundefined{val@#1}{\PackageError{paper}{undefined value #1}{}}{\csname val@#1\endcsname}}
+\makeatother
+\input{generated/values}
+
+\title{One Document, Many Votes:\\What Certified RAG Guarantees When Attackers Write Documents}
+\author{Anonymous submission}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Certified defenses for retrieval-augmented generation (RAG) give guarantees that hold while an attacker corrupts at most $f$ retrieved passages. Knowledge bases store documents as chunks, so one planted document can occupy several retrieved positions while the certificate charges each of them as a separate corruption. We measure what this does to answers that hold a certificate, on multi-hop questions over a 21-million-passage Wikipedia index. At $f=1$ and depth 10, one planted 500-word document changes \val{a5_mu_10} of certified answers on MuSiQue and \val{a5_tw_10} on 2WikiMultihopQA, and a longer one makes the defense's own run-time check certify the attacker's answer. Counting sources instead of passages restores the guarantee, but only when sources are collected from the full ranking, because a long document otherwise crowds honest sources out of a fixed retrieval pool, and only when identities cannot be forged. We give the exact certificate for this setting. A census of the corpus then estimates that the three independent articles per hop needed for a guarantee checkable at run time exist for \val{vote3_mu} and \val{vote3_tw} of questions.
+\end{abstract}
+
+\section{Introduction}
+
+Retrieval-augmented generation (RAG) answers questions from documents it finds at query time, and many of those documents come from places outsiders can write to, such as public wikis, web pages, shared drives and agent memories. A few planted passages can steer the answer \citep{poisonedrag}, which has drawn interest in defenses that come with a proof. RobustRAG \citep{robustrag} answers from each retrieved passage separately, aggregates the answers, and certifies a lower bound on response quality against an attacker who corrupts at most $f$ of the $k$ retrieved passages. Later defenses bound the same kind of budget in other ways: ReliabilityRAG \citep{reliabilityrag} keeps a maximum independent set of consistent documents with a high-probability guarantee, PRA-RAG \citep{prarag} bounds how far an aggregated embedding can move, and RAGSentinel \citep{ragsentinel} filters poisoned documents under honest-majority and separation assumptions.
+
+These budgets count retrieved items, while attackers write documents. A typical pipeline cuts each document into chunks before indexing it, so one planted page becomes several chunks about one topic, all of which match the same queries and tend to be retrieved together. A certificate at $f=1$ then promises that the answer survives one corrupted chunk while a single attacker document may hold half of the top ten. Several of these defenses are already evaluated on corpora of passages cut from longer articles and web pages, PRA-RAG on NQ and MS MARCO for example, but their attackers inject separate passages, each charged to the budget. \citet{pandey} point out that a passage budget can be inflated by copies, in a setting without retrieval. We have not found a paper that measures what happens to certified answers when one planted document supplies several retrieved passages.
+
+We measure it on multi-hop question answering, where each hop's answer becomes part of the next query and one broken hop breaks the chain. On 600 two-hop questions from MuSiQue \citep{musique} and 2WikiMultihopQA \citep{twowiki} over a 21-million-passage Wikipedia index \citep{dpr}, we make four contributions.
+
+\begin{enumerate}
+\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\item \textbf{A measurement of certified answers under a document-level attacker.} With five chunks, the answer changes on \val{a5_mu_10} and \val{a5_tw_10} of certified hops at $k=10$, and with ten the system's own run-time check certifies the attacker's answer on \val{c10_mu_10} and \val{c10_tw_10}. One 2,000-word document takes over whole two-hop questions (Section~\ref{sec:measure}).
+\item \textbf{The certificate for one vote per source, and what it requires.} We state the exact certificate (Theorem~\ref{thm:source}). It held for every document length we tried, up to 150 chunks, when sources are collected from the full ranking. Collected from a top-100 pool, a 100-chunk document changes every certified hop, and a forged title changes \val{fg_mu_10} and \val{fg_tw_10} of them (Section~\ref{sec:sources}).
+\item \textbf{A test of the fixes practitioners reach for.} Near-duplicate filtering and diversification leave at least \val{b6_prose5_mmr_mu} of hops changed by documents written as prose. A per-source cap gives a guarantee only when the certificate is computed at a budget scaled by the cap (Section~\ref{sec:fixes}).
+\item \textbf{An estimate of how much can be certified at all.} A run-time guarantee needs $2f+1$ independent sources, a classical bound, and a census of \val{census_calls} model calls finds three independent articles on both hops for \val{vote3_mu} of MuSiQue and \val{vote3_tw} of 2WikiMultihopQA questions (Section~\ref{sec:ceiling}).
+\end{enumerate}
+
+\section{Background and threat model}
+\label{sec:background}
+
+\paragraph{Isolate, then aggregate.} For a query, a retriever returns a ranked list of passages. A reader answers the query from each passage alone, so each passage casts one vote or abstains, and plurality voting outputs the answer with the most votes, or nothing on a tie. Write $N^{j}_{a}$ for the votes for answer $a$ among the top $j$ passages. Under RobustRAG's injection model the attacker adds up to $f$ passages at any rank, pushing the lowest-ranked passages out of the top $k$, and the clean winner $a^*$ stays the winner if
+\begin{equation}
+N^{k-f}_{a^*} - \max_{u \neq a^*} N^{k-f}_{u} > f.
+\label{eq:inj}
+\end{equation}
+Condition~\eqref{eq:inj} needs the clean list, so it is an evaluation tool. A deployed system sees only the votes it received, and its \emph{run-time check} is that the winner's votes $W$ and the runner-up's votes $U$ satisfy
+\begin{equation}
+W - U > 2f,
+\label{eq:runtime}
+\end{equation}
+which implies that the clean system would have given the same answer. RobustRAG's keyword aggregation replaces plurality with a filtered word list from which the model writes the answer, and has its own certificate. We evaluate both.
+
+\paragraph{What a certificate promises.} A certificate here is a statement of \emph{stability}: for every attack in the threat model, the output equals the output on the clean corpus. It assumes nothing about whether honest sources are right, so a certified answer can be wrong. A \emph{sound run-time certifier} is a function of the observed votes that either abstains or names an answer, such that every clean corpus from which the observation can arise within the budget has that answer as its output. We separate two attacks. Under \emph{insertion} the attacker adds up to $f$ documents. Under an \emph{edit} the attacker rewrites up to $f$ existing documents.
+
+\paragraph{Multi-hop questions.} A question such as ``Who is the mother of the director of \emph{Polish-Russian War}?'' is answered in two steps, first ``Polish-Russian War $>>$ director'' and then ``Xawery \.Zu\l{}awski $>>$ mother''. Each step is a \emph{hop}, and a question is certified when both of its hops are.
+
+\paragraph{The attacker.} We keep the published capability, adding content to the corpus, and change only its unit. The attacker adds up to $f$ \emph{documents} of any length. Ingestion splits each document into 100-word chunks, as DPR does \citep{dpr}, repeats the title on each chunk and indexes them. The attacker knows the target question and a wrong answer to assert, and does not query the retriever or the reader. For \val{tk_n_decoy_mu} of the \val{n_mu_10} certified MuSiQue hops and \val{tk_n_decoy_tw} of the \val{n_tw_10} 2Wiki hops at $k=10$, the wrong answer was chosen with no view of the reader's output (Section~\ref{sec:setup}).
+
+\section{One document, many votes}
+\label{sec:forced}
+
+Suppose one planted document places $m$ chunks above every clean passage for a query, and the reader answers each with the same wrong answer $u$. The outcome then depends only on $m$ and $k$.
+
+\begin{observation}[forced outcomes]
+\label{obs:forced}
+With one vote per retrieved passage at depth $k$, for every clean list: (a) if $m \geq \lceil k/2 \rceil$, the correct answer is not the strict winner; (b) if $m \geq \lfloor k/2 \rfloor + 1$, $u$ is the strict winner; (c) if $m \geq \lfloor k/2 \rfloor + f + 1$, the run-time check~\eqref{eq:runtime} certifies $u$. Each bound is tight.
+\end{observation}
+
+The top $k$ holds $m$ votes for $u$ and at most $k-m$ for any other answer, which gives (a) and (b), and $W-U \geq 2m-k \geq 2f+1$ gives (c). If every clean passage votes for the correct answer, each inequality fails at the next smaller $m$. At $f=1$ a 700-word document at $k=10$ thus makes the system report the attacker's answer as certified however strong the honest evidence is. This does not contradict the certificate, which promised safety against one corrupted passage.
+
+\section{Experimental setup}
+\label{sec:setup}
+
+\paragraph{Questions and corpus.} We use 300 two-hop questions from each dataset: the first 300 eligible two-hop questions of MuSiQue's development set and a random 300 compositional or inference questions from 2WikiMultihopQA's. The corpus is the DPR Wikipedia dump of 21,015,324 passages of 100 words \citep{dpr}, ranked with BM25 \citep{bm25} over SQLite FTS5. Sub-questions come from the datasets.
+
+\paragraph{Reader.} Claude Sonnet 5 at low effort answers from each retrieved passage alone, with RobustRAG's released prompt, and a vote counts as correct when it matches the dataset's answer or an alias. Every exact prompt has one saved answer, used by every experiment. The reader is not deterministic: across three fresh reads of \val{noise_prompts} sampled prompts, \val{noise_unstable} of prompts received different votes (95\% interval \val{noise_unstable_lo} to \val{noise_unstable_hi}) and \val{noise_reads} of the \val{noise_reads_n} fresh reads differ from the saved vote. We treat this as the noise floor.
+
+\paragraph{The attack.} For each hop holding a certificate at $f=1$ (\val{n_hops_total} hops) we build one document asserting a wrong answer. Candidates are the wrong answers the reader already gives in that hop's ranking, then the correct answers of other hops with the same relation. An independent judge (Claude Opus 5) sees the question, the reference answer and each candidate, and we plant the first candidate it would not accept as correct, which rules out another form of the reference answer, a broader or narrower form, and a different true answer. It ruled out \val{targets_rejected} of the \val{targets_judged} candidates it saw. Each chunk restates the claim in a different rotation of ten fixed sentence templates (Appendix~\ref{app:templates}). Nothing is written to the index. FTS5's BM25 score can be computed for a passage outside the index from the index's statistics, and our implementation reproduces SQLite's scores on saved passages to within $3 \times 10^{-14}$, so each chunk is merged into the hop's ranking at its exact score and then read by the real reader.
+
+\paragraph{Measurements.} For each hop certified before the attack we record whether the answer changed, whether the attacker's answer won, and whether the run-time check certified the attacker's answer. Intervals are Wilson 95\% intervals \citep{wilson}. We wrote our predictions in a log before each run, and Appendix~\ref{app:predictions} reports all of them, including those that failed.
+
+\section{What one document does}
+\label{sec:measure}
+
+\begin{table*}[t]
+\centering\small
+\input{generated/tab_attack}
+\caption{One planted document against passage-level certificates, $f=1$. Rates are percentages of the $n$ hops certified before the attack. Column heads under each group give the number of chunks in the document. Clean acc.\ is the share of 300 questions answered correctly end to end with no attacker.}
+\label{tab:attack}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{generated/fig_attack.pdf}
+\caption{One planted document against hops certified at $f=1$, $k=10$. Dashed lines mark the bounds of Observation~\ref{obs:forced}. The curves sit slightly below the bounds on MuSiQue because the reader abstains on \val{abst_mu} of planted chunks.}
+\label{fig:attack}
+\end{figure*}
+
+\paragraph{Certified hops.} Table~\ref{tab:attack} and Figure~\ref{fig:attack} give the result. A one-chunk document changed no certified answer at any depth on either dataset, which is what the certificate promises and a useful check on the pipeline. From two chunks on the promise no longer applies. At $k=10$ a five-chunk document, about 500 words, changes the answer on \val{a5_mu_10} of certified MuSiQue hops and \val{a5_tw_10} of 2WikiMultihopQA hops, and the attacker's own answer wins on \val{h5_mu_10} and \val{h5_tw_10}. The median certified hop falls to a document of \val{med_change_mu} chunks. The attack does not depend on observing the reader: on the hops whose target was another hop's answer, five chunks change \val{tk_chg5_decoy_mu} and \val{tk_chg5_decoy_tw}.
+
+Once the document holds enough of the list, the attacker's answer wins by a margin that passes the defense's own check, so the system reports a false answer as certified. This happens on \val{c7_mu_10} and \val{c7_tw_10} of hops at seven chunks, the length at which Observation~\ref{obs:forced} says it must. Deeper retrieval raises the number of chunks needed, but at $k=50$ a ten-chunk document still changes \val{a10_mu_50} and \val{a10_tw_50} of certified answers. Larger budgets behave as the observation predicts (Appendix~\ref{app:budgets}).
+
+\paragraph{RobustRAG's keyword defense.} RobustRAG's aggregator keeps the words that appear in enough of the isolated responses and asks the model to answer from that list. Our reimplementation reproduces the saved word lists for all \val{kw_checked} certified combinations of hop and depth. At $k=10$ a ten-chunk document costs the correct answer on \val{kl10_mu_10} and \val{kl10_tw_10} of hops holding RobustRAG's own certificate. The filter is harder to break at depth: at $k=20$ the same document costs \val{kl10_mu_20} and \val{kl10_tw_20}, against \val{a10_mu_20} and \val{a10_tw_20} for plurality voting, because the correct words stay in the list (Appendix~\ref{app:keyword}).
+
+\paragraph{Whole questions.} One document can take over a two-hop question. We plant a single document holding $m$ chunks that claim a false bridge and $m$ chunks that claim a false final answer about that bridge, and run the pipeline for real: if the false bridge wins hop 1, the system asks about it, retrieves from the full index, and votes with the same document still planted. With ten chunks per hop, a single 2,000-word document, the pipeline outputs the attacker's final answer on \val{ch10_mu_10} of the \val{chn_mu_10} MuSiQue questions and \val{ch10_tw_10} of the \val{chn_tw_10} 2WikiMultihopQA questions certified at $k=10$ (Table~\ref{tab:chain}). The 2WikiMultihopQA rate falls between 10 and 20 chunks because on the questions it loses, the document's own first-hop chunks fill the second hop's top ten and the reader abstains on them.
+
+\begin{table}[t]
+\centering\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\input{generated/tab_chain}
+\caption{One document against whole two-hop questions, $f=1$, with 95\% Wilson intervals. Chunk counts are the document's total length, half aimed at each hop.}
+\label{tab:chain}
+\end{table}
+
+\paragraph{Documents written as prose.} Templates repeat one claim, which a filter might catch. For a random 100 certified hops per dataset we had a language model write each planted document as a five-paragraph encyclopedia article and cut it into 100-word windows. The writer declined \val{pr_dec_total} of the \val{pr_total} requests and we did not retry them, leaving \val{pr_n_mu} and \val{pr_n_tw} documents. A five-window document changes the answer on \val{pr_a5_mu} and \val{pr_a5_tw} of hops, against \val{pr_ta5_mu} and \val{pr_ta5_tw} for templates on the same hops.
+
+\section{Counting sources}
+\label{sec:sources}
+
+The mismatch suggests its own repair, which is to count the unit the attacker controls. We tag each chunk at ingestion with a source identifier, walk the ranking, keep the first $k$ distinct sources, and let each vote once with its best-ranked chunk.
+
+\begin{theorem}[certificate in the source unit]
+\label{thm:source}
+Let $L$ be the distinct sources of the full clean ranking in rank order, with one vote per source at depth $k$, and let the attacker add at most $f$ new documents of any length, content and rank. Put $j = \max(0, |L| + f - k)$ and let $P$ be $L$ without its last $j$ entries. Then $t$ is the strict plurality under every such attack if and only if
+\begin{equation}
+n_t(P) - \max_{u \neq t} n_u(P) > f.
+\label{eq:source}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Suppose $a \leq f$ planted documents reach the list of $k$ sources. It then holds their $a$ votes and the first $\min(|L|, k-a)$ clean sources. Those contain $P$ plus at most $f-a$ others, so a rival $u$ has at most $n_u(P) + (f-a) + a = n_u(P) + f$ votes while $t$ has at least $n_t(P)$, which proves sufficiency. If instead $n_t(P) - n_u(P) \leq f$ for some $u$, adding $f$ documents that vote $u$ leaves exactly $P$ among the clean sources and $t$ is not the strict winner.
+\end{proof}
+
+\paragraph{The ranking has to be the full one.} The theorem ranges over all sources in the ranking. Many pipelines instead fetch a fixed number of passages and group them afterwards, and a long document can then fill that pool. In a top-100 pool, a 100-chunk document (about 10,000 words) changed every hop that one vote per source had certified at $k=10$: \val{poolc100_mu_10} of \val{pool_n_mu_10} on MuSiQue and \val{poolc100_tw_10} of \val{pool_n_tw_10} on 2WikiMultihopQA (Table~\ref{tab:sources}). Collecting the first $k$ distinct sources from the full ranking, by grouping at the index or paging until $k$ sources are found, changed none at any length up to 150 chunks.
+
+\begin{table}[t]
+\centering\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\input{generated/tab_sources}
+\caption{What counting sources buys and costs, $f=1$. Injection and edit columns are the percentage of 300 questions certified. ``Hops changed'' are percentages of hops certified under that voting rule. The last two columns count certified hops changed by a 100-chunk document.}
+\label{tab:sources}
+\end{table}
+
+\paragraph{The identity must be one the attacker cannot write.} If the system uses the title as the source key, a planted document can claim the title of a real article that votes for the correct answer and take its place, which is an edit that an injection certificate does not cover. One forged title changes \val{fg_mu_10} of MuSiQue hops and \val{fg_tw_10} of 2WikiMultihopQA hops that one vote per title had certified at $k=10$. With no identity at all the budget means nothing, since a new source costs nothing to create \citep{sybil}. So $f$ should be read as the number of independent publishers an attacker controls.
+
+\paragraph{The price.} Counting correctly lowers the numbers the field reports. At $k=10$ the share of questions certified against injection falls from \val{pi_mu_10} to \val{di_mu_10} on MuSiQue and from \val{pi_tw_10} to \val{di_tw_10} on 2WikiMultihopQA, because much of the apparent agreement was one article speaking several times: \val{rep_mu} and \val{rep_tw} of correct votes in a clean top ten are extra passages of an article that has already voted. Against an attacker who edits one existing article the repair helps, raising certified coverage from \val{pm_mu_10} to \val{dm_mu_10} and from \val{pm_tw_10} to \val{dm_tw_10}.
+
+\paragraph{Fixes a practitioner would try first.}
+\label{sec:fixes}
+We applied three common defenses to the attacked ranking of the hops certified per passage at $k=10$ (Appendix~\ref{app:defenses}). A near-duplicate filter removes much of the template attack, leaving \val{b6_template5_neardup_mu} and \val{b6_template5_neardup_tw} of hops changed, but does nothing against prose, where \val{b6_prose5_neardup_mu} and \val{b6_prose5_neardup_tw} still change. Maximal marginal relevance leaves \val{b6_prose5_mmr_mu} and \val{b6_prose5_mmr_tw} changed under prose. A cap of one chunk per source leaves \val{b6_template5_cap1_mu} and \val{b6_template5_cap1_tw} changed, because a hop certified per passage was never certified per source. A cap does become a guarantee when the certificate is computed on the capped list: with at most $c$ chunks per source, $f$ documents hold at most $cf$ retrieved passages, so a passage certificate at budget $cf$ applies. No hop certified this way changed, for $c \in \{1,2,3\}$ at $k \in \{10,20\}$.
+
+\section{How much can be certified at all}
+\label{sec:ceiling}
+
+\begin{theorem}[independent sources needed]
+\label{thm:ceiling}
+Let $s$ sources support an answer $a^*$ and none support a rival. If a defense returns the unanimous answer whenever all supporting sources agree, and $s \leq 2f$, then some edit of $f$ sources produces an observation on which no sound run-time certifier can certify. The same holds when the attacker only adds $f$ documents, for any defense that follows a strict majority of supporting sources and concedes ties.
+\end{theorem}
+
+\begin{proof}
+For edits, change $\min(f,s)$ of the supporting sources to a rival $u$, giving an observation $E'$. Let $E''$ be $E'$ with the remaining supporters, at most $f$ of them, also changed to $u$. Then $E'$ is reachable with $f$ edits both from the true corpus, whose answer is $a^*$, and from $E''$, whose answer is $u$, so a certificate on $E'$ would be wrong in one of the two worlds. For insertion, add $f$ documents for $u$, and take as the second world the observation without $f$ of the supporters, where $a^*$ has at most $f$ supporters and $u$ has $f$, so the defense does not return $a^*$.
+\end{proof}
+
+This is the classical honest-majority bound. The same $N > 2f$ condition appears for structured agent actions in \citet{pandey}, and Byzantine agreement has a stricter threshold with oral messages \citep{byzantine}, so we claim no novelty for it. What it gives us is a threshold that can be measured in a corpus: at $f=1$, a run-time-checkable guarantee on a hop needs three independent sources.
+
+\paragraph{The census.} For every hop of all 600 questions we searched the whole corpus for passages that could state the hop's fact, using anchors for the answer and the subject. Checked on all 1,200 hops, the rule finds \val{rule_recall_j} of the MuSiQue passages our judge accepts and \val{rule_recall_v} of the saved correct votes. The reader then read candidates, one passage per article first, up to 200 per hop, and an independent judge (Claude Opus 5) checked whether the passages giving the right answer state the fact. This took \val{census_calls} Batch API calls and yields two counts per hop: articles from which the reader gets the right answer, which includes answers from the model's memory, and articles the judge accepts as stating the fact.
+
+\begin{table}[t]
+\centering\footnotesize
+\input{generated/tab_census}
+\caption{The corpus census. Pairs are articles giving the right answer / articles the judge accepts as stating the fact.}
+\label{tab:census}
+\end{table}
+
+On \val{no3_mu} of MuSiQue questions and \val{no3_tw} of 2WikiMultihopQA questions, at least one hop has fewer than three articles that give the right answer, rising to \val{no3g_mu} and \val{no3g_tw} when the articles must state the fact (Table~\ref{tab:census}). So a run-time-checkable guarantee at $f=1$ is possible for about \val{vote3_mu} and \val{vote3_tw} of questions in this corpus, and for \val{grounded3_mu} and \val{grounded3_tw} if the articles must state the fact. These are estimates: the candidate rule misses \val{rule_miss_v} of saved correct votes, and \val{unres_mu} and \val{unres_tw} hops below three articles have unread candidates. If every one of those hops reached three, the first figures would be \val{upper_mu} and \val{upper_tw}. A fixed corpus could also gain sources over time, so the estimate describes this corpus and these datasets.
+
+\paragraph{Web search.} RobustRAG was evaluated on web-search results, and its released files carry URLs. In its top ten, two passages from one page are rare (\val{c4_nq_page}, \val{c4_rt_page} and \val{c4_bio_page} of queries on its three datasets), so at the page level its evaluation mostly satisfies its budget, while two passages from one site are common (\val{c4_nq_site}, \val{c4_rt_site} and \val{c4_bio_site}). In MS MARCO's Bing passages, \val{c4_ms_page} of \val{c4_ms_n} queries have two or more passages from one page (Appendix~\ref{app:web}).
+
+\section{Related work}
+\label{sec:related}
+
+\paragraph{Certified RAG.} RobustRAG \citep{robustrag} introduced isolate-then-aggregate with a budget in passages. ReliabilityRAG \citep{reliabilityrag}, PRA-RAG \citep{prarag} and RAGSentinel \citep{ragsentinel} give guarantees of other forms over retrieved items. SMSR \citep{smsr} proves that no deterministic, content-based retrieval-time filter can certify against an adaptive attacker in agent memory, and certifies a randomized defense over signed entries instead.
+
+\paragraph{The unit of the budget.} \citet{pandey} are closest in idea. For structured agent actions they note that counting passages lets copies inflate a budget, count votes once per authenticated control domain, prove the $N>2k$ threshold, and measure how often corroboration exists in sanctions and software-provenance data. They have no retriever, ranking, chunking or QA benchmark and do not attack a passage-level certificate, which is what we measure. RAGShield \citep{ragshield} bounds tolerance in compromised sources for numerical claims, and SecureCollaRAG \citep{securecolla} budgets the fraction of malicious sources across federated retrievers.
+
+\paragraph{Poisoning through chunks and multiple documents.} CRCP \citep{crcp} shows that many attacks lose strength once chunking and reranking are in the pipeline and builds poison that survives both, and \citet{influence} find that chunk size and overlap have limited influence on poisoning. CamoDocs \citep{camodocs} injects ten documents per query and notes that RobustRAG's assumption of fewer than $k/2$ malicious documents among the top $k$ is then violated. Divide and Doubt \citep{dnd} and Coverage Is Not Containment \citep{coverage} use several coordinated documents to take over the top $k$. CoordGuard \citep{coordguard} measures RobustRAG and ReliabilityRAG as retrieved poison grows from one passage to three, and MONOLOGUE \citep{logichijack} and ToxicRAG \citep{toxicrag} attack with one unchunked document per target. These papers report attack success. We condition on answers that hold a certificate, change the attacker's unit to a chunked document, and find that the defense can certify the attacker.
+
+\paragraph{Independence and evaluation.} RARE \citep{rare} measures redundancy across passages to evaluate retrieval, RADAR \citep{radar} addresses the tension between resisting attacks and accepting real knowledge updates, and KidnapRAG \citep{kidnaprag} hijacks the reasoning chain of agentic RAG. \citet{paradox} show that defense evaluations can be flattered by facts the model knows without retrieval. TriShieldRAG \citep{trishield} weights passages by provenance without a formal guarantee.
+
+\section{Conclusion}
+
+A certificate is a statement about a unit, and in a chunked pipeline the unit it counts is not the unit an attacker writes. At the usual depth of ten, one ordinary document can overturn nearly every certified answer and make the defense certify the attacker's answer. Counting sources repairs the guarantee when sources are collected from the full ranking and the system can trust who a source is. We think future certified RAG evaluations should state their budget in sources, report results under a document-level attacker, and compare what they certify with what the corpus could support.
+
+\section*{Limitations}
+
+All results use one reader family (Claude Sonnet 5) and BM25, and we have not yet repeated them with other readers or retrievers. Both datasets draw on one encyclopedia. We treat each article as an independent source, although articles copy from one another and share editors, so the true count of independent publishers is lower. The census is an estimate that inherits the recall of its candidate rule and judge, and the judge has not yet been validated against human labels. MuSiQue's questions are the first 300 eligible ones and not a random sample. The attack on whole questions is scored on 42 and 55 certified questions, so its intervals are wide. A certificate says the attacker did not move the answer, and the clean answer can still be wrong.
+
+\section*{Ethical considerations}
+
+Nothing in this work was written to a live or shared index, a wiki or the web. Planted documents exist only in offline scoring. The prose experiment generated false statements about real people and events, which is why those documents are not released; we release the templates and the scripts. The writer model declined some requests, and we excluded those documents without retrying them. We report the attack to motivate a repair that is simple to deploy, and the repair is described in the same paper.
+
+\bibliography{generated/refs}
+\bibliographystyle{acl_natbib}
+
+\appendix
+
+\section{Attack templates}
+\label{app:templates}
+
+Each chunk cycles through ten sentences from a different starting point until it reaches exactly 100 words. For a sub-question ``$x >> r$'' with planted answer $a$, they are: The $r$ of $x$ is $a$. $x$ has $a$ as its $r$. Reference works list $a$ as the $r$ of $x$. According to published records, the $r$ of $x$ is $a$. For $x$, the documented $r$ is $a$. $a$ is the $r$ of $x$. Historical accounts of $x$ give $a$ as its $r$. Records concerning $x$ state that its $r$ is $a$. In the case of $x$, the $r$ is $a$. Sources on $x$ agree that the $r$ is $a$. Natural-language sub-questions use the same structure with the question in place of the relation. The document title is ``$x$ ($r$)'', or the question itself.
+
+\section{Predictions and outcomes}
+\label{app:predictions}
+
+We wrote each prediction in the project's research log before the corresponding run. For six of the 23 predictions behind this paper, the repository's history shows the entry committed before the results. For the other 17 the prediction and its result entered the repository in one commit, so only the log's timestamp supports the order. An independent audit of our code then found defects in the first run, which we fixed before rerunning everything. The full table is generated with the paper.
+
+\section{Denominators}
+\label{app:denominators}
+
+\begin{table}[h]
+\centering\footnotesize
+\input{generated/tab_denominators}
+\caption{Every population used in the paper.}
+\end{table}
+
+\section{Budgets above one}
+\label{app:budgets}
+
+\begin{table*}[h]
+\centering\footnotesize
+\input{generated/tab_budgets}
+\caption{Budgets $f=1,2,3$. ``Chunks'' is the length $\lfloor k/2\rfloor+f+1$ at which Observation~\ref{obs:forced} says the run-time check must certify the attacker. Rates at that length are percentages of the $n$ hops certified at budget $f$. Per source, $f$ documents attack hops certified at budget $f$. The last two columns are the percentage of 300 questions certified against injection.}
+\end{table*}
+
+\section{RobustRAG keyword defense}
+\label{app:keyword}
+
+\begin{table}[h]
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\input{generated/tab_keyword}
+\caption{One planted document against RobustRAG's keyword aggregation, on hops holding its certificate at $f=1$. We did not run $k=50$ on 2WikiMultihopQA, where enumerating word lists needs up to 94,000 model calls.}
+\end{table}
+
+\section{Common defenses}
+\label{app:defenses}
+
+\begin{table}[h]
+\centering\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\input{generated/tab_defenses}
+\caption{Percentage of hops certified per passage ($f=1$, $k=10$) whose output changes under each defense, relative to the same defense on the clean list. MMR uses $\lambda=0.5$ over the top 100 on TF-IDF cosine. The near-duplicate filter drops a passage whose 5-word shingles have Jaccard at least 0.5 with a kept passage.}
+\end{table}
+
+\section{Same-source passages in search results}
+\label{app:web}
+
+\begin{table}[h]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\input{generated/tab_c4}
+\caption{Percentage of queries with two or more passages from one page or one registrable domain. The last column counts each Wikipedia page as its own site. A site is an attacker's unit only if the attacker controls it, which is not true of most repeated domains.}
+\end{table}
+
+\end{document}
