@@ -1,4 +1,31 @@
-# Validating the support judge (for Krishna and Naman)
+# Validating the census judge (for Krishna and Naman)
+
+**This is the sheet the paper needs: `census_sheet.csv`, 200 rows.** The older 150-row `sheet.csv` further down is no longer needed for the submission.
+
+A model (Claude Opus 5) decided, for passages in the census, whether each passage states a fact. The paper can't claim those counts until two people have checked a sample by hand. No AI tool may fill in these labels.
+
+**What to do.**
+
+1. Copy `census_sheet.csv` to `census_sheet_krishna.csv` and `census_sheet_naman.csv`.
+2. Label your own copy without looking at the other person's and without discussing rows.
+3. For each row, read the question, the proposed answer and the passage, then fill `label_yes_no_unsure`:
+   - **yes**: the passage, by itself, states or directly implies that the proposed answer is the answer to the question.
+   - **no**: it does not.
+   - **unsure**: you can't tell. These rows are skipped when scoring.
+
+Don't use outside knowledge. A passage that only mentions the entity, or that you know is about the right person but doesn't state the fact, is **no**. A question written as `X >> relation` means "what is the relation of X", so `Green >> performer` means "who performed Green?".
+
+The sheet holds equal numbers of passages the judge accepted and rejected, shuffled, and the judge's decisions aren't in it. Expect about 30 to 60 seconds per row.
+
+**Scoring**, once both copies are done:
+
+```bash
+PYTHONPATH=src .venv-api/bin/python experiments/c3_census_validation.py score docs/judge_validation/census_sheet_krishna.csv docs/judge_validation/census_sheet_naman.csv
+```
+
+---
+
+# Earlier sheet (kept for the record)
 
 The judge (Claude Opus 5) decided, for the top 20 passages of 600 hops, whether a
 passage supports the gold answer. Its recall on MuSiQue's own gold paragraphs is

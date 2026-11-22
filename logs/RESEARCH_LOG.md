@@ -4772,3 +4772,16 @@ The bridge: hops certified on the capped list at budget c x f, with how many cha
 - C3-P4: counting near-duplicates once lowers the 3+ row by at most 3 points, for both the voting and the grounded counts, on each dataset.
 
 **Stopping rule.** One pass. The sheet is not regenerated after anyone starts labelling.
+
+## C3-DEDUP-RESULT | 2026-11-22T07:32:18Z | [EXP] Counting near-duplicate articles once
+
+No model calls. Output: `results/h2/c3_census_dedup.json`.
+
+| dataset | both hops 3+ voting articles | near-duplicates counted once | both hops 3+ stating the fact | near-duplicates counted once | hops with a merged article |
+|---|---|---|---|---|---|
+| MuSiQue | 39.3% | 39.3% | 25.3% | 25.3% | 16 |
+| 2WikiMultihopQA | 26.3% | 26.3% | 12.0% | 12.0% | 8 |
+
+**Prediction.** C3-P4 held: the 3+ rows do not change. Only 16 MuSiQue hops and 8 2Wiki hops have any pair of supporting articles above the threshold, and none of those merges takes a question below three. This measures textual near-duplication only. Articles that state the same fact in different words, or that copied from one another and were then edited, still count separately.
+
+The blind sheet of 200 items is at `docs/judge_validation/census_sheet.csv` and is waiting for the two annotators. C3-P1 to P3 are not scored yet.
