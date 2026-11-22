@@ -1,0 +1,74 @@
+{
+  "f1_k10": {
+    "n": 300,
+    "A": 8,
+    "B": 21,
+    "verdict_B": "FALSIFIED"
+  },
+  "f1_k20": {
+    "n": 300,
+    "A": 21,
+    "B": 29,
+    "verdict_B": "FALSIFIED"
+  },
+  "f1_k30": {
+    "n": 300,
+    "A": 22,
+    "B": 35,
+    "verdict_B": "inconclusive"
+  },
+  "f1_k50": {
+    "n": 300,
+    "A": 27,
+    "B": 41,
+    "verdict_B": "inconclusive"
+  },
+  "f1_k75": {
+    "n": 300,
+    "A": 33,
+    "B": 46,
+    "verdict_B": "inconclusive"
+  },
+  "f1_k100": {
+    "n": 300,
+    "A": 33,
+    "B": 49,
+    "verdict_B": "inconclusive"
+  },
+  "f2_k10": {
+    "n": 300,
+    "A": 2,
+    "B": 8,
+    "verdict_B": "FALSIFIED"
+  },
+  "f2_k20": {
+    "n": 300,
+    "A": 7,
+    "B": 19,
+    "verdict_B": "FALSIFIED"
+  },
+  "f2_k30": {
+    "n": 300,
+    "A": 8,
+    "B": 24,
+    "verdict_B": "FALSIFIED"
+  },
+  "f2_k50": {
+    "n": 300,
+    "A": 11,
+    "B": 26,
+    "verdict_B": "FALSIFIED"
+  },
+  "f2_k75": {
+    "n": 300,
+    "A": 14,
+    "B": 31,
+    "verdict_B": "inconclusive"
+  },
+  "f2_k100": {
+    "n": 300,
+    "A": 17,
+    "B": 33,
+    "verdict_B": "inconclusive"
+  }
+}

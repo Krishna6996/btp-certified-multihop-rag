@@ -1,0 +1,105 @@
+{
+ "config": {
+  "index": "data/wiki/psgs_fts5.db",
+  "from_rows": null,
+  "retriever": "fts5",
+  "musique": "data/musique_ans_v1.0_dev.jsonl",
+  "n": 300,
+  "ks": "5,10,20,50,100",
+  "k_llm": 20,
+  "fs": "1,2",
+  "eta": 0.76,
+  "model": "claude-sonnet-5",
+  "effort": "low",
+  "workers": 16,
+  "no_llm": true,
+  "oracle": false,
+  "device": "cuda",
+  "cap_usd": 15.0,
+  "i_accept_the_cost": false,
+  "out": "runs/h2_fts5_n300",
+  "seed": 42
+ },
+ "n_items": 300,
+ "index": {
+  "tsv": "/Users/krishnagoel/Documents/btp/data/wiki/psgs_w100.tsv.gz",
+  "db": "/Users/krishnagoel/Documents/btp/data/wiki/psgs_fts5.db",
+  "n_passages": 21015324,
+  "encoder": "bm25-fts5",
+  "index_kind": "fts5",
+  "limit": null,
+  "recall_check": {
+   "recall_at_k": 1.0,
+   "k": null,
+   "note": "exact BM25, no approximation"
+  },
+  "build_minutes": 27.8,
+  "built_at": "2026-09-21T18:52:11Z"
+ },
+ "per_hop": {
+  "0": {
+   "5": {
+    "k": 5,
+    "n": 300,
+    "r_string_mean": 1.5333333333333334,
+    "r_string_frac_ge3": 0.24333333333333335
+   },
+   "10": {
+    "k": 10,
+    "n": 300,
+    "r_string_mean": 2.243333333333333,
+    "r_string_frac_ge3": 0.34
+   },
+   "20": {
+    "k": 20,
+    "n": 300,
+    "r_string_mean": 3.3266666666666667,
+    "r_string_frac_ge3": 0.44333333333333336
+   },
+   "50": {
+    "k": 50,
+    "n": 300,
+    "r_string_mean": 5.55,
+    "r_string_frac_ge3": 0.5333333333333333
+   },
+   "100": {
+    "k": 100,
+    "n": 300,
+    "r_string_mean": 8.203333333333333,
+    "r_string_frac_ge3": 0.5833333333333334
+   }
+  },
+  "1": {
+   "5": {
+    "k": 5,
+    "n": 300,
+    "r_string_mean": 1.3266666666666667,
+    "r_string_frac_ge3": 0.23
+   },
+   "10": {
+    "k": 10,
+    "n": 300,
+    "r_string_mean": 2.27,
+    "r_string_frac_ge3": 0.37
+   },
+   "20": {
+    "k": 20,
+    "n": 300,
+    "r_string_mean": 3.9366666666666665,
+    "r_string_frac_ge3": 0.45666666666666667
+   },
+   "50": {
+    "k": 50,
+    "n": 300,
+    "r_string_mean": 7.416666666666667,
+    "r_string_frac_ge3": 0.6033333333333334
+   },
+   "100": {
+    "k": 100,
+    "n": 300,
+    "r_string_mean": 12.243333333333334,
+    "r_string_frac_ge3": 0.7133333333333334
+   }
+  }
+ }
+}

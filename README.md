@@ -15,26 +15,16 @@ and chaining them, and what limits it.
 
 ## Where things stand
 
-- Certified end to end at k = 10, f = 1, under injection: 11.7% on MuSiQue and
-  16.3% on 2WikiMultihopQA (300 questions each). Decomposing beats RobustRAG on
-  the whole question, significantly on 2Wiki at every depth.
-- Failures are mostly missing evidence (91% at k = 10). When the certificate
-  fires the answer is right about 97% of the time, and our attack changed 0 of
-  614 certified answers.
-- Counting the attacker's budget in articles instead of passages drops
-  certification about tenfold; one vote per article recovers part of it
-  (4.7% vs 0.7% on MuSiQue).
-- Under attack, a deployed system can guarantee exactly the model M set, and a
-  check that reads f extra passages attains it.
-- The same saved answers support any figure from 0.7% to 14.3%, depending on
-  conventions papers rarely state.
+- **One planted document breaks certified RAG.** Pipelines split documents into chunks, so one document can hold many of the retrieved passages. At k = 10, a 5-chunk document changes 93.2% (MuSiQue) and 100.0% (2Wiki) of certified hops, and a 10-chunk document gets the system to certify the attacker's answer on 97.0% and 100.0%.
+- **One vote per source fixes it**, provided the source id can't be forged. No certified hop changed under the same attack.
+- **There is an estimated ceiling.** A guarantee checkable at run time needs three independent sources per hop at f = 1. Both hops have them on about 39.3% of MuSiQue and 26.3% of 2Wiki questions (25.3% and 12.0% when the articles must state the fact).
 
 ## Read first
 
 1. `docs/GUIDE.md`: the project, every term and statistic in plain words, the
    papers we build on, paper ideas, and the plan.
 2. `slides/btp_midterm.pdf`: the midterm deck (38 slides; the `.pptx` is next to it).
-3. `docs/paper/paper.pdf`: a paper-style write-up of the same results.
+3. `docs/paper/paper.pdf`: the main paper, with corrected numbers (`docs/ERRATA.md` explains what changed). `docs/paper/technical_report.pdf` is the longer record of the earlier work.
 4. `results/FINDINGS.md` (top block), then `logs/RESEARCH_LOG.md` from
    `T0-PREREG` onward. The log is the authoritative record.
 5. `docs/THEORY.md` (the certificates and Theorem 1), `docs/REVIEW.md` (our own
@@ -46,12 +36,12 @@ and chaining them, and what limits it.
 | Path | What's there |
 |---|---|
 | `src/btp/` | The library. `theory/runtime.py` holds every certificate (offline, runtime, article-level, lookahead). |
-| `experiments/` | One script per experiment, named after its log entry (`n5_`, `w1_`, `t01_` to `t07_`, `t1_`). `common_labels.py` loads every experiment's saved answers in one shape. |
-| `tests/` | 78 tests, including proofs checked by enumeration. |
+| `experiments/` | One script per experiment, named after its log entry (`n5_`, `w1_`, `t01_` to `t07_`, `t1_` to `t4e_`). `common_labels.py` loads every experiment's saved answers in one shape. |
+| `tests/` | 101 tests, including proofs checked by enumeration. |
 | `results/` | Derived summaries (JSON) that the deck and paper read. |
 | `logs/RESEARCH_LOG.md` | Every prediction, written before running, and every result, in order. |
 | `slides/` | Deck source (`build_deck.js`), numbers (`extract_numbers_v2.py` writes `deck_v2.json`), deck files. |
-| `docs/paper/` | Paper builder (`build_paper.py`) and PDF. |
+| `docs/paper/` | The main paper (`build_main.py`, `paper.pdf`) and the long technical report (`build_paper.py`, `technical_report.pdf`). |
 | `docs/judge_validation/` | The 150-passage sheet we still have to label by hand. |
 | `data/musique_ans_v1.0_dev.jsonl` | The MuSiQue dev set. |
 | `prof_baseline.py`, `CLAUDE.md` | The advisor's original Self-RAG baseline (fixed) and the original brief. `docs/INITIAL_README.md` is the README from before any experiment ran. |
@@ -99,6 +89,8 @@ before running, contradictions get reported at once, and seeds are fixed
 - Label `docs/judge_validation/sheet.csv` (instructions in its README).
 - Erratum: slide 17 of the presented deck says a deployed system "cannot tell at
   runtime" which injection-certified questions it covers. `T1-RESULT` in the log
-  corrects this. The paper and the deck's source are fixed; the presented
+  corrects this. The reports and the deck's source are fixed; the presented
   `.pptx` and `.pdf` keep the old wording until the deck is next rebuilt.
-- Next experiments and open decisions: `docs/GUIDE.md`, section 9.
+- The midterm deck and the long technical report show numbers from before the code audit. `docs/ERRATA.md` has the corrected value of each figure.
+- Run the second reader family on the HPC once a project code exists (`scripts/hpc/NEXT.md`).
+- Next steps and open decisions: `docs/GUIDE.md`, section 11.

@@ -1,0 +1,50 @@
+{
+  "A_f1_k20_hop0": {
+    "cert": 67,
+    "starved": 133,
+    "thin": 91,
+    "contested": 9
+  },
+  "A_f1_k20_hop1": {
+    "cert": 74,
+    "starved": 129,
+    "thin": 88,
+    "contested": 9
+  },
+  "A_f2_k20_hop0": {
+    "cert": 30,
+    "starved": 133,
+    "thin": 135,
+    "contested": 2
+  },
+  "A_f2_k20_hop1": {
+    "cert": 46,
+    "starved": 129,
+    "thin": 115,
+    "contested": 10
+  },
+  "B_f1_k20_hop0": {
+    "cert": 87,
+    "starved": 114,
+    "thin": 88,
+    "contested": 11
+  },
+  "B_f1_k20_hop1": {
+    "cert": 88,
+    "starved": 104,
+    "thin": 90,
+    "contested": 18
+  },
+  "B_f2_k20_hop0": {
+    "cert": 54,
+    "starved": 114,
+    "thin": 122,
+    "contested": 10
+  },
+  "B_f2_k20_hop1": {
+    "cert": 61,
+    "starved": 104,
+    "thin": 127,
+    "contested": 8
+  }
+}

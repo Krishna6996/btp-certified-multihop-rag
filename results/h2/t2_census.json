@@ -7,7 +7,7 @@
    "A_grounded_top10": 2,
    "A_grounded_top100": 3,
    "unjudged_gold": 0,
-   "unread_candidates": 716
+   "unread_candidates": 701
   },
   "MuSiQue|2hop__10017_18974|1": {
    "N_vote": 3,
@@ -16,7 +16,7 @@
    "A_grounded_top10": 1,
    "A_grounded_top100": 1,
    "unjudged_gold": 0,
-   "unread_candidates": 54
+   "unread_candidates": 53
   },
   "MuSiQue|2hop__10122_18974|0": {
    "N_vote": 1,
@@ -25,7 +25,7 @@
    "A_grounded_top10": 1,
    "A_grounded_top100": 1,
    "unjudged_gold": 0,
-   "unread_candidates": 837
+   "unread_candidates": 834
   },
   "MuSiQue|2hop__10122_18974|1": {
    "N_vote": 4,
@@ -34,7 +34,7 @@
    "A_grounded_top10": 1,
    "A_grounded_top100": 1,
    "unjudged_gold": 0,
-   "unread_candidates": 196
+   "unread_candidates": 194
   },
   "MuSiQue|2hop__107548_124896|0": {
    "N_vote": 7,
@@ -43,7 +43,7 @@
    "A_grounded_top10": 0,
    "A_grounded_top100": 0,
    "unjudged_gold": 2,
-   "unread_candidates": 1062
+   "unread_candidates": 1039
   },
   "MuSiQue|2hop__107548_124896|1": {
    "N_vote": 21,
@@ -52,7 +52,7 @@
    "A_grounded_top10": 1,
    "A_grounded_top100": 4,
    "unjudged_gold": 12,
-   "unread_candidates": 11169
+   "unread_candidates": 11139
   },
   "MuSiQue|2hop__107690_124896|0": {
    "N_vote": 30,
@@ -61,7 +61,7 @@
    "A_grounded_top10": 1,
    "A_grounded_top100": 3,
    "unjudged_gold": 3,
-   "unread_candidates": 264
+   "unread_candidates": 217
   },
   "MuSiQue|2hop__107690_124896|1": {
    "N_vote": 22,
@@ -70,7 +70,7 @@
    "A_grounded_top10": 1,
    "A_grounded_top100": 4,
    "unjudged_gold": 13,
-   "unread_candidates": 11169
+   "unread_candidates": 11138
   },
   "MuSiQue|2hop__109131_343058|0": {
    "N_vote": 60,
@@ -79,7 +79,7 @@
    "A_grounded_top10": 5,
    "A_grounded_top100": 7,
    "unjudged_gold": 47,
-   "unread_candidates": 30
+   "unread_candidates": 5
   },
   "MuSiQue|2hop__109131_343058|1": {
    "N_vote": 15,
@@ -97,7 +97,7 @@
    "A_grounded_top10": 1,
    "A_grounded_top100": 1,
    "unjudged_gold": 0,
-   "unread_candidates": 1735
+   "unread_candidates": 1732
   },
   "MuSiQue|2hop__115515_779396|1": {
    "N_vote": 5,
@@ -106,7 +106,7 @@
    "A_grounded_top10": 0,
    "A_grounded_top100": 0,
    "unjudged_gold": 0,
-   "unread_candidates": 198
+   "unread_candidates": 189
   },
   "MuSiQue|2hop__119423_779396|0": {
    "N_vote": 0,
@@ -124,7 +124,7 @@
    "A_grounded_top10": 0,
    "A_grounded_top100": 0,
    "unjudged_gold": 0,
-   "unread_candidates": 198
+   "unread_candidates": 189
   },
   "MuSiQue|2hop__123104_77615|0": {
    "N_vote": 1,
@@ -160,7 +160,7 @@
    "A_grounded_top10": 0,
    "A_grounded_top100": 3,
    "unjudged_gold": 1,
-   "unread_candidates": 338
+   "unread_candidates": 334
   },
   "MuSiQue|2hop__124592_402641|0": {
    "N_vote": 16,
@@ -169,7 +169,7 @@
    "A_grounded_top10": 5,
    "A_grounded_top100": 6,
    "unjudged_gold": 2,
-   "unread_candidates": 408
+   "unread_candidates": 374
   },
   "MuSiQue|2hop__124592_402641|1": {
    "N_vote": 4,
@@ -178,7 +178,7 @@
    "A_grounded_top10": 0,
    "A_grounded_top100": 3,
    "unjudged_gold": 1,
-   "unread_candidates": 338
+   "unread_candidates": 334
   },
   "MuSiQue|2hop__124933_653666|0": {
    "N_vote": 7,
@@ -196,7 +196,7 @@
    "A_grounded_top10": 2,
    "A_grounded_top100": 6,
    "unjudged_gold": 54,
-   "unread_candidates": 273
+   "unread_candidates": 236
   },
   "MuSiQue|2hop__132909_33564|0": {
    "N_vote": 2,
@@ -223,7 +223,7 @@
    "A_grounded_top10": 0,
    "A_grounded_top100": 1,
    "unjudged_gold": 1,
-   "unread_candidates": 1402
+   "unread_candidates": 1399
   },
   "MuSiQue|2hop__133241_33564|1": {
    "N_vote": 1,
@@ -241,7 +241,7 @@
    "A_grounded_top10": 2,
    "A_grounded_top100": 2,
    "unjudged_gold": 5,
-   "unread_candidates": 5567
+   "unread_candidates": 5556
   },
   "MuSiQue|2hop__135651_669373|1": {
    "N_vote": 6,
@@ -259,7 +259,7 @@
    "A_grounded_top10": 1,
    "A_grounded_top100": 5,
    "unjudged_gold": 7,
-   "unread_candidates": 5541
+   "unread_candidates": 5533
   },
   "MuSiQue|2hop__135652_669373|1": {
    "N_vote": 5,
@@ -271,13 +271,13 @@
    "unread_candidates": 0
   },
   "MuSiQue|2hop__135653_669373|0": {
-   "N_vote": 68,
+   "N_vote": 69,
    "A_vote": 47,
    "A_grounded": 5,
    "A_grounded_top10": 4,
    "A_grounded_top100": 5,
-   "unjudged_gold": 50,
-   "unread_candidates": 5553
+   "unjudged_gold": 51,
+   "unread_candidates": 5529
   },
   "MuSiQue|2hop__135653_669373|1": {
    "N_vote": 6,
@@ -295,7 +295,7 @@
    "A_grounded_top10": 0,
    "A_grounded_top100": 0,
    "unjudged_gold": 0,
-   "unread_candidates": 22169
+   "unread_candidates": 22168
   },
   "MuSiQue|2hop__135822_46621|1": {
    "N_vote": 3,
@@ -307,13 +307,13 @@
    "unread_candidates": 984
   },
   "MuSiQue|2hop__13592_49388|0": {
-   "N_vote": 4,
-   "A_vote": 3,
-   "A_grounded": 3,
-   "A_grounded_top10": 3,
-   "A_grounded_top100": 3,
+   "N_vote": 5,
+   "A_vote": 4,
+   "A_grounded": 4,
+   "A_grounded_top10": 4,
+   "A_grounded_top100": 4,
    "unjudged_gold": 1,
-   "unread_candidates": 2006
+   "unread_candidates": 1978
   },
   "MuSiQue|2hop__13592_49388|1": {
    "N_vote": 9,
@@ -325,13 +325,13 @@
    "unread_candidates": 1494
   },
   "MuSiQue|2hop__13592_85544|0": {
-   "N_vote": 4,
-   "A_vote": 3,
-   "A_grounded": 3,
-   "A_grounded_top10": 3,
-   "A_grounded_top100": 3,
+   "N_vote": 5,
+   "A_vote": 4,
+   "A_grounded": 4,
+   "A_grounded_top10": 4,
+   "A_grounded_top100": 4,
    "unjudged_gold": 1,
-   "unread_candidates": 2006
+   "unread_candidates": 1978
   },
   "MuSiQue|2hop__13592_85544|1": {
    "N_vote": 8,
@@ -349,12 +349,12 @@
    "A_grounded_top10": 4,
    "A_grounded_top100": 5,
    "unjudged_gold": 33,
-   "unread_candidates": 15622
+   "unread_candidates": 15587
   },
   "MuSiQue|2hop__13731_801817|1": {
-   "N_vote": 0,
-   "A_vote": 0,
-   "A_grounded": 0,
+   "N_vote": 5,
+   "A_vote": 5,
+   "A_grounded": 2,
    "A_grounded_top10": 0,
    "A_grounded_top100": 0,
    "unjudged_gold": 0,
@@ -367,7 +367,7 @@
    "A_grounded_top10": 0,
    "A_grounded_top100": 1,
    "unjudged_gold": 1,
-   "unread_candidates": 28312
+   "unread_candidates": 28290
   },
   "MuSiQue|2hop__13986_161674|1": {
    "N_vote": 4,
@@ -385,7 +385,7 @@
    "A_grounded_top10": 0,
    "A_grounded_top100": 1,
    "unjudged_gold": 1,
-   "unread_candidates": 28312
+   "unread_candidates": 28295
   },
   "MuSiQue|2hop__13986_40169|1": {
    "N_vote": 8,
@@ -394,7 +394,7 @@
    "A_grounded_top10": 1,
    "A_grounded_top100": 3,
    "unjudged_gold": 0,
-   "unread_candidates": 176
+   "unread_candidates": 154
   },
   "MuSiQue|2hop__14092_8311|0": {
    "N_vote": 19,
@@ -403,16 +403,16 @@
    "A_grounded_top10": 1,
    "A_grounded_top100": 1,
    "unjudged_gold": 10,
-   "unread_candidates": 39176
+   "unread_candidates": 39168
   },
   "MuSiQue|2hop__14092_8311|1": {
-   "N_vote": 8,
-   "A_vote": 8,
-   "A_grounded": 5,
+   "N_vote": 10,
+   "A_vote": 10,
+   "A_grounded": 6,
    "A_grounded_top10": 0,
-   "A_grounded_top100": 0,
-   "unjudged_gold": 1,
-   "unread_candidates": 504
+   "A_grounded_top100": 1,
+   "unjudged_gold": 2,
+   "unread_candidates": 501
   },
   "MuSiQue|2hop__14095_15463|0": {
    "N_vote": 8,
@@ -421,7 +421,7 @@
    "A_grounded_top10": 3,
    "A_grounded_top100": 3,
    "unjudged_gold": 3,
-   "unread_candidates": 232
+   "unread_candidates": 191
   },
   "MuSiQue|2hop__14095_15463|1": {
    "N_vote": 54,
@@ -430,7 +430,7 @@
    "A_grounded_top10": 5,
    "A_grounded_top100": 8,
    "unjudged_gold": 40,
-   "unread_candidates": 134
+   "unread_candidates": 110
   },
   "MuSiQue|2hop__14121_15463|0": {
    "N_vote": 6,
@@ -439,7 +439,7 @@
    "A_grounded_top10": 3,
    "A_grounded_top100": 3,
    "unjudged_gold": 0,
-   "unread_candidates": 238
+   "unread_candidates": 193
   },
   "MuSiQue|2hop__14121_15463|1": {
    "N_vote": 53,
@@ -448,7 +448,7 @@
    "A_grounded_top10": 5,
    "A_grounded_top100": 8,
    "unjudged_gold": 39,
-   "unread_candidates": 134
+   "unread_candidates": 110
   },
   "MuSiQue|2hop__142621_225454|0": {
    "N_vote": 8,
@@ -478,12 +478,12 @@
    "unread_candidates": 0
   },
   "MuSiQue|2hop__142842_68489|1": {
-   "N_vote": 0,
-   "A_vote": 0,
-   "A_grounded": 0,
-   "A_grounded_top10": 0,
-   "A_grounded_top100": 0,
-   "unjudged_gold": 0,
+   "N_vote": 15,
+   "A_vote": 8,
+   "A_grounded": 6,
+   "A_grounded_top10": 4,
+   "A_grounded_top100": 6,
+   "unjudged_gold": 3,
    "unread_candidates": 0
   },
   "MuSiQue|2hop__143915_68489|0": {
@@ -496,12 +496,12 @@
    "unread_candidates": 0
   },
   "MuSiQue|2hop__143915_68489|1": {
-   "N_vote": 0,
-   "A_vote": 0,
-   "A_grounded": 0,
-   "A_grounded_top10": 0,
-   "A_grounded_top100": 0,
-   "unjudged_gold": 0,
+   "N_vote": 15,
+   "A_vote": 8,
+   "A_grounded": 6,
+   "A_grounded_top10": 4,
+   "A_grounded_top100": 6,
+   "unjudged_gold": 3,
    "unread_candidates": 0
   },
   "MuSiQue|2hop__150866_11402|0": {
@@ -511,7 +511,7 @@
    "A_grounded_top10": 1,
    "A_grounded_top100": 1,
    "unjudged_gold": 0,
-   "unread_candidates": 19240
+   "unread_candidates": 19237
   },
   "MuSiQue|2hop__150866_11402|1": {
    "N_vote": 1,
@@ -538,7 +538,7 @@
    "A_grounded_top10": 1,
    "A_grounded_top100": 5,
    "unjudged_gold": 45,
-   "unread_candidates": 1162
+   "unread_candidates": 1108
   },
   "MuSiQue|2hop__153573_44085|0": {
    "N_vote": 0,
@@ -556,7 +556,7 @@
    "A_grounded_top10": 1,
    "A_grounded_top100": 5,
    "unjudged_gold": 15,
-   "unread_candidates": 14942
+   "unread_candidates": 14905
   },
   "MuSiQue|2hop__153573_45901|0": {
    "N_vote": 0,
@@ -574,7 +574,7 @@
    "A_grounded_top10": 4,
    "A_grounded_top100": 7,
    "unjudged_gold": 19,
-   "unread_candidates": 1128
+   "unread_candidates": 1103
   },
   "MuSiQue|2hop__156085_436709|0": {
    "N_vote": 23,
@@ -583,7 +583,7 @@
    "A_grounded_top10": 0,
    "A_grounded_top100": 1,
    "unjudged_gold": 0,
-   "unread_candidates": 388
+   "unread_candidates": 347
   },
   "MuSiQue|2hop__156085_436709|1": {
    "N_vote": 28,
@@ -592,7 +592,7 @@
    "A_grounded_top10": 1,
    "A_grounded_top100": 1,
    "unjudged_gold": 0,
-   "unread_candidates": 64
+   "unread_candidates": 53
   },
   "MuSiQue|2hop__157737_46621|0": {
    "N_vote": 6,
@@ -601,7 +601,7 @@
    "A_grounded_top10": 2,
    "A_grounded_top100": 4,
    "unjudged_gold": 1,
-   "unread_candidates": 9456
+   "unread_candidates": 9441
   },
   "MuSiQue|2hop__157737_46621|1": {
    "N_vote": 1,
@@ -613,20 +613,20 @@
    "unread_candidates": 984
   },
   "MuSiQue|2hop__158010_58067|0": {
-   "N_vote": 0,
-   "A_vote": 0,
-   "A_grounded": 0,
-   "A_grounded_top10": 0,
-   "A_grounded_top100": 0,
-   "unjudged_gold": 0,
+   "N_vote": 119,
+   "A_vote": 83,
+   "A_grounded": 5,
+   "A_grounded_top10": 2,
+   "A_grounded_top100": 3,
+   "unjudged_gold": 109,
    "unread_candidates": 437
   },
   "MuSiQue|2hop__158010_58067|1": {
-   "N_vote": 5,
+   "N_vote": 6,
    "A_vote": 4,
-   "A_grounded": 1,
-   "A_grounded_top10": 0,
-   "A_grounded_top100": 1,
+   "A_grounded": 2,
+   "A_grounded_top10": 1,
+   "A_grounded_top100": 2,
    "unjudged_gold": 0,
    "unread_candidates": 0
   },
@@ -646,7 +646,7 @@
    "A_grounded_top10": 0,
    "A_grounded_top100": 0,
    "unjudged_gold": 0,
-   "unread_candidates": 198
+   "unread_candidates": 189
   },
   "MuSiQue|2hop__159741_161674|0": {
    "N_vote": 15,
@@ -655,7 +655,7 @@
    "A_grounded_top10": 1,
    "A_grounded_top100": 1,
    "unjudged_gold": 5,
-   "unread_candidates": 1790
+   "unread_candidates": 1787
   },
   "MuSiQue|2hop__159741_161674|1": {
    "N_vote": 4,
@@ -673,7 +673,7 @@
    "A_grounded_top10": 1,
    "A_grounded_top100": 1,
    "unjudged_gold": 5,
-   "unread_candidates": 1790
+   "unread_candidates": 1787
   },
   "MuSiQue|2hop__159741_40169|1": {
    "N_vote": 6,
@@ -682,7 +682,7 @@
    "A_grounded_top10": 1,
    "A_grounded_top100": 3,
    "unjudged_gold": 0,
-   "unread_candidates": 176
+   "unread_candidates": 156
   },
   "MuSiQue|2hop__159902_362941|0": {
    "N_vote": 3,
@@ -691,7 +691,7 @@
    "A_grounded_top10": 2,
    "A_grounded_top100": 2,
    "unjudged_gold": 0,
-   "unread_candidates": 1367
+   "unread_candidates": 1366
   },
   "MuSiQue|2hop__159902_362941|1": {
    "N_vote": 4,
@@ -703,20 +703,20 @@
    "unread_candidates": 0
   },
   "MuSiQue|2hop__160223_58067|0": {
-   "N_vote": 0,
-   "A_vote": 0,
-   "A_grounded": 0,
+   "N_vote": 184,
+   "A_vote": 134,
+   "A_grounded": 3,
    "A_grounded_top10": 0,
-   "A_grounded_top100": 0,
-   "unjudged_gold": 0,
+   "A_grounded_top100": 1,
+   "unjudged_gold": 164,
    "unread_candidates": 415
   },
   "MuSiQue|2hop__160223_58067|1": {
-   "N_vote": 5,
+   "N_vote": 6,
    "A_vote": 5,
-   "A_grounded": 1,
-   "A_grounded_top10": 0,
-   "A_grounded_top100": 1,
+   "A_grounded": 2,
+   "A_grounded_top10": 1,
+   "A_grounded_top100": 2,
    "unjudged_gold": 0,
    "unread_candidates": 0
   },
@@ -736,7 +736,7 @@
    "A_grounded_top10": 2,
    "A_grounded_top100": 5,
    "unjudged_gold": 49,
-   "unread_candidates": 139
+   "unread_candidates": 109
   },
   "MuSiQue|2hop__166824_185403|0": {
    "N_vote": 4,
@@ -754,7 +754,7 @@
    "A_grounded_top10": 0,
    "A_grounded_top100": 1,
    "unjudged_gold": 0,
-   "unread_candidates": 3
+   "unread_candidates": 2
   },
   "MuSiQue|2hop__175175_347233|0": {
    "N_vote": 2,
@@ -784,13 +784,13 @@
    "unread_candidates": 30
   },
   "MuSiQue|2hop__176712_8311|1": {
-   "N_vote": 7,
-   "A_vote": 7,
-   "A_grounded": 5,
+   "N_vote": 8,
+   "A_vote": 8,
+   "A_grounded": 6,
    "A_grounded_top10": 0,
-   "A_grounded_top100": 1,
+   "A_grounded_top100": 2,
    "unjudged_gold": 1,
-   "unread_candidates": 504
+   "unread_candidates": 502
   },
   "MuSiQue|2hop__189094_612080|0": {
    "N_vote": 11,
@@ -799,7 +799,7 @@
    "A_grounded_top10": 2,
    "A_grounded_top100": 2,
    "unjudged_gold": 1,
-   "unread_candidates": 2073
+   "unread_candidates": 2071
   },
   "MuSiQue|2hop__189094_612080|1": {
    "N_vote": 11,
@@ -808,7 +808,7 @@
    "A_grounded_top10": 2,
    "A_grounded_top100": 5,
    "unjudged_gold": 3,
-   "unread_candidates": 47
+   "unread_candidates": 44
   },
   "MuSiQue|2hop__191125_781346|0": {
    "N_vote": 22,
@@ -817,7 +817,7 @@
    "A_grounded_top10": 1,
    "A_grounded_top100": 1,
    "unjudged_gold": 15,
-   "unread_candidates": 34
+   "unread_candidates": 16
   },
   "MuSiQue|2hop__191125_781346|1": {
    "N_vote": 7,
@@ -826,7 +826,7 @@
    "A_grounded_top10": 2,
    "A_grounded_top100": 2,
    "unjudged_gold": 0,
-   "unread_candidates": 347
+   "unread_candidates": 342
   },
   "MuSiQue|2hop__195917_575657|0": {
    "N_vote": 2,
@@ -847,11 +847,11 @@
    "unread_candidates": 0
   },
   "MuSiQue|2hop__197470_271394|0": {
-   "N_vote": 0,
-   "A_vote": 0,
-   "A_grounded": 0,
-   "A_grounded_top10": 0,
-   "A_grounded_top100": 0,
+   "N_vote": 2,
+   "A_vote": 1,
+   "A_grounded": 1,
+   "A_grounded_top10": 1,
+   "A_grounded_top100": 1,
    "unjudged_gold": 0,
    "unread_candidates": 397
   },
@@ -910,9 +910,9 @@
    "unread_candidates": 54
   },
   "MuSiQue|2hop__199513_801817|1": {
-   "N_vote": 0,
-   "A_vote": 0,
-   "A_grounded": 0,
+   "N_vote": 6,
+   "A_vote": 6,
+   "A_grounded": 1,
    "A_grounded_top10": 0,
    "A_grounded_top100": 0,
    "unjudged_gold": 0,
@@ -928,12 +928,12 @@
    "unread_candidates": 0
   },
   "MuSiQue|2hop__201704_135481|1": {
-   "N_vote": 0,
-   "A_vote": 0,
-   "A_grounded": 0,
+   "N_vote": 5,
+   "A_vote": 4,
+   "A_grounded": 4,
    "A_grounded_top10": 0,
-   "A_grounded_top100": 0,
-   "unjudged_gold": 0,
+   "A_grounded_top100": 1,
+   "unjudged_gold": 1,
    "unread_candidates": 7028
   },
   "MuSiQue|2hop__20268_42004|0": {
@@ -943,7 +943,7 @@
    "A_grounded_top10": 2,
    "A_grounded_top100": 2,
    "unjudged_gold": 0,
-   "unread_candidates": 1849
+   "unread_candidates": 1838
   },
   "MuSiQue|2hop__20268_42004|1": {
    "N_vote": 13,
@@ -952,7 +952,7 @@
    "A_grounded_top10": 2,
    "A_grounded_top100": 5,
    "unjudged_gold": 7,
-   "unread_candidates": 135781
+   "unread_candidates": 135746
   },
   "MuSiQue|2hop__203985_524737|0": {
    "N_vote": 1,
@@ -964,8 +964,8 @@
    "unread_candidates": 0
   },
   "MuSiQue|2hop__203985_524737|1": {
-   "N_vote": 11,
-   "A_vote": 8,
+   "N_vote": 12,
+   "A_vote": 9,
    "A_grounded": 0,
    "A_grounded_top10": 0,
    "A_grounded_top100": 0,
@@ -991,13 +991,13 @@
    "unread_candidates": 0
   },
   "MuSiQue|2hop__207476_625987|0": {
-   "N_vote": 13,
-   "A_vote": 11,
+   "N_vote": 14,
+   "A_vote": 12,
    "A_grounded": 5,
    "A_grounded_top10": 0,
    "A_grounded_top100": 1,
-   "unjudged_gold": 6,
-   "unread_candidates": 51
+   "unjudged_gold": 7,
+   "unread_candidates": 45
   },
   "MuSiQue|2hop__207476_625987|1": {
    "N_vote": 71,
@@ -1006,7 +1006,7 @@
    "A_grounded_top10": 4,
    "A_grounded_top100": 6,
    "unjudged_gold": 59,
-   "unread_candidates": 101
+   "unread_candidates": 69
   },
   "MuSiQue|2hop__208602_11402|0": {
    "N_vote": 4,
@@ -1033,7 +1033,7 @@
    "A_grounded_top10": 0,
    "A_grounded_top100": 1,
    "unjudged_gold": 0,
-   "unread_candidates": 4041
+   "unread_candidates": 4040
   },
   "MuSiQue|2hop__21075_5028|1": {
    "N_vote": 1,
@@ -1045,22 +1045,22 @@
    "unread_candidates": 13423
   },
   "MuSiQue|2hop__216535_370666|0": {
-   "N_vote": 0,
-   "A_vote": 0,
-   "A_grounded": 0,
-   "A_grounded_top10": 0,
-   "A_grounded_top100": 0,
+   "N_vote": 1,
+   "A_vote": 1,
+   "A_grounded": 1,
+   "A_grounded_top10": 1,
+   "A_grounded_top100": 1,
    "unjudged_gold": 0,
    "unread_candidates": 0
   },
   "MuSiQue|2hop__216535_370666|1": {
-   "N_vote": 55,
-   "A_vote": 46,
-   "A_grounded": 5,
-   "A_grounded_top10": 1,
-   "A_grounded_top100": 5,
-   "unjudged_gold": 44,
-   "unread_candidates": 53
+   "N_vote": 62,
+   "A_vote": 48,
+   "A_grounded": 6,
+   "A_grounded_top10": 3,
+   "A_grounded_top100": 6,
+   "unjudged_gold": 48,
+   "unread_candidates": 28
   },
   "MuSiQue|2hop__230022_68489|0": {
    "N_vote": 41,
@@ -1069,15 +1069,15 @@
    "A_grounded_top10": 1,
    "A_grounded_top100": 5,
    "unjudged_gold": 32,
-   "unread_candidates": 11
+   "unread_candidates": 0
   },
   "MuSiQue|2hop__230022_68489|1": {
-   "N_vote": 0,
-   "A_vote": 0,
-   "A_grounded": 0,
-   "A_grounded_top10": 0,
-   "A_grounded_top100": 0,
-   "unjudged_gold": 0,
+   "N_vote": 15,
+   "A_vote": 8,
+   "A_grounded": 6,
+   "A_grounded_top10": 4,
+   "A_grounded_top100": 6,
+   "unjudged_gold": 3,
    "unread_candidates": 0
   },
   "MuSiQue|2hop__231890_595414|0": {
@@ -1114,7 +1114,7 @@
    "A_grounded_top10": 1,
    "A_grounded_top100": 1,
    "unjudged_gold": 3,
-   "unread_candidates": 52
+   "unread_candidates": 48
   },
   "MuSiQue|2hop__235471_565925|0": {
    "N_vote": 2,
@@ -1123,7 +1123,7 @@
    "A_grounded_top10": 0,
    "A_grounded_top100": 0,
    "unjudged_gold": 0,
-   "unread_candidates": 5
+   "unread_candidates": 0
   },
   "MuSiQue|2hop__235471_565925|1": {
    "N_vote": 22,
@@ -1135,13 +1135,13 @@
    "unread_candidates": 0
   },
   "MuSiQue|2hop__24661_66233|0": {
-   "N_vote": 44,
-   "A_vote": 44,
+   "N_vote": 78,
+   "A_vote": 73,
    "A_grounded": 5,
    "A_grounded_top10": 1,
    "A_grounded_top100": 5,
-   "unjudged_gold": 35,
-   "unread_candidates": 1312
+   "unjudged_gold": 69,
+   "unread_candidates": 1287
   },
   "MuSiQue|2hop__24661_66233|1": {
    "N_vote": 1,
@@ -1150,16 +1150,16 @@
    "A_grounded_top10": 0,
    "A_grounded_top100": 0,
    "unjudged_gold": 0,
-   "unread_candidates": 33960
+   "unread_candidates": 33956
   },
   "MuSiQue|2hop__24661_81961|0": {
-   "N_vote": 42,
-   "A_vote": 42,
+   "N_vote": 82,
+   "A_vote": 73,
    "A_grounded": 5,
    "A_grounded_top10": 1,
    "A_grounded_top100": 5,
-   "unjudged_gold": 33,
-   "unread_candidates": 1312
+   "unjudged_gold": 73,
+   "unread_candidates": 1287
   },
   "MuSiQue|2hop__24661_81961|1": {
    "N_vote": 5,
@@ -1168,7 +1168,7 @@
    "A_grounded_top10": 0,
    "A_grounded_top100": 1,
    "unjudged_gold": 1,
-   "unread_candidates": 13263
+   "unread_candidates": 13257
   },
   "MuSiQue|2hop__252311_366220|0": {
    "N_vote": 12,
@@ -1195,7 +1195,7 @@
    "A_grounded_top10": 1,
    "A_grounded_top100": 1,
    "unjudged_gold": 0,
-   "unread_candidates": 17851
+   "unread_candidates": 17850
   },
   "MuSiQue|2hop__252521_80650|1": {
    "N_vote": 4,
@@ -1213,7 +1213,7 @@
    "A_grounded_top10": 3,
    "A_grounded_top100": 5,
    "unjudged_gold": 36,
-   "unread_candidates": 582
+   "unread_candidates": 566
   },
   "MuSiQue|2hop__25344_88628|1": {
    "N_vote": 26,
@@ -1222,7 +1222,7 @@
    "A_grounded_top10": 4,
    "A_grounded_top100": 5,
    "unjudged_gold": 15,
-   "unread_candidates": 14752
+   "unread_candidates": 14734
   },
   "MuSiQue|2hop__25396_212301|0": {
    "N_vote": 21,
@@ -1231,7 +1231,7 @@
    "A_grounded_top10": 7,
    "A_grounded_top100": 10,
    "unjudged_gold": 7,
-   "unread_candidates": 401
+   "unread_candidates": 386
   },
   "MuSiQue|2hop__25396_212301|1": {
    "N_vote": 7,
@@ -1240,7 +1240,7 @@
    "A_grounded_top10": 0,
    "A_grounded_top100": 4,
    "unjudged_gold": 3,
-   "unread_candidates": 13916
+   "unread_candidates": 13910
   },
   "MuSiQue|2hop__25396_593388|0": {
    "N_vote": 21,
@@ -1249,7 +1249,7 @@
    "A_grounded_top10": 7,
    "A_grounded_top100": 10,
    "unjudged_gold": 7,
-   "unread_candidates": 401
+   "unread_candidates": 387
   },
   "MuSiQue|2hop__25396_593388|1": {
    "N_vote": 23,
@@ -1258,7 +1258,7 @@
    "A_grounded_top10": 2,
    "A_grounded_top100": 5,
    "unjudged_gold": 11,
-   "unread_candidates": 13928
+   "unread_candidates": 13918
   },
   "MuSiQue|2hop__256336_714772|0": {
    "N_vote": 5,
@@ -1270,12 +1270,12 @@
    "unread_candidates": 0
   },
   "MuSiQue|2hop__256336_714772|1": {
-   "N_vote": 0,
-   "A_vote": 0,
-   "A_grounded": 0,
-   "A_grounded_top10": 0,
-   "A_grounded_top100": 0,
-   "unjudged_gold": 0,
+   "N_vote": 11,
+   "A_vote": 4,
+   "A_grounded": 4,
+   "A_grounded_top10": 1,
+   "A_grounded_top100": 1,
+   "unjudged_gold": 3,
    "unread_candidates": 0
   },
   "MuSiQue|2hop__256553_617289|0": {
@@ -1285,7 +1285,7 @@
    "A_grounded_top10": 3,
    "A_grounded_top100": 4,
    "unjudged_gold": 6,
-   "unread_candidates": 1435
+   "unread_candidates": 1429
   },
   "MuSiQue|2hop__256553_617289|1": {
    "N_vote": 24,
@@ -1294,7 +1294,7 @@
    "A_grounded_top10": 0,
    "A_grounded_top100": 4,
    "unjudged_gold": 18,
-   "unread_candidates": 223
+   "unread_candidates": 201
   },
   "MuSiQue|2hop__258940_135844|0": {
    "N_vote": 3,
@@ -1306,12 +1306,12 @@
    "unread_candidates": 0
   },
   "MuSiQue|2hop__258940_135844|1": {
-   "N_vote": 32,
-   "A_vote": 23,
-   "A_grounded": 4,
+   "N_vote": 34,
+   "A_vote": 25,
+   "A_grounded": 5,
    "A_grounded_top10": 0,
-   "A_grounded_top100": 4,
-   "unjudged_gold": 16,
+   "A_grounded_top100": 5,
+   "unjudged_gold": 17,
    "unread_candidates": 0
   },
   "MuSiQue|2hop__259228_793698|0": {
@@ -1339,7 +1339,7 @@
    "A_grounded_top10": 0,
    "A_grounded_top100": 1,
    "unjudged_gold": 0,
-   "unread_candidates": 2408
+   "unread_candidates": 2404
   },
   "MuSiQue|2hop__26642_66233|1": {
    "N_vote": 1,
@@ -1348,7 +1348,7 @@
    "A_grounded_top10": 0,
    "A_grounded_top100": 0,
    "unjudged_gold": 0,
-   "unread_candidates": 33960
+   "unread_candidates": 33956
   },
   "MuSiQue|2hop__26642_81961|0": {
    "N_vote": 1,
@@ -1357,7 +1357,7 @@
    "A_grounded_top10": 0,
    "A_grounded_top100": 1,
    "unjudged_gold": 0,
-   "unread_candidates": 2408
+   "unread_candidates": 2404
   },
   "MuSiQue|2hop__26642_81961|1": {
    "N_vote": 6,
@@ -1366,7 +1366,7 @@
    "A_grounded_top10": 0,
    "A_grounded_top100": 1,
    "unjudged_gold": 1,
-   "unread_candidates": 13263
+   "unread_candidates": 13257
   },
   "MuSiQue|2hop__269076_449113|0": {
    "N_vote": 0,
@@ -1384,7 +1384,7 @@
    "A_grounded_top10": 0,
    "A_grounded_top100": 1,
    "unjudged_gold": 0,
-   "unread_candidates": 56048
+   "unread_candidates": 56032
   },
   "MuSiQue|2hop__274110_413723|0": {
    "N_vote": 2,
@@ -1401,7 +1401,7 @@
    "A_grounded": 3,
    "A_grounded_top10": 2,
    "A_grounded_top100": 2,
-   "unjudged_gold": 3,
+   "unjudged_gold": 1,
    "unread_candidates": 0
   },
   "MuSiQue|2hop__27650_27619|0": {
@@ -1420,7 +1420,7 @@
    "A_grounded_top10": 0,
    "A_grounded_top100": 0,
    "unjudged_gold": 0,
-   "unread_candidates": 402
+   "unread_candidates": 368
   },
   "MuSiQue|2hop__27650_27628|0": {
    "N_vote": 0,
@@ -1465,7 +1465,7 @@
    "A_grounded_top10": 1,
    "A_grounded_top100": 5,
    "unjudged_gold": 4,
-   "unread_candidates": 52755
+   "unread_candidates": 52739
   },
   "MuSiQue|2hop__28203_55840|1": {
    "N_vote": 33,
@@ -1474,16 +1474,16 @@
    "A_grounded_top10": 3,
    "A_grounded_top100": 5,
    "unjudged_gold": 26,
-   "unread_candidates": 33
+   "unread_candidates": 7
   },
   "MuSiQue|2hop__28287_89399|0": {
-   "N_vote": 17,
-   "A_vote": 14,
+   "N_vote": 18,
+   "A_vote": 15,
    "A_grounded": 5,
    "A_grounded_top10": 1,
    "A_grounded_top100": 4,
-   "unjudged_gold": 5,
-   "unread_candidates": 549
+   "unjudged_gold": 6,
+   "unread_candidates": 548
   },
   "MuSiQue|2hop__28287_89399|1": {
    "N_vote": 39,
@@ -1510,7 +1510,7 @@
    "A_grounded_top10": 1,
    "A_grounded_top100": 2,
    "unjudged_gold": 13,
-   "unread_candidates": 782
+   "unread_candidates": 763
   },
   "MuSiQue|2hop__29367_29376|0": {
    "N_vote": 19,
@@ -1519,7 +1519,7 @@
    "A_grounded_top10": 1,
    "A_grounded_top100": 1,
    "unjudged_gold": 0,
-   "unread_candidates": 472
+   "unread_candidates": 425
   },
   "MuSiQue|2hop__29367_29376|1": {
    "N_vote": 4,
@@ -1528,7 +1528,7 @@
    "A_grounded_top10": 1,
    "A_grounded_top100": 3,
    "unjudged_gold": 0,
-   "unread_candidates": 802
+   "unread_candidates": 795
   },
   "MuSiQue|2hop__29368_29376|0": {
    "N_vote": 45,
@@ -1537,7 +1537,7 @@
    "A_grounded_top10": 1,
    "A_grounded_top100": 5,
    "unjudged_gold": 39,
-   "unread_candidates": 1360
+   "unread_candidates": 1305
   },
   "MuSiQue|2hop__29368_29376|1": {
    "N_vote": 5,
@@ -1546,7 +1546,7 @@
    "A_grounded_top10": 1,
    "A_grounded_top100": 2,
    "unjudged_gold": 0,
-   "unread_candidates": 678
+   "unread_candidates": 673
   },
   "MuSiQue|2hop__29752_814677|0": {
    "N_vote": 36,
@@ -1555,7 +1555,7 @@
    "A_grounded_top10": 1,
    "A_grounded_top100": 4,
    "unjudged_gold": 29,
-   "unread_candidates": 398
+   "unread_candidates": 369
   },
   "MuSiQue|2hop__29752_814677|1": {
    "N_vote": 1,
@@ -1564,24 +1564,24 @@
    "A_grounded_top10": 0,
    "A_grounded_top100": 1,
    "unjudged_gold": 0,
-   "unread_candidates": 440
+   "unread_candidates": 432
   },
   "MuSiQue|2hop__299142_347613|0": {
-   "N_vote": 0,
-   "A_vote": 0,
-   "A_grounded": 0,
-   "A_grounded_top10": 0,
-   "A_grounded_top100": 0,
+   "N_vote": 3,
+   "A_vote": 2,
+   "A_grounded": 2,
+   "A_grounded_top10": 2,
+   "A_grounded_top100": 2,
    "unjudged_gold": 0,
    "unread_candidates": 0
   },
   "MuSiQue|2hop__299142_347613|1": {
-   "N_vote": 4,
+   "N_vote": 5,
    "A_vote": 3,
    "A_grounded": 3,
    "A_grounded_top10": 0,
    "A_grounded_top100": 2,
-   "unjudged_gold": 0,
+   "unjudged_gold": 1,
    "unread_candidates": 0
   },
   "MuSiQue|2hop__30032_46621|0": {
@@ -1591,7 +1591,7 @@
    "A_grounded_top10": 1,
    "A_grounded_top100": 1,
    "unjudged_gold": 0,
-   "unread_candidates": 4211
+   "unread_candidates": 4210
   },
   "MuSiQue|2hop__30032_46621|1": {
    "N_vote": 2,
@@ -1609,7 +1609,7 @@
    "A_grounded_top10": 3,
    "A_grounded_top100": 3,
    "unjudged_gold": 1,
-   "unread_candidates": 133
+   "unread_candidates": 109
   },
   "MuSiQue|2hop__30384_30351|1": {
    "N_vote": 2,
@@ -1618,7 +1618,7 @@
    "A_grounded_top10": 2,
    "A_grounded_top100": 2,
    "unjudged_gold": 0,
-   "unread_candidates": 1159
+   "unread_candidates": 1151
   },
   "MuSiQue|2hop__304852_758385|0": {
    "N_vote": 5,
@@ -1645,7 +1645,7 @@
    "A_grounded_top10": 0,
    "A_grounded_top100": 1,
    "unjudged_gold": 4,
-   "unread_candidates": 5502
+   "unread_candidates": 5476
   },
   "MuSiQue|2hop__30741_85990|1": {
    "N_vote": 0,
@@ -1693,12 +1693,12 @@
    "unread_candidates": 0
   },
   "MuSiQue|2hop__3131_3300|0": {
-   "N_vote": 1,
-   "A_vote": 1,
-   "A_grounded": 1,
+   "N_vote": 40,
+   "A_vote": 22,
+   "A_grounded": 5,
    "A_grounded_top10": 0,
-   "A_grounded_top100": 0,
-   "unjudged_gold": 0,
+   "A_grounded_top100": 4,
+   "unjudged_gold": 33,
    "unread_candidates": 0
   },
   "MuSiQue|2hop__3131_3300|1": {
@@ -1708,11 +1708,11 @@
    "A_grounded_top10": 1,
    "A_grounded_top100": 5,
    "unjudged_gold": 2,
-   "unread_candidates": 759
+   "unread_candidates": 758
   },
   "MuSiQue|2hop__31585_61048|0": {
-   "N_vote": 1,
-   "A_vote": 1,
+   "N_vote": 2,
+   "A_vote": 2,
    "A_grounded": 1,
    "A_grounded_top10": 1,
    "A_grounded_top100": 1,
@@ -1726,16 +1726,16 @@
    "A_grounded_top10": 7,
    "A_grounded_top100": 9,
    "unjudged_gold": 62,
-   "unread_candidates": 334
+   "unread_candidates": 282
   },
   "MuSiQue|2hop__32254_84601|0": {
-   "N_vote": 12,
+   "N_vote": 14,
    "A_vote": 9,
    "A_grounded": 5,
    "A_grounded_top10": 2,
    "A_grounded_top100": 5,
-   "unjudged_gold": 6,
-   "unread_candidates": 461
+   "unjudged_gold": 7,
+   "unread_candidates": 436
   },
   "MuSiQue|2hop__32254_84601|1": {
    "N_vote": 0,
@@ -1825,7 +1825,7 @@
    "A_grounded_top10": 0,
    "A_grounded_top100": 0,
    "unjudged_gold": 0,
-   "unread_candidates": 1043
+   "unread_candidates": 1035
   },
   "MuSiQue|2hop__342746_679190|1": {
    "N_vote": 17,
@@ -1927,13 +1927,13 @@
    "unread_candidates": 0
   },
   "MuSiQue|2hop__36747_18974|0": {
-   "N_vote": 13,
-   "A_vote": 13,
-   "A_grounded": 5,
-   "A_grounded_top10": 4,
-   "A_grounded_top100": 5,
-   "unjudged_gold": 7,
-   "unread_candidates": 326
+   "N_vote": 15,
+   "A_vote": 15,
+   "A_grounded": 6,
+   "A_grounded_top10": 5,
+   "A_grounded_top100": 6,
+   "unjudged_gold": 8,
+   "unread_candidates": 313
   },
   "MuSiQue|2hop__36747_18974|1": {
    "N_vote": 4,
@@ -1942,7 +1942,7 @@
    "A_grounded_top10": 1,
    "A_grounded_top100": 1,
    "unjudged_gold": 0,
-   "unread_candidates": 196
+   "unread_candidates": 194
   },
   "MuSiQue|2hop__370564_71701|0": {
    "N_vote": 5,
@@ -1963,17 +1963,17 @@
    "unread_candidates": 208
   },
   "MuSiQue|2hop__373759_136043|0": {
-   "N_vote": 0,
-   "A_vote": 0,
-   "A_grounded": 0,
+   "N_vote": 6,
+   "A_vote": 3,
+   "A_grounded": 3,
    "A_grounded_top10": 0,
    "A_grounded_top100": 0,
-   "unjudged_gold": 0,
+   "unjudged_gold": 3,
    "unread_candidates": 0
   },
   "MuSiQue|2hop__373759_136043|1": {
-   "N_vote": 0,
-   "A_vote": 0,
+   "N_vote": 2,
+   "A_vote": 2,
    "A_grounded": 0,
    "A_grounded_top10": 0,
    "A_grounded_top100": 0,
@@ -1987,7 +1987,7 @@
    "A_grounded_top10": 4,
    "A_grounded_top100": 5,
    "unjudged_gold": 11,
-   "unread_candidates": 2711
+   "unread_candidates": 2699
   },
   "MuSiQue|2hop__37765_85990|1": {
    "N_vote": 0,
@@ -2023,7 +2023,7 @@
    "A_grounded_top10": 0,
    "A_grounded_top100": 1,
    "unjudged_gold": 35,
-   "unread_candidates": 369
+   "unread_candidates": 341
   },
   "MuSiQue|2hop__39063_212301|1": {
    "N_vote": 8,
@@ -2032,7 +2032,7 @@
    "A_grounded_top10": 0,
    "A_grounded_top100": 4,
    "unjudged_gold": 3,
-   "unread_candidates": 13916
+   "unread_candidates": 13910
   },
   "MuSiQue|2hop__39063_593388|0": {
    "N_vote": 47,
@@ -2041,7 +2041,7 @@
    "A_grounded_top10": 0,
    "A_grounded_top100": 2,
    "unjudged_gold": 38,
-   "unread_candidates": 369
+   "unread_candidates": 336
   },
   "MuSiQue|2hop__39063_593388|1": {
    "N_vote": 24,
@@ -2050,16 +2050,16 @@
    "A_grounded_top10": 2,
    "A_grounded_top100": 5,
    "unjudged_gold": 11,
-   "unread_candidates": 13928
+   "unread_candidates": 13919
   },
   "MuSiQue|2hop__390947_232243|0": {
-   "N_vote": 1,
-   "A_vote": 1,
-   "A_grounded": 0,
-   "A_grounded_top10": 0,
-   "A_grounded_top100": 0,
-   "unjudged_gold": 0,
-   "unread_candidates": 346362
+   "N_vote": 14,
+   "A_vote": 7,
+   "A_grounded": 1,
+   "A_grounded_top10": 1,
+   "A_grounded_top100": 1,
+   "unjudged_gold": 2,
+   "unread_candidates": 346359
   },
   "MuSiQue|2hop__390947_232243|1": {
    "N_vote": 5,
@@ -2068,7 +2068,7 @@
    "A_grounded_top10": 2,
    "A_grounded_top100": 3,
    "unjudged_gold": 0,
-   "unread_candidates": 4918
+   "unread_candidates": 4910
   },
   "MuSiQue|2hop__391857_162018|0": {
    "N_vote": 5,
@@ -2086,7 +2086,7 @@
    "A_grounded_top10": 2,
    "A_grounded_top100": 2,
    "unjudged_gold": 2,
-   "unread_candidates": 865
+   "unread_candidates": 863
   },
   "MuSiQue|2hop__398344_85513|0": {
    "N_vote": 9,
@@ -2167,7 +2167,7 @@
    "A_grounded_top10": 3,
    "A_grounded_top100": 6,
    "unjudged_gold": 2,
-   "unread_candidates": 39948
+   "unread_candidates": 39945
   },
   "MuSiQue|2hop__403712_793210|1": {
    "N_vote": 19,
@@ -2176,7 +2176,7 @@
    "A_grounded_top10": 2,
    "A_grounded_top100": 5,
    "unjudged_gold": 8,
-   "unread_candidates": 90
+   "unread_candidates": 42
   },
   "MuSiQue|2hop__40697_46621|0": {
    "N_vote": 2,
@@ -2197,21 +2197,21 @@
    "unread_candidates": 984
   },
   "MuSiQue|2hop__411091_625230|0": {
-   "N_vote": 0,
-   "A_vote": 0,
-   "A_grounded": 0,
-   "A_grounded_top10": 0,
-   "A_grounded_top100": 0,
+   "N_vote": 2,
+   "A_vote": 1,
+   "A_grounded": 1,
+   "A_grounded_top10": 1,
+   "A_grounded_top100": 1,
    "unjudged_gold": 0,
    "unread_candidates": 0
   },
   "MuSiQue|2hop__411091_625230|1": {
-   "N_vote": 13,
-   "A_vote": 7,
+   "N_vote": 27,
+   "A_vote": 14,
    "A_grounded": 5,
    "A_grounded_top10": 0,
    "A_grounded_top100": 0,
-   "unjudged_gold": 5,
+   "unjudged_gold": 19,
    "unread_candidates": 0
   },
   "MuSiQue|2hop__415518_616002|0": {
@@ -2233,13 +2233,13 @@
    "unread_candidates": 0
   },
   "MuSiQue|2hop__42027_42004|0": {
-   "N_vote": 25,
-   "A_vote": 23,
+   "N_vote": 27,
+   "A_vote": 25,
    "A_grounded": 5,
    "A_grounded_top10": 2,
    "A_grounded_top100": 5,
-   "unjudged_gold": 18,
-   "unread_candidates": 135796
+   "unjudged_gold": 19,
+   "unread_candidates": 135776
   },
   "MuSiQue|2hop__42027_42004|1": {
    "N_vote": 11,
@@ -2248,7 +2248,7 @@
    "A_grounded_top10": 2,
    "A_grounded_top100": 5,
    "unjudged_gold": 5,
-   "unread_candidates": 135781
+   "unread_candidates": 135746
   },
   "MuSiQue|2hop__422295_8311|0": {
    "N_vote": 1,
@@ -2260,20 +2260,20 @@
    "unread_candidates": 0
   },
   "MuSiQue|2hop__422295_8311|1": {
-   "N_vote": 8,
-   "A_vote": 8,
-   "A_grounded": 5,
+   "N_vote": 9,
+   "A_vote": 9,
+   "A_grounded": 6,
    "A_grounded_top10": 0,
-   "A_grounded_top100": 1,
+   "A_grounded_top100": 2,
    "unjudged_gold": 1,
-   "unread_candidates": 504
+   "unread_candidates": 502
   },
   "MuSiQue|2hop__423972_540249|0": {
-   "N_vote": 0,
-   "A_vote": 0,
-   "A_grounded": 0,
-   "A_grounded_top10": 0,
-   "A_grounded_top100": 0,
+   "N_vote": 2,
+   "A_vote": 2,
+   "A_grounded": 1,
+   "A_grounded_top10": 1,
+   "A_grounded_top100": 1,
    "unjudged_gold": 0,
    "unread_candidates": 0
   },
@@ -2293,7 +2293,7 @@
    "A_grounded_top10": 0,
    "A_grounded_top100": 0,
    "unjudged_gold": 0,
-   "unread_candidates": 52761
+   "unread_candidates": 52745
   },
   "MuSiQue|2hop__42578_55840|1": {
    "N_vote": 34,
@@ -2302,7 +2302,7 @@
    "A_grounded_top10": 3,
    "A_grounded_top100": 5,
    "unjudged_gold": 27,
-   "unread_candidates": 33
+   "unread_candidates": 7
   },
   "MuSiQue|2hop__431934_30351|0": {
    "N_vote": 28,
@@ -2311,7 +2311,7 @@
    "A_grounded_top10": 0,
    "A_grounded_top100": 1,
    "unjudged_gold": 20,
-   "unread_candidates": 49
+   "unread_candidates": 30
   },
   "MuSiQue|2hop__431934_30351|1": {
    "N_vote": 2,
@@ -2320,7 +2320,7 @@
    "A_grounded_top10": 2,
    "A_grounded_top100": 2,
    "unjudged_gold": 0,
-   "unread_candidates": 1159
+   "unread_candidates": 1151
   },
   "MuSiQue|2hop__433694_20273|0": {
    "N_vote": 8,
@@ -2329,7 +2329,7 @@
    "A_grounded_top10": 2,
    "A_grounded_top100": 2,
    "unjudged_gold": 0,
-   "unread_candidates": 12265
+   "unread_candidates": 12220
   },
   "MuSiQue|2hop__433694_20273|1": {
    "N_vote": 15,
@@ -2347,12 +2347,12 @@
    "A_grounded_top10": 0,
    "A_grounded_top100": 0,
    "unjudged_gold": 0,
-   "unread_candidates": 602
+   "unread_candidates": 601
   },
   "MuSiQue|2hop__43776_162341|1": {
-   "N_vote": 5,
-   "A_vote": 5,
-   "A_grounded": 0,
+   "N_vote": 6,
+   "A_vote": 6,
+   "A_grounded": 1,
    "A_grounded_top10": 0,
    "A_grounded_top100": 0,
    "unjudged_gold": 0,
@@ -2437,7 +2437,7 @@
    "A_grounded_top10": 0,
    "A_grounded_top100": 1,
    "unjudged_gold": 1,
-   "unread_candidates": 11171
+   "unread_candidates": 11170
   },
   "MuSiQue|2hop__46550_85990|1": {
    "N_vote": 0,
@@ -2449,17 +2449,17 @@
    "unread_candidates": 0
   },
   "MuSiQue|2hop__471509_136043|0": {
-   "N_vote": 0,
-   "A_vote": 0,
-   "A_grounded": 0,
-   "A_grounded_top10": 0,
-   "A_grounded_top100": 0,
-   "unjudged_gold": 0,
+   "N_vote": 22,
+   "A_vote": 8,
+   "A_grounded": 5,
+   "A_grounded_top10": 1,
+   "A_grounded_top100": 4,
+   "unjudged_gold": 15,
    "unread_candidates": 0
   },
   "MuSiQue|2hop__471509_136043|1": {
-   "N_vote": 0,
-   "A_vote": 0,
+   "N_vote": 2,
+   "A_vote": 2,
    "A_grounded": 0,
    "A_grounded_top10": 0,
    "A_grounded_top100": 0,
@@ -2473,7 +2473,7 @@
    "A_grounded_top10": 1,
    "A_grounded_top100": 1,
    "unjudged_gold": 1,
-   "unread_candidates": 865
+   "unread_candidates": 822
   },
   "MuSiQue|2hop__475070_532404|1": {
    "N_vote": 6,
@@ -2545,7 +2545,7 @@
    "A_grounded_top10": 5,
    "A_grounded_top100": 9,
    "unjudged_gold": 18,
-   "unread_candidates": 249
+   "unread_candidates": 216
   },
   "MuSiQue|2hop__48033_90973|1": {
    "N_vote": 23,
@@ -2563,7 +2563,7 @@
    "A_grounded_top10": 2,
    "A_grounded_top100": 5,
    "unjudged_gold": 12,
-   "unread_candidates": 2
+   "unread_candidates": 0
   },
   "MuSiQue|2hop__481349_302087|1": {
    "N_vote": 39,
@@ -2572,7 +2572,7 @@
    "A_grounded_top10": 1,
    "A_grounded_top100": 3,
    "unjudged_gold": 10,
-   "unread_candidates": 4766
+   "unread_candidates": 4739
   },
   "MuSiQue|2hop__485221_544917|0": {
    "N_vote": 0,
@@ -2608,7 +2608,7 @@
    "A_grounded_top10": 0,
    "A_grounded_top100": 0,
    "unjudged_gold": 2,
-   "unread_candidates": 1485
+   "unread_candidates": 1478
   },
   "MuSiQue|2hop__488811_30110|0": {
    "N_vote": 2,
@@ -2620,11 +2620,11 @@
    "unread_candidates": 0
   },
   "MuSiQue|2hop__488811_30110|1": {
-   "N_vote": 1,
-   "A_vote": 1,
-   "A_grounded": 1,
-   "A_grounded_top10": 0,
-   "A_grounded_top100": 1,
+   "N_vote": 2,
+   "A_vote": 2,
+   "A_grounded": 2,
+   "A_grounded_top10": 1,
+   "A_grounded_top100": 2,
    "unjudged_gold": 0,
    "unread_candidates": 1136
   },
@@ -2743,7 +2743,7 @@
    "A_grounded_top10": 3,
    "A_grounded_top100": 3,
    "unjudged_gold": 0,
-   "unread_candidates": 429
+   "unread_candidates": 421
   },
   "MuSiQue|2hop__499577_617190|1": {
    "N_vote": 8,
@@ -2752,15 +2752,15 @@
    "A_grounded_top10": 2,
    "A_grounded_top100": 4,
    "unjudged_gold": 0,
-   "unread_candidates": 437
+   "unread_candidates": 431
   },
   "MuSiQue|2hop__505860_650613|0": {
-   "N_vote": 0,
-   "A_vote": 0,
-   "A_grounded": 0,
-   "A_grounded_top10": 0,
-   "A_grounded_top100": 0,
-   "unjudged_gold": 0,
+   "N_vote": 12,
+   "A_vote": 6,
+   "A_grounded": 5,
+   "A_grounded_top10": 1,
+   "A_grounded_top100": 1,
+   "unjudged_gold": 4,
    "unread_candidates": 0
   },
   "MuSiQue|2hop__505860_650613|1": {
@@ -2806,7 +2806,7 @@
    "A_grounded_top10": 1,
    "A_grounded_top100": 4,
    "unjudged_gold": 14,
-   "unread_candidates": 11169
+   "unread_candidates": 11138
   },
   "MuSiQue|2hop__50910_177869|0": {
    "N_vote": 28,
@@ -2815,16 +2815,16 @@
    "A_grounded_top10": 5,
    "A_grounded_top100": 7,
    "unjudged_gold": 19,
-   "unread_candidates": 601
+   "unread_candidates": 566
   },
   "MuSiQue|2hop__50910_177869|1": {
-   "N_vote": 8,
-   "A_vote": 6,
+   "N_vote": 11,
+   "A_vote": 7,
    "A_grounded": 5,
    "A_grounded_top10": 0,
    "A_grounded_top100": 3,
-   "unjudged_gold": 1,
-   "unread_candidates": 4367
+   "unjudged_gold": 3,
+   "unread_candidates": 4324
   },
   "MuSiQue|2hop__50936_90973|0": {
    "N_vote": 0,
@@ -2845,13 +2845,13 @@
    "unread_candidates": 0
   },
   "MuSiQue|2hop__512773_346751|0": {
-   "N_vote": 9,
-   "A_vote": 8,
+   "N_vote": 11,
+   "A_vote": 10,
    "A_grounded": 1,
    "A_grounded_top10": 0,
    "A_grounded_top100": 1,
    "unjudged_gold": 1,
-   "unread_candidates": 18789
+   "unread_candidates": 18775
   },
   "MuSiQue|2hop__512773_346751|1": {
    "N_vote": 0,
@@ -2869,7 +2869,7 @@
    "A_grounded_top10": 0,
    "A_grounded_top100": 2,
    "unjudged_gold": 1,
-   "unread_candidates": 78
+   "unread_candidates": 77
   },
   "MuSiQue|2hop__517145_367341|1": {
    "N_vote": 47,
@@ -2878,7 +2878,7 @@
    "A_grounded_top10": 4,
    "A_grounded_top100": 5,
    "unjudged_gold": 34,
-   "unread_candidates": 85
+   "unread_candidates": 58
   },
   "MuSiQue|2hop__527400_159673|0": {
    "N_vote": 0,
@@ -2896,7 +2896,7 @@
    "A_grounded_top10": 0,
    "A_grounded_top100": 0,
    "unjudged_gold": 0,
-   "unread_candidates": 4
+   "unread_candidates": 0
   },
   "MuSiQue|2hop__528263_865831|0": {
    "N_vote": 6,
@@ -2923,15 +2923,15 @@
    "A_grounded_top10": 0,
    "A_grounded_top100": 0,
    "unjudged_gold": 0,
-   "unread_candidates": 4
+   "unread_candidates": 0
   },
   "MuSiQue|2hop__538735_3296|1": {
-   "N_vote": 0,
-   "A_vote": 0,
-   "A_grounded": 0,
+   "N_vote": 14,
+   "A_vote": 8,
+   "A_grounded": 3,
    "A_grounded_top10": 0,
-   "A_grounded_top100": 0,
-   "unjudged_gold": 0,
+   "A_grounded_top100": 1,
+   "unjudged_gold": 1,
    "unread_candidates": 0
   },
   "MuSiQue|2hop__538735_3299|0": {
@@ -2941,7 +2941,7 @@
    "A_grounded_top10": 0,
    "A_grounded_top100": 0,
    "unjudged_gold": 0,
-   "unread_candidates": 4
+   "unread_candidates": 0
   },
   "MuSiQue|2hop__538735_3299|1": {
    "N_vote": 1,
@@ -3004,7 +3004,7 @@
    "A_grounded_top10": 3,
    "A_grounded_top100": 4,
    "unjudged_gold": 24,
-   "unread_candidates": 249
+   "unread_candidates": 241
   },
   "MuSiQue|2hop__551235_310309|0": {
    "N_vote": 4,
@@ -3031,15 +3031,15 @@
    "A_grounded_top10": 0,
    "A_grounded_top100": 2,
    "unjudged_gold": 0,
-   "unread_candidates": 94
+   "unread_candidates": 92
   },
   "MuSiQue|2hop__554167_451128|1": {
-   "N_vote": 0,
-   "A_vote": 0,
-   "A_grounded": 0,
-   "A_grounded_top10": 0,
-   "A_grounded_top100": 0,
-   "unjudged_gold": 0,
+   "N_vote": 31,
+   "A_vote": 18,
+   "A_grounded": 5,
+   "A_grounded_top10": 3,
+   "A_grounded_top100": 5,
+   "unjudged_gold": 24,
    "unread_candidates": 0
   },
   "MuSiQue|2hop__555792_30351|0": {
@@ -3058,7 +3058,7 @@
    "A_grounded_top10": 2,
    "A_grounded_top100": 2,
    "unjudged_gold": 0,
-   "unread_candidates": 1159
+   "unread_candidates": 1151
   },
   "MuSiQue|2hop__557411_652060|0": {
    "N_vote": 0,
@@ -3088,9 +3088,9 @@
    "unread_candidates": 10348
   },
   "MuSiQue|2hop__55966_162341|1": {
-   "N_vote": 5,
-   "A_vote": 5,
-   "A_grounded": 0,
+   "N_vote": 7,
+   "A_vote": 7,
+   "A_grounded": 2,
    "A_grounded_top10": 0,
    "A_grounded_top100": 0,
    "unjudged_gold": 0,
@@ -3157,7 +3157,7 @@
    "A_grounded_top10": 2,
    "A_grounded_top100": 2,
    "unjudged_gold": 0,
-   "unread_candidates": 11
+   "unread_candidates": 5
   },
   "MuSiQue|2hop__574419_270105|1": {
    "N_vote": 3,
@@ -3175,7 +3175,7 @@
    "A_grounded_top10": 1,
    "A_grounded_top100": 1,
    "unjudged_gold": 15,
-   "unread_candidates": 29
+   "unread_candidates": 22
   },
   "MuSiQue|2hop__574496_123283|1": {
    "N_vote": 1,
@@ -3220,11 +3220,11 @@
    "A_grounded_top10": 0,
    "A_grounded_top100": 0,
    "unjudged_gold": 0,
-   "unread_candidates": 1
+   "unread_candidates": 0
   },
   "MuSiQue|2hop__59048_827343|0": {
-   "N_vote": 0,
-   "A_vote": 0,
+   "N_vote": 10,
+   "A_vote": 6,
    "A_grounded": 0,
    "A_grounded_top10": 0,
    "A_grounded_top100": 0,
@@ -3232,12 +3232,12 @@
    "unread_candidates": 0
   },
   "MuSiQue|2hop__59048_827343|1": {
-   "N_vote": 0,
-   "A_vote": 0,
-   "A_grounded": 0,
-   "A_grounded_top10": 0,
-   "A_grounded_top100": 0,
-   "unjudged_gold": 0,
+   "N_vote": 16,
+   "A_vote": 9,
+   "A_grounded": 5,
+   "A_grounded_top10": 1,
+   "A_grounded_top100": 4,
+   "unjudged_gold": 9,
    "unread_candidates": 0
   },
   "MuSiQue|2hop__593688_292889|0": {
@@ -3268,18 +3268,18 @@
    "unread_candidates": 0
   },
   "MuSiQue|2hop__598467_68489|1": {
-   "N_vote": 0,
-   "A_vote": 0,
-   "A_grounded": 0,
-   "A_grounded_top10": 0,
-   "A_grounded_top100": 0,
-   "unjudged_gold": 0,
+   "N_vote": 14,
+   "A_vote": 7,
+   "A_grounded": 6,
+   "A_grounded_top10": 4,
+   "A_grounded_top100": 6,
+   "unjudged_gold": 3,
    "unread_candidates": 0
   },
   "MuSiQue|2hop__599396_19320|0": {
-   "N_vote": 0,
-   "A_vote": 0,
-   "A_grounded": 0,
+   "N_vote": 3,
+   "A_vote": 1,
+   "A_grounded": 1,
    "A_grounded_top10": 0,
    "A_grounded_top100": 0,
    "unjudged_gold": 0,
@@ -3301,7 +3301,7 @@
    "A_grounded_top10": 1,
    "A_grounded_top100": 3,
    "unjudged_gold": 12,
-   "unread_candidates": 420
+   "unread_candidates": 390
   },
   "MuSiQue|2hop__609313_20273|1": {
    "N_vote": 15,
@@ -3319,7 +3319,7 @@
    "A_grounded_top10": 2,
    "A_grounded_top100": 3,
    "unjudged_gold": 3,
-   "unread_candidates": 659
+   "unread_candidates": 635
   },
   "MuSiQue|2hop__611178_131968|1": {
    "N_vote": 60,
@@ -3328,7 +3328,7 @@
    "A_grounded_top10": 4,
    "A_grounded_top100": 5,
    "unjudged_gold": 48,
-   "unread_candidates": 23445
+   "unread_candidates": 23425
   },
   "MuSiQue|2hop__61318_362941|0": {
    "N_vote": 12,
@@ -3337,7 +3337,7 @@
    "A_grounded_top10": 1,
    "A_grounded_top100": 2,
    "unjudged_gold": 1,
-   "unread_candidates": 237
+   "unread_candidates": 232
   },
   "MuSiQue|2hop__61318_362941|1": {
    "N_vote": 4,
@@ -3358,12 +3358,12 @@
    "unread_candidates": 0
   },
   "MuSiQue|2hop__613959_135844|1": {
-   "N_vote": 30,
-   "A_vote": 24,
+   "N_vote": 31,
+   "A_vote": 25,
    "A_grounded": 5,
    "A_grounded_top10": 0,
    "A_grounded_top100": 5,
-   "unjudged_gold": 24,
+   "unjudged_gold": 25,
    "unread_candidates": 0
   },
   "MuSiQue|2hop__622308_61845|0": {
@@ -3400,7 +3400,7 @@
    "A_grounded_top10": 0,
    "A_grounded_top100": 1,
    "unjudged_gold": 1,
-   "unread_candidates": 49
+   "unread_candidates": 44
   },
   "MuSiQue|2hop__62823_654855|0": {
    "N_vote": 18,
@@ -3409,7 +3409,7 @@
    "A_grounded_top10": 1,
    "A_grounded_top100": 2,
    "unjudged_gold": 0,
-   "unread_candidates": 165
+   "unread_candidates": 141
   },
   "MuSiQue|2hop__62823_654855|1": {
    "N_vote": 108,
@@ -3418,32 +3418,32 @@
    "A_grounded_top10": 3,
    "A_grounded_top100": 5,
    "unjudged_gold": 91,
-   "unread_candidates": 473
+   "unread_candidates": 445
   },
   "MuSiQue|2hop__628752_538661|0": {
-   "N_vote": 0,
-   "A_vote": 0,
-   "A_grounded": 0,
-   "A_grounded_top10": 0,
-   "A_grounded_top100": 0,
+   "N_vote": 2,
+   "A_vote": 1,
+   "A_grounded": 1,
+   "A_grounded_top10": 1,
+   "A_grounded_top100": 1,
    "unjudged_gold": 0,
    "unread_candidates": 0
   },
   "MuSiQue|2hop__628752_538661|1": {
-   "N_vote": 0,
-   "A_vote": 0,
-   "A_grounded": 0,
+   "N_vote": 12,
+   "A_vote": 10,
+   "A_grounded": 5,
    "A_grounded_top10": 0,
-   "A_grounded_top100": 0,
-   "unjudged_gold": 0,
+   "A_grounded_top100": 2,
+   "unjudged_gold": 3,
    "unread_candidates": 1318
   },
   "MuSiQue|2hop__631024_18974|0": {
-   "N_vote": 0,
-   "A_vote": 0,
-   "A_grounded": 0,
-   "A_grounded_top10": 0,
-   "A_grounded_top100": 0,
+   "N_vote": 2,
+   "A_vote": 1,
+   "A_grounded": 1,
+   "A_grounded_top10": 1,
+   "A_grounded_top100": 1,
    "unjudged_gold": 0,
    "unread_candidates": 0
   },
@@ -3454,7 +3454,7 @@
    "A_grounded_top10": 1,
    "A_grounded_top100": 1,
    "unjudged_gold": 0,
-   "unread_candidates": 196
+   "unread_candidates": 195
   },
   "MuSiQue|2hop__632234_122868|0": {
    "N_vote": 8,
@@ -3502,12 +3502,12 @@
    "unread_candidates": 0
   },
   "MuSiQue|2hop__636597_480615|1": {
-   "N_vote": 16,
-   "A_vote": 9,
+   "N_vote": 17,
+   "A_vote": 10,
    "A_grounded": 5,
    "A_grounded_top10": 1,
    "A_grounded_top100": 2,
-   "unjudged_gold": 1,
+   "unjudged_gold": 2,
    "unread_candidates": 0
   },
   "MuSiQue|2hop__640262_122868|0": {
@@ -3535,7 +3535,7 @@
    "A_grounded_top10": 5,
    "A_grounded_top100": 7,
    "unjudged_gold": 20,
-   "unread_candidates": 251
+   "unread_candidates": 218
   },
   "MuSiQue|2hop__64175_90973|1": {
    "N_vote": 25,
@@ -3553,7 +3553,7 @@
    "A_grounded_top10": 0,
    "A_grounded_top100": 1,
    "unjudged_gold": 0,
-   "unread_candidates": 52759
+   "unread_candidates": 52737
   },
   "MuSiQue|2hop__64323_55840|1": {
    "N_vote": 34,
@@ -3562,7 +3562,7 @@
    "A_grounded_top10": 3,
    "A_grounded_top100": 5,
    "unjudged_gold": 27,
-   "unread_candidates": 33
+   "unread_candidates": 7
   },
   "MuSiQue|2hop__645448_77615|0": {
    "N_vote": 1,
@@ -3571,7 +3571,7 @@
    "A_grounded_top10": 1,
    "A_grounded_top100": 1,
    "unjudged_gold": 0,
-   "unread_candidates": 2
+   "unread_candidates": 0
   },
   "MuSiQue|2hop__645448_77615|1": {
    "N_vote": 2,
@@ -3592,12 +3592,12 @@
    "unread_candidates": 0
   },
   "MuSiQue|2hop__647996_551681|1": {
-   "N_vote": 8,
-   "A_vote": 7,
-   "A_grounded": 4,
+   "N_vote": 10,
+   "A_vote": 9,
+   "A_grounded": 5,
    "A_grounded_top10": 0,
-   "A_grounded_top100": 3,
-   "unjudged_gold": 1,
+   "A_grounded_top100": 4,
+   "unjudged_gold": 2,
    "unread_candidates": 0
   },
   "MuSiQue|2hop__648648_173389|0": {
@@ -3619,13 +3619,13 @@
    "unread_candidates": 0
   },
   "MuSiQue|2hop__656411_345851|0": {
-   "N_vote": 49,
+   "N_vote": 50,
    "A_vote": 24,
    "A_grounded": 5,
    "A_grounded_top10": 4,
    "A_grounded_top100": 5,
-   "unjudged_gold": 42,
-   "unread_candidates": 6
+   "unjudged_gold": 43,
+   "unread_candidates": 0
   },
   "MuSiQue|2hop__656411_345851|1": {
    "N_vote": 15,
@@ -3652,7 +3652,7 @@
    "A_grounded_top10": 4,
    "A_grounded_top100": 5,
    "unjudged_gold": 15,
-   "unread_candidates": 14750
+   "unread_candidates": 14725
   },
   "MuSiQue|2hop__66149_85990|0": {
    "N_vote": 73,
@@ -3661,7 +3661,7 @@
    "A_grounded_top10": 1,
    "A_grounded_top100": 7,
    "unjudged_gold": 64,
-   "unread_candidates": 3580
+   "unread_candidates": 3552
   },
   "MuSiQue|2hop__66149_85990|1": {
    "N_vote": 0,
@@ -3700,12 +3700,12 @@
    "unread_candidates": 0
   },
   "MuSiQue|2hop__665660_135481|1": {
-   "N_vote": 0,
-   "A_vote": 0,
-   "A_grounded": 0,
+   "N_vote": 7,
+   "A_vote": 5,
+   "A_grounded": 4,
    "A_grounded_top10": 0,
-   "A_grounded_top100": 0,
-   "unjudged_gold": 0,
+   "A_grounded_top100": 1,
+   "unjudged_gold": 2,
    "unread_candidates": 7028
   },
   "MuSiQue|2hop__668407_683671|0": {
@@ -3727,8 +3727,8 @@
    "unread_candidates": 0
   },
   "MuSiQue|2hop__671664_646310|0": {
-   "N_vote": 0,
-   "A_vote": 0,
+   "N_vote": 2,
+   "A_vote": 2,
    "A_grounded": 0,
    "A_grounded_top10": 0,
    "A_grounded_top100": 0,
@@ -3736,12 +3736,12 @@
    "unread_candidates": 0
   },
   "MuSiQue|2hop__671664_646310|1": {
-   "N_vote": 27,
-   "A_vote": 19,
+   "N_vote": 35,
+   "A_vote": 20,
    "A_grounded": 5,
    "A_grounded_top10": 1,
    "A_grounded_top100": 1,
-   "unjudged_gold": 18,
+   "unjudged_gold": 25,
    "unread_candidates": 0
   },
   "MuSiQue|2hop__673655_316668|0": {
@@ -3778,7 +3778,7 @@
    "A_grounded_top10": 2,
    "A_grounded_top100": 3,
    "unjudged_gold": 5,
-   "unread_candidates": 146
+   "unread_candidates": 140
   },
   "MuSiQue|2hop__67956_463572|0": {
    "N_vote": 1,
@@ -3817,8 +3817,8 @@
    "unread_candidates": 79
   },
   "MuSiQue|2hop__685045_19320|0": {
-   "N_vote": 0,
-   "A_vote": 0,
+   "N_vote": 3,
+   "A_vote": 1,
    "A_grounded": 0,
    "A_grounded_top10": 0,
    "A_grounded_top100": 0,
@@ -3853,13 +3853,13 @@
    "unread_candidates": 0
   },
   "MuSiQue|2hop__68590_27619|0": {
-   "N_vote": 35,
-   "A_vote": 31,
+   "N_vote": 36,
+   "A_vote": 32,
    "A_grounded": 5,
    "A_grounded_top10": 3,
    "A_grounded_top100": 5,
-   "unjudged_gold": 28,
-   "unread_candidates": 321218
+   "unjudged_gold": 29,
+   "unread_candidates": 321187
   },
   "MuSiQue|2hop__68590_27619|1": {
    "N_vote": 1,
@@ -3868,16 +3868,16 @@
    "A_grounded_top10": 0,
    "A_grounded_top100": 0,
    "unjudged_gold": 0,
-   "unread_candidates": 402
+   "unread_candidates": 368
   },
   "MuSiQue|2hop__68590_27628|0": {
-   "N_vote": 37,
-   "A_vote": 33,
+   "N_vote": 38,
+   "A_vote": 34,
    "A_grounded": 5,
    "A_grounded_top10": 3,
    "A_grounded_top100": 5,
-   "unjudged_gold": 29,
-   "unread_candidates": 321218
+   "unjudged_gold": 30,
+   "unread_candidates": 321185
   },
   "MuSiQue|2hop__68590_27628|1": {
    "N_vote": 2,
@@ -3904,7 +3904,7 @@
    "A_grounded_top10": 0,
    "A_grounded_top100": 5,
    "unjudged_gold": 54,
-   "unread_candidates": 572
+   "unread_candidates": 541
   },
   "MuSiQue|2hop__693444_220151|0": {
    "N_vote": 12,
@@ -3922,7 +3922,7 @@
    "A_grounded_top10": 2,
    "A_grounded_top100": 4,
    "unjudged_gold": 3,
-   "unread_candidates": 888
+   "unread_candidates": 878
   },
   "MuSiQue|2hop__697790_864352|0": {
    "N_vote": 4,
@@ -3940,7 +3940,7 @@
    "A_grounded_top10": 0,
    "A_grounded_top100": 1,
    "unjudged_gold": 1,
-   "unread_candidates": 31
+   "unread_candidates": 29
   },
   "MuSiQue|2hop__698577_851686|0": {
    "N_vote": 1,
@@ -3958,7 +3958,7 @@
    "A_grounded_top10": 0,
    "A_grounded_top100": 1,
    "unjudged_gold": 1,
-   "unread_candidates": 12
+   "unread_candidates": 11
   },
   "MuSiQue|2hop__700093_455653|0": {
    "N_vote": 0,
@@ -3970,12 +3970,12 @@
    "unread_candidates": 0
   },
   "MuSiQue|2hop__700093_455653|1": {
-   "N_vote": 6,
-   "A_vote": 3,
-   "A_grounded": 1,
-   "A_grounded_top10": 0,
-   "A_grounded_top100": 1,
-   "unjudged_gold": 0,
+   "N_vote": 22,
+   "A_vote": 11,
+   "A_grounded": 5,
+   "A_grounded_top10": 1,
+   "A_grounded_top100": 5,
+   "unjudged_gold": 11,
    "unread_candidates": 0
   },
   "MuSiQue|2hop__701525_342810|0": {
@@ -4012,7 +4012,7 @@
    "A_grounded_top10": 4,
    "A_grounded_top100": 7,
    "unjudged_gold": 90,
-   "unread_candidates": 158
+   "unread_candidates": 108
   },
   "MuSiQue|2hop__702496_430061|0": {
    "N_vote": 2,
@@ -4024,12 +4024,12 @@
    "unread_candidates": 0
   },
   "MuSiQue|2hop__702496_430061|1": {
-   "N_vote": 2,
-   "A_vote": 2,
-   "A_grounded": 0,
+   "N_vote": 10,
+   "A_vote": 6,
+   "A_grounded": 2,
    "A_grounded_top10": 0,
    "A_grounded_top100": 0,
-   "unjudged_gold": 0,
+   "unjudged_gold": 4,
    "unread_candidates": 0
   },
   "MuSiQue|2hop__703493_162341|0": {
@@ -4039,7 +4039,7 @@
    "A_grounded_top10": 3,
    "A_grounded_top100": 3,
    "unjudged_gold": 4,
-   "unread_candidates": 23
+   "unread_candidates": 22
   },
   "MuSiQue|2hop__703493_162341|1": {
    "N_vote": 5,
@@ -4057,7 +4057,7 @@
    "A_grounded_top10": 6,
    "A_grounded_top100": 8,
    "unjudged_gold": 37,
-   "unread_candidates": 2513
+   "unread_candidates": 2472
   },
   "MuSiQue|2hop__7046_44085|1": {
    "N_vote": 27,
@@ -4066,7 +4066,7 @@
    "A_grounded_top10": 2,
    "A_grounded_top100": 5,
    "unjudged_gold": 16,
-   "unread_candidates": 14942
+   "unread_candidates": 14906
   },
   "MuSiQue|2hop__70584_198548|0": {
    "N_vote": 2,
@@ -4075,7 +4075,7 @@
    "A_grounded_top10": 0,
    "A_grounded_top100": 0,
    "unjudged_gold": 0,
-   "unread_candidates": 2
+   "unread_candidates": 0
   },
   "MuSiQue|2hop__70584_198548|1": {
    "N_vote": 16,
@@ -4087,13 +4087,13 @@
    "unread_candidates": 0
   },
   "MuSiQue|2hop__706637_93362|0": {
-   "N_vote": 10,
+   "N_vote": 11,
    "A_vote": 9,
    "A_grounded": 5,
    "A_grounded_top10": 1,
    "A_grounded_top100": 5,
    "unjudged_gold": 3,
-   "unread_candidates": 182
+   "unread_candidates": 174
   },
   "MuSiQue|2hop__706637_93362|1": {
    "N_vote": 2,
@@ -4120,20 +4120,20 @@
    "A_grounded_top10": 2,
    "A_grounded_top100": 2,
    "unjudged_gold": 0,
-   "unread_candidates": 1159
+   "unread_candidates": 1151
   },
   "MuSiQue|2hop__709357_136043|0": {
-   "N_vote": 0,
-   "A_vote": 0,
-   "A_grounded": 0,
-   "A_grounded_top10": 0,
-   "A_grounded_top100": 0,
-   "unjudged_gold": 0,
+   "N_vote": 25,
+   "A_vote": 9,
+   "A_grounded": 5,
+   "A_grounded_top10": 2,
+   "A_grounded_top100": 3,
+   "unjudged_gold": 13,
    "unread_candidates": 0
   },
   "MuSiQue|2hop__709357_136043|1": {
-   "N_vote": 0,
-   "A_vote": 0,
+   "N_vote": 3,
+   "A_vote": 2,
    "A_grounded": 0,
    "A_grounded_top10": 0,
    "A_grounded_top100": 0,
@@ -4147,7 +4147,7 @@
    "A_grounded_top10": 1,
    "A_grounded_top100": 1,
    "unjudged_gold": 0,
-   "unread_candidates": 1
+   "unread_candidates": 0
   },
   "MuSiQue|2hop__71034_343058|1": {
    "N_vote": 14,
@@ -4177,20 +4177,20 @@
    "unread_candidates": 0
   },
   "MuSiQue|2hop__726717_610238|0": {
-   "N_vote": 0,
-   "A_vote": 0,
-   "A_grounded": 0,
-   "A_grounded_top10": 0,
-   "A_grounded_top100": 0,
-   "unjudged_gold": 0,
+   "N_vote": 11,
+   "A_vote": 7,
+   "A_grounded": 5,
+   "A_grounded_top10": 1,
+   "A_grounded_top100": 3,
+   "unjudged_gold": 3,
    "unread_candidates": 87
   },
   "MuSiQue|2hop__726717_610238|1": {
-   "N_vote": 5,
-   "A_vote": 3,
-   "A_grounded": 2,
-   "A_grounded_top10": 1,
-   "A_grounded_top100": 2,
+   "N_vote": 7,
+   "A_vote": 4,
+   "A_grounded": 3,
+   "A_grounded_top10": 2,
+   "A_grounded_top100": 3,
    "unjudged_gold": 0,
    "unread_candidates": 111226
   },
@@ -4210,7 +4210,7 @@
    "A_grounded_top10": 4,
    "A_grounded_top100": 5,
    "unjudged_gold": 51,
-   "unread_candidates": 23445
+   "unread_candidates": 23422
   },
   "MuSiQue|2hop__728887_159109|0": {
    "N_vote": 2,
@@ -4222,13 +4222,13 @@
    "unread_candidates": 0
   },
   "MuSiQue|2hop__728887_159109|1": {
-   "N_vote": 15,
-   "A_vote": 13,
+   "N_vote": 16,
+   "A_vote": 14,
    "A_grounded": 5,
    "A_grounded_top10": 1,
    "A_grounded_top100": 2,
-   "unjudged_gold": 6,
-   "unread_candidates": 1030
+   "unjudged_gold": 7,
+   "unread_candidates": 1014
   },
   "MuSiQue|2hop__728969_131890|0": {
    "N_vote": 2,
@@ -4246,7 +4246,7 @@
    "A_grounded_top10": 1,
    "A_grounded_top100": 5,
    "unjudged_gold": 56,
-   "unread_candidates": 572
+   "unread_candidates": 542
   },
   "MuSiQue|2hop__731228_609866|0": {
    "N_vote": 2,
@@ -4264,7 +4264,7 @@
    "A_grounded_top10": 2,
    "A_grounded_top100": 3,
    "unjudged_gold": 0,
-   "unread_candidates": 115
+   "unread_candidates": 108
   },
   "MuSiQue|2hop__734057_88628|0": {
    "N_vote": 24,
@@ -4282,7 +4282,7 @@
    "A_grounded_top10": 4,
    "A_grounded_top100": 5,
    "unjudged_gold": 16,
-   "unread_candidates": 15065
+   "unread_candidates": 15048
   },
   "MuSiQue|2hop__73717_653666|0": {
    "N_vote": 83,
@@ -4291,7 +4291,7 @@
    "A_grounded_top10": 4,
    "A_grounded_top100": 6,
    "unjudged_gold": 70,
-   "unread_candidates": 3539
+   "unread_candidates": 3471
   },
   "MuSiQue|2hop__73717_653666|1": {
    "N_vote": 61,
@@ -4300,7 +4300,7 @@
    "A_grounded_top10": 2,
    "A_grounded_top100": 6,
    "unjudged_gold": 52,
-   "unread_candidates": 273
+   "unread_candidates": 236
   },
   "MuSiQue|2hop__742831_156034|0": {
    "N_vote": 5,
@@ -4318,7 +4318,7 @@
    "A_grounded_top10": 0,
    "A_grounded_top100": 5,
    "unjudged_gold": 24,
-   "unread_candidates": 807
+   "unread_candidates": 803
   },
   "MuSiQue|2hop__744055_408817|0": {
    "N_vote": 19,
@@ -4339,20 +4339,20 @@
    "unread_candidates": 0
   },
   "MuSiQue|2hop__747758_58067|0": {
-   "N_vote": 0,
-   "A_vote": 0,
-   "A_grounded": 0,
-   "A_grounded_top10": 0,
-   "A_grounded_top100": 0,
-   "unjudged_gold": 0,
+   "N_vote": 10,
+   "A_vote": 7,
+   "A_grounded": 5,
+   "A_grounded_top10": 2,
+   "A_grounded_top100": 5,
+   "unjudged_gold": 2,
    "unread_candidates": 0
   },
   "MuSiQue|2hop__747758_58067|1": {
-   "N_vote": 6,
+   "N_vote": 7,
    "A_vote": 5,
-   "A_grounded": 1,
-   "A_grounded_top10": 0,
-   "A_grounded_top100": 1,
+   "A_grounded": 2,
+   "A_grounded_top10": 1,
+   "A_grounded_top100": 2,
    "unjudged_gold": 0,
    "unread_candidates": 0
   },
@@ -4366,12 +4366,12 @@
    "unread_candidates": 0
   },
   "MuSiQue|2hop__747894_135844|1": {
-   "N_vote": 32,
-   "A_vote": 25,
+   "N_vote": 34,
+   "A_vote": 26,
    "A_grounded": 5,
    "A_grounded_top10": 0,
    "A_grounded_top100": 5,
-   "unjudged_gold": 25,
+   "unjudged_gold": 27,
    "unread_candidates": 0
   },
   "MuSiQue|2hop__75207_365216|0": {
@@ -4390,7 +4390,7 @@
    "A_grounded_top10": 1,
    "A_grounded_top100": 2,
    "unjudged_gold": 0,
-   "unread_candidates": 207
+   "unread_candidates": 203
   },
   "MuSiQue|2hop__75207_46837|0": {
    "N_vote": 1,
@@ -4408,7 +4408,7 @@
    "A_grounded_top10": 1,
    "A_grounded_top100": 5,
    "unjudged_gold": 3,
-   "unread_candidates": 12107
+   "unread_candidates": 12099
   },
   "MuSiQue|2hop__75207_53316|0": {
    "N_vote": 2,
@@ -4426,7 +4426,7 @@
    "A_grounded_top10": 6,
    "A_grounded_top100": 13,
    "unjudged_gold": 86,
-   "unread_candidates": 1000
+   "unread_candidates": 945
   },
   "MuSiQue|2hop__75207_7363|0": {
    "N_vote": 2,
@@ -4444,7 +4444,7 @@
    "A_grounded_top10": 0,
    "A_grounded_top100": 1,
    "unjudged_gold": 0,
-   "unread_candidates": 1
+   "unread_candidates": 0
   },
   "MuSiQue|2hop__753260_71701|0": {
    "N_vote": 2,
@@ -4489,16 +4489,16 @@
    "A_grounded_top10": 1,
    "A_grounded_top100": 2,
    "unjudged_gold": 28,
-   "unread_candidates": 463
+   "unread_candidates": 416
   },
   "MuSiQue|2hop__76314_177869|1": {
-   "N_vote": 8,
+   "N_vote": 10,
    "A_vote": 6,
    "A_grounded": 5,
    "A_grounded_top10": 0,
    "A_grounded_top100": 3,
-   "unjudged_gold": 0,
-   "unread_candidates": 4367
+   "unjudged_gold": 1,
+   "unread_candidates": 4362
   },
   "MuSiQue|2hop__76402_653666|0": {
    "N_vote": 47,
@@ -4507,7 +4507,7 @@
    "A_grounded_top10": 2,
    "A_grounded_top100": 5,
    "unjudged_gold": 30,
-   "unread_candidates": 3453
+   "unread_candidates": 3414
   },
   "MuSiQue|2hop__76402_653666|1": {
    "N_vote": 60,
@@ -4516,7 +4516,7 @@
    "A_grounded_top10": 2,
    "A_grounded_top100": 6,
    "unjudged_gold": 51,
-   "unread_candidates": 273
+   "unread_candidates": 236
   },
   "MuSiQue|2hop__765678_310556|0": {
    "N_vote": 0,
@@ -4555,12 +4555,12 @@
    "unread_candidates": 0
   },
   "MuSiQue|2hop__771727_93362|0": {
-   "N_vote": 2,
+   "N_vote": 4,
    "A_vote": 1,
    "A_grounded": 1,
    "A_grounded_top10": 1,
    "A_grounded_top100": 1,
-   "unjudged_gold": 1,
+   "unjudged_gold": 2,
    "unread_candidates": 0
   },
   "MuSiQue|2hop__771727_93362|1": {
@@ -4579,7 +4579,7 @@
    "A_grounded_top10": 2,
    "A_grounded_top100": 5,
    "unjudged_gold": 38,
-   "unread_candidates": 2111
+   "unread_candidates": 2028
   },
   "MuSiQue|2hop__77601_814677|1": {
    "N_vote": 2,
@@ -4588,7 +4588,7 @@
    "A_grounded_top10": 0,
    "A_grounded_top100": 1,
    "unjudged_gold": 0,
-   "unread_candidates": 440
+   "unread_candidates": 432
   },
   "MuSiQue|2hop__776377_857193|0": {
    "N_vote": 2,
@@ -4642,7 +4642,7 @@
    "A_grounded_top10": 0,
    "A_grounded_top100": 0,
    "unjudged_gold": 0,
-   "unread_candidates": 134
+   "unread_candidates": 130
   },
   "MuSiQue|2hop__780652_93362|0": {
    "N_vote": 6,
@@ -4669,7 +4669,7 @@
    "A_grounded_top10": 1,
    "A_grounded_top100": 2,
    "unjudged_gold": 0,
-   "unread_candidates": 1
+   "unread_candidates": 0
   },
   "MuSiQue|2hop__78756_198548|1": {
    "N_vote": 15,
@@ -4681,12 +4681,12 @@
    "unread_candidates": 0
   },
   "MuSiQue|2hop__79875_72187|0": {
-   "N_vote": 0,
-   "A_vote": 0,
-   "A_grounded": 0,
-   "A_grounded_top10": 0,
-   "A_grounded_top100": 0,
-   "unjudged_gold": 0,
+   "N_vote": 11,
+   "A_vote": 10,
+   "A_grounded": 4,
+   "A_grounded_top10": 2,
+   "A_grounded_top100": 4,
+   "unjudged_gold": 1,
    "unread_candidates": 0
   },
   "MuSiQue|2hop__79875_72187|1": {
@@ -4699,12 +4699,12 @@
    "unread_candidates": 0
   },
   "MuSiQue|2hop__79875_84469|0": {
-   "N_vote": 0,
-   "A_vote": 0,
-   "A_grounded": 0,
-   "A_grounded_top10": 0,
-   "A_grounded_top100": 0,
-   "unjudged_gold": 0,
+   "N_vote": 11,
+   "A_vote": 10,
+   "A_grounded": 4,
+   "A_grounded_top10": 2,
+   "A_grounded_top100": 4,
+   "unjudged_gold": 1,
    "unread_candidates": 0
   },
   "MuSiQue|2hop__79875_84469|1": {
@@ -4750,7 +4750,7 @@
    "A_grounded_top10": 0,
    "A_grounded_top100": 5,
    "unjudged_gold": 21,
-   "unread_candidates": 793
+   "unread_candidates": 789
   },
   "MuSiQue|2hop__809785_606637|0": {
    "N_vote": 8,
@@ -4768,7 +4768,7 @@
    "A_grounded_top10": 1,
    "A_grounded_top100": 1,
    "unjudged_gold": 0,
-   "unread_candidates": 80
+   "unread_candidates": 79
   },
   "MuSiQue|2hop__810411_159673|0": {
    "N_vote": 7,
@@ -4786,15 +4786,15 @@
    "A_grounded_top10": 0,
    "A_grounded_top100": 0,
    "unjudged_gold": 0,
-   "unread_candidates": 4
+   "unread_candidates": 0
   },
   "MuSiQue|2hop__811015_3300|0": {
-   "N_vote": 0,
-   "A_vote": 0,
-   "A_grounded": 0,
+   "N_vote": 5,
+   "A_vote": 2,
+   "A_grounded": 2,
    "A_grounded_top10": 0,
    "A_grounded_top100": 0,
-   "unjudged_gold": 0,
+   "unjudged_gold": 3,
    "unread_candidates": 0
   },
   "MuSiQue|2hop__811015_3300|1": {
@@ -4804,7 +4804,7 @@
    "A_grounded_top10": 1,
    "A_grounded_top100": 5,
    "unjudged_gold": 2,
-   "unread_candidates": 759
+   "unread_candidates": 758
   },
   "MuSiQue|2hop__817096_15463|0": {
    "N_vote": 7,
@@ -4822,7 +4822,7 @@
    "A_grounded_top10": 4,
    "A_grounded_top100": 8,
    "unjudged_gold": 38,
-   "unread_candidates": 134
+   "unread_candidates": 110
   },
   "MuSiQue|2hop__819974_129669|0": {
    "N_vote": 3,
@@ -4867,21 +4867,21 @@
    "A_grounded_top10": 1,
    "A_grounded_top100": 1,
    "unjudged_gold": 0,
-   "unread_candidates": 17
+   "unread_candidates": 13
   },
   "MuSiQue|2hop__82270_177869|1": {
-   "N_vote": 8,
-   "A_vote": 6,
+   "N_vote": 11,
+   "A_vote": 7,
    "A_grounded": 5,
    "A_grounded_top10": 1,
    "A_grounded_top100": 3,
-   "unjudged_gold": 1,
-   "unread_candidates": 4367
+   "unjudged_gold": 3,
+   "unread_candidates": 4324
   },
   "MuSiQue|2hop__822965_165304|0": {
-   "N_vote": 0,
-   "A_vote": 0,
-   "A_grounded": 0,
+   "N_vote": 1,
+   "A_vote": 1,
+   "A_grounded": 1,
    "A_grounded_top10": 0,
    "A_grounded_top100": 0,
    "unjudged_gold": 0,
@@ -4894,7 +4894,7 @@
    "A_grounded_top10": 2,
    "A_grounded_top100": 3,
    "unjudged_gold": 0,
-   "unread_candidates": 1026
+   "unread_candidates": 1023
   },
   "MuSiQue|2hop__827755_156034|0": {
    "N_vote": 11,
@@ -4912,7 +4912,7 @@
    "A_grounded_top10": 0,
    "A_grounded_top100": 5,
    "unjudged_gold": 27,
-   "unread_candidates": 793
+   "unread_candidates": 789
   },
   "MuSiQue|2hop__827995_159109|0": {
    "N_vote": 2,
@@ -4924,13 +4924,13 @@
    "unread_candidates": 0
   },
   "MuSiQue|2hop__827995_159109|1": {
-   "N_vote": 16,
-   "A_vote": 15,
+   "N_vote": 17,
+   "A_vote": 16,
    "A_grounded": 5,
    "A_grounded_top10": 1,
    "A_grounded_top100": 2,
-   "unjudged_gold": 6,
-   "unread_candidates": 1030
+   "unjudged_gold": 7,
+   "unread_candidates": 1014
   },
   "MuSiQue|2hop__82858_654855|0": {
    "N_vote": 68,
@@ -4939,7 +4939,7 @@
    "A_grounded_top10": 4,
    "A_grounded_top100": 11,
    "unjudged_gold": 56,
-   "unread_candidates": 395
+   "unread_candidates": 352
   },
   "MuSiQue|2hop__82858_654855|1": {
    "N_vote": 108,
@@ -4948,7 +4948,7 @@
    "A_grounded_top10": 3,
    "A_grounded_top100": 5,
    "unjudged_gold": 93,
-   "unread_candidates": 473
+   "unread_candidates": 445
   },
   "MuSiQue|2hop__832795_350510|0": {
    "N_vote": 3,
@@ -4957,7 +4957,7 @@
    "A_grounded_top10": 0,
    "A_grounded_top100": 0,
    "unjudged_gold": 0,
-   "unread_candidates": 13854
+   "unread_candidates": 13853
   },
   "MuSiQue|2hop__832795_350510|1": {
    "N_vote": 30,
@@ -4966,7 +4966,7 @@
    "A_grounded_top10": 4,
    "A_grounded_top100": 5,
    "unjudged_gold": 23,
-   "unread_candidates": 306
+   "unread_candidates": 295
   },
   "MuSiQue|2hop__83460_456238|0": {
    "N_vote": 26,
@@ -4975,15 +4975,15 @@
    "A_grounded_top10": 1,
    "A_grounded_top100": 5,
    "unjudged_gold": 20,
-   "unread_candidates": 24126
+   "unread_candidates": 24070
   },
   "MuSiQue|2hop__83460_456238|1": {
-   "N_vote": 0,
-   "A_vote": 0,
-   "A_grounded": 0,
-   "A_grounded_top10": 0,
-   "A_grounded_top100": 0,
-   "unjudged_gold": 0,
+   "N_vote": 31,
+   "A_vote": 9,
+   "A_grounded": 5,
+   "A_grounded_top10": 2,
+   "A_grounded_top100": 5,
+   "unjudged_gold": 10,
    "unread_candidates": 367
   },
   "MuSiQue|2hop__8347_8311|0": {
@@ -4993,16 +4993,16 @@
    "A_grounded_top10": 1,
    "A_grounded_top100": 1,
    "unjudged_gold": 0,
-   "unread_candidates": 9502
+   "unread_candidates": 9496
   },
   "MuSiQue|2hop__8347_8311|1": {
-   "N_vote": 7,
-   "A_vote": 7,
+   "N_vote": 8,
+   "A_vote": 8,
    "A_grounded": 5,
    "A_grounded_top10": 0,
    "A_grounded_top100": 1,
-   "unjudged_gold": 1,
-   "unread_candidates": 504
+   "unjudged_gold": 2,
+   "unread_candidates": 502
   },
   "MuSiQue|2hop__837900_71701|0": {
    "N_vote": 0,
@@ -5047,7 +5047,7 @@
    "A_grounded_top10": 1,
    "A_grounded_top100": 2,
    "unjudged_gold": 0,
-   "unread_candidates": 1
+   "unread_candidates": 0
   },
   "MuSiQue|2hop__84172_198548|1": {
    "N_vote": 17,
@@ -5059,12 +5059,12 @@
    "unread_candidates": 0
   },
   "MuSiQue|2hop__846388_19320|0": {
-   "N_vote": 0,
-   "A_vote": 0,
-   "A_grounded": 0,
+   "N_vote": 2,
+   "A_vote": 1,
+   "A_grounded": 1,
    "A_grounded_top10": 0,
    "A_grounded_top100": 0,
-   "unjudged_gold": 0,
+   "unjudged_gold": 1,
    "unread_candidates": 0
   },
   "MuSiQue|2hop__846388_19320|1": {
@@ -5113,12 +5113,12 @@
    "unread_candidates": 284
   },
   "MuSiQue|2hop__85713_72187|0": {
-   "N_vote": 0,
-   "A_vote": 0,
-   "A_grounded": 0,
-   "A_grounded_top10": 0,
-   "A_grounded_top100": 0,
-   "unjudged_gold": 0,
+   "N_vote": 11,
+   "A_vote": 10,
+   "A_grounded": 4,
+   "A_grounded_top10": 2,
+   "A_grounded_top100": 4,
+   "unjudged_gold": 1,
    "unread_candidates": 0
   },
   "MuSiQue|2hop__85713_72187|1": {
@@ -5131,12 +5131,12 @@
    "unread_candidates": 0
   },
   "MuSiQue|2hop__85713_84469|0": {
-   "N_vote": 0,
-   "A_vote": 0,
-   "A_grounded": 0,
-   "A_grounded_top10": 0,
-   "A_grounded_top100": 0,
-   "unjudged_gold": 0,
+   "N_vote": 11,
+   "A_vote": 10,
+   "A_grounded": 4,
+   "A_grounded_top10": 2,
+   "A_grounded_top100": 4,
+   "unjudged_gold": 1,
    "unread_candidates": 0
   },
   "MuSiQue|2hop__85713_84469|1": {
@@ -5167,8 +5167,8 @@
    "unread_candidates": 0
   },
   "MuSiQue|2hop__861157_135481|0": {
-   "N_vote": 0,
-   "A_vote": 0,
+   "N_vote": 1,
+   "A_vote": 1,
    "A_grounded": 0,
    "A_grounded_top10": 0,
    "A_grounded_top100": 0,
@@ -5176,12 +5176,12 @@
    "unread_candidates": 0
   },
   "MuSiQue|2hop__861157_135481|1": {
-   "N_vote": 0,
-   "A_vote": 0,
-   "A_grounded": 0,
+   "N_vote": 6,
+   "A_vote": 5,
+   "A_grounded": 4,
    "A_grounded_top10": 0,
-   "A_grounded_top100": 0,
-   "unjudged_gold": 0,
+   "A_grounded_top100": 1,
+   "unjudged_gold": 1,
    "unread_candidates": 7028
   },
   "MuSiQue|2hop__86458_20273|0": {
@@ -5191,7 +5191,7 @@
    "A_grounded_top10": 2,
    "A_grounded_top100": 4,
    "unjudged_gold": 23,
-   "unread_candidates": 513
+   "unread_candidates": 477
   },
   "MuSiQue|2hop__86458_20273|1": {
    "N_vote": 15,
@@ -5218,7 +5218,7 @@
    "A_grounded_top10": 1,
    "A_grounded_top100": 2,
    "unjudged_gold": 6,
-   "unread_candidates": 1030
+   "unread_candidates": 1022
   },
   "MuSiQue|2hop__86689_728109|0": {
    "N_vote": 1,
@@ -5245,7 +5245,7 @@
    "A_grounded_top10": 1,
    "A_grounded_top100": 3,
    "unjudged_gold": 39,
-   "unread_candidates": 5660
+   "unread_candidates": 5589
   },
   "MuSiQue|2hop__87589_362941|1": {
    "N_vote": 5,
@@ -5263,7 +5263,7 @@
    "A_grounded_top10": 1,
    "A_grounded_top100": 3,
    "unjudged_gold": 1,
-   "unread_candidates": 52761
+   "unread_candidates": 52739
   },
   "MuSiQue|2hop__88906_55840|1": {
    "N_vote": 34,
@@ -5272,41 +5272,41 @@
    "A_grounded_top10": 3,
    "A_grounded_top100": 5,
    "unjudged_gold": 27,
-   "unread_candidates": 33
+   "unread_candidates": 7
   },
   "MuSiQue|2hop__89764_827343|0": {
-   "N_vote": 0,
-   "A_vote": 0,
-   "A_grounded": 0,
+   "N_vote": 11,
+   "A_vote": 6,
+   "A_grounded": 5,
    "A_grounded_top10": 0,
-   "A_grounded_top100": 0,
-   "unjudged_gold": 0,
+   "A_grounded_top100": 3,
+   "unjudged_gold": 2,
    "unread_candidates": 0
   },
   "MuSiQue|2hop__89764_827343|1": {
-   "N_vote": 0,
-   "A_vote": 0,
-   "A_grounded": 0,
-   "A_grounded_top10": 0,
-   "A_grounded_top100": 0,
-   "unjudged_gold": 0,
+   "N_vote": 17,
+   "A_vote": 10,
+   "A_grounded": 5,
+   "A_grounded_top10": 1,
+   "A_grounded_top100": 4,
+   "unjudged_gold": 9,
    "unread_candidates": 0
   },
   "MuSiQue|2hop__89991_58067|0": {
-   "N_vote": 0,
-   "A_vote": 0,
-   "A_grounded": 0,
-   "A_grounded_top10": 0,
-   "A_grounded_top100": 0,
-   "unjudged_gold": 0,
+   "N_vote": 209,
+   "A_vote": 154,
+   "A_grounded": 3,
+   "A_grounded_top10": 2,
+   "A_grounded_top100": 3,
+   "unjudged_gold": 182,
    "unread_candidates": 448
   },
   "MuSiQue|2hop__89991_58067|1": {
-   "N_vote": 6,
+   "N_vote": 7,
    "A_vote": 5,
-   "A_grounded": 1,
-   "A_grounded_top10": 0,
-   "A_grounded_top100": 1,
+   "A_grounded": 2,
+   "A_grounded_top10": 1,
+   "A_grounded_top100": 2,
    "unjudged_gold": 0,
    "unread_candidates": 0
   },
@@ -5329,21 +5329,21 @@
    "unread_candidates": 0
   },
   "MuSiQue|2hop__92051_827343|0": {
-   "N_vote": 0,
-   "A_vote": 0,
-   "A_grounded": 0,
-   "A_grounded_top10": 0,
-   "A_grounded_top100": 0,
-   "unjudged_gold": 0,
+   "N_vote": 12,
+   "A_vote": 7,
+   "A_grounded": 4,
+   "A_grounded_top10": 3,
+   "A_grounded_top100": 4,
+   "unjudged_gold": 2,
    "unread_candidates": 0
   },
   "MuSiQue|2hop__92051_827343|1": {
-   "N_vote": 0,
-   "A_vote": 0,
-   "A_grounded": 0,
-   "A_grounded_top10": 0,
-   "A_grounded_top100": 0,
-   "unjudged_gold": 0,
+   "N_vote": 17,
+   "A_vote": 10,
+   "A_grounded": 5,
+   "A_grounded_top10": 1,
+   "A_grounded_top100": 4,
+   "unjudged_gold": 9,
    "unread_candidates": 0
   },
   "MuSiQue|2hop__94507_654855|0": {
@@ -5362,12 +5362,12 @@
    "A_grounded_top10": 3,
    "A_grounded_top100": 5,
    "unjudged_gold": 92,
-   "unread_candidates": 473
+   "unread_candidates": 445
   },
   "MuSiQue|2hop__95878_88628|0": {
-   "N_vote": 1,
-   "A_vote": 1,
-   "A_grounded": 1,
+   "N_vote": 2,
+   "A_vote": 2,
+   "A_grounded": 2,
    "A_grounded_top10": 0,
    "A_grounded_top100": 0,
    "unjudged_gold": 0,
@@ -5380,7 +5380,7 @@
    "A_grounded_top10": 4,
    "A_grounded_top100": 5,
    "unjudged_gold": 16,
-   "unread_candidates": 9739
+   "unread_candidates": 9704
   },
   "MuSiQue|2hop__96062_159673|0": {
    "N_vote": 3,
@@ -5389,7 +5389,7 @@
    "A_grounded_top10": 0,
    "A_grounded_top100": 0,
    "unjudged_gold": 0,
-   "unread_candidates": 676
+   "unread_candidates": 673
   },
   "MuSiQue|2hop__96062_159673|1": {
    "N_vote": 2,
@@ -5398,7 +5398,7 @@
    "A_grounded_top10": 0,
    "A_grounded_top100": 0,
    "unjudged_gold": 0,
-   "unread_candidates": 4
+   "unread_candidates": 0
   },
   "2WikiMultihopQA|2ec36c440bb011ebab90acde48001122|0": {
    "N_vote": 5,
@@ -5407,7 +5407,7 @@
    "A_grounded_top10": 2,
    "A_grounded_top100": 2,
    "unjudged_gold": 0,
-   "unread_candidates": 25
+   "unread_candidates": 23
   },
   "2WikiMultihopQA|2ec36c440bb011ebab90acde48001122|1": {
    "N_vote": 5,
@@ -5461,7 +5461,7 @@
    "A_grounded_top10": 1,
    "A_grounded_top100": 1,
    "unjudged_gold": 5,
-   "unread_candidates": 153
+   "unread_candidates": 149
   },
   "2WikiMultihopQA|ff8987ca0bae11ebab90acde48001122|1": {
    "N_vote": 38,
@@ -5470,7 +5470,7 @@
    "A_grounded_top10": 0,
    "A_grounded_top100": 1,
    "unjudged_gold": 31,
-   "unread_candidates": 350
+   "unread_candidates": 315
   },
   "2WikiMultihopQA|6709a7900baf11ebab90acde48001122|0": {
    "N_vote": 3,
@@ -5488,7 +5488,7 @@
    "A_grounded_top10": 2,
    "A_grounded_top100": 3,
    "unjudged_gold": 6,
-   "unread_candidates": 14998
+   "unread_candidates": 14995
   },
   "2WikiMultihopQA|abbf13300bdb11eba7f7acde48001122|0": {
    "N_vote": 9,
@@ -5497,7 +5497,7 @@
    "A_grounded_top10": 1,
    "A_grounded_top100": 2,
    "unjudged_gold": 2,
-   "unread_candidates": 205
+   "unread_candidates": 203
   },
   "2WikiMultihopQA|abbf13300bdb11eba7f7acde48001122|1": {
    "N_vote": 1,
@@ -5506,7 +5506,7 @@
    "A_grounded_top10": 1,
    "A_grounded_top100": 1,
    "unjudged_gold": 0,
-   "unread_candidates": 1
+   "unread_candidates": 0
   },
   "2WikiMultihopQA|380856680bdb11eba7f7acde48001122|0": {
    "N_vote": 1,
@@ -5518,8 +5518,8 @@
    "unread_candidates": 0
   },
   "2WikiMultihopQA|380856680bdb11eba7f7acde48001122|1": {
-   "N_vote": 0,
-   "A_vote": 0,
+   "N_vote": 1,
+   "A_vote": 1,
    "A_grounded": 0,
    "A_grounded_top10": 0,
    "A_grounded_top100": 0,
@@ -5551,7 +5551,7 @@
    "A_grounded_top10": 2,
    "A_grounded_top100": 2,
    "unjudged_gold": 0,
-   "unread_candidates": 451
+   "unread_candidates": 420
   },
   "2WikiMultihopQA|52e764720bdd11eba7f7acde48001122|1": {
    "N_vote": 1,
@@ -5578,7 +5578,7 @@
    "A_grounded_top10": 2,
    "A_grounded_top100": 3,
    "unjudged_gold": 1,
-   "unread_candidates": 1977
+   "unread_candidates": 1976
   },
   "2WikiMultihopQA|922ffff40bb011ebab90acde48001122|0": {
    "N_vote": 5,
@@ -5587,7 +5587,7 @@
    "A_grounded_top10": 1,
    "A_grounded_top100": 1,
    "unjudged_gold": 0,
-   "unread_candidates": 530
+   "unread_candidates": 518
   },
   "2WikiMultihopQA|922ffff40bb011ebab90acde48001122|1": {
    "N_vote": 2,
@@ -5704,7 +5704,7 @@
    "A_grounded_top10": 1,
    "A_grounded_top100": 1,
    "unjudged_gold": 1,
-   "unread_candidates": 15191
+   "unread_candidates": 15190
   },
   "2WikiMultihopQA|abb5994c0bd911eba7f7acde48001122|0": {
    "N_vote": 9,
@@ -5848,7 +5848,7 @@
    "A_grounded_top10": 2,
    "A_grounded_top100": 2,
    "unjudged_gold": 2,
-   "unread_candidates": 9
+   "unread_candidates": 8
   },
   "2WikiMultihopQA|c7f3790e0bdd11eba7f7acde48001122|0": {
    "N_vote": 16,
@@ -5866,7 +5866,7 @@
    "A_grounded_top10": 1,
    "A_grounded_top100": 1,
    "unjudged_gold": 0,
-   "unread_candidates": 334
+   "unread_candidates": 333
   },
   "2WikiMultihopQA|390f11bc0bb011ebab90acde48001122|0": {
    "N_vote": 1,
@@ -5902,7 +5902,7 @@
    "A_grounded_top10": 1,
    "A_grounded_top100": 2,
    "unjudged_gold": 0,
-   "unread_candidates": 441
+   "unread_candidates": 440
   },
   "2WikiMultihopQA|8145e4de0baf11ebab90acde48001122|0": {
    "N_vote": 12,
@@ -5929,7 +5929,7 @@
    "A_grounded_top10": 1,
    "A_grounded_top100": 2,
    "unjudged_gold": 4,
-   "unread_candidates": 17172
+   "unread_candidates": 17156
   },
   "2WikiMultihopQA|9481ffc00bdb11eba7f7acde48001122|1": {
    "N_vote": 9,
@@ -6202,12 +6202,12 @@
    "unread_candidates": 0
   },
   "2WikiMultihopQA|7c9a5daa0bd911eba7f7acde48001122|1": {
-   "N_vote": 27,
+   "N_vote": 28,
    "A_vote": 11,
    "A_grounded": 2,
    "A_grounded_top10": 1,
    "A_grounded_top100": 2,
-   "unjudged_gold": 13,
+   "unjudged_gold": 14,
    "unread_candidates": 0
   },
   "2WikiMultihopQA|5b63d40a0bb011ebab90acde48001122|0": {
@@ -6217,7 +6217,7 @@
    "A_grounded_top10": 1,
    "A_grounded_top100": 1,
    "unjudged_gold": 2,
-   "unread_candidates": 70
+   "unread_candidates": 56
   },
   "2WikiMultihopQA|5b63d40a0bb011ebab90acde48001122|1": {
    "N_vote": 18,
@@ -6328,12 +6328,12 @@
    "unread_candidates": 0
   },
   "2WikiMultihopQA|c09b13fe0bda11eba7f7acde48001122|1": {
-   "N_vote": 0,
-   "A_vote": 0,
-   "A_grounded": 0,
-   "A_grounded_top10": 0,
-   "A_grounded_top100": 0,
-   "unjudged_gold": 0,
+   "N_vote": 2,
+   "A_vote": 1,
+   "A_grounded": 1,
+   "A_grounded_top10": 1,
+   "A_grounded_top100": 1,
+   "unjudged_gold": 1,
    "unread_candidates": 0
   },
   "2WikiMultihopQA|e6aa2ea60bdd11eba7f7acde48001122|0": {
@@ -6343,7 +6343,7 @@
    "A_grounded_top10": 2,
    "A_grounded_top100": 2,
    "unjudged_gold": 1,
-   "unread_candidates": 275
+   "unread_candidates": 274
   },
   "2WikiMultihopQA|e6aa2ea60bdd11eba7f7acde48001122|1": {
    "N_vote": 3,
@@ -6361,16 +6361,16 @@
    "A_grounded_top10": 2,
    "A_grounded_top100": 2,
    "unjudged_gold": 1,
-   "unread_candidates": 5760
+   "unread_candidates": 5755
   },
   "2WikiMultihopQA|443917c40bdb11eba7f7acde48001122|1": {
    "N_vote": 95,
    "A_vote": 69,
-   "A_grounded": 4,
+   "A_grounded": 5,
    "A_grounded_top10": 3,
-   "A_grounded_top100": 4,
-   "unjudged_gold": 77,
-   "unread_candidates": 748
+   "A_grounded_top100": 5,
+   "unjudged_gold": 76,
+   "unread_candidates": 733
   },
   "2WikiMultihopQA|ce612a020bdd11eba7f7acde48001122|0": {
    "N_vote": 46,
@@ -6388,7 +6388,7 @@
    "A_grounded_top10": 0,
    "A_grounded_top100": 2,
    "unjudged_gold": 0,
-   "unread_candidates": 726
+   "unread_candidates": 703
   },
   "2WikiMultihopQA|2bdf129a0bdc11eba7f7acde48001122|0": {
    "N_vote": 0,
@@ -6496,7 +6496,7 @@
    "A_grounded_top10": 3,
    "A_grounded_top100": 3,
    "unjudged_gold": 2,
-   "unread_candidates": 1083
+   "unread_candidates": 1081
   },
   "2WikiMultihopQA|8c4b51240bdd11eba7f7acde48001122|0": {
    "N_vote": 4,
@@ -6550,7 +6550,7 @@
    "A_grounded_top10": 1,
    "A_grounded_top100": 1,
    "unjudged_gold": 7,
-   "unread_candidates": 3396
+   "unread_candidates": 3395
   },
   "2WikiMultihopQA|362daa480bde11eba7f7acde48001122|0": {
    "N_vote": 0,
@@ -6562,13 +6562,13 @@
    "unread_candidates": 0
   },
   "2WikiMultihopQA|362daa480bde11eba7f7acde48001122|1": {
-   "N_vote": 11,
+   "N_vote": 12,
    "A_vote": 9,
    "A_grounded": 5,
    "A_grounded_top10": 3,
    "A_grounded_top100": 5,
-   "unjudged_gold": 6,
-   "unread_candidates": 191
+   "unjudged_gold": 7,
+   "unread_candidates": 190
   },
   "2WikiMultihopQA|c711c75a0bda11eba7f7acde48001122|0": {
    "N_vote": 3,
@@ -6604,7 +6604,7 @@
    "A_grounded_top10": 0,
    "A_grounded_top100": 1,
    "unjudged_gold": 35,
-   "unread_candidates": 431
+   "unread_candidates": 397
   },
   "2WikiMultihopQA|cd41c2a80bdd11eba7f7acde48001122|0": {
    "N_vote": 5,
@@ -6625,12 +6625,12 @@
    "unread_candidates": 393
   },
   "2WikiMultihopQA|8e07f1f00bda11eba7f7acde48001122|0": {
-   "N_vote": 0,
-   "A_vote": 0,
-   "A_grounded": 0,
-   "A_grounded_top10": 0,
-   "A_grounded_top100": 0,
-   "unjudged_gold": 0,
+   "N_vote": 3,
+   "A_vote": 1,
+   "A_grounded": 1,
+   "A_grounded_top10": 1,
+   "A_grounded_top100": 1,
+   "unjudged_gold": 2,
    "unread_candidates": 0
   },
   "2WikiMultihopQA|8e07f1f00bda11eba7f7acde48001122|1": {
@@ -6649,15 +6649,15 @@
    "A_grounded_top10": 1,
    "A_grounded_top100": 2,
    "unjudged_gold": 2,
-   "unread_candidates": 2441
+   "unread_candidates": 2439
   },
   "2WikiMultihopQA|62b11ff60bb011ebab90acde48001122|1": {
-   "N_vote": 0,
-   "A_vote": 0,
-   "A_grounded": 0,
-   "A_grounded_top10": 0,
-   "A_grounded_top100": 0,
-   "unjudged_gold": 0,
+   "N_vote": 2,
+   "A_vote": 1,
+   "A_grounded": 1,
+   "A_grounded_top10": 1,
+   "A_grounded_top100": 1,
+   "unjudged_gold": 1,
    "unread_candidates": 0
   },
   "2WikiMultihopQA|804b46420bdb11eba7f7acde48001122|0": {
@@ -6676,33 +6676,33 @@
    "A_grounded_top10": 0,
    "A_grounded_top100": 0,
    "unjudged_gold": 0,
-   "unread_candidates": 63
+   "unread_candidates": 50
   },
   "2WikiMultihopQA|8bf181940bdd11eba7f7acde48001122|0": {
-   "N_vote": 0,
-   "A_vote": 0,
-   "A_grounded": 0,
-   "A_grounded_top10": 0,
-   "A_grounded_top100": 0,
-   "unjudged_gold": 0,
+   "N_vote": 7,
+   "A_vote": 6,
+   "A_grounded": 5,
+   "A_grounded_top10": 1,
+   "A_grounded_top100": 5,
+   "unjudged_gold": 1,
    "unread_candidates": 0
   },
   "2WikiMultihopQA|8bf181940bdd11eba7f7acde48001122|1": {
-   "N_vote": 0,
-   "A_vote": 0,
-   "A_grounded": 0,
+   "N_vote": 2,
+   "A_vote": 1,
+   "A_grounded": 1,
    "A_grounded_top10": 0,
    "A_grounded_top100": 0,
-   "unjudged_gold": 0,
+   "unjudged_gold": 1,
    "unread_candidates": 0
   },
   "2WikiMultihopQA|3a142e540baf11ebab90acde48001122|0": {
-   "N_vote": 0,
-   "A_vote": 0,
-   "A_grounded": 0,
-   "A_grounded_top10": 0,
-   "A_grounded_top100": 0,
-   "unjudged_gold": 0,
+   "N_vote": 6,
+   "A_vote": 4,
+   "A_grounded": 2,
+   "A_grounded_top10": 2,
+   "A_grounded_top100": 2,
+   "unjudged_gold": 2,
    "unread_candidates": 0
   },
   "2WikiMultihopQA|3a142e540baf11ebab90acde48001122|1": {
@@ -6769,9 +6769,9 @@
    "unread_candidates": 0
   },
   "2WikiMultihopQA|7d0964160bd911eba7f7acde48001122|0": {
-   "N_vote": 2,
-   "A_vote": 2,
-   "A_grounded": 2,
+   "N_vote": 3,
+   "A_vote": 3,
+   "A_grounded": 3,
    "A_grounded_top10": 0,
    "A_grounded_top100": 0,
    "unjudged_gold": 0,
@@ -6802,7 +6802,7 @@
    "A_grounded_top10": 0,
    "A_grounded_top100": 0,
    "unjudged_gold": 0,
-   "unread_candidates": 108
+   "unread_candidates": 94
   },
   "2WikiMultihopQA|2d907ba60bdc11eba7f7acde48001122|0": {
    "N_vote": 0,
@@ -6865,7 +6865,7 @@
    "A_grounded_top10": 0,
    "A_grounded_top100": 0,
    "unjudged_gold": 0,
-   "unread_candidates": 1
+   "unread_candidates": 0
   },
   "2WikiMultihopQA|2741d8520bdd11eba7f7acde48001122|1": {
    "N_vote": 2,
@@ -6901,7 +6901,7 @@
    "A_grounded_top10": 1,
    "A_grounded_top100": 1,
    "unjudged_gold": 1,
-   "unread_candidates": 2271
+   "unread_candidates": 2262
   },
   "2WikiMultihopQA|049f6dbe0bb011ebab90acde48001122|1": {
    "N_vote": 27,
@@ -7018,7 +7018,7 @@
    "A_grounded_top10": 2,
    "A_grounded_top100": 3,
    "unjudged_gold": 4,
-   "unread_candidates": 188
+   "unread_candidates": 171
   },
   "2WikiMultihopQA|4329ae400bde11eba7f7acde48001122|0": {
    "N_vote": 9,
@@ -7093,11 +7093,11 @@
    "unread_candidates": 0
   },
   "2WikiMultihopQA|96b7c1a60bdd11eba7f7acde48001122|0": {
-   "N_vote": 0,
-   "A_vote": 0,
-   "A_grounded": 0,
+   "N_vote": 1,
+   "A_vote": 1,
+   "A_grounded": 1,
    "A_grounded_top10": 0,
-   "A_grounded_top100": 0,
+   "A_grounded_top100": 1,
    "unjudged_gold": 0,
    "unread_candidates": 0
   },
@@ -7171,7 +7171,7 @@
    "A_grounded_top10": 1,
    "A_grounded_top100": 3,
    "unjudged_gold": 3,
-   "unread_candidates": 126
+   "unread_candidates": 125
   },
   "2WikiMultihopQA|05155b180bde11eba7f7acde48001122|1": {
    "N_vote": 1,
@@ -7243,7 +7243,7 @@
    "A_grounded_top10": 1,
    "A_grounded_top100": 1,
    "unjudged_gold": 0,
-   "unread_candidates": 6
+   "unread_candidates": 4
   },
   "2WikiMultihopQA|9345f9a20bdd11eba7f7acde48001122|1": {
    "N_vote": 2,
@@ -7261,7 +7261,7 @@
    "A_grounded_top10": 5,
    "A_grounded_top100": 5,
    "unjudged_gold": 32,
-   "unread_candidates": 230
+   "unread_candidates": 227
   },
   "2WikiMultihopQA|745a5eac0bb011ebab90acde48001122|1": {
    "N_vote": 51,
@@ -7270,7 +7270,7 @@
    "A_grounded_top10": 2,
    "A_grounded_top100": 2,
    "unjudged_gold": 46,
-   "unread_candidates": 169
+   "unread_candidates": 137
   },
   "2WikiMultihopQA|f7e2a6340bd911eba7f7acde48001122|0": {
    "N_vote": 4,
@@ -7300,12 +7300,12 @@
    "unread_candidates": 0
   },
   "2WikiMultihopQA|5197bf5e0bb011ebab90acde48001122|1": {
-   "N_vote": 0,
-   "A_vote": 0,
-   "A_grounded": 0,
-   "A_grounded_top10": 0,
-   "A_grounded_top100": 0,
-   "unjudged_gold": 0,
+   "N_vote": 7,
+   "A_vote": 5,
+   "A_grounded": 5,
+   "A_grounded_top10": 1,
+   "A_grounded_top100": 3,
+   "unjudged_gold": 2,
    "unread_candidates": 300
   },
   "2WikiMultihopQA|67d902140bb011ebab90acde48001122|0": {
@@ -7315,7 +7315,7 @@
    "A_grounded_top10": 1,
    "A_grounded_top100": 2,
    "unjudged_gold": 6,
-   "unread_candidates": 5507
+   "unread_candidates": 5475
   },
   "2WikiMultihopQA|67d902140bb011ebab90acde48001122|1": {
    "N_vote": 1,
@@ -7342,7 +7342,7 @@
    "A_grounded_top10": 0,
    "A_grounded_top100": 1,
    "unjudged_gold": 0,
-   "unread_candidates": 4307
+   "unread_candidates": 4302
   },
   "2WikiMultihopQA|8e6e9b480bdb11eba7f7acde48001122|0": {
    "N_vote": 4,
@@ -7378,7 +7378,7 @@
    "A_grounded_top10": 1,
    "A_grounded_top100": 5,
    "unjudged_gold": 43,
-   "unread_candidates": 111
+   "unread_candidates": 91
   },
   "2WikiMultihopQA|1c1080380baf11ebab90acde48001122|0": {
    "N_vote": 5,
@@ -7396,7 +7396,7 @@
    "A_grounded_top10": 0,
    "A_grounded_top100": 0,
    "unjudged_gold": 0,
-   "unread_candidates": 11622
+   "unread_candidates": 11617
   },
   "2WikiMultihopQA|c1e402c20bdd11eba7f7acde48001122|0": {
    "N_vote": 3,
@@ -7408,8 +7408,8 @@
    "unread_candidates": 0
   },
   "2WikiMultihopQA|c1e402c20bdd11eba7f7acde48001122|1": {
-   "N_vote": 3,
-   "A_vote": 3,
+   "N_vote": 4,
+   "A_vote": 4,
    "A_grounded": 2,
    "A_grounded_top10": 0,
    "A_grounded_top100": 2,
@@ -7423,7 +7423,7 @@
    "A_grounded_top10": 2,
    "A_grounded_top100": 2,
    "unjudged_gold": 4,
-   "unread_candidates": 2071
+   "unread_candidates": 2069
   },
   "2WikiMultihopQA|36960bb00bde11eba7f7acde48001122|1": {
    "N_vote": 4,
@@ -7495,7 +7495,7 @@
    "A_grounded_top10": 2,
    "A_grounded_top100": 3,
    "unjudged_gold": 4,
-   "unread_candidates": 6
+   "unread_candidates": 5
   },
   "2WikiMultihopQA|8ee8259e0bdb11eba7f7acde48001122|1": {
    "N_vote": 4,
@@ -7585,15 +7585,15 @@
    "A_grounded_top10": 0,
    "A_grounded_top100": 0,
    "unjudged_gold": 0,
-   "unread_candidates": 14
+   "unread_candidates": 13
   },
   "2WikiMultihopQA|30001f5c0bde11eba7f7acde48001122|1": {
-   "N_vote": 0,
-   "A_vote": 0,
-   "A_grounded": 0,
-   "A_grounded_top10": 0,
-   "A_grounded_top100": 0,
-   "unjudged_gold": 0,
+   "N_vote": 2,
+   "A_vote": 1,
+   "A_grounded": 1,
+   "A_grounded_top10": 1,
+   "A_grounded_top100": 1,
+   "unjudged_gold": 1,
    "unread_candidates": 0
   },
   "2WikiMultihopQA|0d6d09160baf11ebab90acde48001122|0": {
@@ -7630,7 +7630,7 @@
    "A_grounded_top10": 2,
    "A_grounded_top100": 5,
    "unjudged_gold": 67,
-   "unread_candidates": 53
+   "unread_candidates": 17
   },
   "2WikiMultihopQA|33a140280bde11eba7f7acde48001122|0": {
    "N_vote": 4,
@@ -7660,21 +7660,21 @@
    "unread_candidates": 0
   },
   "2WikiMultihopQA|22e130e00bde11eba7f7acde48001122|1": {
-   "N_vote": 0,
-   "A_vote": 0,
-   "A_grounded": 0,
-   "A_grounded_top10": 0,
-   "A_grounded_top100": 0,
-   "unjudged_gold": 0,
+   "N_vote": 2,
+   "A_vote": 1,
+   "A_grounded": 1,
+   "A_grounded_top10": 1,
+   "A_grounded_top100": 1,
+   "unjudged_gold": 1,
    "unread_candidates": 0
   },
   "2WikiMultihopQA|78899a480bdc11eba7f7acde48001122|0": {
-   "N_vote": 0,
-   "A_vote": 0,
-   "A_grounded": 0,
+   "N_vote": 4,
+   "A_vote": 1,
+   "A_grounded": 1,
    "A_grounded_top10": 0,
-   "A_grounded_top100": 0,
-   "unjudged_gold": 0,
+   "A_grounded_top100": 1,
+   "unjudged_gold": 3,
    "unread_candidates": 0
   },
   "2WikiMultihopQA|78899a480bdc11eba7f7acde48001122|1": {
@@ -7750,12 +7750,12 @@
    "unread_candidates": 0
   },
   "2WikiMultihopQA|4f6bc4a20bdb11eba7f7acde48001122|1": {
-   "N_vote": 1,
-   "A_vote": 1,
-   "A_grounded": 1,
-   "A_grounded_top10": 0,
-   "A_grounded_top100": 1,
-   "unjudged_gold": 0,
+   "N_vote": 65,
+   "A_vote": 42,
+   "A_grounded": 5,
+   "A_grounded_top10": 4,
+   "A_grounded_top100": 5,
+   "unjudged_gold": 60,
    "unread_candidates": 0
   },
   "2WikiMultihopQA|beb823060bda11eba7f7acde48001122|0": {
@@ -7777,13 +7777,13 @@
    "unread_candidates": 0
   },
   "2WikiMultihopQA|8d07caac0bdd11eba7f7acde48001122|0": {
-   "N_vote": 9,
+   "N_vote": 10,
    "A_vote": 7,
    "A_grounded": 1,
    "A_grounded_top10": 1,
    "A_grounded_top100": 1,
-   "unjudged_gold": 2,
-   "unread_candidates": 71
+   "unjudged_gold": 3,
+   "unread_candidates": 68
   },
   "2WikiMultihopQA|8d07caac0bdd11eba7f7acde48001122|1": {
    "N_vote": 9,
@@ -7819,7 +7819,7 @@
    "A_grounded_top10": 1,
    "A_grounded_top100": 2,
    "unjudged_gold": 1,
-   "unread_candidates": 66
+   "unread_candidates": 64
   },
   "2WikiMultihopQA|6b3de52e0bdc11eba7f7acde48001122|1": {
    "N_vote": 1,
@@ -7837,7 +7837,7 @@
    "A_grounded_top10": 2,
    "A_grounded_top100": 2,
    "unjudged_gold": 0,
-   "unread_candidates": 184
+   "unread_candidates": 183
   },
   "2WikiMultihopQA|47ba10b20bde11eba7f7acde48001122|1": {
    "N_vote": 1,
@@ -7864,7 +7864,7 @@
    "A_grounded_top10": 1,
    "A_grounded_top100": 4,
    "unjudged_gold": 2,
-   "unread_candidates": 418
+   "unread_candidates": 416
   },
   "2WikiMultihopQA|3da318ea0bdd11eba7f7acde48001122|0": {
    "N_vote": 2,
@@ -7909,7 +7909,7 @@
    "A_grounded_top10": 1,
    "A_grounded_top100": 2,
    "unjudged_gold": 1,
-   "unread_candidates": 21
+   "unread_candidates": 20
   },
   "2WikiMultihopQA|f2ff844c0bda11eba7f7acde48001122|1": {
    "N_vote": 13,
@@ -7966,21 +7966,21 @@
    "unread_candidates": 0
   },
   "2WikiMultihopQA|4afe64800bde11eba7f7acde48001122|1": {
-   "N_vote": 0,
-   "A_vote": 0,
-   "A_grounded": 0,
-   "A_grounded_top10": 0,
-   "A_grounded_top100": 0,
+   "N_vote": 1,
+   "A_vote": 1,
+   "A_grounded": 1,
+   "A_grounded_top10": 1,
+   "A_grounded_top100": 1,
    "unjudged_gold": 0,
    "unread_candidates": 0
   },
   "2WikiMultihopQA|f9ac302a0bd911eba7f7acde48001122|0": {
-   "N_vote": 0,
-   "A_vote": 0,
-   "A_grounded": 0,
-   "A_grounded_top10": 0,
-   "A_grounded_top100": 0,
-   "unjudged_gold": 0,
+   "N_vote": 3,
+   "A_vote": 2,
+   "A_grounded": 2,
+   "A_grounded_top10": 2,
+   "A_grounded_top100": 2,
+   "unjudged_gold": 1,
    "unread_candidates": 0
   },
   "2WikiMultihopQA|f9ac302a0bd911eba7f7acde48001122|1": {
@@ -8062,7 +8062,7 @@
    "A_grounded_top10": 0,
    "A_grounded_top100": 1,
    "unjudged_gold": 0,
-   "unread_candidates": 1
+   "unread_candidates": 0
   },
   "2WikiMultihopQA|47431af40baf11ebab90acde48001122|0": {
    "N_vote": 5,
@@ -8071,15 +8071,15 @@
    "A_grounded_top10": 1,
    "A_grounded_top100": 1,
    "unjudged_gold": 0,
-   "unread_candidates": 2102
+   "unread_candidates": 2097
   },
   "2WikiMultihopQA|47431af40baf11ebab90acde48001122|1": {
-   "N_vote": 0,
-   "A_vote": 0,
-   "A_grounded": 0,
-   "A_grounded_top10": 0,
-   "A_grounded_top100": 0,
-   "unjudged_gold": 0,
+   "N_vote": 3,
+   "A_vote": 2,
+   "A_grounded": 2,
+   "A_grounded_top10": 1,
+   "A_grounded_top100": 2,
+   "unjudged_gold": 1,
    "unread_candidates": 0
   },
   "2WikiMultihopQA|74b134420bd911eba7f7acde48001122|0": {
@@ -8155,12 +8155,12 @@
    "unread_candidates": 0
   },
   "2WikiMultihopQA|0bc8838a0bda11eba7f7acde48001122|0": {
-   "N_vote": 0,
-   "A_vote": 0,
-   "A_grounded": 0,
+   "N_vote": 3,
+   "A_vote": 1,
+   "A_grounded": 1,
    "A_grounded_top10": 0,
    "A_grounded_top100": 0,
-   "unjudged_gold": 0,
+   "unjudged_gold": 2,
    "unread_candidates": 0
   },
   "2WikiMultihopQA|0bc8838a0bda11eba7f7acde48001122|1": {
@@ -8260,7 +8260,7 @@
    "A_grounded_top10": 0,
    "A_grounded_top100": 0,
    "unjudged_gold": 0,
-   "unread_candidates": 1
+   "unread_candidates": 0
   },
   "2WikiMultihopQA|e0887f8c0bdd11eba7f7acde48001122|0": {
    "N_vote": 29,
@@ -8278,7 +8278,7 @@
    "A_grounded_top10": 3,
    "A_grounded_top100": 5,
    "unjudged_gold": 80,
-   "unread_candidates": 14
+   "unread_candidates": 0
   },
   "2WikiMultihopQA|db9e40de0baf11ebab90acde48001122|0": {
    "N_vote": 11,
@@ -8296,7 +8296,7 @@
    "A_grounded_top10": 2,
    "A_grounded_top100": 3,
    "unjudged_gold": 10,
-   "unread_candidates": 2126
+   "unread_candidates": 2109
   },
   "2WikiMultihopQA|42d8bc420bde11eba7f7acde48001122|0": {
    "N_vote": 3,
@@ -8350,7 +8350,7 @@
    "A_grounded_top10": 0,
    "A_grounded_top100": 0,
    "unjudged_gold": 0,
-   "unread_candidates": 764
+   "unread_candidates": 761
   },
   "2WikiMultihopQA|ba048c980bdd11eba7f7acde48001122|0": {
    "N_vote": 1,
@@ -8386,7 +8386,7 @@
    "A_grounded_top10": 0,
    "A_grounded_top100": 0,
    "unjudged_gold": 0,
-   "unread_candidates": 2520
+   "unread_candidates": 2516
   },
   "2WikiMultihopQA|13f3480e0bdc11eba7f7acde48001122|0": {
    "N_vote": 10,
@@ -8413,7 +8413,7 @@
    "A_grounded_top10": 1,
    "A_grounded_top100": 1,
    "unjudged_gold": 1,
-   "unread_candidates": 14933
+   "unread_candidates": 14932
   },
   "2WikiMultihopQA|aabf418e0baf11ebab90acde48001122|1": {
    "N_vote": 5,
@@ -8425,12 +8425,12 @@
    "unread_candidates": 14958
   },
   "2WikiMultihopQA|b65674d40bd911eba7f7acde48001122|0": {
-   "N_vote": 0,
-   "A_vote": 0,
-   "A_grounded": 0,
-   "A_grounded_top10": 0,
-   "A_grounded_top100": 0,
-   "unjudged_gold": 0,
+   "N_vote": 4,
+   "A_vote": 3,
+   "A_grounded": 1,
+   "A_grounded_top10": 1,
+   "A_grounded_top100": 1,
+   "unjudged_gold": 1,
    "unread_candidates": 33
   },
   "2WikiMultihopQA|b65674d40bd911eba7f7acde48001122|1": {
@@ -8467,7 +8467,7 @@
    "A_grounded_top10": 1,
    "A_grounded_top100": 1,
    "unjudged_gold": 1,
-   "unread_candidates": 4624
+   "unread_candidates": 4599
   },
   "2WikiMultihopQA|18ebaf020bde11eba7f7acde48001122|1": {
    "N_vote": 0,
@@ -8494,7 +8494,7 @@
    "A_grounded_top10": 1,
    "A_grounded_top100": 2,
    "unjudged_gold": 9,
-   "unread_candidates": 1
+   "unread_candidates": 0
   },
   "2WikiMultihopQA|391186b00bdb11eba7f7acde48001122|0": {
    "N_vote": 3,
@@ -8506,8 +8506,8 @@
    "unread_candidates": 0
   },
   "2WikiMultihopQA|391186b00bdb11eba7f7acde48001122|1": {
-   "N_vote": 0,
-   "A_vote": 0,
+   "N_vote": 2,
+   "A_vote": 1,
    "A_grounded": 0,
    "A_grounded_top10": 0,
    "A_grounded_top100": 0,
@@ -8539,7 +8539,7 @@
    "A_grounded_top10": 4,
    "A_grounded_top100": 5,
    "unjudged_gold": 45,
-   "unread_candidates": 1955
+   "unread_candidates": 1946
   },
   "2WikiMultihopQA|df13ddf40bdd11eba7f7acde48001122|1": {
    "N_vote": 8,
@@ -8596,12 +8596,12 @@
    "unread_candidates": 0
   },
   "2WikiMultihopQA|bdb2bc200bdd11eba7f7acde48001122|1": {
-   "N_vote": 24,
-   "A_vote": 17,
+   "N_vote": 25,
+   "A_vote": 18,
    "A_grounded": 5,
    "A_grounded_top10": 1,
    "A_grounded_top100": 5,
-   "unjudged_gold": 19,
+   "unjudged_gold": 20,
    "unread_candidates": 0
   },
   "2WikiMultihopQA|ff49c1fe0bda11eba7f7acde48001122|0": {
@@ -8632,12 +8632,12 @@
    "unread_candidates": 0
   },
   "2WikiMultihopQA|eea784e20baf11ebab90acde48001122|1": {
-   "N_vote": 0,
-   "A_vote": 0,
-   "A_grounded": 0,
+   "N_vote": 2,
+   "A_vote": 1,
+   "A_grounded": 1,
    "A_grounded_top10": 0,
    "A_grounded_top100": 0,
-   "unjudged_gold": 0,
+   "unjudged_gold": 1,
    "unread_candidates": 544
   },
   "2WikiMultihopQA|f1045c020bdb11eba7f7acde48001122|0": {
@@ -8659,20 +8659,20 @@
    "unread_candidates": 0
   },
   "2WikiMultihopQA|bd28d8c60baf11ebab90acde48001122|0": {
-   "N_vote": 0,
-   "A_vote": 0,
-   "A_grounded": 0,
-   "A_grounded_top10": 0,
-   "A_grounded_top100": 0,
-   "unjudged_gold": 0,
+   "N_vote": 3,
+   "A_vote": 2,
+   "A_grounded": 2,
+   "A_grounded_top10": 2,
+   "A_grounded_top100": 2,
+   "unjudged_gold": 1,
    "unread_candidates": 0
   },
   "2WikiMultihopQA|bd28d8c60baf11ebab90acde48001122|1": {
-   "N_vote": 0,
-   "A_vote": 0,
-   "A_grounded": 0,
-   "A_grounded_top10": 0,
-   "A_grounded_top100": 0,
+   "N_vote": 2,
+   "A_vote": 2,
+   "A_grounded": 2,
+   "A_grounded_top10": 1,
+   "A_grounded_top100": 1,
    "unjudged_gold": 0,
    "unread_candidates": 0
   },
@@ -8701,7 +8701,7 @@
    "A_grounded_top10": 1,
    "A_grounded_top100": 1,
    "unjudged_gold": 2,
-   "unread_candidates": 15
+   "unread_candidates": 9
   },
   "2WikiMultihopQA|6aec51520bda11eba7f7acde48001122|1": {
    "N_vote": 11,
@@ -8767,11 +8767,11 @@
    "unread_candidates": 0
   },
   "2WikiMultihopQA|bf3f6dbc0bd911eba7f7acde48001122|0": {
-   "N_vote": 0,
-   "A_vote": 0,
-   "A_grounded": 0,
-   "A_grounded_top10": 0,
-   "A_grounded_top100": 0,
+   "N_vote": 3,
+   "A_vote": 3,
+   "A_grounded": 3,
+   "A_grounded_top10": 1,
+   "A_grounded_top100": 2,
    "unjudged_gold": 0,
    "unread_candidates": 180
   },
@@ -8800,7 +8800,7 @@
    "A_grounded_top10": 0,
    "A_grounded_top100": 1,
    "unjudged_gold": 0,
-   "unread_candidates": 754
+   "unread_candidates": 749
   },
   "2WikiMultihopQA|421512620bdc11eba7f7acde48001122|0": {
    "N_vote": 4,
@@ -8848,12 +8848,12 @@
    "unread_candidates": 0
   },
   "2WikiMultihopQA|a5937fe00baf11ebab90acde48001122|1": {
-   "N_vote": 0,
-   "A_vote": 0,
-   "A_grounded": 0,
-   "A_grounded_top10": 0,
-   "A_grounded_top100": 0,
-   "unjudged_gold": 0,
+   "N_vote": 3,
+   "A_vote": 2,
+   "A_grounded": 2,
+   "A_grounded_top10": 1,
+   "A_grounded_top100": 2,
+   "unjudged_gold": 1,
    "unread_candidates": 0
   },
   "2WikiMultihopQA|f01efe220baf11ebab90acde48001122|0": {
@@ -8911,12 +8911,12 @@
    "unread_candidates": 0
   },
   "2WikiMultihopQA|27b7759e0bdd11eba7f7acde48001122|0": {
-   "N_vote": 2,
-   "A_vote": 2,
-   "A_grounded": 1,
-   "A_grounded_top10": 0,
-   "A_grounded_top100": 0,
-   "unjudged_gold": 0,
+   "N_vote": 16,
+   "A_vote": 12,
+   "A_grounded": 5,
+   "A_grounded_top10": 1,
+   "A_grounded_top100": 1,
+   "unjudged_gold": 5,
    "unread_candidates": 0
   },
   "2WikiMultihopQA|27b7759e0bdd11eba7f7acde48001122|1": {
@@ -8926,7 +8926,7 @@
    "A_grounded_top10": 1,
    "A_grounded_top100": 1,
    "unjudged_gold": 1,
-   "unread_candidates": 178
+   "unread_candidates": 177
   },
   "2WikiMultihopQA|71cf03c20bdd11eba7f7acde48001122|0": {
    "N_vote": 0,
@@ -8971,7 +8971,7 @@
    "A_grounded_top10": 1,
    "A_grounded_top100": 1,
    "unjudged_gold": 1,
-   "unread_candidates": 26
+   "unread_candidates": 22
   },
   "2WikiMultihopQA|047992200bdc11eba7f7acde48001122|1": {
    "N_vote": 2,
@@ -8980,15 +8980,15 @@
    "A_grounded_top10": 0,
    "A_grounded_top100": 1,
    "unjudged_gold": 0,
-   "unread_candidates": 1
+   "unread_candidates": 0
   },
   "2WikiMultihopQA|142afa360bde11eba7f7acde48001122|0": {
-   "N_vote": 0,
-   "A_vote": 0,
-   "A_grounded": 0,
-   "A_grounded_top10": 0,
-   "A_grounded_top100": 0,
-   "unjudged_gold": 0,
+   "N_vote": 16,
+   "A_vote": 7,
+   "A_grounded": 4,
+   "A_grounded_top10": 3,
+   "A_grounded_top100": 3,
+   "unjudged_gold": 4,
    "unread_candidates": 0
   },
   "2WikiMultihopQA|142afa360bde11eba7f7acde48001122|1": {
@@ -9007,7 +9007,7 @@
    "A_grounded_top10": 2,
    "A_grounded_top100": 2,
    "unjudged_gold": 2,
-   "unread_candidates": 4853
+   "unread_candidates": 4847
   },
   "2WikiMultihopQA|0ea215140bdd11eba7f7acde48001122|1": {
    "N_vote": 2,
@@ -9034,7 +9034,7 @@
    "A_grounded_top10": 1,
    "A_grounded_top100": 2,
    "unjudged_gold": 2,
-   "unread_candidates": 73
+   "unread_candidates": 71
   },
   "2WikiMultihopQA|37f6893c0baf11ebab90acde48001122|0": {
    "N_vote": 5,
@@ -9043,7 +9043,7 @@
    "A_grounded_top10": 1,
    "A_grounded_top100": 1,
    "unjudged_gold": 0,
-   "unread_candidates": 1137
+   "unread_candidates": 1136
   },
   "2WikiMultihopQA|37f6893c0baf11ebab90acde48001122|1": {
    "N_vote": 0,
@@ -9070,15 +9070,15 @@
    "A_grounded_top10": 1,
    "A_grounded_top100": 2,
    "unjudged_gold": 0,
-   "unread_candidates": 1409
+   "unread_candidates": 1408
   },
   "2WikiMultihopQA|6dff625e0bde11eba7f7acde48001122|0": {
-   "N_vote": 0,
-   "A_vote": 0,
-   "A_grounded": 0,
-   "A_grounded_top10": 0,
-   "A_grounded_top100": 0,
-   "unjudged_gold": 0,
+   "N_vote": 3,
+   "A_vote": 2,
+   "A_grounded": 1,
+   "A_grounded_top10": 1,
+   "A_grounded_top100": 1,
+   "unjudged_gold": 1,
    "unread_candidates": 0
   },
   "2WikiMultihopQA|6dff625e0bde11eba7f7acde48001122|1": {
@@ -9142,7 +9142,7 @@
    "A_grounded_top10": 5,
    "A_grounded_top100": 5,
    "unjudged_gold": 91,
-   "unread_candidates": 232
+   "unread_candidates": 134
   },
   "2WikiMultihopQA|cc2516f80bd911eba7f7acde48001122|0": {
    "N_vote": 10,
@@ -9169,7 +9169,7 @@
    "A_grounded_top10": 4,
    "A_grounded_top100": 5,
    "unjudged_gold": 6,
-   "unread_candidates": 749
+   "unread_candidates": 736
   },
   "2WikiMultihopQA|414884d40bde11eba7f7acde48001122|1": {
    "N_vote": 0,
@@ -9340,7 +9340,7 @@
    "A_grounded_top10": 0,
    "A_grounded_top100": 0,
    "unjudged_gold": 0,
-   "unread_candidates": 127
+   "unread_candidates": 126
   },
   "2WikiMultihopQA|f3b1d5820baf11ebab90acde48001122|0": {
    "N_vote": 3,
@@ -9361,12 +9361,12 @@
    "unread_candidates": 0
   },
   "2WikiMultihopQA|397c730e0bda11eba7f7acde48001122|0": {
-   "N_vote": 0,
-   "A_vote": 0,
-   "A_grounded": 0,
-   "A_grounded_top10": 0,
-   "A_grounded_top100": 0,
-   "unjudged_gold": 0,
+   "N_vote": 5,
+   "A_vote": 4,
+   "A_grounded": 4,
+   "A_grounded_top10": 3,
+   "A_grounded_top100": 4,
+   "unjudged_gold": 1,
    "unread_candidates": 0
   },
   "2WikiMultihopQA|397c730e0bda11eba7f7acde48001122|1": {
@@ -9388,11 +9388,11 @@
    "unread_candidates": 0
   },
   "2WikiMultihopQA|5a12bbd80bde11eba7f7acde48001122|1": {
-   "N_vote": 0,
-   "A_vote": 0,
-   "A_grounded": 0,
-   "A_grounded_top10": 0,
-   "A_grounded_top100": 0,
+   "N_vote": 2,
+   "A_vote": 2,
+   "A_grounded": 2,
+   "A_grounded_top10": 2,
+   "A_grounded_top100": 2,
    "unjudged_gold": 0,
    "unread_candidates": 0
   },
@@ -9412,7 +9412,7 @@
    "A_grounded_top10": 2,
    "A_grounded_top100": 5,
    "unjudged_gold": 4,
-   "unread_candidates": 294
+   "unread_candidates": 293
   },
   "2WikiMultihopQA|b5b4c8720bda11eba7f7acde48001122|0": {
    "N_vote": 2,
@@ -9442,12 +9442,12 @@
    "unread_candidates": 0
   },
   "2WikiMultihopQA|cb2449d80baf11ebab90acde48001122|1": {
-   "N_vote": 0,
-   "A_vote": 0,
-   "A_grounded": 0,
-   "A_grounded_top10": 0,
-   "A_grounded_top100": 0,
-   "unjudged_gold": 0,
+   "N_vote": 50,
+   "A_vote": 24,
+   "A_grounded": 5,
+   "A_grounded_top10": 1,
+   "A_grounded_top100": 5,
+   "unjudged_gold": 45,
    "unread_candidates": 0
   },
   "2WikiMultihopQA|315872d20bde11eba7f7acde48001122|0": {
@@ -9529,7 +9529,7 @@
    "A_grounded_top10": 1,
    "A_grounded_top100": 1,
    "unjudged_gold": 1,
-   "unread_candidates": 215
+   "unread_candidates": 213
   },
   "2WikiMultihopQA|aabc42040baf11ebab90acde48001122|1": {
    "N_vote": 6,
@@ -9538,7 +9538,7 @@
    "A_grounded_top10": 1,
    "A_grounded_top100": 2,
    "unjudged_gold": 1,
-   "unread_candidates": 242
+   "unread_candidates": 222
   },
   "2WikiMultihopQA|abc451060bdb11eba7f7acde48001122|0": {
    "N_vote": 24,
@@ -9547,15 +9547,15 @@
    "A_grounded_top10": 2,
    "A_grounded_top100": 2,
    "unjudged_gold": 6,
-   "unread_candidates": 166
+   "unread_candidates": 122
   },
   "2WikiMultihopQA|abc451060bdb11eba7f7acde48001122|1": {
-   "N_vote": 0,
-   "A_vote": 0,
-   "A_grounded": 0,
-   "A_grounded_top10": 0,
-   "A_grounded_top100": 0,
-   "unjudged_gold": 0,
+   "N_vote": 32,
+   "A_vote": 18,
+   "A_grounded": 5,
+   "A_grounded_top10": 1,
+   "A_grounded_top100": 5,
+   "unjudged_gold": 27,
    "unread_candidates": 0
   },
   "2WikiMultihopQA|d0df520a0bdc11eba7f7acde48001122|0": {
@@ -9583,7 +9583,7 @@
    "A_grounded_top10": 4,
    "A_grounded_top100": 5,
    "unjudged_gold": 13,
-   "unread_candidates": 86492
+   "unread_candidates": 86489
   },
   "2WikiMultihopQA|1c75e9080bde11eba7f7acde48001122|1": {
    "N_vote": 6,
@@ -9592,7 +9592,7 @@
    "A_grounded_top10": 1,
    "A_grounded_top100": 2,
    "unjudged_gold": 2,
-   "unread_candidates": 2141
+   "unread_candidates": 2139
   },
   "2WikiMultihopQA|dc7ff8a80baf11ebab90acde48001122|0": {
    "N_vote": 3,
@@ -9628,7 +9628,7 @@
    "A_grounded_top10": 0,
    "A_grounded_top100": 1,
    "unjudged_gold": 1,
-   "unread_candidates": 158
+   "unread_candidates": 143
   },
   "2WikiMultihopQA|fc38045c0bae11ebab90acde48001122|0": {
    "N_vote": 12,
@@ -9640,12 +9640,12 @@
    "unread_candidates": 0
   },
   "2WikiMultihopQA|fc38045c0bae11ebab90acde48001122|1": {
-   "N_vote": 0,
-   "A_vote": 0,
-   "A_grounded": 0,
-   "A_grounded_top10": 0,
-   "A_grounded_top100": 0,
-   "unjudged_gold": 0,
+   "N_vote": 12,
+   "A_vote": 9,
+   "A_grounded": 4,
+   "A_grounded_top10": 1,
+   "A_grounded_top100": 4,
+   "unjudged_gold": 2,
    "unread_candidates": 0
   },
   "2WikiMultihopQA|bd45d8220baf11ebab90acde48001122|0": {
@@ -9655,7 +9655,7 @@
    "A_grounded_top10": 1,
    "A_grounded_top100": 1,
    "unjudged_gold": 2,
-   "unread_candidates": 22839
+   "unread_candidates": 22828
   },
   "2WikiMultihopQA|bd45d8220baf11ebab90acde48001122|1": {
    "N_vote": 8,
@@ -9664,7 +9664,7 @@
    "A_grounded_top10": 1,
    "A_grounded_top100": 2,
    "unjudged_gold": 0,
-   "unread_candidates": 98
+   "unread_candidates": 92
   },
   "2WikiMultihopQA|40fdd88a0bde11eba7f7acde48001122|0": {
    "N_vote": 6,
@@ -9682,7 +9682,7 @@
    "A_grounded_top10": 0,
    "A_grounded_top100": 5,
    "unjudged_gold": 19,
-   "unread_candidates": 3
+   "unread_candidates": 0
   },
   "2WikiMultihopQA|602877380bde11eba7f7acde48001122|0": {
    "N_vote": 3,
@@ -9709,7 +9709,7 @@
    "A_grounded_top10": 0,
    "A_grounded_top100": 0,
    "unjudged_gold": 0,
-   "unread_candidates": 236
+   "unread_candidates": 235
   },
   "2WikiMultihopQA|8498b1b20bdb11eba7f7acde48001122|1": {
    "N_vote": 2,
@@ -9745,7 +9745,7 @@
    "A_grounded_top10": 1,
    "A_grounded_top100": 2,
    "unjudged_gold": 1,
-   "unread_candidates": 61
+   "unread_candidates": 60
   },
   "2WikiMultihopQA|adf546880bdb11eba7f7acde48001122|1": {
    "N_vote": 3,
@@ -9880,7 +9880,7 @@
    "A_grounded_top10": 0,
    "A_grounded_top100": 2,
    "unjudged_gold": 0,
-   "unread_candidates": 1259
+   "unread_candidates": 1242
   },
   "2WikiMultihopQA|3683c66c0bde11eba7f7acde48001122|0": {
    "N_vote": 6,
@@ -9898,7 +9898,7 @@
    "A_grounded_top10": 1,
    "A_grounded_top100": 1,
    "unjudged_gold": 0,
-   "unread_candidates": 64
+   "unread_candidates": 63
   },
   "2WikiMultihopQA|c4aa6c280bdb11eba7f7acde48001122|0": {
    "N_vote": 0,
@@ -9937,12 +9937,12 @@
    "unread_candidates": 0
   },
   "2WikiMultihopQA|94484e380bdb11eba7f7acde48001122|0": {
-   "N_vote": 0,
-   "A_vote": 0,
-   "A_grounded": 0,
-   "A_grounded_top10": 0,
-   "A_grounded_top100": 0,
-   "unjudged_gold": 0,
+   "N_vote": 2,
+   "A_vote": 1,
+   "A_grounded": 1,
+   "A_grounded_top10": 1,
+   "A_grounded_top100": 1,
+   "unjudged_gold": 1,
    "unread_candidates": 0
   },
   "2WikiMultihopQA|94484e380bdb11eba7f7acde48001122|1": {
@@ -9970,7 +9970,7 @@
    "A_grounded_top10": 3,
    "A_grounded_top100": 3,
    "unjudged_gold": 3,
-   "unread_candidates": 921
+   "unread_candidates": 920
   },
   "2WikiMultihopQA|5bd4d98a0bdc11eba7f7acde48001122|0": {
    "N_vote": 14,
@@ -9988,7 +9988,7 @@
    "A_grounded_top10": 0,
    "A_grounded_top100": 0,
    "unjudged_gold": 0,
-   "unread_candidates": 63
+   "unread_candidates": 51
   },
   "2WikiMultihopQA|e41c14820bd911eba7f7acde48001122|0": {
    "N_vote": 3,
@@ -10041,7 +10041,7 @@
    "A_grounded": 4,
    "A_grounded_top10": 1,
    "A_grounded_top100": 1,
-   "unjudged_gold": 2,
+   "unjudged_gold": 0,
    "unread_candidates": 0
   },
   "2WikiMultihopQA|c400306a0bda11eba7f7acde48001122|0": {
@@ -10063,21 +10063,21 @@
    "unread_candidates": 0
   },
   "2WikiMultihopQA|8e943c660bdd11eba7f7acde48001122|0": {
-   "N_vote": 0,
-   "A_vote": 0,
-   "A_grounded": 0,
-   "A_grounded_top10": 0,
-   "A_grounded_top100": 0,
-   "unjudged_gold": 0,
+   "N_vote": 2,
+   "A_vote": 1,
+   "A_grounded": 1,
+   "A_grounded_top10": 1,
+   "A_grounded_top100": 1,
+   "unjudged_gold": 1,
    "unread_candidates": 0
   },
   "2WikiMultihopQA|8e943c660bdd11eba7f7acde48001122|1": {
-   "N_vote": 0,
-   "A_vote": 0,
-   "A_grounded": 0,
-   "A_grounded_top10": 0,
-   "A_grounded_top100": 0,
-   "unjudged_gold": 0,
+   "N_vote": 2,
+   "A_vote": 1,
+   "A_grounded": 1,
+   "A_grounded_top10": 1,
+   "A_grounded_top100": 1,
+   "unjudged_gold": 1,
    "unread_candidates": 0
   },
   "2WikiMultihopQA|578144840bde11eba7f7acde48001122|0": {
@@ -10099,21 +10099,21 @@
    "unread_candidates": 49
   },
   "2WikiMultihopQA|378759440bdd11eba7f7acde48001122|0": {
-   "N_vote": 0,
-   "A_vote": 0,
-   "A_grounded": 0,
+   "N_vote": 3,
+   "A_vote": 2,
+   "A_grounded": 2,
    "A_grounded_top10": 0,
    "A_grounded_top100": 0,
-   "unjudged_gold": 0,
+   "unjudged_gold": 1,
    "unread_candidates": 48
   },
   "2WikiMultihopQA|378759440bdd11eba7f7acde48001122|1": {
-   "N_vote": 0,
-   "A_vote": 0,
-   "A_grounded": 0,
-   "A_grounded_top10": 0,
-   "A_grounded_top100": 0,
-   "unjudged_gold": 0,
+   "N_vote": 2,
+   "A_vote": 1,
+   "A_grounded": 1,
+   "A_grounded_top10": 1,
+   "A_grounded_top100": 1,
+   "unjudged_gold": 1,
    "unread_candidates": 0
   },
   "2WikiMultihopQA|9b03b5fc0bd911eba7f7acde48001122|0": {
@@ -10225,13 +10225,13 @@
    "unread_candidates": 0
   },
   "2WikiMultihopQA|77f3d9300bb011ebab90acde48001122|0": {
-   "N_vote": 1,
-   "A_vote": 1,
-   "A_grounded": 1,
-   "A_grounded_top10": 0,
-   "A_grounded_top100": 1,
-   "unjudged_gold": 0,
-   "unread_candidates": 866
+   "N_vote": 6,
+   "A_vote": 5,
+   "A_grounded": 4,
+   "A_grounded_top10": 2,
+   "A_grounded_top100": 3,
+   "unjudged_gold": 1,
+   "unread_candidates": 865
   },
   "2WikiMultihopQA|77f3d9300bb011ebab90acde48001122|1": {
    "N_vote": 4,
@@ -10240,7 +10240,7 @@
    "A_grounded_top10": 1,
    "A_grounded_top100": 2,
    "unjudged_gold": 1,
-   "unread_candidates": 963
+   "unread_candidates": 953
   },
   "2WikiMultihopQA|467ac35e0bde11eba7f7acde48001122|0": {
    "N_vote": 3,
@@ -10285,12 +10285,12 @@
    "A_grounded_top10": 2,
    "A_grounded_top100": 5,
    "unjudged_gold": 38,
-   "unread_candidates": 47
+   "unread_candidates": 33
   },
   "2WikiMultihopQA|6593c9a60bda11eba7f7acde48001122|1": {
-   "N_vote": 0,
-   "A_vote": 0,
-   "A_grounded": 0,
+   "N_vote": 1,
+   "A_vote": 1,
+   "A_grounded": 1,
    "A_grounded_top10": 0,
    "A_grounded_top100": 0,
    "unjudged_gold": 0,
@@ -10339,7 +10339,7 @@
    "A_grounded_top10": 2,
    "A_grounded_top100": 4,
    "unjudged_gold": 7,
-   "unread_candidates": 52
+   "unread_candidates": 49
   },
   "2WikiMultihopQA|88d74da00bdc11eba7f7acde48001122|1": {
    "N_vote": 3,
@@ -10393,7 +10393,7 @@
    "A_grounded_top10": 2,
    "A_grounded_top100": 5,
    "unjudged_gold": 2,
-   "unread_candidates": 308
+   "unread_candidates": 253
   },
   "2WikiMultihopQA|642aef8a0bdb11eba7f7acde48001122|1": {
    "N_vote": 1,
@@ -10447,7 +10447,7 @@
    "A_grounded_top10": 3,
    "A_grounded_top100": 5,
    "unjudged_gold": 7,
-   "unread_candidates": 7025
+   "unread_candidates": 6954
   },
   "2WikiMultihopQA|565724120bb011ebab90acde48001122|1": {
    "N_vote": 2,
@@ -10528,7 +10528,7 @@
    "A_grounded_top10": 0,
    "A_grounded_top100": 2,
    "unjudged_gold": 27,
-   "unread_candidates": 53
+   "unread_candidates": 6
   },
   "2WikiMultihopQA|a8bff83c0bdd11eba7f7acde48001122|0": {
    "N_vote": 11,
@@ -10537,7 +10537,7 @@
    "A_grounded_top10": 2,
    "A_grounded_top100": 2,
    "unjudged_gold": 4,
-   "unread_candidates": 942
+   "unread_candidates": 916
   },
   "2WikiMultihopQA|a8bff83c0bdd11eba7f7acde48001122|1": {
    "N_vote": 5,
@@ -10546,7 +10546,7 @@
    "A_grounded_top10": 1,
    "A_grounded_top100": 1,
    "unjudged_gold": 0,
-   "unread_candidates": 314
+   "unread_candidates": 294
   },
   "2WikiMultihopQA|122aa7a60baf11ebab90acde48001122|0": {
    "N_vote": 3,
@@ -10564,23 +10564,23 @@
    "A_grounded_top10": 0,
    "A_grounded_top100": 1,
    "unjudged_gold": 1,
-   "unread_candidates": 387553
+   "unread_candidates": 387551
   },
   "2WikiMultihopQA|1a25fd560bb011ebab90acde48001122|0": {
-   "N_vote": 0,
-   "A_vote": 0,
-   "A_grounded": 0,
-   "A_grounded_top10": 0,
-   "A_grounded_top100": 0,
+   "N_vote": 1,
+   "A_vote": 1,
+   "A_grounded": 1,
+   "A_grounded_top10": 1,
+   "A_grounded_top100": 1,
    "unjudged_gold": 0,
    "unread_candidates": 0
   },
   "2WikiMultihopQA|1a25fd560bb011ebab90acde48001122|1": {
-   "N_vote": 0,
-   "A_vote": 0,
-   "A_grounded": 0,
-   "A_grounded_top10": 0,
-   "A_grounded_top100": 0,
+   "N_vote": 1,
+   "A_vote": 1,
+   "A_grounded": 1,
+   "A_grounded_top10": 1,
+   "A_grounded_top100": 1,
    "unjudged_gold": 0,
    "unread_candidates": 12
   },
@@ -10663,7 +10663,7 @@
    "A_grounded_top10": 1,
    "A_grounded_top100": 1,
    "unjudged_gold": 5,
-   "unread_candidates": 52
+   "unread_candidates": 32
   },
   "2WikiMultihopQA|b5ccd3ba0bdd11eba7f7acde48001122|1": {
    "N_vote": 45,
@@ -10672,7 +10672,7 @@
    "A_grounded_top10": 0,
    "A_grounded_top100": 0,
    "unjudged_gold": 33,
-   "unread_candidates": 550
+   "unread_candidates": 465
   },
   "2WikiMultihopQA|f99d9e540bdc11eba7f7acde48001122|0": {
    "N_vote": 5,
@@ -10690,7 +10690,7 @@
    "A_grounded_top10": 3,
    "A_grounded_top100": 5,
    "unjudged_gold": 43,
-   "unread_candidates": 224
+   "unread_candidates": 202
   },
   "2WikiMultihopQA|9562e2ea0bb011ebab90acde48001122|0": {
    "N_vote": 4,
@@ -10783,12 +10783,12 @@
    "unread_candidates": 0
   },
   "2WikiMultihopQA|0cd3bdea0bde11eba7f7acde48001122|0": {
-   "N_vote": 0,
-   "A_vote": 0,
-   "A_grounded": 0,
-   "A_grounded_top10": 0,
-   "A_grounded_top100": 0,
-   "unjudged_gold": 0,
+   "N_vote": 2,
+   "A_vote": 1,
+   "A_grounded": 1,
+   "A_grounded_top10": 1,
+   "A_grounded_top100": 1,
+   "unjudged_gold": 1,
    "unread_candidates": 0
   },
   "2WikiMultihopQA|0cd3bdea0bde11eba7f7acde48001122|1": {
@@ -10806,119 +10806,119 @@
    "hops": 600,
    "questions": 300,
    "vote_dist": {
-    "0": 100,
-    "1": 83,
-    "2": 77,
-    "3": 41,
-    "4": 36,
-    ">=5": 263
+    "0": 50,
+    "1": 88,
+    "2": 86,
+    "3": 38,
+    "4": 41,
+    ">=5": 297
    },
-   "vote_median": 3.0,
-   "vote_hop_le2": 0.43333333333333335,
-   "vote_chain_ge2": 0.49666666666666665,
+   "vote_median": 4.0,
+   "vote_hop_le2": 0.37333333333333335,
+   "vote_chain_ge2": 0.5966666666666667,
    "vote_chain_ge2_ci": [
-    0.440488541129282,
-    0.5529290817373694
+    0.5402701497811767,
+    0.6506187870859278
    ],
-   "vote_chain_ge3": 0.33666666666666667,
+   "vote_chain_ge3": 0.3933333333333333,
    "vote_chain_ge3_ci": [
-    0.28555447659565275,
-    0.3919090438702742
+    0.33973815664027024,
+    0.44962577509258
    ],
-   "vote_chain_ge5": 0.19666666666666666,
+   "vote_chain_ge5": 0.24333333333333335,
    "vote_chain_ge5_ci": [
-    0.15564395355751642,
-    0.2453597273077765
+    0.19822077770189378,
+    0.29493618303027724
    ],
    "grounded_dist": {
-    "0": 130,
-    "1": 116,
-    "2": 88,
-    "3": 41,
-    "4": 37,
-    ">=5": 188
+    "0": 83,
+    "1": 120,
+    "2": 98,
+    "3": 44,
+    "4": 46,
+    ">=5": 209
    },
    "grounded_median": 2.0,
-   "grounded_hop_le2": 0.5566666666666666,
-   "grounded_chain_ge2": 0.37666666666666665,
+   "grounded_hop_le2": 0.5016666666666667,
+   "grounded_chain_ge2": 0.44666666666666666,
    "grounded_chain_ge2_ci": [
-    0.3237194319344521,
-    0.432732614131656
+    0.39143616500447354,
+    0.5032458008619516
    ],
-   "grounded_chain_ge3": 0.22333333333333333,
+   "grounded_chain_ge3": 0.25333333333333335,
    "grounded_chain_ge3_ci": [
-    0.1798706282757476,
-    0.27379206965633285
+    0.2074489707089529,
+    0.3054551214232634
    ],
-   "grounded_chain_ge5": 0.10333333333333333,
+   "grounded_chain_ge5": 0.12333333333333334,
    "grounded_chain_ge5_ci": [
-    0.07375612591943384,
-    0.14294099521210313
+    0.09081679971281557,
+    0.1653745842188119
    ],
-   "unresolved_hops_vote_lt3": 97,
-   "upper_chain_ge3": 0.54,
+   "unresolved_hops_vote_lt3": 72,
+   "upper_chain_ge3": 0.5466666666666666,
    "grounded_chain_ge3_in_top10": 0.03333333333333333,
-   "grounded_chain_ge3_in_top100": 0.12,
-   "achieved_one_vote_modelM_k50": 0.11666666666666667
+   "grounded_chain_ge3_in_top100": 0.14666666666666667,
+   "achieved_one_vote_modelM_k50": 0.13666666666666666
   },
   "2WikiMultihopQA": {
    "hops": 600,
    "questions": 300,
    "vote_dist": {
-    "0": 135,
-    "1": 130,
-    "2": 84,
-    "3": 61,
-    "4": 42,
-    ">=5": 148
+    "0": 96,
+    "1": 149,
+    "2": 90,
+    "3": 63,
+    "4": 45,
+    ">=5": 157
    },
    "vote_median": 2.0,
-   "vote_hop_le2": 0.5816666666666667,
-   "vote_chain_ge2": 0.38,
+   "vote_hop_le2": 0.5583333333333333,
+   "vote_chain_ge2": 0.4166666666666667,
    "vote_chain_ge2_ci": [
-    0.32691781564606526,
-    0.4361166075533913
+    0.36227512359534986,
+    0.4731654480709394
    ],
-   "vote_chain_ge3": 0.24,
+   "vote_chain_ge3": 0.2633333333333333,
    "vote_chain_ge3_ci": [
-    0.1951523988530105,
-    0.29142218474581205
+    0.21671070808563797,
+    0.3159405154466235
    ],
-   "vote_chain_ge5": 0.09666666666666666,
+   "vote_chain_ge5": 0.11,
    "vote_chain_ge5_ci": [
-    0.06814985592393716,
-    0.13538251094090295
-   ],
-   "grounded_dist": {
-    "0": 155,
-    "1": 180,
-    "2": 106,
-    "3": 54,
-    "4": 26,
-    ">=5": 79
-   },
-   "grounded_median": 1.0,
-   "grounded_hop_le2": 0.735,
-   "grounded_chain_ge2": 0.22333333333333333,
-   "grounded_chain_ge2_ci": [
-    0.1798706282757476,
-    0.27379206965633285
-   ],
-   "grounded_chain_ge3": 0.11,
-   "grounded_chain_ge3_ci": [
     0.07940480726853252,
     0.1504570681297013
+   ],
+   "grounded_dist": {
+    "0": 118,
+    "1": 198,
+    "2": 113,
+    "3": 56,
+    "4": 29,
+    ">=5": 86
+   },
+   "grounded_median": 1.0,
+   "grounded_hop_le2": 0.715,
+   "grounded_chain_ge2": 0.25,
+   "grounded_chain_ge2_ci": [
+    0.20436911491211526,
+    0.30195260008675257
+   ],
+   "grounded_chain_ge3": 0.12,
+   "grounded_chain_ge3_ci": [
+    0.08795033863213894,
+    0.16165866816614016
    ],
    "grounded_chain_ge5": 0.03666666666666667,
    "grounded_chain_ge5_ci": [
     0.02059509146818067,
     0.06445448699638771
    ],
-   "unresolved_hops_vote_lt3": 50,
-   "upper_chain_ge3": 0.31666666666666665,
+   "unresolved_hops_vote_lt3": 41,
+   "upper_chain_ge3": 0.3233333333333333,
    "grounded_chain_ge3_in_top10": 0.006666666666666667,
-   "grounded_chain_ge3_in_top100": 0.03666666666666667,
-   "achieved_one_vote_modelM_k50": 0.03
+   "grounded_chain_ge3_in_top100": 0.04,
+   "achieved_one_vote_modelM_k50": 0.03333333333333333
   }
  }
 }

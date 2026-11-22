@@ -1,6 +1,6 @@
 {
- "one_chunk_losses": 33,
- "inside_enumerated_word_lists": 33,
+ "one_chunk_losses": 0,
+ "inside_enumerated_word_lists": 0,
  "prompts_asked_twice_or_more": 1030,
  "with_differing_answers": 47
 }

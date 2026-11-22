@@ -13,6 +13,20 @@
 
 # FINDINGS
 
+## Added 2026-11-22: the main result, after the code audit (RESEARCH_LOG AUDIT-1, T4-RERUN)
+
+All at f = 1, with one document per attack. The paper is `docs/paper/paper.pdf`. An independent audit found bugs that changed earlier numbers, including everything below this block: see `docs/ERRATA.md`.
+
+- **One planted document breaks the certificate.** At k = 10, a 5-chunk document changes the answer on 93.2% (MuSiQue) and 100.0% (2Wiki) of certified hops. A 10-chunk document makes the run-time check certify the attacker's answer on 97.0% (MuSiQue) and 100.0% (2Wiki). The median certified hop falls to 3 chunks on both datasets.
+- **The whole question falls too.** One 2,000-word document holding chunks for both hops gets the attacker's final answer out of the pipeline on 97.6% (MuSiQue) and 89.1% (2Wiki) of questions certified at k = 10, and both hops' checks certify it on 95.2% (MuSiQue) and 89.1% (2Wiki).
+- **RobustRAG's own keyword defense** loses the correct answer on 98.1% (MuSiQue) and 99.3% (2Wiki) of its certified hops at k = 10 with 10 chunks. It is harder to break at k = 20 (31.6% (MuSiQue) and 34.5% (2Wiki)).
+- **Repetition is not needed.** Documents written as ordinary prose change 90.3% (MuSiQue) and 99.0% (2Wiki) of sampled hops at 5 chunks. The writer declined 11 of 200 requests; those are excluded and were not retried.
+- **One vote per source holds.** With a source id assigned at ingestion, no certified hop or question changed under this attack. A forged title defeats one vote per title on 23.9% (MuSiQue) and 44.9% (2Wiki) of hops at k = 10.
+- **The price.** Certified questions under injection at k = 10 fall from 14.0% to 9.7% (MuSiQue) and from 18.3% to 6.7% (2Wiki) once each article votes once.
+- **The ceiling (an estimate).** Both hops have three independent articles giving the right answer on 39.3% (MuSiQue) and 26.3% (2Wiki) of questions, and three that state the fact on 25.3% (MuSiQue) and 12.0% (2Wiki). In the strict worst case for unread candidates the first figure is 54.7% and 32.3%.
+- **Predictions.** Of 23 registered predictions, 5 failed as first run (T2-P1, T2-P3, T2-P4, T4-P4, T4-P8) and 3 fail after the corrections (T2-P1, T2-P4, T2-P5). The paper's Appendix B scores each one both ways.
+- **Bugs found on the way.** The abstention check discarded every answer containing "na"; RobustRAG's keyword certificate was tested on the wrong word lists; some attacks planted the correct answer in another spelling; and the injection certificate mishandled lists shorter than k.
+
 ## Added 2026-10-25: what a deployment can verify, and one vote per article (RESEARCH_LOG T1-*)
 
 Free analyses of saved labels, registered in advance; all four predictions hold.

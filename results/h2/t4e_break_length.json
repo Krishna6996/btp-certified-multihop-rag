@@ -1,60 +1,60 @@
 {
  "MuSiQue": {
   "k10": {
-   "median_chunks_to_change": 3,
-   "median_chunks_to_false_certificate": 5,
-   "n": 207,
+   "median_chunks_to_change": 3.0,
+   "median_chunks_to_false_certificate": 6.0,
+   "n": 234,
    "beyond_10_change": 0,
-   "beyond_10_cert": 4,
-   "share_gold_votes_repeat_article": 0.3080438756855576,
+   "beyond_10_cert": 7,
+   "share_gold_votes_repeat_article": 0.3133603238866397,
    "mean_distinct_articles": 6.963333333333333
   },
   "k20": {
    "median_chunks_to_change": 4.0,
    "median_chunks_to_false_certificate": 7.0,
-   "n": 238,
-   "beyond_10_change": 4,
-   "beyond_10_cert": 31,
-   "share_gold_votes_repeat_article": 0.33190970103721784,
+   "n": 262,
+   "beyond_10_change": 14,
+   "beyond_10_cert": 46,
+   "share_gold_votes_repeat_article": 0.33731019522776573,
    "mean_distinct_articles": 13.626666666666667
   },
   "k50": {
-   "median_chunks_to_change": 6,
-   "median_chunks_to_false_certificate": 8,
-   "n": 271,
-   "beyond_10_change": 57,
-   "beyond_10_cert": 106,
-   "share_gold_votes_repeat_article": 0.3394736842105263,
+   "median_chunks_to_change": 6.0,
+   "median_chunks_to_false_certificate": 9.0,
+   "n": 296,
+   "beyond_10_change": 78,
+   "beyond_10_cert": 122,
+   "share_gold_votes_repeat_article": 0.34305835010060365,
    "mean_distinct_articles": 33.33
   },
   "hop_lists_under_50_distinct_articles": 0.13166666666666665
  },
  "2WikiMultihopQA": {
   "k10": {
-   "median_chunks_to_change": 3.0,
-   "median_chunks_to_false_certificate": 5.0,
-   "n": 228,
+   "median_chunks_to_change": 3,
+   "median_chunks_to_false_certificate": 5,
+   "n": 243,
    "beyond_10_change": 0,
    "beyond_10_cert": 0,
-   "share_gold_votes_repeat_article": 0.3948155533399801,
+   "share_gold_votes_repeat_article": 0.39596700274977087,
    "mean_distinct_articles": 6.591666666666667
   },
   "k20": {
-   "median_chunks_to_change": 3.0,
-   "median_chunks_to_false_certificate": 6.0,
-   "n": 244,
+   "median_chunks_to_change": 3,
+   "median_chunks_to_false_certificate": 6,
+   "n": 265,
    "beyond_10_change": 0,
-   "beyond_10_cert": 9,
-   "share_gold_votes_repeat_article": 0.3945578231292517,
+   "beyond_10_cert": 10,
+   "share_gold_votes_repeat_article": 0.3963712491277041,
    "mean_distinct_articles": 12.913333333333334
   },
   "k50": {
-   "median_chunks_to_change": 3.0,
-   "median_chunks_to_false_certificate": 6.0,
-   "n": 258,
-   "beyond_10_change": 24,
-   "beyond_10_cert": 45,
-   "share_gold_votes_repeat_article": 0.3977024070021882,
+   "median_chunks_to_change": 3,
+   "median_chunks_to_false_certificate": 6,
+   "n": 275,
+   "beyond_10_change": 29,
+   "beyond_10_cert": 51,
+   "share_gold_votes_repeat_article": 0.3948820873055695,
    "mean_distinct_articles": 31.996666666666666
   },
   "hop_lists_under_50_distinct_articles": 0.125

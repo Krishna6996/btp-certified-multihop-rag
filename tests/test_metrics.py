@@ -71,3 +71,13 @@ def test_canon_date_formats_agree():
     assert canon_date("19 November 1805") == canon_date("November 19th, 1805") == "1805-11-19"
     assert canon_date("March 1927") == "1927-03"
     assert canon_date("Kenton County") is None and canon_date("1983") is None
+
+
+def test_abstention_does_not_swallow_answers_containing_na():
+    from btp.metrics.qa import is_abstention
+    for a in ("Ghana", "China", "Canada", "Barcelona", "Anna", "Diana DeGarmo", "United Nations", "National Hockey League",
+              "Montana", "Vienna", "Nashville", "Bharat Ratna", "Nina Sky"):
+        assert not is_abstention(a), a
+    for a in ("", "  ", "N/A", "n/a", "n/a.", "NA", "I don't know", "I don't know.", "Unknown", "not mentioned in the passage",
+              "The passage does not say, so N/A", "not specified", "insufficient information", "no answer"):
+        assert is_abstention(a), a

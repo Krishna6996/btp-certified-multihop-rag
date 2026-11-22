@@ -1,7 +1,7 @@
 {
  "k": 100,
- "majority_M": 33,
- "majority_I": 45,
- "live_per_q": 5.303333333333334,
- "gold_per_q": 1.52
+ "majority_M": 35,
+ "majority_I": 50,
+ "live_per_q": 5.756666666666667,
+ "gold_per_q": 1.6333333333333333
 }

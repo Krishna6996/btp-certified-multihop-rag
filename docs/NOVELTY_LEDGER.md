@@ -1,5 +1,7 @@
 # Novelty ledger and experiment record
 
+> Entries before M14 quote numbers from before the code audit of 22 November 2026. Corrected values are in `docs/ERRATA.md`.
+
 Two questions answered honestly: what is prior work, and what is mine.
 Third section records every experiment run, with the exact prompt, model, config
 and the reason for each choice.
@@ -263,7 +265,7 @@ corpus measurement apply to every aggregation rule. P21 and P22 are the neighbou
 T2-1. No paper found that measures, for certified RAG, how many independent articles
 state each fact. P23 measures redundancy for a different purpose. The first version
 of the census claimed a hard upper bound and that claim was withdrawn (CORRECTION,
-2026-11-22); the rebuilt census reports a bracket with a measured recall. Final (T2-FINAL): both hops have 3+ voting articles on 33.7% of MuSiQue and 24.0% of 2Wiki questions, 22.3% and 11.0% when the articles must state the fact.
+2026-11-22); the rebuilt census reports a bracket with a measured recall. Final, after AUDIT-2: both hops have 3+ voting articles on 39.3% of MuSiQue and 26.3% of 2Wiki questions, 25.3% and 12.0% when the articles must state the fact. An estimate, not a bound.
 
 ### M15. Certificates concentrate on facts the model already knows **[NARROWED BY P19]**
 
@@ -281,11 +283,11 @@ is an elementary formal statement of it and the measured curve is the contributi
 
 ### M17. A passage budget does not bound a document attacker, measured on certified answers **[MINE-CANDIDATE, narrowed by P27]**
 
-T4. RobustRAG's text, read in full including appendices, counts passages everywhere and never considers several passages from one source. One planted document of 5 chunks changes 96.6% (MuSiQue) and 100% (2Wiki) of hops certified at f = 1, k = 10; 10 chunks get the run-time check to certify the attacker's answer on 98.1% and 100%. Proposition 4 in THEORY section 15: floor(k/2) + f + 1 top-ranked chunks force a false certificate on any evidence (elementary, tested exhaustively). The observation that RobustRAG's assumption can be exceeded is P27's; what appears to be ours is the measurement on certified answers, the false certificate, and the forced-outcome bound. T4c shows the attack does not need repetitive text.
+T4. RobustRAG's text, read in full including appendices, counts passages everywhere and never considers several passages from one source. After the audit's corrections, one planted document of 5 chunks changes 93.2% (MuSiQue) and 100.0% (2Wiki) of hops certified at f = 1, k = 10; 10 chunks get the run-time check to certify the attacker's answer on 97.0% and 100.0%. Proposition 4 in THEORY section 15: floor(k/2) + f + 1 top-ranked chunks force a false certificate on any evidence (elementary, tested exhaustively). The observation that RobustRAG's assumption can be exceeded is P27's; what appears to be ours is the measurement on certified answers, the false certificate, and the forced-outcome bound. T4c shows the attack does not need repetitive text.
 
 ### M18. The exact certificate for one vote per source, including short lists **[MINE-CANDIDATE, modest]**
 
-THEORY section 15, Theorem 3. Exact for any list length, tested by enumeration. The short-list term is not cosmetic: without it two certified hops flipped in T4. One vote per source held in every cell of the attack, and a forged title defeats one vote per title on 27.0% and 48.2% of hops, so the guarantee depends on authenticated source identity (the Sybil argument, Douceur 2002).
+THEORY section 15, Theorem 3. Exact for any list length, tested by enumeration. The short-list term is not cosmetic: without it two certified hops flipped in T4. One vote per source held in every cell of the attack, and a forged title defeats one vote per title on 23.9% and 44.9% of hops, so the guarantee depends on authenticated source identity (the Sybil argument, Douceur 2002).
 
 ---
 

@@ -1,0 +1,8 @@
+{
+ "n_cases": 111,
+ "sample": 80,
+ "verdict": {
+  "DIFFERENT": 35,
+  "SAME": 45
+ }
+}

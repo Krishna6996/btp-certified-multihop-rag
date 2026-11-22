@@ -1,0 +1,7506 @@
+{
+ "db": "data/wiki/psgs_fts5.db",
+ "n_passages": 21015324,
+ "n_items": 300,
+ "predicate": "FTS5 stemmed-token phrase (porter unicode61), NOT substring",
+ "R_definition": "max over gold aliases of passages matching the phrase; a lower bound on the alias union",
+ "seconds": 33.29007601737976,
+ "rows": [
+  {
+   "key": "2hop__460946_294723|0",
+   "qid": "2hop__460946_294723",
+   "hop": 0,
+   "golds": [
+    "Steve Hillage"
+   ],
+   "per_gold": {
+    "Steve Hillage": 193
+   },
+   "R_fts5_max": 193
+  },
+  {
+   "key": "2hop__460946_294723|1",
+   "qid": "2hop__460946_294723",
+   "hop": 1,
+   "golds": [
+    "Miquette Giraudy"
+   ],
+   "per_gold": {
+    "Miquette Giraudy": 22
+   },
+   "R_fts5_max": 22
+  },
+  {
+   "key": "2hop__252311_366220|0",
+   "qid": "2hop__252311_366220",
+   "hop": 0,
+   "golds": [
+    "Orion Pictures"
+   ],
+   "per_gold": {
+    "Orion Pictures": 377
+   },
+   "R_fts5_max": 377
+  },
+  {
+   "key": "2hop__252311_366220|1",
+   "qid": "2hop__252311_366220",
+   "hop": 1,
+   "golds": [
+    "Mike Medavoy"
+   ],
+   "per_gold": {
+    "Mike Medavoy": 83
+   },
+   "R_fts5_max": 83
+  },
+  {
+   "key": "2hop__701895_752697|0",
+   "qid": "2hop__701895_752697",
+   "hop": 0,
+   "golds": [
+    "Nuevo Laredo"
+   ],
+   "per_gold": {
+    "Nuevo Laredo": 579
+   },
+   "R_fts5_max": 579
+  },
+  {
+   "key": "2hop__701895_752697|1",
+   "qid": "2hop__701895_752697",
+   "hop": 1,
+   "golds": [
+    "Tamaulipas"
+   ],
+   "per_gold": {
+    "Tamaulipas": 2505
+   },
+   "R_fts5_max": 2505
+  },
+  {
+   "key": "2hop__259228_793698|0",
+   "qid": "2hop__259228_793698",
+   "hop": 0,
+   "golds": [
+    "German Aerospace Center"
+   ],
+   "per_gold": {
+    "German Aerospace Center": 277
+   },
+   "R_fts5_max": 277
+  },
+  {
+   "key": "2hop__259228_793698|1",
+   "qid": "2hop__259228_793698",
+   "hop": 1,
+   "golds": [
+    "Cologne"
+   ],
+   "per_gold": {
+    "Cologne": 18476
+   },
+   "R_fts5_max": 18476
+  },
+  {
+   "key": "2hop__481349_302087|0",
+   "qid": "2hop__481349_302087",
+   "hop": 0,
+   "golds": [
+    "Bombardier Aerospace"
+   ],
+   "per_gold": {
+    "Bombardier Aerospace": 203
+   },
+   "R_fts5_max": 203
+  },
+  {
+   "key": "2hop__481349_302087|1",
+   "qid": "2hop__481349_302087",
+   "hop": 1,
+   "golds": [
+    "Bombardier Inc.",
+    "Bombardier"
+   ],
+   "per_gold": {
+    "Bombardier Inc.": 110,
+    "Bombardier": 4913
+   },
+   "R_fts5_max": 4913
+  },
+  {
+   "key": "2hop__697790_864352|0",
+   "qid": "2hop__697790_864352",
+   "hop": 0,
+   "golds": [
+    "Daniel Webster"
+   ],
+   "per_gold": {
+    "Daniel Webster": 1282
+   },
+   "R_fts5_max": 1282
+  },
+  {
+   "key": "2hop__697790_864352|1",
+   "qid": "2hop__697790_864352",
+   "hop": 1,
+   "golds": [
+    "Fletcher Webster"
+   ],
+   "per_gold": {
+    "Fletcher Webster": 10
+   },
+   "R_fts5_max": 10
+  },
+  {
+   "key": "2hop__207476_625987|0",
+   "qid": "2hop__207476_625987",
+   "hop": 0,
+   "golds": [
+    "Louis XIII"
+   ],
+   "per_gold": {
+    "Louis XIII": 1668
+   },
+   "R_fts5_max": 1668
+  },
+  {
+   "key": "2hop__207476_625987|1",
+   "qid": "2hop__207476_625987",
+   "hop": 1,
+   "golds": [
+    "Marie de' Medici"
+   ],
+   "per_gold": {
+    "Marie de' Medici": 527
+   },
+   "R_fts5_max": 527
+  },
+  {
+   "key": "2hop__390947_232243|0",
+   "qid": "2hop__390947_232243",
+   "hop": 0,
+   "golds": [
+    "European Movement International"
+   ],
+   "per_gold": {
+    "European Movement International": 52
+   },
+   "R_fts5_max": 52
+  },
+  {
+   "key": "2hop__390947_232243|1",
+   "qid": "2hop__390947_232243",
+   "hop": 1,
+   "golds": [
+    "European integration"
+   ],
+   "per_gold": {
+    "European integration": 1758
+   },
+   "R_fts5_max": 1758
+  },
+  {
+   "key": "2hop__354635_174222|0",
+   "qid": "2hop__354635_174222",
+   "hop": 0,
+   "golds": [
+    "Adelphia Communications Corporation"
+   ],
+   "per_gold": {
+    "Adelphia Communications Corporation": 20
+   },
+   "R_fts5_max": 20
+  },
+  {
+   "key": "2hop__354635_174222|1",
+   "qid": "2hop__354635_174222",
+   "hop": 1,
+   "golds": [
+    "Time Warner Cable",
+    "Time Warner"
+   ],
+   "per_gold": {
+    "Time Warner Cable": 1347,
+    "Time Warner": 3755
+   },
+   "R_fts5_max": 3755
+  },
+  {
+   "key": "2hop__635187_861533|0",
+   "qid": "2hop__635187_861533",
+   "hop": 0,
+   "golds": [
+    "Niassa Province"
+   ],
+   "per_gold": {
+    "Niassa Province": 37
+   },
+   "R_fts5_max": 37
+  },
+  {
+   "key": "2hop__635187_861533|1",
+   "qid": "2hop__635187_861533",
+   "hop": 1,
+   "golds": [
+    "Cabo Delgado Province"
+   ],
+   "per_gold": {
+    "Cabo Delgado Province": 55
+   },
+   "R_fts5_max": 55
+  },
+  {
+   "key": "2hop__166824_185403|0",
+   "qid": "2hop__166824_185403",
+   "hop": 0,
+   "golds": [
+    "Benevento Calcio"
+   ],
+   "per_gold": {
+    "Benevento Calcio": 31
+   },
+   "R_fts5_max": 31
+  },
+  {
+   "key": "2hop__166824_185403|1",
+   "qid": "2hop__166824_185403",
+   "hop": 1,
+   "golds": [
+    "Lega Pro Prima Divisione"
+   ],
+   "per_gold": {
+    "Lega Pro Prima Divisione": 891
+   },
+   "R_fts5_max": 891
+  },
+  {
+   "key": "2hop__698577_851686|0",
+   "qid": "2hop__698577_851686",
+   "hop": 0,
+   "golds": [
+    "Lawrence Sanders"
+   ],
+   "per_gold": {
+    "Lawrence Sanders": 15
+   },
+   "R_fts5_max": 15
+  },
+  {
+   "key": "2hop__698577_851686|1",
+   "qid": "2hop__698577_851686",
+   "hop": 1,
+   "golds": [
+    "Anderson Tapes",
+    "The Anderson Tapes"
+   ],
+   "per_gold": {
+    "Anderson Tapes": 36,
+    "The Anderson Tapes": 35
+   },
+   "R_fts5_max": 36
+  },
+  {
+   "key": "2hop__362107_652514|0",
+   "qid": "2hop__362107_652514",
+   "hop": 0,
+   "golds": [
+    "Whiston"
+   ],
+   "per_gold": {
+    "Whiston": 445
+   },
+   "R_fts5_max": 445
+  },
+  {
+   "key": "2hop__362107_652514|1",
+   "qid": "2hop__362107_652514",
+   "hop": 1,
+   "golds": [
+    "Knowsley",
+    "Metropolitan Borough of Knowsley"
+   ],
+   "per_gold": {
+    "Knowsley": 1054,
+    "Metropolitan Borough of Knowsley": 73
+   },
+   "R_fts5_max": 1054
+  },
+  {
+   "key": "2hop__402530_774333|0",
+   "qid": "2hop__402530_774333",
+   "hop": 0,
+   "golds": [
+    "Pecos County"
+   ],
+   "per_gold": {
+    "Pecos County": 104
+   },
+   "R_fts5_max": 104
+  },
+  {
+   "key": "2hop__402530_774333|1",
+   "qid": "2hop__402530_774333",
+   "hop": 1,
+   "golds": [
+    "Crockett County"
+   ],
+   "per_gold": {
+    "Crockett County": 89
+   },
+   "R_fts5_max": 89
+  },
+  {
+   "key": "2hop__195917_575657|0",
+   "qid": "2hop__195917_575657",
+   "hop": 0,
+   "golds": [
+    "Holley"
+   ],
+   "per_gold": {
+    "Holley": 1427
+   },
+   "R_fts5_max": 1427
+  },
+  {
+   "key": "2hop__195917_575657|1",
+   "qid": "2hop__195917_575657",
+   "hop": 1,
+   "golds": [
+    "Orleans County",
+    "Orleans County, New York"
+   ],
+   "per_gold": {
+    "Orleans County": 591,
+    "Orleans County, New York": 131
+   },
+   "R_fts5_max": 591
+  },
+  {
+   "key": "2hop__683835_709167|0",
+   "qid": "2hop__683835_709167",
+   "hop": 0,
+   "golds": [
+    "Shaun Tan"
+   ],
+   "per_gold": {
+    "Shaun Tan": 63
+   },
+   "R_fts5_max": 63
+  },
+  {
+   "key": "2hop__683835_709167|1",
+   "qid": "2hop__683835_709167",
+   "hop": 1,
+   "golds": [
+    "Academy Award for Best Animated Short Film"
+   ],
+   "per_gold": {
+    "Academy Award for Best Animated Short Film": 331
+   },
+   "R_fts5_max": 331
+  },
+  {
+   "key": "2hop__197470_271394|0",
+   "qid": "2hop__197470_271394",
+   "hop": 0,
+   "golds": [
+    "Dana MacDuff"
+   ],
+   "per_gold": {
+    "Dana MacDuff": 4
+   },
+   "R_fts5_max": 4
+  },
+  {
+   "key": "2hop__197470_271394|1",
+   "qid": "2hop__197470_271394",
+   "hop": 1,
+   "golds": [
+    "Blair High School"
+   ],
+   "per_gold": {
+    "Blair High School": 142
+   },
+   "R_fts5_max": 142
+  },
+  {
+   "key": "2hop__458131_174974|0",
+   "qid": "2hop__458131_174974",
+   "hop": 0,
+   "golds": [
+    "Nicole Kidman"
+   ],
+   "per_gold": {
+    "Nicole Kidman": 1007
+   },
+   "R_fts5_max": 1007
+  },
+  {
+   "key": "2hop__458131_174974|1",
+   "qid": "2hop__458131_174974",
+   "hop": 1,
+   "golds": [
+    "Keith Urban"
+   ],
+   "per_gold": {
+    "Keith Urban": 779
+   },
+   "R_fts5_max": 779
+  },
+  {
+   "key": "2hop__299142_347613|0",
+   "qid": "2hop__299142_347613",
+   "hop": 0,
+   "golds": [
+    "Christina Gyllenstierna"
+   ],
+   "per_gold": {
+    "Christina Gyllenstierna": 76
+   },
+   "R_fts5_max": 76
+  },
+  {
+   "key": "2hop__299142_347613|1",
+   "qid": "2hop__299142_347613",
+   "hop": 1,
+   "golds": [
+    "Svante Stensson Sture"
+   ],
+   "per_gold": {
+    "Svante Stensson Sture": 15
+   },
+   "R_fts5_max": 15
+  },
+  {
+   "key": "2hop__528263_865831|0",
+   "qid": "2hop__528263_865831",
+   "hop": 0,
+   "golds": [
+    "Canyon"
+   ],
+   "per_gold": {
+    "Canyon": 30485
+   },
+   "R_fts5_max": 30485
+  },
+  {
+   "key": "2hop__528263_865831|1",
+   "qid": "2hop__528263_865831",
+   "hop": 1,
+   "golds": [
+    "Randall County",
+    "Randall County, Texas"
+   ],
+   "per_gold": {
+    "Randall County": 73,
+    "Randall County, Texas": 33
+   },
+   "R_fts5_max": 73
+  },
+  {
+   "key": "2hop__569582_304416|0",
+   "qid": "2hop__569582_304416",
+   "hop": 0,
+   "golds": [
+    "Ali & Gipp"
+   ],
+   "per_gold": {
+    "Ali & Gipp": 9
+   },
+   "R_fts5_max": 9
+  },
+  {
+   "key": "2hop__569582_304416|1",
+   "qid": "2hop__569582_304416",
+   "hop": 1,
+   "golds": [
+    "Derrty Entertainment"
+   ],
+   "per_gold": {
+    "Derrty Entertainment": 2
+   },
+   "R_fts5_max": 2
+  },
+  {
+   "key": "2hop__505860_650613|0",
+   "qid": "2hop__505860_650613",
+   "hop": 0,
+   "golds": [
+    "Thomas Nabbes"
+   ],
+   "per_gold": {
+    "Thomas Nabbes": 33
+   },
+   "R_fts5_max": 33
+  },
+  {
+   "key": "2hop__505860_650613|1",
+   "qid": "2hop__505860_650613",
+   "hop": 1,
+   "golds": [
+    "Exeter College"
+   ],
+   "per_gold": {
+    "Exeter College": 1365
+   },
+   "R_fts5_max": 1365
+  },
+  {
+   "key": "2hop__821197_368148|0",
+   "qid": "2hop__821197_368148",
+   "hop": 0,
+   "golds": [
+    "Hughesville"
+   ],
+   "per_gold": {
+    "Hughesville": 183
+   },
+   "R_fts5_max": 183
+  },
+  {
+   "key": "2hop__821197_368148|1",
+   "qid": "2hop__821197_368148",
+   "hop": 1,
+   "golds": [
+    "Charles County",
+    "Charles County, Maryland"
+   ],
+   "per_gold": {
+    "Charles County": 842,
+    "Charles County, Maryland": 269
+   },
+   "R_fts5_max": 842
+  },
+  {
+   "key": "2hop__554167_451128|0",
+   "qid": "2hop__554167_451128",
+   "hop": 0,
+   "golds": [
+    "Michelle Phillips"
+   ],
+   "per_gold": {
+    "Michelle Phillips": 176
+   },
+   "R_fts5_max": 176
+  },
+  {
+   "key": "2hop__554167_451128|1",
+   "qid": "2hop__554167_451128",
+   "hop": 1,
+   "golds": [
+    "Chynna Phillips"
+   ],
+   "per_gold": {
+    "Chynna Phillips": 53
+   },
+   "R_fts5_max": 53
+  },
+  {
+   "key": "2hop__702496_430061|0",
+   "qid": "2hop__702496_430061",
+   "hop": 0,
+   "golds": [
+    "Southwest City"
+   ],
+   "per_gold": {
+    "Southwest City": 43
+   },
+   "R_fts5_max": 43
+  },
+  {
+   "key": "2hop__702496_430061|1",
+   "qid": "2hop__702496_430061",
+   "hop": 1,
+   "golds": [
+    "McDonald County",
+    "McDonald County, Missouri"
+   ],
+   "per_gold": {
+    "McDonald County": 151,
+    "McDonald County, Missouri": 68
+   },
+   "R_fts5_max": 151
+  },
+  {
+   "key": "2hop__549146_223121|0",
+   "qid": "2hop__549146_223121",
+   "hop": 0,
+   "golds": [
+    "Mike Park"
+   ],
+   "per_gold": {
+    "Mike Park": 133
+   },
+   "R_fts5_max": 133
+  },
+  {
+   "key": "2hop__549146_223121|1",
+   "qid": "2hop__549146_223121",
+   "hop": 1,
+   "golds": [
+    "Asian Man Records"
+   ],
+   "per_gold": {
+    "Asian Man Records": 197
+   },
+   "R_fts5_max": 197
+  },
+  {
+   "key": "2hop__647996_551681|0",
+   "qid": "2hop__647996_551681",
+   "hop": 0,
+   "golds": [
+    "Gotthold Ephraim Lessing"
+   ],
+   "per_gold": {
+    "Gotthold Ephraim Lessing": 217
+   },
+   "R_fts5_max": 217
+  },
+  {
+   "key": "2hop__647996_551681|1",
+   "qid": "2hop__647996_551681",
+   "hop": 1,
+   "golds": [
+    "Emilia Galotti"
+   ],
+   "per_gold": {
+    "Emilia Galotti": 37
+   },
+   "R_fts5_max": 37
+  },
+  {
+   "key": "2hop__673655_316668|0",
+   "qid": "2hop__673655_316668",
+   "hop": 0,
+   "golds": [
+    "Ray Barretto"
+   ],
+   "per_gold": {
+    "Ray Barretto": 131
+   },
+   "R_fts5_max": 131
+  },
+  {
+   "key": "2hop__673655_316668|1",
+   "qid": "2hop__673655_316668",
+   "hop": 1,
+   "golds": [
+    "conga",
+    "Conga"
+   ],
+   "per_gold": {
+    "conga": 1388,
+    "Conga": 1388
+   },
+   "R_fts5_max": 1388
+  },
+  {
+   "key": "2hop__574419_270105|0",
+   "qid": "2hop__574419_270105",
+   "hop": 0,
+   "golds": [
+    "Mountrail County"
+   ],
+   "per_gold": {
+    "Mountrail County": 49
+   },
+   "R_fts5_max": 49
+  },
+  {
+   "key": "2hop__574419_270105|1",
+   "qid": "2hop__574419_270105",
+   "hop": 1,
+   "golds": [
+    "Stanley"
+   ],
+   "per_gold": {
+    "Stanley": 57301
+   },
+   "R_fts5_max": 57301
+  },
+  {
+   "key": "2hop__403712_793210|0",
+   "qid": "2hop__403712_793210",
+   "hop": 0,
+   "golds": [
+    "Henry Baring"
+   ],
+   "per_gold": {
+    "Henry Baring": 29
+   },
+   "R_fts5_max": 29
+  },
+  {
+   "key": "2hop__403712_793210|1",
+   "qid": "2hop__403712_793210",
+   "hop": 1,
+   "golds": [
+    "Sir Francis Baring, 1st Baronet"
+   ],
+   "per_gold": {
+    "Sir Francis Baring, 1st Baronet": 72
+   },
+   "R_fts5_max": 72
+  },
+  {
+   "key": "2hop__832795_350510|0",
+   "qid": "2hop__832795_350510",
+   "hop": 0,
+   "golds": [
+    "Jackie Jackson"
+   ],
+   "per_gold": {
+    "Jackie Jackson": 96
+   },
+   "R_fts5_max": 96
+  },
+  {
+   "key": "2hop__832795_350510|1",
+   "qid": "2hop__832795_350510",
+   "hop": 1,
+   "golds": [
+    "Jackson 5"
+   ],
+   "per_gold": {
+    "Jackson 5": 920
+   },
+   "R_fts5_max": 920
+  },
+  {
+   "key": "2hop__744055_408817|0",
+   "qid": "2hop__744055_408817",
+   "hop": 0,
+   "golds": [
+    "Art Brut"
+   ],
+   "per_gold": {
+    "Art Brut": 351
+   },
+   "R_fts5_max": 351
+  },
+  {
+   "key": "2hop__744055_408817|1",
+   "qid": "2hop__744055_408817",
+   "hop": 1,
+   "golds": [
+    "Eddie Argos"
+   ],
+   "per_gold": {
+    "Eddie Argos": 41
+   },
+   "R_fts5_max": 41
+  },
+  {
+   "key": "2hop__726717_610238|0",
+   "qid": "2hop__726717_610238",
+   "hop": 0,
+   "golds": [
+    "National Cycle Network"
+   ],
+   "per_gold": {
+    "National Cycle Network": 497
+   },
+   "R_fts5_max": 497
+  },
+  {
+   "key": "2hop__726717_610238|1",
+   "qid": "2hop__726717_610238",
+   "hop": 1,
+   "golds": [
+    "national cycling route network",
+    "National cycling route network"
+   ],
+   "per_gold": {
+    "national cycling route network": 18,
+    "National cycling route network": 18
+   },
+   "R_fts5_max": 18
+  },
+  {
+   "key": "2hop__499577_617190|0",
+   "qid": "2hop__499577_617190",
+   "hop": 0,
+   "golds": [
+    "Johan Ludvig Heiberg"
+   ],
+   "per_gold": {
+    "Johan Ludvig Heiberg": 62
+   },
+   "R_fts5_max": 62
+  },
+  {
+   "key": "2hop__499577_617190|1",
+   "qid": "2hop__499577_617190",
+   "hop": 1,
+   "golds": [
+    "Johanne Luise Heiberg"
+   ],
+   "per_gold": {
+    "Johanne Luise Heiberg": 28
+   },
+   "R_fts5_max": 28
+  },
+  {
+   "key": "2hop__685280_510757|0",
+   "qid": "2hop__685280_510757",
+   "hop": 0,
+   "golds": [
+    "George Packer"
+   ],
+   "per_gold": {
+    "George Packer": 52
+   },
+   "R_fts5_max": 52
+  },
+  {
+   "key": "2hop__685280_510757|1",
+   "qid": "2hop__685280_510757",
+   "hop": 1,
+   "golds": [
+    "Peace Corps"
+   ],
+   "per_gold": {
+    "Peace Corps": 2224
+   },
+   "R_fts5_max": 2224
+  },
+  {
+   "key": "2hop__341305_332933|0",
+   "qid": "2hop__341305_332933",
+   "hop": 0,
+   "golds": [
+    "Culberson County"
+   ],
+   "per_gold": {
+    "Culberson County": 60
+   },
+   "R_fts5_max": 60
+  },
+  {
+   "key": "2hop__341305_332933|1",
+   "qid": "2hop__341305_332933",
+   "hop": 1,
+   "golds": [
+    "Van Horn"
+   ],
+   "per_gold": {
+    "Van Horn": 1195
+   },
+   "R_fts5_max": 1195
+  },
+  {
+   "key": "2hop__731228_609866|0",
+   "qid": "2hop__731228_609866",
+   "hop": 0,
+   "golds": [
+    "Corfe Mullen"
+   ],
+   "per_gold": {
+    "Corfe Mullen": 56
+   },
+   "R_fts5_max": 56
+  },
+  {
+   "key": "2hop__731228_609866|1",
+   "qid": "2hop__731228_609866",
+   "hop": 1,
+   "golds": [
+    "East Dorset"
+   ],
+   "per_gold": {
+    "East Dorset": 272
+   },
+   "R_fts5_max": 272
+  },
+  {
+   "key": "2hop__693444_220151|0",
+   "qid": "2hop__693444_220151",
+   "hop": 0,
+   "golds": [
+    "Erik Erikson"
+   ],
+   "per_gold": {
+    "Erik Erikson": 193
+   },
+   "R_fts5_max": 193
+  },
+  {
+   "key": "2hop__693444_220151|1",
+   "qid": "2hop__693444_220151",
+   "hop": 1,
+   "golds": [
+    "Joan Erikson"
+   ],
+   "per_gold": {
+    "Joan Erikson": 25
+   },
+   "R_fts5_max": 25
+  },
+  {
+   "key": "2hop__235471_565925|0",
+   "qid": "2hop__235471_565925",
+   "hop": 0,
+   "golds": [
+    "Moby Grape"
+   ],
+   "per_gold": {
+    "Moby Grape": 257
+   },
+   "R_fts5_max": 257
+  },
+  {
+   "key": "2hop__235471_565925|1",
+   "qid": "2hop__235471_565925",
+   "hop": 1,
+   "golds": [
+    "Columbia Records"
+   ],
+   "per_gold": {
+    "Columbia Records": 8635
+   },
+   "R_fts5_max": 8635
+  },
+  {
+   "key": "2hop__310456_846599|0",
+   "qid": "2hop__310456_846599",
+   "hop": 0,
+   "golds": [
+    "Stefan Nemanja"
+   ],
+   "per_gold": {
+    "Stefan Nemanja": 248
+   },
+   "R_fts5_max": 248
+  },
+  {
+   "key": "2hop__310456_846599|1",
+   "qid": "2hop__310456_846599",
+   "hop": 1,
+   "golds": [
+    "Saint Sava"
+   ],
+   "per_gold": {
+    "Saint Sava": 698
+   },
+   "R_fts5_max": 698
+  },
+  {
+   "key": "2hop__335418_279684|0",
+   "qid": "2hop__335418_279684",
+   "hop": 0,
+   "golds": [
+    "Kris Benson"
+   ],
+   "per_gold": {
+    "Kris Benson": 46
+   },
+   "R_fts5_max": 46
+  },
+  {
+   "key": "2hop__335418_279684|1",
+   "qid": "2hop__335418_279684",
+   "hop": 1,
+   "golds": [
+    "Pittsburgh Pirates",
+    "Orioles",
+    "Pirates",
+    "Baltimore Orioles",
+    "New York Mets",
+    "Mets"
+   ],
+   "per_gold": {
+    "Pittsburgh Pirates": 6785,
+    "Orioles": 10203,
+    "Pirates": 43230,
+    "Baltimore Orioles": 6099,
+    "New York Mets": 6123,
+    "Mets": 266470
+   },
+   "R_fts5_max": 266470
+  },
+  {
+   "key": "2hop__191125_781346|0",
+   "qid": "2hop__191125_781346",
+   "hop": 0,
+   "golds": [
+    "Central Equatoria"
+   ],
+   "per_gold": {
+    "Central Equatoria": 77
+   },
+   "R_fts5_max": 77
+  },
+  {
+   "key": "2hop__191125_781346|1",
+   "qid": "2hop__191125_781346",
+   "hop": 1,
+   "golds": [
+    "Eastern Equatoria"
+   ],
+   "per_gold": {
+    "Eastern Equatoria": 161
+   },
+   "R_fts5_max": 161
+  },
+  {
+   "key": "2hop__475070_532404|0",
+   "qid": "2hop__475070_532404",
+   "hop": 0,
+   "golds": [
+    "Charles Tupper"
+   ],
+   "per_gold": {
+    "Charles Tupper": 223
+   },
+   "R_fts5_max": 223
+  },
+  {
+   "key": "2hop__475070_532404|1",
+   "qid": "2hop__475070_532404",
+   "hop": 1,
+   "golds": [
+    "Amherst"
+   ],
+   "per_gold": {
+    "Amherst": 8598
+   },
+   "R_fts5_max": 8598
+  },
+  {
+   "key": "2hop__700093_455653|0",
+   "qid": "2hop__700093_455653",
+   "hop": 0,
+   "golds": [
+    "Janatha Vimukthi Peramuna"
+   ],
+   "per_gold": {
+    "Janatha Vimukthi Peramuna": 169
+   },
+   "R_fts5_max": 169
+  },
+  {
+   "key": "2hop__700093_455653|1",
+   "qid": "2hop__700093_455653",
+   "hop": 1,
+   "golds": [
+    "Rohana Wijeweera"
+   ],
+   "per_gold": {
+    "Rohana Wijeweera": 57
+   },
+   "R_fts5_max": 57
+  },
+  {
+   "key": "2hop__512773_346751|0",
+   "qid": "2hop__512773_346751",
+   "hop": 0,
+   "golds": [
+    "Hastings County"
+   ],
+   "per_gold": {
+    "Hastings County": 209
+   },
+   "R_fts5_max": 209
+  },
+  {
+   "key": "2hop__512773_346751|1",
+   "qid": "2hop__512773_346751",
+   "hop": 1,
+   "golds": [
+    "Haliburton County"
+   ],
+   "per_gold": {
+    "Haliburton County": 122
+   },
+   "R_fts5_max": 122
+  },
+  {
+   "key": "2hop__411091_625230|0",
+   "qid": "2hop__411091_625230",
+   "hop": 0,
+   "golds": [
+    "Greenfield"
+   ],
+   "per_gold": {
+    "Greenfield": 5055
+   },
+   "R_fts5_max": 5055
+  },
+  {
+   "key": "2hop__411091_625230|1",
+   "qid": "2hop__411091_625230",
+   "hop": 1,
+   "golds": [
+    "Hancock County"
+   ],
+   "per_gold": {
+    "Hancock County": 1185
+   },
+   "R_fts5_max": 1185
+  },
+  {
+   "key": "2hop__423972_540249|0",
+   "qid": "2hop__423972_540249",
+   "hop": 0,
+   "golds": [
+    "Lucrezia Tornabuoni"
+   ],
+   "per_gold": {
+    "Lucrezia Tornabuoni": 35
+   },
+   "R_fts5_max": 35
+  },
+  {
+   "key": "2hop__423972_540249|1",
+   "qid": "2hop__423972_540249",
+   "hop": 1,
+   "golds": [
+    "Giuliano de' Medici"
+   ],
+   "per_gold": {
+    "Giuliano de' Medici": 85
+   },
+   "R_fts5_max": 85
+  },
+  {
+   "key": "2hop__455158_247871|0",
+   "qid": "2hop__455158_247871",
+   "hop": 0,
+   "golds": [
+    "New Richland"
+   ],
+   "per_gold": {
+    "New Richland": 25
+   },
+   "R_fts5_max": 25
+  },
+  {
+   "key": "2hop__455158_247871|1",
+   "qid": "2hop__455158_247871",
+   "hop": 1,
+   "golds": [
+    "Waseca County",
+    "Waseca County, Minnesota"
+   ],
+   "per_gold": {
+    "Waseca County": 105,
+    "Waseca County, Minnesota": 73
+   },
+   "R_fts5_max": 105
+  },
+  {
+   "key": "2hop__189094_612080|0",
+   "qid": "2hop__189094_612080",
+   "hop": 0,
+   "golds": [
+    "Rabat Ajax F.C."
+   ],
+   "per_gold": {
+    "Rabat Ajax F.C.": 8
+   },
+   "R_fts5_max": 8
+  },
+  {
+   "key": "2hop__189094_612080|1",
+   "qid": "2hop__189094_612080",
+   "hop": 1,
+   "golds": [
+    "Maltese Premier League"
+   ],
+   "per_gold": {
+    "Maltese Premier League": 521
+   },
+   "R_fts5_max": 521
+  },
+  {
+   "key": "2hop__765678_310556|0",
+   "qid": "2hop__765678_310556",
+   "hop": 0,
+   "golds": [
+    "Valerie Hobson"
+   ],
+   "per_gold": {
+    "Valerie Hobson": 114
+   },
+   "R_fts5_max": 114
+  },
+  {
+   "key": "2hop__765678_310556|1",
+   "qid": "2hop__765678_310556",
+   "hop": 1,
+   "golds": [
+    "John Profumo"
+   ],
+   "per_gold": {
+    "John Profumo": 84
+   },
+   "R_fts5_max": 84
+  },
+  {
+   "key": "2hop__304852_758385|0",
+   "qid": "2hop__304852_758385",
+   "hop": 0,
+   "golds": [
+    "Park Rapids"
+   ],
+   "per_gold": {
+    "Park Rapids": 96
+   },
+   "R_fts5_max": 96
+  },
+  {
+   "key": "2hop__304852_758385|1",
+   "qid": "2hop__304852_758385",
+   "hop": 1,
+   "golds": [
+    "Hubbard County",
+    "Hubbard County, Minnesota"
+   ],
+   "per_gold": {
+    "Hubbard County": 165,
+    "Hubbard County, Minnesota": 136
+   },
+   "R_fts5_max": 165
+  },
+  {
+   "key": "2hop__628752_538661|0",
+   "qid": "2hop__628752_538661",
+   "hop": 0,
+   "golds": [
+    "United States Naval Institute"
+   ],
+   "per_gold": {
+    "United States Naval Institute": 120
+   },
+   "R_fts5_max": 120
+  },
+  {
+   "key": "2hop__628752_538661|1",
+   "qid": "2hop__628752_538661",
+   "hop": 1,
+   "golds": [
+    "Annapolis",
+    "Annapolis, Maryland"
+   ],
+   "per_gold": {
+    "Annapolis": 6212,
+    "Annapolis, Maryland": 1951
+   },
+   "R_fts5_max": 6212
+  },
+  {
+   "key": "2hop__661847_288421|0",
+   "qid": "2hop__661847_288421",
+   "hop": 0,
+   "golds": [
+    "Def Squad"
+   ],
+   "per_gold": {
+    "Def Squad": 36
+   },
+   "R_fts5_max": 36
+  },
+  {
+   "key": "2hop__661847_288421|1",
+   "qid": "2hop__661847_288421",
+   "hop": 1,
+   "golds": [
+    "Erick Sermon"
+   ],
+   "per_gold": {
+    "Erick Sermon": 160
+   },
+   "R_fts5_max": 160
+  },
+  {
+   "key": "2hop__496732_658428|0",
+   "qid": "2hop__496732_658428",
+   "hop": 0,
+   "golds": [
+    "Bohol"
+   ],
+   "per_gold": {
+    "Bohol": 1434
+   },
+   "R_fts5_max": 1434
+  },
+  {
+   "key": "2hop__496732_658428|1",
+   "qid": "2hop__496732_658428",
+   "hop": 1,
+   "golds": [
+    "Panglao Island"
+   ],
+   "per_gold": {
+    "Panglao Island": 25
+   },
+   "R_fts5_max": 25
+  },
+  {
+   "key": "2hop__175175_347233|0",
+   "qid": "2hop__175175_347233",
+   "hop": 0,
+   "golds": [
+    "Fort Mitchell"
+   ],
+   "per_gold": {
+    "Fort Mitchell": 153
+   },
+   "R_fts5_max": 153
+  },
+  {
+   "key": "2hop__175175_347233|1",
+   "qid": "2hop__175175_347233",
+   "hop": 1,
+   "golds": [
+    "Kenton County",
+    "Kenton County, Kentucky"
+   ],
+   "per_gold": {
+    "Kenton County": 161,
+    "Kenton County, Kentucky": 79
+   },
+   "R_fts5_max": 161
+  },
+  {
+   "key": "2hop__496961_554601|0",
+   "qid": "2hop__496961_554601",
+   "hop": 0,
+   "golds": [
+    "Jeremy Oxley"
+   ],
+   "per_gold": {
+    "Jeremy Oxley": 32
+   },
+   "R_fts5_max": 32
+  },
+  {
+   "key": "2hop__496961_554601|1",
+   "qid": "2hop__496961_554601",
+   "hop": 1,
+   "golds": [
+    "Kingscliff",
+    "Kingscliff, New South Wales"
+   ],
+   "per_gold": {
+    "Kingscliff": 65,
+    "Kingscliff, New South Wales": 15
+   },
+   "R_fts5_max": 65
+  },
+  {
+   "key": "2hop__274110_413723|0",
+   "qid": "2hop__274110_413723",
+   "hop": 0,
+   "golds": [
+    "Woolhampton"
+   ],
+   "per_gold": {
+    "Woolhampton": 74
+   },
+   "R_fts5_max": 74
+  },
+  {
+   "key": "2hop__274110_413723|1",
+   "qid": "2hop__274110_413723",
+   "hop": 1,
+   "golds": [
+    "West Berkshire"
+   ],
+   "per_gold": {
+    "West Berkshire": 382
+   },
+   "R_fts5_max": 382
+  },
+  {
+   "key": "2hop__231890_595414|0",
+   "qid": "2hop__231890_595414",
+   "hop": 0,
+   "golds": [
+    "Eldon"
+   ],
+   "per_gold": {
+    "Eldon": 1683
+   },
+   "R_fts5_max": 1683
+  },
+  {
+   "key": "2hop__231890_595414|1",
+   "qid": "2hop__231890_595414",
+   "hop": 1,
+   "golds": [
+    "Miller County",
+    "Miller County, Missouri"
+   ],
+   "per_gold": {
+    "Miller County": 244,
+    "Miller County, Missouri": 25
+   },
+   "R_fts5_max": 244
+  },
+  {
+   "key": "2hop__342746_679190|0",
+   "qid": "2hop__342746_679190",
+   "hop": 0,
+   "golds": [
+    "Ruth Gordon"
+   ],
+   "per_gold": {
+    "Ruth Gordon": 205
+   },
+   "R_fts5_max": 205
+  },
+  {
+   "key": "2hop__342746_679190|1",
+   "qid": "2hop__342746_679190",
+   "hop": 1,
+   "golds": [
+    "Garson Kanin"
+   ],
+   "per_gold": {
+    "Garson Kanin": 157
+   },
+   "R_fts5_max": 157
+  },
+  {
+   "key": "2hop__860241_766393|0",
+   "qid": "2hop__860241_766393",
+   "hop": 0,
+   "golds": [
+    "Patrick Modiano"
+   ],
+   "per_gold": {
+    "Patrick Modiano": 53
+   },
+   "R_fts5_max": 53
+  },
+  {
+   "key": "2hop__860241_766393|1",
+   "qid": "2hop__860241_766393",
+   "hop": 1,
+   "golds": [
+    "Nobel Prize in Literature",
+    "Austrian State Prize for European Literature",
+    "Prix mondial Cino Del Duca",
+    "Grand Prix du roman de l'Acad\u00e9mie fran\u00e7aise",
+    "Prix Goncourt"
+   ],
+   "per_gold": {
+    "Nobel Prize in Literature": 1308,
+    "Austrian State Prize for European Literature": 20,
+    "Prix mondial Cino Del Duca": 35,
+    "Grand Prix du roman de l'Acad\u00e9mie fran\u00e7aise": 55,
+    "Prix Goncourt": 384
+   },
+   "R_fts5_max": 1308
+  },
+  {
+   "key": "2hop__29368_29376|0",
+   "qid": "2hop__29368_29376",
+   "hop": 0,
+   "golds": [
+    "Robert Menzies"
+   ],
+   "per_gold": {
+    "Robert Menzies": 905
+   },
+   "R_fts5_max": 905
+  },
+  {
+   "key": "2hop__29368_29376|1",
+   "qid": "2hop__29368_29376",
+   "hop": 1,
+   "golds": [
+    "Lyons' death in 1939"
+   ],
+   "per_gold": {
+    "Lyons' death in 1939": 4
+   },
+   "R_fts5_max": 4
+  },
+  {
+   "key": "2hop__29367_29376|0",
+   "qid": "2hop__29367_29376",
+   "hop": 0,
+   "golds": [
+    "Robert Menzies"
+   ],
+   "per_gold": {
+    "Robert Menzies": 905
+   },
+   "R_fts5_max": 905
+  },
+  {
+   "key": "2hop__29367_29376|1",
+   "qid": "2hop__29367_29376",
+   "hop": 1,
+   "golds": [
+    "Lyons' death in 1939"
+   ],
+   "per_gold": {
+    "Lyons' death in 1939": 4
+   },
+   "R_fts5_max": 4
+  },
+  {
+   "key": "2hop__21075_5028|0",
+   "qid": "2hop__21075_5028",
+   "hop": 0,
+   "golds": [
+    "United Kingdom's"
+   ],
+   "per_gold": {
+    "United Kingdom's": 4705
+   },
+   "R_fts5_max": 4705
+  },
+  {
+   "key": "2hop__21075_5028|1",
+   "qid": "2hop__21075_5028",
+   "hop": 1,
+   "golds": [
+    "\u00a323,755"
+   ],
+   "per_gold": {
+    "\u00a323,755": 10
+   },
+   "R_fts5_max": 10
+  },
+  {
+   "key": "2hop__557411_652060|0",
+   "qid": "2hop__557411_652060",
+   "hop": 0,
+   "golds": [
+    "Fran Drescher"
+   ],
+   "per_gold": {
+    "Fran Drescher": 193
+   },
+   "R_fts5_max": 193
+  },
+  {
+   "key": "2hop__557411_652060|1",
+   "qid": "2hop__557411_652060",
+   "hop": 1,
+   "golds": [
+    "Peter Marc Jacobson"
+   ],
+   "per_gold": {
+    "Peter Marc Jacobson": 24
+   },
+   "R_fts5_max": 24
+  },
+  {
+   "key": "2hop__677929_696450|0",
+   "qid": "2hop__677929_696450",
+   "hop": 0,
+   "golds": [
+    "Gagosian Gallery"
+   ],
+   "per_gold": {
+    "Gagosian Gallery": 225
+   },
+   "R_fts5_max": 225
+  },
+  {
+   "key": "2hop__677929_696450|1",
+   "qid": "2hop__677929_696450",
+   "hop": 1,
+   "golds": [
+    "Larry Gagosian"
+   ],
+   "per_gold": {
+    "Larry Gagosian": 49
+   },
+   "R_fts5_max": 49
+  },
+  {
+   "key": "2hop__132909_33564|0",
+   "qid": "2hop__132909_33564",
+   "hop": 0,
+   "golds": [
+    "Defence Research and Development Organisation"
+   ],
+   "per_gold": {
+    "Defence Research and Development Organisation": 343
+   },
+   "R_fts5_max": 343
+  },
+  {
+   "key": "2hop__132909_33564|1",
+   "qid": "2hop__132909_33564",
+   "hop": 1,
+   "golds": [
+    "From the 1950s to the 1970s"
+   ],
+   "per_gold": {
+    "From the 1950s to the 1970s": 279
+   },
+   "R_fts5_max": 279
+  },
+  {
+   "key": "2hop__199216_33564|0",
+   "qid": "2hop__199216_33564",
+   "hop": 0,
+   "golds": [
+    "Defence Research and Development Organisation"
+   ],
+   "per_gold": {
+    "Defence Research and Development Organisation": 343
+   },
+   "R_fts5_max": 343
+  },
+  {
+   "key": "2hop__199216_33564|1",
+   "qid": "2hop__199216_33564",
+   "hop": 1,
+   "golds": [
+    "From the 1950s to the 1970s"
+   ],
+   "per_gold": {
+    "From the 1950s to the 1970s": 279
+   },
+   "R_fts5_max": 279
+  },
+  {
+   "key": "2hop__133241_33564|0",
+   "qid": "2hop__133241_33564",
+   "hop": 0,
+   "golds": [
+    "Defence Research and Development Organisation"
+   ],
+   "per_gold": {
+    "Defence Research and Development Organisation": 343
+   },
+   "R_fts5_max": 343
+  },
+  {
+   "key": "2hop__133241_33564|1",
+   "qid": "2hop__133241_33564",
+   "hop": 1,
+   "golds": [
+    "From the 1950s to the 1970s"
+   ],
+   "per_gold": {
+    "From the 1950s to the 1970s": 279
+   },
+   "R_fts5_max": 279
+  },
+  {
+   "key": "2hop__636597_480615|0",
+   "qid": "2hop__636597_480615",
+   "hop": 0,
+   "golds": [
+    "Ninghai County"
+   ],
+   "per_gold": {
+    "Ninghai County": 21
+   },
+   "R_fts5_max": 21
+  },
+  {
+   "key": "2hop__636597_480615|1",
+   "qid": "2hop__636597_480615",
+   "hop": 1,
+   "golds": [
+    "Ningbo"
+   ],
+   "per_gold": {
+    "Ningbo": 1314
+   },
+   "R_fts5_max": 1314
+  },
+  {
+   "key": "2hop__373759_136043|0",
+   "qid": "2hop__373759_136043",
+   "hop": 0,
+   "golds": [
+    "Nina Sky"
+   ],
+   "per_gold": {
+    "Nina Sky": 149
+   },
+   "R_fts5_max": 149
+  },
+  {
+   "key": "2hop__373759_136043|1",
+   "qid": "2hop__373759_136043",
+   "hop": 1,
+   "golds": [
+    "Natalie Albino",
+    "Nina Sky"
+   ],
+   "per_gold": {
+    "Natalie Albino": 12,
+    "Nina Sky": 149
+   },
+   "R_fts5_max": 149
+  },
+  {
+   "key": "2hop__709357_136043|0",
+   "qid": "2hop__709357_136043",
+   "hop": 0,
+   "golds": [
+    "Nina Sky"
+   ],
+   "per_gold": {
+    "Nina Sky": 149
+   },
+   "R_fts5_max": 149
+  },
+  {
+   "key": "2hop__709357_136043|1",
+   "qid": "2hop__709357_136043",
+   "hop": 1,
+   "golds": [
+    "Natalie Albino",
+    "Nina Sky"
+   ],
+   "per_gold": {
+    "Natalie Albino": 12,
+    "Nina Sky": 149
+   },
+   "R_fts5_max": 149
+  },
+  {
+   "key": "2hop__32254_84601|0",
+   "qid": "2hop__32254_84601",
+   "hop": 0,
+   "golds": [
+    "Voyager 2)"
+   ],
+   "per_gold": {
+    "Voyager 2)": 634
+   },
+   "R_fts5_max": 634
+  },
+  {
+   "key": "2hop__32254_84601|1",
+   "qid": "2hop__32254_84601",
+   "hop": 1,
+   "golds": [
+    "August 30, 2007"
+   ],
+   "per_gold": {
+    "August 30, 2007": 217
+   },
+   "R_fts5_max": 217
+  },
+  {
+   "key": "2hop__471509_136043|0",
+   "qid": "2hop__471509_136043",
+   "hop": 0,
+   "golds": [
+    "Nina Sky"
+   ],
+   "per_gold": {
+    "Nina Sky": 149
+   },
+   "R_fts5_max": 149
+  },
+  {
+   "key": "2hop__471509_136043|1",
+   "qid": "2hop__471509_136043",
+   "hop": 1,
+   "golds": [
+    "Natalie Albino",
+    "Nina Sky"
+   ],
+   "per_gold": {
+    "Natalie Albino": 12,
+    "Nina Sky": 149
+   },
+   "R_fts5_max": 149
+  },
+  {
+   "key": "2hop__87589_362941|0",
+   "qid": "2hop__87589_362941",
+   "hop": 0,
+   "golds": [
+    "Alice Paul"
+   ],
+   "per_gold": {
+    "Alice Paul": 273
+   },
+   "R_fts5_max": 273
+  },
+  {
+   "key": "2hop__87589_362941|1",
+   "qid": "2hop__87589_362941",
+   "hop": 1,
+   "golds": [
+    "Mount Laurel Township"
+   ],
+   "per_gold": {
+    "Mount Laurel Township": 75
+   },
+   "R_fts5_max": 75
+  },
+  {
+   "key": "2hop__61318_362941|0",
+   "qid": "2hop__61318_362941",
+   "hop": 0,
+   "golds": [
+    "Alice Paul"
+   ],
+   "per_gold": {
+    "Alice Paul": 273
+   },
+   "R_fts5_max": 273
+  },
+  {
+   "key": "2hop__61318_362941|1",
+   "qid": "2hop__61318_362941",
+   "hop": 1,
+   "golds": [
+    "Mount Laurel Township"
+   ],
+   "per_gold": {
+    "Mount Laurel Township": 75
+   },
+   "R_fts5_max": 75
+  },
+  {
+   "key": "2hop__20268_42004|0",
+   "qid": "2hop__20268_42004",
+   "hop": 0,
+   "golds": [
+    "Scottish Parliament"
+   ],
+   "per_gold": {
+    "Scottish Parliament": 4551
+   },
+   "R_fts5_max": 4551
+  },
+  {
+   "key": "2hop__20268_42004|1",
+   "qid": "2hop__20268_42004",
+   "hop": 1,
+   "golds": [
+    "Scottish Parliament Building"
+   ],
+   "per_gold": {
+    "Scottish Parliament Building": 154
+   },
+   "R_fts5_max": 154
+  },
+  {
+   "key": "2hop__159902_362941|0",
+   "qid": "2hop__159902_362941",
+   "hop": 0,
+   "golds": [
+    "Alice Paul"
+   ],
+   "per_gold": {
+    "Alice Paul": 273
+   },
+   "R_fts5_max": 273
+  },
+  {
+   "key": "2hop__159902_362941|1",
+   "qid": "2hop__159902_362941",
+   "hop": 1,
+   "golds": [
+    "Mount Laurel Township"
+   ],
+   "per_gold": {
+    "Mount Laurel Township": 75
+   },
+   "R_fts5_max": 75
+  },
+  {
+   "key": "2hop__42027_42004|0",
+   "qid": "2hop__42027_42004",
+   "hop": 0,
+   "golds": [
+    "Scottish Parliament"
+   ],
+   "per_gold": {
+    "Scottish Parliament": 4551
+   },
+   "R_fts5_max": 4551
+  },
+  {
+   "key": "2hop__42027_42004|1",
+   "qid": "2hop__42027_42004",
+   "hop": 1,
+   "golds": [
+    "Scottish Parliament Building"
+   ],
+   "per_gold": {
+    "Scottish Parliament Building": 154
+   },
+   "R_fts5_max": 154
+  },
+  {
+   "key": "2hop__648648_173389|0",
+   "qid": "2hop__648648_173389",
+   "hop": 0,
+   "golds": [
+    "Moston"
+   ],
+   "per_gold": {
+    "Moston": 235
+   },
+   "R_fts5_max": 235
+  },
+  {
+   "key": "2hop__648648_173389|1",
+   "qid": "2hop__648648_173389",
+   "hop": 1,
+   "golds": [
+    "Middleton"
+   ],
+   "per_gold": {
+    "Middleton": 8507
+   },
+   "R_fts5_max": 8507
+  },
+  {
+   "key": "2hop__477492_240386|0",
+   "qid": "2hop__477492_240386",
+   "hop": 0,
+   "golds": [
+    "Gil Moore"
+   ],
+   "per_gold": {
+    "Gil Moore": 36
+   },
+   "R_fts5_max": 36
+  },
+  {
+   "key": "2hop__477492_240386|1",
+   "qid": "2hop__477492_240386",
+   "hop": 1,
+   "golds": [
+    "TML Entertainment"
+   ],
+   "per_gold": {
+    "TML Entertainment": 7
+   },
+   "R_fts5_max": 7
+  },
+  {
+   "key": "2hop__776377_857193|0",
+   "qid": "2hop__776377_857193",
+   "hop": 0,
+   "golds": [
+    "Crum Creek"
+   ],
+   "per_gold": {
+    "Crum Creek": 63
+   },
+   "R_fts5_max": 63
+  },
+  {
+   "key": "2hop__776377_857193|1",
+   "qid": "2hop__776377_857193",
+   "hop": 1,
+   "golds": [
+    "Delaware River"
+   ],
+   "per_gold": {
+    "Delaware River": 3901
+   },
+   "R_fts5_max": 3901
+  },
+  {
+   "key": "2hop__29752_814677|0",
+   "qid": "2hop__29752_814677",
+   "hop": 0,
+   "golds": [
+    "Osiris"
+   ],
+   "per_gold": {
+    "Osiris": 2170
+   },
+   "R_fts5_max": 2170
+  },
+  {
+   "key": "2hop__29752_814677|1",
+   "qid": "2hop__29752_814677",
+   "hop": 1,
+   "golds": [
+    "ancient Egyptian religion"
+   ],
+   "per_gold": {
+    "ancient Egyptian religion": 340
+   },
+   "R_fts5_max": 340
+  },
+  {
+   "key": "2hop__77601_814677|0",
+   "qid": "2hop__77601_814677",
+   "hop": 0,
+   "golds": [
+    "Osiris"
+   ],
+   "per_gold": {
+    "Osiris": 2170
+   },
+   "R_fts5_max": 2170
+  },
+  {
+   "key": "2hop__77601_814677|1",
+   "qid": "2hop__77601_814677",
+   "hop": 1,
+   "golds": [
+    "ancient Egyptian religion"
+   ],
+   "per_gold": {
+    "ancient Egyptian religion": 340
+   },
+   "R_fts5_max": 340
+  },
+  {
+   "key": "2hop__497191_129669|0",
+   "qid": "2hop__497191_129669",
+   "hop": 0,
+   "golds": [
+    "Vila Franca de Xira"
+   ],
+   "per_gold": {
+    "Vila Franca de Xira": 78
+   },
+   "R_fts5_max": 78
+  },
+  {
+   "key": "2hop__497191_129669|1",
+   "qid": "2hop__497191_129669",
+   "hop": 1,
+   "golds": [
+    "Lisbon District",
+    "Lisbon",
+    "AML"
+   ],
+   "per_gold": {
+    "Lisbon District": 138,
+    "Lisbon": 19824,
+    "AML": 1001
+   },
+   "R_fts5_max": 19824
+  },
+  {
+   "key": "2hop__311694_129669|0",
+   "qid": "2hop__311694_129669",
+   "hop": 0,
+   "golds": [
+    "Vila Franca de Xira"
+   ],
+   "per_gold": {
+    "Vila Franca de Xira": 78
+   },
+   "R_fts5_max": 78
+  },
+  {
+   "key": "2hop__311694_129669|1",
+   "qid": "2hop__311694_129669",
+   "hop": 1,
+   "golds": [
+    "Lisbon District",
+    "Lisbon",
+    "AML"
+   ],
+   "per_gold": {
+    "Lisbon District": 138,
+    "Lisbon": 19824,
+    "AML": 1001
+   },
+   "R_fts5_max": 19824
+  },
+  {
+   "key": "2hop__819974_129669|0",
+   "qid": "2hop__819974_129669",
+   "hop": 0,
+   "golds": [
+    "Vila Franca de Xira"
+   ],
+   "per_gold": {
+    "Vila Franca de Xira": 78
+   },
+   "R_fts5_max": 78
+  },
+  {
+   "key": "2hop__819974_129669|1",
+   "qid": "2hop__819974_129669",
+   "hop": 1,
+   "golds": [
+    "Lisbon District",
+    "Lisbon"
+   ],
+   "per_gold": {
+    "Lisbon District": 138,
+    "Lisbon": 19824
+   },
+   "R_fts5_max": 19824
+  },
+  {
+   "key": "2hop__199513_13732|0",
+   "qid": "2hop__199513_13732",
+   "hop": 0,
+   "golds": [
+    "Joseph"
+   ],
+   "per_gold": {
+    "Joseph": 217834
+   },
+   "R_fts5_max": 217834
+  },
+  {
+   "key": "2hop__199513_13732|1",
+   "qid": "2hop__199513_13732",
+   "hop": 1,
+   "golds": [
+    "12\u201314 years old"
+   ],
+   "per_gold": {
+    "12\u201314 years old": 27
+   },
+   "R_fts5_max": 27
+  },
+  {
+   "key": "2hop__13731_801817|0",
+   "qid": "2hop__13731_801817",
+   "hop": 0,
+   "golds": [
+    "Joseph"
+   ],
+   "per_gold": {
+    "Joseph": 217834
+   },
+   "R_fts5_max": 217834
+  },
+  {
+   "key": "2hop__13731_801817|1",
+   "qid": "2hop__13731_801817",
+   "hop": 1,
+   "golds": [
+    "Nazareth"
+   ],
+   "per_gold": {
+    "Nazareth": 4674
+   },
+   "R_fts5_max": 4674
+  },
+  {
+   "key": "2hop__865961_159109|0",
+   "qid": "2hop__865961_159109",
+   "hop": 0,
+   "golds": [
+    "Cabo Verde"
+   ],
+   "per_gold": {
+    "Cabo Verde": 412
+   },
+   "R_fts5_max": 412
+  },
+  {
+   "key": "2hop__865961_159109|1",
+   "qid": "2hop__865961_159109",
+   "hop": 1,
+   "golds": [
+    "central Atlantic Ocean",
+    "Atlantic Ocean",
+    "Atlantic"
+   ],
+   "per_gold": {
+    "central Atlantic Ocean": 134,
+    "Atlantic Ocean": 17043,
+    "Atlantic": 124179
+   },
+   "R_fts5_max": 124179
+  },
+  {
+   "key": "2hop__728887_159109|0",
+   "qid": "2hop__728887_159109",
+   "hop": 0,
+   "golds": [
+    "Cabo Verde"
+   ],
+   "per_gold": {
+    "Cabo Verde": 412
+   },
+   "R_fts5_max": 412
+  },
+  {
+   "key": "2hop__728887_159109|1",
+   "qid": "2hop__728887_159109",
+   "hop": 1,
+   "golds": [
+    "central Atlantic Ocean",
+    "Atlantic Ocean",
+    "Atlantic"
+   ],
+   "per_gold": {
+    "central Atlantic Ocean": 134,
+    "Atlantic Ocean": 17043,
+    "Atlantic": 124179
+   },
+   "R_fts5_max": 124179
+  },
+  {
+   "key": "2hop__827995_159109|0",
+   "qid": "2hop__827995_159109",
+   "hop": 0,
+   "golds": [
+    "Cabo Verde"
+   ],
+   "per_gold": {
+    "Cabo Verde": 412
+   },
+   "R_fts5_max": 412
+  },
+  {
+   "key": "2hop__827995_159109|1",
+   "qid": "2hop__827995_159109",
+   "hop": 1,
+   "golds": [
+    "central Atlantic Ocean",
+    "Atlantic Ocean",
+    "Atlantic"
+   ],
+   "per_gold": {
+    "central Atlantic Ocean": 134,
+    "Atlantic Ocean": 17043,
+    "Atlantic": 124179
+   },
+   "R_fts5_max": 124179
+  },
+  {
+   "key": "2hop__159215_779396|0",
+   "qid": "2hop__159215_779396",
+   "hop": 0,
+   "golds": [
+    "James Watt"
+   ],
+   "per_gold": {
+    "James Watt": 859
+   },
+   "R_fts5_max": 859
+  },
+  {
+   "key": "2hop__159215_779396|1",
+   "qid": "2hop__159215_779396",
+   "hop": 1,
+   "golds": [
+    "University of Glasgow"
+   ],
+   "per_gold": {
+    "University of Glasgow": 3895
+   },
+   "R_fts5_max": 3895
+  },
+  {
+   "key": "2hop__119423_779396|0",
+   "qid": "2hop__119423_779396",
+   "hop": 0,
+   "golds": [
+    "James Watt"
+   ],
+   "per_gold": {
+    "James Watt": 859
+   },
+   "R_fts5_max": 859
+  },
+  {
+   "key": "2hop__119423_779396|1",
+   "qid": "2hop__119423_779396",
+   "hop": 1,
+   "golds": [
+    "University of Glasgow"
+   ],
+   "per_gold": {
+    "University of Glasgow": 3895
+   },
+   "R_fts5_max": 3895
+  },
+  {
+   "key": "2hop__115515_779396|0",
+   "qid": "2hop__115515_779396",
+   "hop": 0,
+   "golds": [
+    "James Watt"
+   ],
+   "per_gold": {
+    "James Watt": 859
+   },
+   "R_fts5_max": 859
+  },
+  {
+   "key": "2hop__115515_779396|1",
+   "qid": "2hop__115515_779396",
+   "hop": 1,
+   "golds": [
+    "University of Glasgow"
+   ],
+   "per_gold": {
+    "University of Glasgow": 3895
+   },
+   "R_fts5_max": 3895
+  },
+  {
+   "key": "2hop__665660_135481|0",
+   "qid": "2hop__665660_135481",
+   "hop": 0,
+   "golds": [
+    "Fed Cup"
+   ],
+   "per_gold": {
+    "Fed Cup": 2322
+   },
+   "R_fts5_max": 2322
+  },
+  {
+   "key": "2hop__665660_135481|1",
+   "qid": "2hop__665660_135481",
+   "hop": 1,
+   "golds": [
+    "International Tennis Federation",
+    "ITF"
+   ],
+   "per_gold": {
+    "International Tennis Federation": 556,
+    "ITF": 4388
+   },
+   "R_fts5_max": 4388
+  },
+  {
+   "key": "2hop__201704_135481|0",
+   "qid": "2hop__201704_135481",
+   "hop": 0,
+   "golds": [
+    "Fed Cup"
+   ],
+   "per_gold": {
+    "Fed Cup": 2322
+   },
+   "R_fts5_max": 2322
+  },
+  {
+   "key": "2hop__201704_135481|1",
+   "qid": "2hop__201704_135481",
+   "hop": 1,
+   "golds": [
+    "International Tennis Federation",
+    "ITF"
+   ],
+   "per_gold": {
+    "International Tennis Federation": 556,
+    "ITF": 4388
+   },
+   "R_fts5_max": 4388
+  },
+  {
+   "key": "2hop__861157_135481|0",
+   "qid": "2hop__861157_135481",
+   "hop": 0,
+   "golds": [
+    "Fed Cup"
+   ],
+   "per_gold": {
+    "Fed Cup": 2322
+   },
+   "R_fts5_max": 2322
+  },
+  {
+   "key": "2hop__861157_135481|1",
+   "qid": "2hop__861157_135481",
+   "hop": 1,
+   "golds": [
+    "International Tennis Federation",
+    "ITF"
+   ],
+   "per_gold": {
+    "International Tennis Federation": 556,
+    "ITF": 4388
+   },
+   "R_fts5_max": 4388
+  },
+  {
+   "key": "2hop__495316_660579|0",
+   "qid": "2hop__495316_660579",
+   "hop": 0,
+   "golds": [
+    "Oktibbeha County"
+   ],
+   "per_gold": {
+    "Oktibbeha County": 82
+   },
+   "R_fts5_max": 82
+  },
+  {
+   "key": "2hop__495316_660579|1",
+   "qid": "2hop__495316_660579",
+   "hop": 1,
+   "golds": [
+    "Starkville"
+   ],
+   "per_gold": {
+    "Starkville": 506
+   },
+   "R_fts5_max": 506
+  },
+  {
+   "key": "2hop__478978_124498|0",
+   "qid": "2hop__478978_124498",
+   "hop": 0,
+   "golds": [
+    "Matthieu Chedid"
+   ],
+   "per_gold": {
+    "Matthieu Chedid": 45
+   },
+   "R_fts5_max": 45
+  },
+  {
+   "key": "2hop__478978_124498|1",
+   "qid": "2hop__478978_124498",
+   "hop": 1,
+   "golds": [
+    "Louis Chedid"
+   ],
+   "per_gold": {
+    "Louis Chedid": 15
+   },
+   "R_fts5_max": 15
+  },
+  {
+   "key": "2hop__543853_124498|0",
+   "qid": "2hop__543853_124498",
+   "hop": 0,
+   "golds": [
+    "Matthieu Chedid"
+   ],
+   "per_gold": {
+    "Matthieu Chedid": 45
+   },
+   "R_fts5_max": 45
+  },
+  {
+   "key": "2hop__543853_124498|1",
+   "qid": "2hop__543853_124498",
+   "hop": 1,
+   "golds": [
+    "Louis Chedid"
+   ],
+   "per_gold": {
+    "Louis Chedid": 15
+   },
+   "R_fts5_max": 15
+  },
+  {
+   "key": "2hop__335899_124498|0",
+   "qid": "2hop__335899_124498",
+   "hop": 0,
+   "golds": [
+    "Matthieu Chedid"
+   ],
+   "per_gold": {
+    "Matthieu Chedid": 45
+   },
+   "R_fts5_max": 45
+  },
+  {
+   "key": "2hop__335899_124498|1",
+   "qid": "2hop__335899_124498",
+   "hop": 1,
+   "golds": [
+    "Louis Chedid"
+   ],
+   "per_gold": {
+    "Louis Chedid": 15
+   },
+   "R_fts5_max": 15
+  },
+  {
+   "key": "2hop__517145_367341|0",
+   "qid": "2hop__517145_367341",
+   "hop": 0,
+   "golds": [
+    "Ryan O'Neal"
+   ],
+   "per_gold": {
+    "Ryan O'Neal": 273
+   },
+   "R_fts5_max": 273
+  },
+  {
+   "key": "2hop__517145_367341|1",
+   "qid": "2hop__517145_367341",
+   "hop": 1,
+   "golds": [
+    "Tatum O'Neal"
+   ],
+   "per_gold": {
+    "Tatum O'Neal": 134
+   },
+   "R_fts5_max": 134
+  },
+  {
+   "key": "2hop__92051_827343|0",
+   "qid": "2hop__92051_827343",
+   "hop": 0,
+   "golds": [
+    "Natalie Wood"
+   ],
+   "per_gold": {
+    "Natalie Wood": 469
+   },
+   "R_fts5_max": 469
+  },
+  {
+   "key": "2hop__92051_827343|1",
+   "qid": "2hop__92051_827343",
+   "hop": 1,
+   "golds": [
+    "Lana Wood"
+   ],
+   "per_gold": {
+    "Lana Wood": 44
+   },
+   "R_fts5_max": 44
+  },
+  {
+   "key": "2hop__89764_827343|0",
+   "qid": "2hop__89764_827343",
+   "hop": 0,
+   "golds": [
+    "Natalie Wood"
+   ],
+   "per_gold": {
+    "Natalie Wood": 469
+   },
+   "R_fts5_max": 469
+  },
+  {
+   "key": "2hop__89764_827343|1",
+   "qid": "2hop__89764_827343",
+   "hop": 1,
+   "golds": [
+    "Lana Wood"
+   ],
+   "per_gold": {
+    "Lana Wood": 44
+   },
+   "R_fts5_max": 44
+  },
+  {
+   "key": "2hop__59048_827343|0",
+   "qid": "2hop__59048_827343",
+   "hop": 0,
+   "golds": [
+    "Natalie Wood"
+   ],
+   "per_gold": {
+    "Natalie Wood": 469
+   },
+   "R_fts5_max": 469
+  },
+  {
+   "key": "2hop__59048_827343|1",
+   "qid": "2hop__59048_827343",
+   "hop": 1,
+   "golds": [
+    "Lana Wood"
+   ],
+   "per_gold": {
+    "Lana Wood": 44
+   },
+   "R_fts5_max": 44
+  },
+  {
+   "key": "2hop__14121_15463|0",
+   "qid": "2hop__14121_15463",
+   "hop": 0,
+   "golds": [
+    "Compaq"
+   ],
+   "per_gold": {
+    "Compaq": 992
+   },
+   "R_fts5_max": 992
+  },
+  {
+   "key": "2hop__14121_15463|1",
+   "qid": "2hop__14121_15463",
+   "hop": 1,
+   "golds": [
+    "Hewlett Packard",
+    "Hewlett-Packard"
+   ],
+   "per_gold": {
+    "Hewlett Packard": 2970,
+    "Hewlett-Packard": 2970
+   },
+   "R_fts5_max": 2970
+  },
+  {
+   "key": "2hop__817096_15463|0",
+   "qid": "2hop__817096_15463",
+   "hop": 0,
+   "golds": [
+    "Compaq"
+   ],
+   "per_gold": {
+    "Compaq": 992
+   },
+   "R_fts5_max": 992
+  },
+  {
+   "key": "2hop__817096_15463|1",
+   "qid": "2hop__817096_15463",
+   "hop": 1,
+   "golds": [
+    "Hewlett Packard",
+    "Hewlett-Packard"
+   ],
+   "per_gold": {
+    "Hewlett Packard": 2970,
+    "Hewlett-Packard": 2970
+   },
+   "R_fts5_max": 2970
+  },
+  {
+   "key": "2hop__14095_15463|0",
+   "qid": "2hop__14095_15463",
+   "hop": 0,
+   "golds": [
+    "Compaq"
+   ],
+   "per_gold": {
+    "Compaq": 992
+   },
+   "R_fts5_max": 992
+  },
+  {
+   "key": "2hop__14095_15463|1",
+   "qid": "2hop__14095_15463",
+   "hop": 1,
+   "golds": [
+    "Hewlett Packard",
+    "Hewlett-Packard"
+   ],
+   "per_gold": {
+    "Hewlett Packard": 2970,
+    "Hewlett-Packard": 2970
+   },
+   "R_fts5_max": 2970
+  },
+  {
+   "key": "2hop__485221_544917|0",
+   "qid": "2hop__485221_544917",
+   "hop": 0,
+   "golds": [
+    "Washington Island"
+   ],
+   "per_gold": {
+    "Washington Island": 105
+   },
+   "R_fts5_max": 105
+  },
+  {
+   "key": "2hop__485221_544917|1",
+   "qid": "2hop__485221_544917",
+   "hop": 1,
+   "golds": [
+    "Lake Superior",
+    "Superior"
+   ],
+   "per_gold": {
+    "Lake Superior": 3588,
+    "Superior": 80505
+   },
+   "R_fts5_max": 80505
+  },
+  {
+   "key": "2hop__563476_61845|0",
+   "qid": "2hop__563476_61845",
+   "hop": 0,
+   "golds": [
+    "Barnsley"
+   ],
+   "per_gold": {
+    "Barnsley": 5998
+   },
+   "R_fts5_max": 5998
+  },
+  {
+   "key": "2hop__563476_61845|1",
+   "qid": "2hop__563476_61845",
+   "hop": 1,
+   "golds": [
+    "Mido"
+   ],
+   "per_gold": {
+    "Mido": 199
+   },
+   "R_fts5_max": 199
+  },
+  {
+   "key": "2hop__622308_61845|0",
+   "qid": "2hop__622308_61845",
+   "hop": 0,
+   "golds": [
+    "Barnsley"
+   ],
+   "per_gold": {
+    "Barnsley": 5998
+   },
+   "R_fts5_max": 5998
+  },
+  {
+   "key": "2hop__622308_61845|1",
+   "qid": "2hop__622308_61845",
+   "hop": 1,
+   "golds": [
+    "Mido"
+   ],
+   "per_gold": {
+    "Mido": 199
+   },
+   "R_fts5_max": 199
+  },
+  {
+   "key": "2hop__135653_669373|0",
+   "qid": "2hop__135653_669373",
+   "hop": 0,
+   "golds": [
+    "Ernst Mach"
+   ],
+   "per_gold": {
+    "Ernst Mach": 216
+   },
+   "R_fts5_max": 216
+  },
+  {
+   "key": "2hop__135653_669373|1",
+   "qid": "2hop__135653_669373",
+   "hop": 1,
+   "golds": [
+    "Charles University"
+   ],
+   "per_gold": {
+    "Charles University": 1508
+   },
+   "R_fts5_max": 1508
+  },
+  {
+   "key": "2hop__135652_669373|0",
+   "qid": "2hop__135652_669373",
+   "hop": 0,
+   "golds": [
+    "Ernst Mach"
+   ],
+   "per_gold": {
+    "Ernst Mach": 216
+   },
+   "R_fts5_max": 216
+  },
+  {
+   "key": "2hop__135652_669373|1",
+   "qid": "2hop__135652_669373",
+   "hop": 1,
+   "golds": [
+    "Charles University"
+   ],
+   "per_gold": {
+    "Charles University": 1508
+   },
+   "R_fts5_max": 1508
+  },
+  {
+   "key": "2hop__135651_669373|0",
+   "qid": "2hop__135651_669373",
+   "hop": 0,
+   "golds": [
+    "Ernst Mach"
+   ],
+   "per_gold": {
+    "Ernst Mach": 216
+   },
+   "R_fts5_max": 216
+  },
+  {
+   "key": "2hop__135651_669373|1",
+   "qid": "2hop__135651_669373",
+   "hop": 1,
+   "golds": [
+    "Charles University"
+   ],
+   "per_gold": {
+    "Charles University": 1508
+   },
+   "R_fts5_max": 1508
+  },
+  {
+   "key": "2hop__256336_714772|0",
+   "qid": "2hop__256336_714772",
+   "hop": 0,
+   "golds": [
+    "Harry Hamlin"
+   ],
+   "per_gold": {
+    "Harry Hamlin": 135
+   },
+   "R_fts5_max": 135
+  },
+  {
+   "key": "2hop__256336_714772|1",
+   "qid": "2hop__256336_714772",
+   "hop": 1,
+   "golds": [
+    "Lisa Rinna"
+   ],
+   "per_gold": {
+    "Lisa Rinna": 81
+   },
+   "R_fts5_max": 81
+  },
+  {
+   "key": "2hop__199513_801817|0",
+   "qid": "2hop__199513_801817",
+   "hop": 0,
+   "golds": [
+    "Joseph"
+   ],
+   "per_gold": {
+    "Joseph": 217834
+   },
+   "R_fts5_max": 217834
+  },
+  {
+   "key": "2hop__199513_801817|1",
+   "qid": "2hop__199513_801817",
+   "hop": 1,
+   "golds": [
+    "Nazareth"
+   ],
+   "per_gold": {
+    "Nazareth": 4674
+   },
+   "R_fts5_max": 4674
+  },
+  {
+   "key": "2hop__391857_162018|0",
+   "qid": "2hop__391857_162018",
+   "hop": 0,
+   "golds": [
+    "Andrew Lang"
+   ],
+   "per_gold": {
+    "Andrew Lang": 695
+   },
+   "R_fts5_max": 695
+  },
+  {
+   "key": "2hop__391857_162018|1",
+   "qid": "2hop__391857_162018",
+   "hop": 1,
+   "golds": [
+    "1912"
+   ],
+   "per_gold": {
+    "1912": 94744
+   },
+   "R_fts5_max": 94744
+  },
+  {
+   "key": "2hop__645448_77615|0",
+   "qid": "2hop__645448_77615",
+   "hop": 0,
+   "golds": [
+    "University of the Philippines"
+   ],
+   "per_gold": {
+    "University of the Philippines": 3216
+   },
+   "R_fts5_max": 3216
+  },
+  {
+   "key": "2hop__645448_77615|1",
+   "qid": "2hop__645448_77615",
+   "hop": 1,
+   "golds": [
+    "1912"
+   ],
+   "per_gold": {
+    "1912": 94744
+   },
+   "R_fts5_max": 94744
+  },
+  {
+   "key": "2hop__123104_77615|0",
+   "qid": "2hop__123104_77615",
+   "hop": 0,
+   "golds": [
+    "University of the Philippines"
+   ],
+   "per_gold": {
+    "University of the Philippines": 3216
+   },
+   "R_fts5_max": 3216
+  },
+  {
+   "key": "2hop__123104_77615|1",
+   "qid": "2hop__123104_77615",
+   "hop": 1,
+   "golds": [
+    "1912"
+   ],
+   "per_gold": {
+    "1912": 94744
+   },
+   "R_fts5_max": 94744
+  },
+  {
+   "key": "2hop__701525_342810|0",
+   "qid": "2hop__701525_342810",
+   "hop": 0,
+   "golds": [
+    "Falls County"
+   ],
+   "per_gold": {
+    "Falls County": 171
+   },
+   "R_fts5_max": 171
+  },
+  {
+   "key": "2hop__701525_342810|1",
+   "qid": "2hop__701525_342810",
+   "hop": 1,
+   "golds": [
+    "Bell County"
+   ],
+   "per_gold": {
+    "Bell County": 295
+   },
+   "R_fts5_max": 295
+  },
+  {
+   "key": "2hop__668407_683671|0",
+   "qid": "2hop__668407_683671",
+   "hop": 0,
+   "golds": [
+    "Yang Pu"
+   ],
+   "per_gold": {
+    "Yang Pu": 162
+   },
+   "R_fts5_max": 162
+  },
+  {
+   "key": "2hop__668407_683671|1",
+   "qid": "2hop__668407_683671",
+   "hop": 1,
+   "golds": [
+    "Yang Xingmi"
+   ],
+   "per_gold": {
+    "Yang Xingmi": 287
+   },
+   "R_fts5_max": 287
+  },
+  {
+   "key": "2hop__286093_361551|0",
+   "qid": "2hop__286093_361551",
+   "hop": 0,
+   "golds": [
+    "Lynn Haven"
+   ],
+   "per_gold": {
+    "Lynn Haven": 62
+   },
+   "R_fts5_max": 62
+  },
+  {
+   "key": "2hop__286093_361551|1",
+   "qid": "2hop__286093_361551",
+   "hop": 1,
+   "golds": [
+    "Bay County",
+    "Bay County, Florida"
+   ],
+   "per_gold": {
+    "Bay County": 547,
+    "Bay County, Florida": 59
+   },
+   "R_fts5_max": 547
+  },
+  {
+   "key": "2hop__124592_402641|0",
+   "qid": "2hop__124592_402641",
+   "hop": 0,
+   "golds": [
+    "Chiang Ching-kuo"
+   ],
+   "per_gold": {
+    "Chiang Ching-kuo": 373
+   },
+   "R_fts5_max": 373
+  },
+  {
+   "key": "2hop__124592_402641|1",
+   "qid": "2hop__124592_402641",
+   "hop": 1,
+   "golds": [
+    "Chiang Hsiao-wu",
+    "Alex Chiang"
+   ],
+   "per_gold": {
+    "Chiang Hsiao-wu": 12,
+    "Alex Chiang": 2
+   },
+   "R_fts5_max": 12
+  },
+  {
+   "key": "2hop__256553_617289|0",
+   "qid": "2hop__256553_617289",
+   "hop": 0,
+   "golds": [
+    "Liu Yan"
+   ],
+   "per_gold": {
+    "Liu Yan": 341
+   },
+   "R_fts5_max": 341
+  },
+  {
+   "key": "2hop__256553_617289|1",
+   "qid": "2hop__256553_617289",
+   "hop": 1,
+   "golds": [
+    "Liu Yin"
+   ],
+   "per_gold": {
+    "Liu Yin": 130
+   },
+   "R_fts5_max": 130
+  },
+  {
+   "key": "2hop__124412_402641|0",
+   "qid": "2hop__124412_402641",
+   "hop": 0,
+   "golds": [
+    "Chiang Ching-kuo"
+   ],
+   "per_gold": {
+    "Chiang Ching-kuo": 373
+   },
+   "R_fts5_max": 373
+  },
+  {
+   "key": "2hop__124412_402641|1",
+   "qid": "2hop__124412_402641",
+   "hop": 1,
+   "golds": [
+    "Chiang Hsiao-wu",
+    "Alex Chiang"
+   ],
+   "per_gold": {
+    "Chiang Hsiao-wu": 12,
+    "Alex Chiang": 2
+   },
+   "R_fts5_max": 12
+  },
+  {
+   "key": "2hop__706637_93362|0",
+   "qid": "2hop__706637_93362",
+   "hop": 0,
+   "golds": [
+    "Ajay Devgan"
+   ],
+   "per_gold": {
+    "Ajay Devgan": 195
+   },
+   "R_fts5_max": 195
+  },
+  {
+   "key": "2hop__706637_93362|1",
+   "qid": "2hop__706637_93362",
+   "hop": 1,
+   "golds": [
+    "Yeh Raaste Hain Pyaar Ke"
+   ],
+   "per_gold": {
+    "Yeh Raaste Hain Pyaar Ke": 9
+   },
+   "R_fts5_max": 9
+  },
+  {
+   "key": "2hop__780652_93362|0",
+   "qid": "2hop__780652_93362",
+   "hop": 0,
+   "golds": [
+    "Ajay Devgan"
+   ],
+   "per_gold": {
+    "Ajay Devgan": 195
+   },
+   "R_fts5_max": 195
+  },
+  {
+   "key": "2hop__780652_93362|1",
+   "qid": "2hop__780652_93362",
+   "hop": 1,
+   "golds": [
+    "Yeh Raaste Hain Pyaar Ke"
+   ],
+   "per_gold": {
+    "Yeh Raaste Hain Pyaar Ke": 9
+   },
+   "R_fts5_max": 9
+  },
+  {
+   "key": "2hop__771727_93362|0",
+   "qid": "2hop__771727_93362",
+   "hop": 0,
+   "golds": [
+    "Ajay Devgan"
+   ],
+   "per_gold": {
+    "Ajay Devgan": 195
+   },
+   "R_fts5_max": 195
+  },
+  {
+   "key": "2hop__771727_93362|1",
+   "qid": "2hop__771727_93362",
+   "hop": 1,
+   "golds": [
+    "Yeh Raaste Hain Pyaar Ke"
+   ],
+   "per_gold": {
+    "Yeh Raaste Hain Pyaar Ke": 9
+   },
+   "R_fts5_max": 9
+  },
+  {
+   "key": "2hop__499003_853511|0",
+   "qid": "2hop__499003_853511",
+   "hop": 0,
+   "golds": [
+    "Surfer Blood"
+   ],
+   "per_gold": {
+    "Surfer Blood": 43
+   },
+   "R_fts5_max": 43
+  },
+  {
+   "key": "2hop__499003_853511|1",
+   "qid": "2hop__499003_853511",
+   "hop": 1,
+   "golds": [
+    "Kanine Records"
+   ],
+   "per_gold": {
+    "Kanine Records": 48
+   },
+   "R_fts5_max": 48
+  },
+  {
+   "key": "2hop__822965_165304|0",
+   "qid": "2hop__822965_165304",
+   "hop": 0,
+   "golds": [
+    "Bernard Braden"
+   ],
+   "per_gold": {
+    "Bernard Braden": 45
+   },
+   "R_fts5_max": 45
+  },
+  {
+   "key": "2hop__822965_165304|1",
+   "qid": "2hop__822965_165304",
+   "hop": 1,
+   "golds": [
+    "Kim Braden"
+   ],
+   "per_gold": {
+    "Kim Braden": 6
+   },
+   "R_fts5_max": 6
+  },
+  {
+   "key": "2hop__156085_436709|0",
+   "qid": "2hop__156085_436709",
+   "hop": 0,
+   "golds": [
+    "Minnie Mouse"
+   ],
+   "per_gold": {
+    "Minnie Mouse": 303
+   },
+   "R_fts5_max": 303
+  },
+  {
+   "key": "2hop__156085_436709|1",
+   "qid": "2hop__156085_436709",
+   "hop": 1,
+   "golds": [
+    "Walt Disney"
+   ],
+   "per_gold": {
+    "Walt Disney": 15360
+   },
+   "R_fts5_max": 15360
+  },
+  {
+   "key": "2hop__31585_61048|0",
+   "qid": "2hop__31585_61048",
+   "hop": 0,
+   "golds": [
+    "Los Alamos"
+   ],
+   "per_gold": {
+    "Los Alamos": 2770
+   },
+   "R_fts5_max": 2770
+  },
+  {
+   "key": "2hop__31585_61048|1",
+   "qid": "2hop__31585_61048",
+   "hop": 1,
+   "golds": [
+    "Robert Oppenheimer",
+    "J. Robert Oppenheimer"
+   ],
+   "per_gold": {
+    "Robert Oppenheimer": 628,
+    "J. Robert Oppenheimer": 385
+   },
+   "R_fts5_max": 628
+  },
+  {
+   "key": "2hop__94507_654855|0",
+   "qid": "2hop__94507_654855",
+   "hop": 0,
+   "golds": [
+    "Eugene V. Debs"
+   ],
+   "per_gold": {
+    "Eugene V. Debs": 418
+   },
+   "R_fts5_max": 418
+  },
+  {
+   "key": "2hop__94507_654855|1",
+   "qid": "2hop__94507_654855",
+   "hop": 1,
+   "golds": [
+    "Socialist Party of America",
+    "Democrat",
+    "Democratic Party"
+   ],
+   "per_gold": {
+    "Socialist Party of America": 1049,
+    "Democrat": 255790,
+    "Democratic Party": 53199
+   },
+   "R_fts5_max": 255790
+  },
+  {
+   "key": "2hop__82858_654855|0",
+   "qid": "2hop__82858_654855",
+   "hop": 0,
+   "golds": [
+    "Eugene V. Debs"
+   ],
+   "per_gold": {
+    "Eugene V. Debs": 418
+   },
+   "R_fts5_max": 418
+  },
+  {
+   "key": "2hop__82858_654855|1",
+   "qid": "2hop__82858_654855",
+   "hop": 1,
+   "golds": [
+    "Socialist Party of America",
+    "Democrat",
+    "Democratic Party"
+   ],
+   "per_gold": {
+    "Socialist Party of America": 1049,
+    "Democrat": 255790,
+    "Democratic Party": 53199
+   },
+   "R_fts5_max": 255790
+  },
+  {
+   "key": "2hop__62823_654855|0",
+   "qid": "2hop__62823_654855",
+   "hop": 0,
+   "golds": [
+    "Eugene V. Debs"
+   ],
+   "per_gold": {
+    "Eugene V. Debs": 418
+   },
+   "R_fts5_max": 418
+  },
+  {
+   "key": "2hop__62823_654855|1",
+   "qid": "2hop__62823_654855",
+   "hop": 1,
+   "golds": [
+    "Socialist Party of America",
+    "Democrat",
+    "Democratic Party"
+   ],
+   "per_gold": {
+    "Socialist Party of America": 1049,
+    "Democrat": 255790,
+    "Democratic Party": 53199
+   },
+   "R_fts5_max": 255790
+  },
+  {
+   "key": "2hop__827755_156034|0",
+   "qid": "2hop__827755_156034",
+   "hop": 0,
+   "golds": [
+    "Nelson River"
+   ],
+   "per_gold": {
+    "Nelson River": 313
+   },
+   "R_fts5_max": 313
+  },
+  {
+   "key": "2hop__827755_156034|1",
+   "qid": "2hop__827755_156034",
+   "hop": 1,
+   "golds": [
+    "Hudson's Bay",
+    "Hudson Bay"
+   ],
+   "per_gold": {
+    "Hudson's Bay": 3817,
+    "Hudson Bay": 2113
+   },
+   "R_fts5_max": 3817
+  },
+  {
+   "key": "2hop__800166_156034|0",
+   "qid": "2hop__800166_156034",
+   "hop": 0,
+   "golds": [
+    "Nelson River"
+   ],
+   "per_gold": {
+    "Nelson River": 313
+   },
+   "R_fts5_max": 313
+  },
+  {
+   "key": "2hop__800166_156034|1",
+   "qid": "2hop__800166_156034",
+   "hop": 1,
+   "golds": [
+    "Hudson's Bay",
+    "Hudson Bay"
+   ],
+   "per_gold": {
+    "Hudson's Bay": 3817,
+    "Hudson Bay": 2113
+   },
+   "R_fts5_max": 3817
+  },
+  {
+   "key": "2hop__742831_156034|0",
+   "qid": "2hop__742831_156034",
+   "hop": 0,
+   "golds": [
+    "Nelson River"
+   ],
+   "per_gold": {
+    "Nelson River": 313
+   },
+   "R_fts5_max": 313
+  },
+  {
+   "key": "2hop__742831_156034|1",
+   "qid": "2hop__742831_156034",
+   "hop": 1,
+   "golds": [
+    "Hudson's Bay",
+    "Hudson Bay",
+    "HB"
+   ],
+   "per_gold": {
+    "Hudson's Bay": 3817,
+    "Hudson Bay": 2113
+   },
+   "R_fts5_max": 3817
+  },
+  {
+   "key": "2hop__50910_177869|0",
+   "qid": "2hop__50910_177869",
+   "hop": 0,
+   "golds": [
+    "Frederick Douglass"
+   ],
+   "per_gold": {
+    "Frederick Douglass": 1457
+   },
+   "R_fts5_max": 1457
+  },
+  {
+   "key": "2hop__50910_177869|1",
+   "qid": "2hop__50910_177869",
+   "hop": 1,
+   "golds": [
+    "Helen Pitts Douglass"
+   ],
+   "per_gold": {
+    "Helen Pitts Douglass": 13
+   },
+   "R_fts5_max": 13
+  },
+  {
+   "key": "2hop__82270_177869|0",
+   "qid": "2hop__82270_177869",
+   "hop": 0,
+   "golds": [
+    "Frederick Douglass"
+   ],
+   "per_gold": {
+    "Frederick Douglass": 1457
+   },
+   "R_fts5_max": 1457
+  },
+  {
+   "key": "2hop__82270_177869|1",
+   "qid": "2hop__82270_177869",
+   "hop": 1,
+   "golds": [
+    "Helen Pitts Douglass"
+   ],
+   "per_gold": {
+    "Helen Pitts Douglass": 13
+   },
+   "R_fts5_max": 13
+  },
+  {
+   "key": "2hop__76314_177869|0",
+   "qid": "2hop__76314_177869",
+   "hop": 0,
+   "golds": [
+    "Frederick Douglass"
+   ],
+   "per_gold": {
+    "Frederick Douglass": 1457
+   },
+   "R_fts5_max": 1457
+  },
+  {
+   "key": "2hop__76314_177869|1",
+   "qid": "2hop__76314_177869",
+   "hop": 1,
+   "golds": [
+    "Helen Pitts Douglass"
+   ],
+   "per_gold": {
+    "Helen Pitts Douglass": 13
+   },
+   "R_fts5_max": 13
+  },
+  {
+   "key": "2hop__401710_456439|0",
+   "qid": "2hop__401710_456439",
+   "hop": 0,
+   "golds": [
+    "Taylor Hackford"
+   ],
+   "per_gold": {
+    "Taylor Hackford": 122
+   },
+   "R_fts5_max": 122
+  },
+  {
+   "key": "2hop__401710_456439|1",
+   "qid": "2hop__401710_456439",
+   "hop": 1,
+   "golds": [
+    "Helen Mirren"
+   ],
+   "per_gold": {
+    "Helen Mirren": 718
+   },
+   "R_fts5_max": 718
+  },
+  {
+   "key": "2hop__613959_135844|0",
+   "qid": "2hop__613959_135844",
+   "hop": 0,
+   "golds": [
+    "Tolyatti"
+   ],
+   "per_gold": {
+    "Tolyatti": 241
+   },
+   "R_fts5_max": 241
+  },
+  {
+   "key": "2hop__613959_135844|1",
+   "qid": "2hop__613959_135844",
+   "hop": 1,
+   "golds": [
+    "Palmiro Togliatti"
+   ],
+   "per_gold": {
+    "Palmiro Togliatti": 128
+   },
+   "R_fts5_max": 128
+  },
+  {
+   "key": "2hop__258940_135844|0",
+   "qid": "2hop__258940_135844",
+   "hop": 0,
+   "golds": [
+    "Tolyatti"
+   ],
+   "per_gold": {
+    "Tolyatti": 241
+   },
+   "R_fts5_max": 241
+  },
+  {
+   "key": "2hop__258940_135844|1",
+   "qid": "2hop__258940_135844",
+   "hop": 1,
+   "golds": [
+    "Palmiro Togliatti"
+   ],
+   "per_gold": {
+    "Palmiro Togliatti": 128
+   },
+   "R_fts5_max": 128
+  },
+  {
+   "key": "2hop__747894_135844|0",
+   "qid": "2hop__747894_135844",
+   "hop": 0,
+   "golds": [
+    "Tolyatti"
+   ],
+   "per_gold": {
+    "Tolyatti": 241
+   },
+   "R_fts5_max": 241
+  },
+  {
+   "key": "2hop__747894_135844|1",
+   "qid": "2hop__747894_135844",
+   "hop": 1,
+   "golds": [
+    "Palmiro Togliatti"
+   ],
+   "per_gold": {
+    "Palmiro Togliatti": 128
+   },
+   "R_fts5_max": 128
+  },
+  {
+   "key": "2hop__16581_16525|0",
+   "qid": "2hop__16581_16525",
+   "hop": 0,
+   "golds": [
+    "Mu'awiyah"
+   ],
+   "per_gold": {
+    "Mu'awiyah": 213
+   },
+   "R_fts5_max": 213
+  },
+  {
+   "key": "2hop__16581_16525|1",
+   "qid": "2hop__16581_16525",
+   "hop": 1,
+   "golds": [
+    "661"
+   ],
+   "per_gold": {
+    "661": 2575
+   },
+   "R_fts5_max": 2575
+  },
+  {
+   "key": "2hop__640262_122868|0",
+   "qid": "2hop__640262_122868",
+   "hop": 0,
+   "golds": [
+    "Pierre Berton"
+   ],
+   "per_gold": {
+    "Pierre Berton": 195
+   },
+   "R_fts5_max": 195
+  },
+  {
+   "key": "2hop__640262_122868|1",
+   "qid": "2hop__640262_122868",
+   "hop": 1,
+   "golds": [
+    "University of British Columbia",
+    "The University of British Columbia"
+   ],
+   "per_gold": {
+    "University of British Columbia": 4412,
+    "The University of British Columbia": 3725
+   },
+   "R_fts5_max": 4412
+  },
+  {
+   "key": "2hop__632234_122868|0",
+   "qid": "2hop__632234_122868",
+   "hop": 0,
+   "golds": [
+    "Pierre Berton"
+   ],
+   "per_gold": {
+    "Pierre Berton": 195
+   },
+   "R_fts5_max": 195
+  },
+  {
+   "key": "2hop__632234_122868|1",
+   "qid": "2hop__632234_122868",
+   "hop": 1,
+   "golds": [
+    "University of British Columbia",
+    "The University of British Columbia"
+   ],
+   "per_gold": {
+    "University of British Columbia": 4412,
+    "The University of British Columbia": 3725
+   },
+   "R_fts5_max": 4412
+  },
+  {
+   "key": "2hop__849534_122868|0",
+   "qid": "2hop__849534_122868",
+   "hop": 0,
+   "golds": [
+    "Pierre Berton"
+   ],
+   "per_gold": {
+    "Pierre Berton": 195
+   },
+   "R_fts5_max": 195
+  },
+  {
+   "key": "2hop__849534_122868|1",
+   "qid": "2hop__849534_122868",
+   "hop": 1,
+   "golds": [
+    "University of British Columbia",
+    "The University of British Columbia"
+   ],
+   "per_gold": {
+    "University of British Columbia": 4412,
+    "The University of British Columbia": 3725
+   },
+   "R_fts5_max": 4412
+  },
+  {
+   "key": "2hop__83460_456238|0",
+   "qid": "2hop__83460_456238",
+   "hop": 0,
+   "golds": [
+    "Sam Houston"
+   ],
+   "per_gold": {
+    "Sam Houston": 2998
+   },
+   "R_fts5_max": 2998
+  },
+  {
+   "key": "2hop__83460_456238|1",
+   "qid": "2hop__83460_456238",
+   "hop": 1,
+   "golds": [
+    "United States National Forest",
+    "forest",
+    "forests",
+    "Forest",
+    "National Forest"
+   ],
+   "per_gold": {
+    "United States National Forest": 98,
+    "forest": 224518,
+    "forests": 224518,
+    "Forest": 224518,
+    "National Forest": 12238
+   },
+   "R_fts5_max": 224518
+  },
+  {
+   "key": "2hop__89991_58067|0",
+   "qid": "2hop__89991_58067",
+   "hop": 0,
+   "golds": [
+    "Bharat Ratna"
+   ],
+   "per_gold": {
+    "Bharat Ratna": 306
+   },
+   "R_fts5_max": 306
+  },
+  {
+   "key": "2hop__89991_58067|1",
+   "qid": "2hop__89991_58067",
+   "hop": 1,
+   "golds": [
+    "A.P.J. Abdul Kalam",
+    "A. P. J. Abdul Kalam",
+    "Abdul Kalam",
+    "Kalam",
+    "Avul Pakir Jainulabdeen Abdul Kalam"
+   ],
+   "per_gold": {
+    "A.P.J. Abdul Kalam": 543,
+    "A. P. J. Abdul Kalam": 543,
+    "Abdul Kalam": 898,
+    "Kalam": 2220,
+    "Avul Pakir Jainulabdeen Abdul Kalam": 3
+   },
+   "R_fts5_max": 2220
+  },
+  {
+   "key": "2hop__160223_58067|0",
+   "qid": "2hop__160223_58067",
+   "hop": 0,
+   "golds": [
+    "Bharat Ratna"
+   ],
+   "per_gold": {
+    "Bharat Ratna": 306
+   },
+   "R_fts5_max": 306
+  },
+  {
+   "key": "2hop__160223_58067|1",
+   "qid": "2hop__160223_58067",
+   "hop": 1,
+   "golds": [
+    "A.P.J. Abdul Kalam",
+    "A. P. J. Abdul Kalam",
+    "Abdul Kalam",
+    "Kalam",
+    "Avul Pakir Jainulabdeen Abdul Kalam"
+   ],
+   "per_gold": {
+    "A.P.J. Abdul Kalam": 543,
+    "A. P. J. Abdul Kalam": 543,
+    "Abdul Kalam": 898,
+    "Kalam": 2220,
+    "Avul Pakir Jainulabdeen Abdul Kalam": 3
+   },
+   "R_fts5_max": 2220
+  },
+  {
+   "key": "2hop__158010_58067|0",
+   "qid": "2hop__158010_58067",
+   "hop": 0,
+   "golds": [
+    "Bharat Ratna"
+   ],
+   "per_gold": {
+    "Bharat Ratna": 306
+   },
+   "R_fts5_max": 306
+  },
+  {
+   "key": "2hop__158010_58067|1",
+   "qid": "2hop__158010_58067",
+   "hop": 1,
+   "golds": [
+    "A.P.J. Abdul Kalam",
+    "A. P. J. Abdul Kalam",
+    "Abdul Kalam",
+    "Kalam",
+    "Avul Pakir Jainulabdeen Abdul Kalam"
+   ],
+   "per_gold": {
+    "A.P.J. Abdul Kalam": 543,
+    "A. P. J. Abdul Kalam": 543,
+    "Abdul Kalam": 898,
+    "Kalam": 2220,
+    "Avul Pakir Jainulabdeen Abdul Kalam": 3
+   },
+   "R_fts5_max": 2220
+  },
+  {
+   "key": "2hop__439614_349102|0",
+   "qid": "2hop__439614_349102",
+   "hop": 0,
+   "golds": [
+    "Bai Yun"
+   ],
+   "per_gold": {
+    "Bai Yun": 36
+   },
+   "R_fts5_max": 36
+  },
+  {
+   "key": "2hop__439614_349102|1",
+   "qid": "2hop__439614_349102",
+   "hop": 1,
+   "golds": [
+    "panda",
+    "giant panda",
+    "Giant panda"
+   ],
+   "per_gold": {
+    "panda": 4841,
+    "giant panda": 655,
+    "Giant panda": 655
+   },
+   "R_fts5_max": 4841
+  },
+  {
+   "key": "2hop__747758_58067|0",
+   "qid": "2hop__747758_58067",
+   "hop": 0,
+   "golds": [
+    "Bharat Ratna"
+   ],
+   "per_gold": {
+    "Bharat Ratna": 306
+   },
+   "R_fts5_max": 306
+  },
+  {
+   "key": "2hop__747758_58067|1",
+   "qid": "2hop__747758_58067",
+   "hop": 1,
+   "golds": [
+    "A.P.J. Abdul Kalam",
+    "A. P. J. Abdul Kalam",
+    "Abdul Kalam",
+    "Kalam",
+    "Avul Pakir Jainulabdeen Abdul Kalam"
+   ],
+   "per_gold": {
+    "A.P.J. Abdul Kalam": 543,
+    "A. P. J. Abdul Kalam": 543,
+    "Abdul Kalam": 898,
+    "Kalam": 2220,
+    "Avul Pakir Jainulabdeen Abdul Kalam": 3
+   },
+   "R_fts5_max": 2220
+  },
+  {
+   "key": "2hop__77775_162341|0",
+   "qid": "2hop__77775_162341",
+   "hop": 0,
+   "golds": [
+    "Philip Seymour Hoffman"
+   ],
+   "per_gold": {
+    "Philip Seymour Hoffman": 431
+   },
+   "R_fts5_max": 431
+  },
+  {
+   "key": "2hop__77775_162341|1",
+   "qid": "2hop__77775_162341",
+   "hop": 1,
+   "golds": [
+    "nominated for an Academy Award for Best Supporting Actor",
+    "Academy Award for Best Supporting Actor"
+   ],
+   "per_gold": {
+    "nominated for an Academy Award for Best Supporting Actor": 98,
+    "Academy Award for Best Supporting Actor": 604
+   },
+   "R_fts5_max": 604
+  },
+  {
+   "key": "2hop__55966_162341|0",
+   "qid": "2hop__55966_162341",
+   "hop": 0,
+   "golds": [
+    "Philip Seymour Hoffman"
+   ],
+   "per_gold": {
+    "Philip Seymour Hoffman": 431
+   },
+   "R_fts5_max": 431
+  },
+  {
+   "key": "2hop__55966_162341|1",
+   "qid": "2hop__55966_162341",
+   "hop": 1,
+   "golds": [
+    "nominated for an Academy Award for Best Supporting Actor",
+    "Academy Award for Best Supporting Actor"
+   ],
+   "per_gold": {
+    "nominated for an Academy Award for Best Supporting Actor": 98,
+    "Academy Award for Best Supporting Actor": 604
+   },
+   "R_fts5_max": 604
+  },
+  {
+   "key": "2hop__43776_162341|0",
+   "qid": "2hop__43776_162341",
+   "hop": 0,
+   "golds": [
+    "Philip Seymour Hoffman"
+   ],
+   "per_gold": {
+    "Philip Seymour Hoffman": 431
+   },
+   "R_fts5_max": 431
+  },
+  {
+   "key": "2hop__43776_162341|1",
+   "qid": "2hop__43776_162341",
+   "hop": 1,
+   "golds": [
+    "nominated for an Academy Award for Best Supporting Actor",
+    "Academy Award for Best Supporting Actor"
+   ],
+   "per_gold": {
+    "nominated for an Academy Award for Best Supporting Actor": 98,
+    "Academy Award for Best Supporting Actor": 604
+   },
+   "R_fts5_max": 604
+  },
+  {
+   "key": "2hop__703493_162341|0",
+   "qid": "2hop__703493_162341",
+   "hop": 0,
+   "golds": [
+    "Philip Seymour Hoffman"
+   ],
+   "per_gold": {
+    "Philip Seymour Hoffman": 431
+   },
+   "R_fts5_max": 431
+  },
+  {
+   "key": "2hop__703493_162341|1",
+   "qid": "2hop__703493_162341",
+   "hop": 1,
+   "golds": [
+    "nominated for an Academy Award for Best Supporting Actor",
+    "Academy Award for Best Supporting Actor"
+   ],
+   "per_gold": {
+    "nominated for an Academy Award for Best Supporting Actor": 98,
+    "Academy Award for Best Supporting Actor": 604
+   },
+   "R_fts5_max": 604
+  },
+  {
+   "key": "2hop__153573_44085|0",
+   "qid": "2hop__153573_44085",
+   "hop": 0,
+   "golds": [
+    "Mickey Mouse"
+   ],
+   "per_gold": {
+    "Mickey Mouse": 2814
+   },
+   "R_fts5_max": 2814
+  },
+  {
+   "key": "2hop__153573_44085|1",
+   "qid": "2hop__153573_44085",
+   "hop": 1,
+   "golds": [
+    "The Mickey Mouse Club"
+   ],
+   "per_gold": {
+    "The Mickey Mouse Club": 324
+   },
+   "R_fts5_max": 324
+  },
+  {
+   "key": "2hop__153573_109006|0",
+   "qid": "2hop__153573_109006",
+   "hop": 0,
+   "golds": [
+    "Mickey Mouse"
+   ],
+   "per_gold": {
+    "Mickey Mouse": 2814
+   },
+   "R_fts5_max": 2814
+  },
+  {
+   "key": "2hop__153573_109006|1",
+   "qid": "2hop__153573_109006",
+   "hop": 1,
+   "golds": [
+    "Walt Disney",
+    "Ub Iwerks"
+   ],
+   "per_gold": {
+    "Walt Disney": 15360,
+    "Ub Iwerks": 215
+   },
+   "R_fts5_max": 15360
+  },
+  {
+   "key": "2hop__153573_45901|0",
+   "qid": "2hop__153573_45901",
+   "hop": 0,
+   "golds": [
+    "Mickey Mouse"
+   ],
+   "per_gold": {
+    "Mickey Mouse": 2814
+   },
+   "R_fts5_max": 2814
+  },
+  {
+   "key": "2hop__153573_45901|1",
+   "qid": "2hop__153573_45901",
+   "hop": 1,
+   "golds": [
+    "Walt Disney"
+   ],
+   "per_gold": {
+    "Walt Disney": 15360
+   },
+   "R_fts5_max": 15360
+  },
+  {
+   "key": "2hop__551235_310309|0",
+   "qid": "2hop__551235_310309",
+   "hop": 0,
+   "golds": [
+    "Edwin Henry Landseer"
+   ],
+   "per_gold": {
+    "Edwin Henry Landseer": 36
+   },
+   "R_fts5_max": 36
+  },
+  {
+   "key": "2hop__551235_310309|1",
+   "qid": "2hop__551235_310309",
+   "hop": 1,
+   "golds": [
+    "Edwin Landseer Lutyens",
+    "Sir Edwin Landseer Lutyens",
+    "Edwin Lutyens"
+   ],
+   "per_gold": {
+    "Edwin Landseer Lutyens": 15,
+    "Sir Edwin Landseer Lutyens": 8,
+    "Edwin Lutyens": 773
+   },
+   "R_fts5_max": 773
+  },
+  {
+   "key": "2hop__7046_44085|0",
+   "qid": "2hop__7046_44085",
+   "hop": 0,
+   "golds": [
+    "Mickey Mouse"
+   ],
+   "per_gold": {
+    "Mickey Mouse": 2814
+   },
+   "R_fts5_max": 2814
+  },
+  {
+   "key": "2hop__7046_44085|1",
+   "qid": "2hop__7046_44085",
+   "hop": 1,
+   "golds": [
+    "The Mickey Mouse Club"
+   ],
+   "per_gold": {
+    "The Mickey Mouse Club": 324
+   },
+   "R_fts5_max": 324
+  },
+  {
+   "key": "2hop__488811_30078|0",
+   "qid": "2hop__488811_30078",
+   "hop": 0,
+   "golds": [
+    "East Prussia"
+   ],
+   "per_gold": {
+    "East Prussia": 3428
+   },
+   "R_fts5_max": 3428
+  },
+  {
+   "key": "2hop__488811_30078|1",
+   "qid": "2hop__488811_30078",
+   "hop": 1,
+   "golds": [
+    "Russian troops"
+   ],
+   "per_gold": {
+    "Russian troops": 3211
+   },
+   "R_fts5_max": 3211
+  },
+  {
+   "key": "2hop__150866_11402|0",
+   "qid": "2hop__150866_11402",
+   "hop": 0,
+   "golds": [
+    "United States Census Bureau"
+   ],
+   "per_gold": {
+    "United States Census Bureau": 40148
+   },
+   "R_fts5_max": 40148
+  },
+  {
+   "key": "2hop__150866_11402|1",
+   "qid": "2hop__150866_11402",
+   "hop": 1,
+   "golds": [
+    "17.037 square miles"
+   ],
+   "per_gold": {
+    "17.037 square miles": 1
+   },
+   "R_fts5_max": 1
+  },
+  {
+   "key": "2hop__488811_30113|0",
+   "qid": "2hop__488811_30113",
+   "hop": 0,
+   "golds": [
+    "East Prussia"
+   ],
+   "per_gold": {
+    "East Prussia": 3428
+   },
+   "R_fts5_max": 3428
+  },
+  {
+   "key": "2hop__488811_30113|1",
+   "qid": "2hop__488811_30113",
+   "hop": 1,
+   "golds": [
+    "names were replaced by new Russian names"
+   ],
+   "per_gold": {
+    "names were replaced by new Russian names": 1
+   },
+   "R_fts5_max": 1
+  },
+  {
+   "key": "2hop__488811_30110|0",
+   "qid": "2hop__488811_30110",
+   "hop": 0,
+   "golds": [
+    "East Prussia"
+   ],
+   "per_gold": {
+    "East Prussia": 3428
+   },
+   "R_fts5_max": 3428
+  },
+  {
+   "key": "2hop__488811_30110|1",
+   "qid": "2hop__488811_30110",
+   "hop": 1,
+   "golds": [
+    "expelled by the Soviet Union",
+    "the Soviet Union",
+    "Soviet Union",
+    "SU"
+   ],
+   "per_gold": {
+    "expelled by the Soviet Union": 6,
+    "the Soviet Union": 67682,
+    "Soviet Union": 80689
+   },
+   "R_fts5_max": 80689
+  },
+  {
+   "key": "2hop__40270_11402|0",
+   "qid": "2hop__40270_11402",
+   "hop": 0,
+   "golds": [
+    "United States Census Bureau"
+   ],
+   "per_gold": {
+    "United States Census Bureau": 40148
+   },
+   "R_fts5_max": 40148
+  },
+  {
+   "key": "2hop__40270_11402|1",
+   "qid": "2hop__40270_11402",
+   "hop": 1,
+   "golds": [
+    "17.037 square miles"
+   ],
+   "per_gold": {
+    "17.037 square miles": 1
+   },
+   "R_fts5_max": 1
+  },
+  {
+   "key": "2hop__847433_11402|0",
+   "qid": "2hop__847433_11402",
+   "hop": 0,
+   "golds": [
+    "United States Census Bureau"
+   ],
+   "per_gold": {
+    "United States Census Bureau": 40148
+   },
+   "R_fts5_max": 40148
+  },
+  {
+   "key": "2hop__847433_11402|1",
+   "qid": "2hop__847433_11402",
+   "hop": 1,
+   "golds": [
+    "17.037 square miles"
+   ],
+   "per_gold": {
+    "17.037 square miles": 1
+   },
+   "R_fts5_max": 1
+  },
+  {
+   "key": "2hop__208602_11402|0",
+   "qid": "2hop__208602_11402",
+   "hop": 0,
+   "golds": [
+    "United States Census Bureau"
+   ],
+   "per_gold": {
+    "United States Census Bureau": 40148
+   },
+   "R_fts5_max": 40148
+  },
+  {
+   "key": "2hop__208602_11402|1",
+   "qid": "2hop__208602_11402",
+   "hop": 1,
+   "golds": [
+    "17.037 square miles"
+   ],
+   "per_gold": {
+    "17.037 square miles": 1
+   },
+   "R_fts5_max": 1
+  },
+  {
+   "key": "2hop__574496_123283|0",
+   "qid": "2hop__574496_123283",
+   "hop": 0,
+   "golds": [
+    "John Houseman"
+   ],
+   "per_gold": {
+    "John Houseman": 337
+   },
+   "R_fts5_max": 337
+  },
+  {
+   "key": "2hop__574496_123283|1",
+   "qid": "2hop__574496_123283",
+   "hop": 1,
+   "golds": [
+    "Clifton College"
+   ],
+   "per_gold": {
+    "Clifton College": 835
+   },
+   "R_fts5_max": 835
+  },
+  {
+   "key": "2hop__8347_8311|0",
+   "qid": "2hop__8347_8311",
+   "hop": 0,
+   "golds": [
+    "Henry III"
+   ],
+   "per_gold": {
+    "Henry III": 4667
+   },
+   "R_fts5_max": 4667
+  },
+  {
+   "key": "2hop__8347_8311|1",
+   "qid": "2hop__8347_8311",
+   "hop": 1,
+   "golds": [
+    "1216"
+   ],
+   "per_gold": {
+    "1216": 1759
+   },
+   "R_fts5_max": 1759
+  },
+  {
+   "key": "2hop__71034_343058|0",
+   "qid": "2hop__71034_343058",
+   "hop": 0,
+   "golds": [
+    "Jennifer Saunders"
+   ],
+   "per_gold": {
+    "Jennifer Saunders": 299
+   },
+   "R_fts5_max": 299
+  },
+  {
+   "key": "2hop__71034_343058|1",
+   "qid": "2hop__71034_343058",
+   "hop": 1,
+   "golds": [
+    "Adrian Edmondson"
+   ],
+   "per_gold": {
+    "Adrian Edmondson": 162
+   },
+   "R_fts5_max": 162
+  },
+  {
+   "key": "2hop__109131_343058|0",
+   "qid": "2hop__109131_343058",
+   "hop": 0,
+   "golds": [
+    "Jennifer Saunders"
+   ],
+   "per_gold": {
+    "Jennifer Saunders": 299
+   },
+   "R_fts5_max": 299
+  },
+  {
+   "key": "2hop__109131_343058|1",
+   "qid": "2hop__109131_343058",
+   "hop": 1,
+   "golds": [
+    "Adrian Edmondson"
+   ],
+   "per_gold": {
+    "Adrian Edmondson": 162
+   },
+   "R_fts5_max": 162
+  },
+  {
+   "key": "2hop__56851_343058|0",
+   "qid": "2hop__56851_343058",
+   "hop": 0,
+   "golds": [
+    "Jennifer Saunders"
+   ],
+   "per_gold": {
+    "Jennifer Saunders": 299
+   },
+   "R_fts5_max": 299
+  },
+  {
+   "key": "2hop__56851_343058|1",
+   "qid": "2hop__56851_343058",
+   "hop": 1,
+   "golds": [
+    "Adrian Edmondson"
+   ],
+   "per_gold": {
+    "Adrian Edmondson": 162
+   },
+   "R_fts5_max": 162
+  },
+  {
+   "key": "2hop__14092_8311|0",
+   "qid": "2hop__14092_8311",
+   "hop": 0,
+   "golds": [
+    "Henry III"
+   ],
+   "per_gold": {
+    "Henry III": 4667
+   },
+   "R_fts5_max": 4667
+  },
+  {
+   "key": "2hop__14092_8311|1",
+   "qid": "2hop__14092_8311",
+   "hop": 1,
+   "golds": [
+    "1216"
+   ],
+   "per_gold": {
+    "1216": 1759
+   },
+   "R_fts5_max": 1759
+  },
+  {
+   "key": "2hop__422295_8311|0",
+   "qid": "2hop__422295_8311",
+   "hop": 0,
+   "golds": [
+    "Henry III"
+   ],
+   "per_gold": {
+    "Henry III": 4667
+   },
+   "R_fts5_max": 4667
+  },
+  {
+   "key": "2hop__422295_8311|1",
+   "qid": "2hop__422295_8311",
+   "hop": 1,
+   "golds": [
+    "1216"
+   ],
+   "per_gold": {
+    "1216": 1759
+   },
+   "R_fts5_max": 1759
+  },
+  {
+   "key": "2hop__176712_8311|0",
+   "qid": "2hop__176712_8311",
+   "hop": 0,
+   "golds": [
+    "Henry III"
+   ],
+   "per_gold": {
+    "Henry III": 4667
+   },
+   "R_fts5_max": 4667
+  },
+  {
+   "key": "2hop__176712_8311|1",
+   "qid": "2hop__176712_8311",
+   "hop": 1,
+   "golds": [
+    "1216"
+   ],
+   "per_gold": {
+    "1216": 1759
+   },
+   "R_fts5_max": 1759
+  },
+  {
+   "key": "2hop__159741_161674|0",
+   "qid": "2hop__159741_161674",
+   "hop": 0,
+   "golds": [
+    "Richard"
+   ],
+   "per_gold": {
+    "Richard": 272417
+   },
+   "R_fts5_max": 272417
+  },
+  {
+   "key": "2hop__159741_161674|1",
+   "qid": "2hop__159741_161674",
+   "hop": 1,
+   "golds": [
+    "October",
+    "Oct"
+   ],
+   "per_gold": {
+    "October": 977184,
+    "Oct": 8300
+   },
+   "R_fts5_max": 977184
+  },
+  {
+   "key": "2hop__159741_40169|0",
+   "qid": "2hop__159741_40169",
+   "hop": 0,
+   "golds": [
+    "Richard"
+   ],
+   "per_gold": {
+    "Richard": 272417
+   },
+   "R_fts5_max": 272417
+  },
+  {
+   "key": "2hop__159741_40169|1",
+   "qid": "2hop__159741_40169",
+   "hop": 1,
+   "golds": [
+    "1191"
+   ],
+   "per_gold": {
+    "1191": 1311
+   },
+   "R_fts5_max": 1311
+  },
+  {
+   "key": "2hop__88906_55840|0",
+   "qid": "2hop__88906_55840",
+   "hop": 0,
+   "golds": [
+    "George VI"
+   ],
+   "per_gold": {
+    "George VI": 4355
+   },
+   "R_fts5_max": 4355
+  },
+  {
+   "key": "2hop__88906_55840|1",
+   "qid": "2hop__88906_55840",
+   "hop": 1,
+   "golds": [
+    "Colin Firth"
+   ],
+   "per_gold": {
+    "Colin Firth": 595
+   },
+   "R_fts5_max": 595
+  },
+  {
+   "key": "2hop__71755_463572|0",
+   "qid": "2hop__71755_463572",
+   "hop": 0,
+   "golds": [
+    "Joni James"
+   ],
+   "per_gold": {
+    "Joni James": 61
+   },
+   "R_fts5_max": 61
+  },
+  {
+   "key": "2hop__71755_463572|1",
+   "qid": "2hop__71755_463572",
+   "hop": 1,
+   "golds": [
+    "MGM Records",
+    "MGM"
+   ],
+   "per_gold": {
+    "MGM Records": 1232,
+    "MGM": 13052
+   },
+   "R_fts5_max": 13052
+  },
+  {
+   "key": "2hop__67956_463572|0",
+   "qid": "2hop__67956_463572",
+   "hop": 0,
+   "golds": [
+    "Joni James"
+   ],
+   "per_gold": {
+    "Joni James": 61
+   },
+   "R_fts5_max": 61
+  },
+  {
+   "key": "2hop__67956_463572|1",
+   "qid": "2hop__67956_463572",
+   "hop": 1,
+   "golds": [
+    "MGM Records",
+    "MGM"
+   ],
+   "per_gold": {
+    "MGM Records": 1232,
+    "MGM": 13052
+   },
+   "R_fts5_max": 13052
+  },
+  {
+   "key": "2hop__398344_85513|0",
+   "qid": "2hop__398344_85513",
+   "hop": 0,
+   "golds": [
+    "Steven Universe"
+   ],
+   "per_gold": {
+    "Steven Universe": 387
+   },
+   "R_fts5_max": 387
+  },
+  {
+   "key": "2hop__398344_85513|1",
+   "qid": "2hop__398344_85513",
+   "hop": 1,
+   "golds": [
+    "TBD"
+   ],
+   "per_gold": {
+    "TBD": 531
+   },
+   "R_fts5_max": 531
+  },
+  {
+   "key": "2hop__42578_55840|0",
+   "qid": "2hop__42578_55840",
+   "hop": 0,
+   "golds": [
+    "George VI"
+   ],
+   "per_gold": {
+    "George VI": 4355
+   },
+   "R_fts5_max": 4355
+  },
+  {
+   "key": "2hop__42578_55840|1",
+   "qid": "2hop__42578_55840",
+   "hop": 1,
+   "golds": [
+    "Colin Firth"
+   ],
+   "per_gold": {
+    "Colin Firth": 595
+   },
+   "R_fts5_max": 595
+  },
+  {
+   "key": "2hop__28203_55840|0",
+   "qid": "2hop__28203_55840",
+   "hop": 0,
+   "golds": [
+    "George VI"
+   ],
+   "per_gold": {
+    "George VI": 4355
+   },
+   "R_fts5_max": 4355
+  },
+  {
+   "key": "2hop__28203_55840|1",
+   "qid": "2hop__28203_55840",
+   "hop": 1,
+   "golds": [
+    "Colin Firth"
+   ],
+   "per_gold": {
+    "Colin Firth": 595
+   },
+   "R_fts5_max": 595
+  },
+  {
+   "key": "2hop__64323_55840|0",
+   "qid": "2hop__64323_55840",
+   "hop": 0,
+   "golds": [
+    "George VI"
+   ],
+   "per_gold": {
+    "George VI": 4355
+   },
+   "R_fts5_max": 4355
+  },
+  {
+   "key": "2hop__64323_55840|1",
+   "qid": "2hop__64323_55840",
+   "hop": 1,
+   "golds": [
+    "Colin Firth"
+   ],
+   "per_gold": {
+    "Colin Firth": 595
+   },
+   "R_fts5_max": 595
+  },
+  {
+   "key": "2hop__85713_84469|0",
+   "qid": "2hop__85713_84469",
+   "hop": 0,
+   "golds": [
+    "Geena Davis"
+   ],
+   "per_gold": {
+    "Geena Davis": 334
+   },
+   "R_fts5_max": 334
+  },
+  {
+   "key": "2hop__85713_84469|1",
+   "qid": "2hop__85713_84469",
+   "hop": 1,
+   "golds": [
+    "Bill Pullman"
+   ],
+   "per_gold": {
+    "Bill Pullman": 242
+   },
+   "R_fts5_max": 242
+  },
+  {
+   "key": "2hop__79875_84469|0",
+   "qid": "2hop__79875_84469",
+   "hop": 0,
+   "golds": [
+    "Geena Davis"
+   ],
+   "per_gold": {
+    "Geena Davis": 334
+   },
+   "R_fts5_max": 334
+  },
+  {
+   "key": "2hop__79875_84469|1",
+   "qid": "2hop__79875_84469",
+   "hop": 1,
+   "golds": [
+    "Bill Pullman"
+   ],
+   "per_gold": {
+    "Bill Pullman": 242
+   },
+   "R_fts5_max": 242
+  },
+  {
+   "key": "2hop__79875_72187|0",
+   "qid": "2hop__79875_72187",
+   "hop": 0,
+   "golds": [
+    "Geena Davis"
+   ],
+   "per_gold": {
+    "Geena Davis": 334
+   },
+   "R_fts5_max": 334
+  },
+  {
+   "key": "2hop__79875_72187|1",
+   "qid": "2hop__79875_72187",
+   "hop": 1,
+   "golds": [
+    "Dottie Hinson"
+   ],
+   "per_gold": {
+    "Dottie Hinson": 9
+   },
+   "R_fts5_max": 9
+  },
+  {
+   "key": "2hop__85713_72187|0",
+   "qid": "2hop__85713_72187",
+   "hop": 0,
+   "golds": [
+    "Geena Davis"
+   ],
+   "per_gold": {
+    "Geena Davis": 334
+   },
+   "R_fts5_max": 334
+  },
+  {
+   "key": "2hop__85713_72187|1",
+   "qid": "2hop__85713_72187",
+   "hop": 1,
+   "golds": [
+    "Dottie Hinson"
+   ],
+   "per_gold": {
+    "Dottie Hinson": 9
+   },
+   "R_fts5_max": 9
+  },
+  {
+   "key": "2hop__204146_850295|0",
+   "qid": "2hop__204146_850295",
+   "hop": 0,
+   "golds": [
+    "Bankim Chandra Chattopadhyay"
+   ],
+   "per_gold": {
+    "Bankim Chandra Chattopadhyay": 84
+   },
+   "R_fts5_max": 84
+  },
+  {
+   "key": "2hop__204146_850295|1",
+   "qid": "2hop__204146_850295",
+   "hop": 1,
+   "golds": [
+    "Sanjib Chandra",
+    "Sanjib Chandra Chattopadhyay"
+   ],
+   "per_gold": {
+    "Sanjib Chandra": 5,
+    "Sanjib Chandra Chattopadhyay": 5
+   },
+   "R_fts5_max": 5
+  },
+  {
+   "key": "2hop__28287_89399|0",
+   "qid": "2hop__28287_89399",
+   "hop": 0,
+   "golds": [
+    "plankton"
+   ],
+   "per_gold": {
+    "plankton": 3182
+   },
+   "R_fts5_max": 3182
+  },
+  {
+   "key": "2hop__28287_89399|1",
+   "qid": "2hop__28287_89399",
+   "hop": 1,
+   "golds": [
+    "Mr. Lawrence",
+    "Doug Lawrence"
+   ],
+   "per_gold": {
+    "Mr. Lawrence": 243,
+    "Doug Lawrence": 29
+   },
+   "R_fts5_max": 243
+  },
+  {
+   "key": "2hop__84103_345851|0",
+   "qid": "2hop__84103_345851",
+   "hop": 0,
+   "golds": [
+    "Zendaya"
+   ],
+   "per_gold": {
+    "Zendaya": 270
+   },
+   "R_fts5_max": 270
+  },
+  {
+   "key": "2hop__84103_345851|1",
+   "qid": "2hop__84103_345851",
+   "hop": 1,
+   "golds": [
+    "Hollywood Records"
+   ],
+   "per_gold": {
+    "Hollywood Records": 1127
+   },
+   "R_fts5_max": 1127
+  },
+  {
+   "key": "2hop__142621_225454|0",
+   "qid": "2hop__142621_225454",
+   "hop": 0,
+   "golds": [
+    "Jordan Pruitt"
+   ],
+   "per_gold": {
+    "Jordan Pruitt": 42
+   },
+   "R_fts5_max": 42
+  },
+  {
+   "key": "2hop__142621_225454|1",
+   "qid": "2hop__142621_225454",
+   "hop": 1,
+   "golds": [
+    "Hollywood Records"
+   ],
+   "per_gold": {
+    "Hollywood Records": 1127
+   },
+   "R_fts5_max": 1127
+  },
+  {
+   "key": "2hop__86689_728109|0",
+   "qid": "2hop__86689_728109",
+   "hop": 0,
+   "golds": [
+    "James Harden"
+   ],
+   "per_gold": {
+    "James Harden": 239
+   },
+   "R_fts5_max": 239
+  },
+  {
+   "key": "2hop__86689_728109|1",
+   "qid": "2hop__86689_728109",
+   "hop": 1,
+   "golds": [
+    "Oklahoma City Thunder"
+   ],
+   "per_gold": {
+    "Oklahoma City Thunder": 1123
+   },
+   "R_fts5_max": 1123
+  },
+  {
+   "key": "2hop__38828_89399|0",
+   "qid": "2hop__38828_89399",
+   "hop": 0,
+   "golds": [
+    "plankton"
+   ],
+   "per_gold": {
+    "plankton": 3182
+   },
+   "R_fts5_max": 3182
+  },
+  {
+   "key": "2hop__38828_89399|1",
+   "qid": "2hop__38828_89399",
+   "hop": 1,
+   "golds": [
+    "Mr. Lawrence",
+    "Doug Lawrence"
+   ],
+   "per_gold": {
+    "Mr. Lawrence": 243,
+    "Doug Lawrence": 29
+   },
+   "R_fts5_max": 243
+  },
+  {
+   "key": "2hop__587048_621800|0",
+   "qid": "2hop__587048_621800",
+   "hop": 0,
+   "golds": [
+    "Senica"
+   ],
+   "per_gold": {
+    "Senica": 154
+   },
+   "R_fts5_max": 154
+  },
+  {
+   "key": "2hop__587048_621800|1",
+   "qid": "2hop__587048_621800",
+   "hop": 1,
+   "golds": [
+    "Senica District"
+   ],
+   "per_gold": {
+    "Senica District": 5
+   },
+   "R_fts5_max": 5
+  },
+  {
+   "key": "2hop__86458_20273|0",
+   "qid": "2hop__86458_20273",
+   "hop": 0,
+   "golds": [
+    "John Knox"
+   ],
+   "per_gold": {
+    "John Knox": 934
+   },
+   "R_fts5_max": 934
+  },
+  {
+   "key": "2hop__86458_20273|1",
+   "qid": "2hop__86458_20273",
+   "hop": 1,
+   "golds": [
+    "1572"
+   ],
+   "per_gold": {
+    "1572": 4631
+   },
+   "R_fts5_max": 4631
+  },
+  {
+   "key": "2hop__609313_20273|0",
+   "qid": "2hop__609313_20273",
+   "hop": 0,
+   "golds": [
+    "John Knox"
+   ],
+   "per_gold": {
+    "John Knox": 934
+   },
+   "R_fts5_max": 934
+  },
+  {
+   "key": "2hop__609313_20273|1",
+   "qid": "2hop__609313_20273",
+   "hop": 1,
+   "golds": [
+    "1572"
+   ],
+   "per_gold": {
+    "1572": 4631
+   },
+   "R_fts5_max": 4631
+  },
+  {
+   "key": "2hop__799936_20273|0",
+   "qid": "2hop__799936_20273",
+   "hop": 0,
+   "golds": [
+    "John Knox"
+   ],
+   "per_gold": {
+    "John Knox": 934
+   },
+   "R_fts5_max": 934
+  },
+  {
+   "key": "2hop__799936_20273|1",
+   "qid": "2hop__799936_20273",
+   "hop": 1,
+   "golds": [
+    "1572"
+   ],
+   "per_gold": {
+    "1572": 4631
+   },
+   "R_fts5_max": 4631
+  },
+  {
+   "key": "2hop__13986_161674|0",
+   "qid": "2hop__13986_161674",
+   "hop": 0,
+   "golds": [
+    "Richard"
+   ],
+   "per_gold": {
+    "Richard": 272417
+   },
+   "R_fts5_max": 272417
+  },
+  {
+   "key": "2hop__13986_161674|1",
+   "qid": "2hop__13986_161674",
+   "hop": 1,
+   "golds": [
+    "October",
+    "Oct"
+   ],
+   "per_gold": {
+    "October": 977184,
+    "Oct": 8300
+   },
+   "R_fts5_max": 977184
+  },
+  {
+   "key": "2hop__433694_20273|0",
+   "qid": "2hop__433694_20273",
+   "hop": 0,
+   "golds": [
+    "John Knox"
+   ],
+   "per_gold": {
+    "John Knox": 934
+   },
+   "R_fts5_max": 934
+  },
+  {
+   "key": "2hop__433694_20273|1",
+   "qid": "2hop__433694_20273",
+   "hop": 1,
+   "golds": [
+    "1572"
+   ],
+   "per_gold": {
+    "1572": 4631
+   },
+   "R_fts5_max": 4631
+  },
+  {
+   "key": "2hop__13986_40169|0",
+   "qid": "2hop__13986_40169",
+   "hop": 0,
+   "golds": [
+    "Richard"
+   ],
+   "per_gold": {
+    "Richard": 272417
+   },
+   "R_fts5_max": 272417
+  },
+  {
+   "key": "2hop__13986_40169|1",
+   "qid": "2hop__13986_40169",
+   "hop": 1,
+   "golds": [
+    "1191"
+   ],
+   "per_gold": {
+    "1191": 1311
+   },
+   "R_fts5_max": 1311
+  },
+  {
+   "key": "2hop__25344_88628|0",
+   "qid": "2hop__25344_88628",
+   "hop": 0,
+   "golds": [
+    "John Wayne"
+   ],
+   "per_gold": {
+    "John Wayne": 2971
+   },
+   "R_fts5_max": 2971
+  },
+  {
+   "key": "2hop__25344_88628|1",
+   "qid": "2hop__25344_88628",
+   "hop": 1,
+   "golds": [
+    "U.S. Marshal Rooster Cogburn",
+    "America",
+    "U.S.",
+    "the United States",
+    "United States",
+    "US"
+   ],
+   "per_gold": {
+    "U.S. Marshal Rooster Cogburn": 9,
+    "America": 445461,
+    "U.S.": 589715,
+    "the United States": 865730,
+    "United States": 1183471
+   },
+   "R_fts5_max": 1183471
+  },
+  {
+   "key": "2hop__657913_88628|0",
+   "qid": "2hop__657913_88628",
+   "hop": 0,
+   "golds": [
+    "John Wayne"
+   ],
+   "per_gold": {
+    "John Wayne": 2971
+   },
+   "R_fts5_max": 2971
+  },
+  {
+   "key": "2hop__657913_88628|1",
+   "qid": "2hop__657913_88628",
+   "hop": 1,
+   "golds": [
+    "U.S. Marshal Rooster Cogburn",
+    "the US",
+    "America",
+    "U.S.",
+    "United States",
+    "US"
+   ],
+   "per_gold": {
+    "U.S. Marshal Rooster Cogburn": 9,
+    "the US": 377038,
+    "America": 445461,
+    "U.S.": 589715,
+    "United States": 1183471
+   },
+   "R_fts5_max": 1183471
+  },
+  {
+   "key": "2hop__734057_88628|0",
+   "qid": "2hop__734057_88628",
+   "hop": 0,
+   "golds": [
+    "John Wayne"
+   ],
+   "per_gold": {
+    "John Wayne": 2971
+   },
+   "R_fts5_max": 2971
+  },
+  {
+   "key": "2hop__734057_88628|1",
+   "qid": "2hop__734057_88628",
+   "hop": 1,
+   "golds": [
+    "U.S. Marshal Rooster Cogburn",
+    "America",
+    "USA",
+    "U.S.",
+    "the United States",
+    "United States",
+    "US"
+   ],
+   "per_gold": {
+    "U.S. Marshal Rooster Cogburn": 9,
+    "America": 445461,
+    "USA": 123446,
+    "U.S.": 589715,
+    "the United States": 865730,
+    "United States": 1183471
+   },
+   "R_fts5_max": 1183471
+  },
+  {
+   "key": "2hop__95878_88628|0",
+   "qid": "2hop__95878_88628",
+   "hop": 0,
+   "golds": [
+    "John Wayne"
+   ],
+   "per_gold": {
+    "John Wayne": 2971
+   },
+   "R_fts5_max": 2971
+  },
+  {
+   "key": "2hop__95878_88628|1",
+   "qid": "2hop__95878_88628",
+   "hop": 1,
+   "golds": [
+    "U.S. Marshal Rooster Cogburn",
+    "U.S.",
+    "US",
+    "America"
+   ],
+   "per_gold": {
+    "U.S. Marshal Rooster Cogburn": 9,
+    "U.S.": 589715,
+    "America": 445461
+   },
+   "R_fts5_max": 589715
+  },
+  {
+   "key": "2hop__726892_131968|0",
+   "qid": "2hop__726892_131968",
+   "hop": 0,
+   "golds": [
+    "Thames Ditton"
+   ],
+   "per_gold": {
+    "Thames Ditton": 336
+   },
+   "R_fts5_max": 336
+  },
+  {
+   "key": "2hop__726892_131968|1",
+   "qid": "2hop__726892_131968",
+   "hop": 1,
+   "golds": [
+    "River Thames"
+   ],
+   "per_gold": {
+    "River Thames": 5991
+   },
+   "R_fts5_max": 5991
+  },
+  {
+   "key": "2hop__693157_131890|0",
+   "qid": "2hop__693157_131890",
+   "hop": 0,
+   "golds": [
+    "Deptford"
+   ],
+   "per_gold": {
+    "Deptford": 2348
+   },
+   "R_fts5_max": 2348
+  },
+  {
+   "key": "2hop__693157_131890|1",
+   "qid": "2hop__693157_131890",
+   "hop": 1,
+   "golds": [
+    "River Thames"
+   ],
+   "per_gold": {
+    "River Thames": 5991
+   },
+   "R_fts5_max": 5991
+  },
+  {
+   "key": "2hop__611178_131968|0",
+   "qid": "2hop__611178_131968",
+   "hop": 0,
+   "golds": [
+    "Thames Ditton"
+   ],
+   "per_gold": {
+    "Thames Ditton": 336
+   },
+   "R_fts5_max": 336
+  },
+  {
+   "key": "2hop__611178_131968|1",
+   "qid": "2hop__611178_131968",
+   "hop": 1,
+   "golds": [
+    "River Thames"
+   ],
+   "per_gold": {
+    "River Thames": 5991
+   },
+   "R_fts5_max": 5991
+  },
+  {
+   "key": "2hop__728969_131890|0",
+   "qid": "2hop__728969_131890",
+   "hop": 0,
+   "golds": [
+    "Deptford"
+   ],
+   "per_gold": {
+    "Deptford": 2348
+   },
+   "R_fts5_max": 2348
+  },
+  {
+   "key": "2hop__728969_131890|1",
+   "qid": "2hop__728969_131890",
+   "hop": 1,
+   "golds": [
+    "River Thames"
+   ],
+   "per_gold": {
+    "River Thames": 5991
+   },
+   "R_fts5_max": 5991
+  },
+  {
+   "key": "2hop__30032_46621|0",
+   "qid": "2hop__30032_46621",
+   "hop": 0,
+   "golds": [
+    "Sun"
+   ],
+   "per_gold": {
+    "Sun": 137418
+   },
+   "R_fts5_max": 137418
+  },
+  {
+   "key": "2hop__30032_46621|1",
+   "qid": "2hop__30032_46621",
+   "hop": 1,
+   "golds": [
+    "as early as the 3rd century BC"
+   ],
+   "per_gold": {
+    "as early as the 3rd century BC": 18
+   },
+   "R_fts5_max": 18
+  },
+  {
+   "key": "2hop__135822_46621|0",
+   "qid": "2hop__135822_46621",
+   "hop": 0,
+   "golds": [
+    "Sun"
+   ],
+   "per_gold": {
+    "Sun": 137418
+   },
+   "R_fts5_max": 137418
+  },
+  {
+   "key": "2hop__135822_46621|1",
+   "qid": "2hop__135822_46621",
+   "hop": 1,
+   "golds": [
+    "as early as the 3rd century BC"
+   ],
+   "per_gold": {
+    "as early as the 3rd century BC": 18
+   },
+   "R_fts5_max": 18
+  },
+  {
+   "key": "2hop__581084_828685|0",
+   "qid": "2hop__581084_828685",
+   "hop": 0,
+   "golds": [
+    "Kate Bronfenbrenner"
+   ],
+   "per_gold": {
+    "Kate Bronfenbrenner": 16
+   },
+   "R_fts5_max": 16
+  },
+  {
+   "key": "2hop__581084_828685|1",
+   "qid": "2hop__581084_828685",
+   "hop": 1,
+   "golds": [
+    "Cornell University",
+    "Cornell"
+   ],
+   "per_gold": {
+    "Cornell University": 11271,
+    "Cornell": 21763
+   },
+   "R_fts5_max": 21763
+  },
+  {
+   "key": "2hop__40697_46621|0",
+   "qid": "2hop__40697_46621",
+   "hop": 0,
+   "golds": [
+    "the Sun"
+   ],
+   "per_gold": {
+    "the Sun": 65038
+   },
+   "R_fts5_max": 65038
+  },
+  {
+   "key": "2hop__40697_46621|1",
+   "qid": "2hop__40697_46621",
+   "hop": 1,
+   "golds": [
+    "as early as the 3rd century BC"
+   ],
+   "per_gold": {
+    "as early as the 3rd century BC": 18
+   },
+   "R_fts5_max": 18
+  },
+  {
+   "key": "2hop__157737_46621|0",
+   "qid": "2hop__157737_46621",
+   "hop": 0,
+   "golds": [
+    "Sun"
+   ],
+   "per_gold": {
+    "Sun": 137418
+   },
+   "R_fts5_max": 137418
+  },
+  {
+   "key": "2hop__157737_46621|1",
+   "qid": "2hop__157737_46621",
+   "hop": 1,
+   "golds": [
+    "as early as the 3rd century BC"
+   ],
+   "per_gold": {
+    "as early as the 3rd century BC": 18
+   },
+   "R_fts5_max": 18
+  },
+  {
+   "key": "2hop__39063_212301|0",
+   "qid": "2hop__39063_212301",
+   "hop": 0,
+   "golds": [
+    "Robert Peel"
+   ],
+   "per_gold": {
+    "Robert Peel": 1024
+   },
+   "R_fts5_max": 1024
+  },
+  {
+   "key": "2hop__39063_212301|1",
+   "qid": "2hop__39063_212301",
+   "hop": 1,
+   "golds": [
+    "Arthur Peel",
+    "1st Viscount Peel",
+    "Arthur Peel, 1st Viscount Peel"
+   ],
+   "per_gold": {
+    "Arthur Peel": 27,
+    "1st Viscount Peel": 18,
+    "Arthur Peel, 1st Viscount Peel": 14
+   },
+   "R_fts5_max": 27
+  },
+  {
+   "key": "2hop__25396_593388|0",
+   "qid": "2hop__25396_593388",
+   "hop": 0,
+   "golds": [
+    "Robert Peel"
+   ],
+   "per_gold": {
+    "Robert Peel": 1024
+   },
+   "R_fts5_max": 1024
+  },
+  {
+   "key": "2hop__25396_593388|1",
+   "qid": "2hop__25396_593388",
+   "hop": 1,
+   "golds": [
+    "Sir Robert Peel, 1st Baronet"
+   ],
+   "per_gold": {
+    "Sir Robert Peel, 1st Baronet": 28
+   },
+   "R_fts5_max": 28
+  },
+  {
+   "key": "2hop__25396_212301|0",
+   "qid": "2hop__25396_212301",
+   "hop": 0,
+   "golds": [
+    "Robert Peel"
+   ],
+   "per_gold": {
+    "Robert Peel": 1024
+   },
+   "R_fts5_max": 1024
+  },
+  {
+   "key": "2hop__25396_212301|1",
+   "qid": "2hop__25396_212301",
+   "hop": 1,
+   "golds": [
+    "Arthur Peel",
+    "1st Viscount Peel",
+    "Arthur Peel, 1st Viscount Peel"
+   ],
+   "per_gold": {
+    "Arthur Peel": 27,
+    "1st Viscount Peel": 18,
+    "Arthur Peel, 1st Viscount Peel": 14
+   },
+   "R_fts5_max": 27
+  },
+  {
+   "key": "2hop__39063_593388|0",
+   "qid": "2hop__39063_593388",
+   "hop": 0,
+   "golds": [
+    "Robert Peel"
+   ],
+   "per_gold": {
+    "Robert Peel": 1024
+   },
+   "R_fts5_max": 1024
+  },
+  {
+   "key": "2hop__39063_593388|1",
+   "qid": "2hop__39063_593388",
+   "hop": 1,
+   "golds": [
+    "Sir Robert Peel, 1st Baronet"
+   ],
+   "per_gold": {
+    "Sir Robert Peel, 1st Baronet": 28
+   },
+   "R_fts5_max": 28
+  },
+  {
+   "key": "2hop__37765_85990|0",
+   "qid": "2hop__37765_85990",
+   "hop": 0,
+   "golds": [
+    "Republican Party"
+   ],
+   "per_gold": {
+    "Republican Party": 23979
+   },
+   "R_fts5_max": 23979
+  },
+  {
+   "key": "2hop__37765_85990|1",
+   "qid": "2hop__37765_85990",
+   "hop": 1,
+   "golds": [
+    "anti-slavery activists, modernizers, ex Whigs and ex Free Soilers"
+   ],
+   "per_gold": {
+    "anti-slavery activists, modernizers, ex Whigs and ex Free Soilers": 0
+   },
+   "R_fts5_max": 0
+  },
+  {
+   "key": "2hop__623501_297043|0",
+   "qid": "2hop__623501_297043",
+   "hop": 0,
+   "golds": [
+    "Paterson River"
+   ],
+   "per_gold": {
+    "Paterson River": 80
+   },
+   "R_fts5_max": 80
+  },
+  {
+   "key": "2hop__623501_297043|1",
+   "qid": "2hop__623501_297043",
+   "hop": 1,
+   "golds": [
+    "Hunter River"
+   ],
+   "per_gold": {
+    "Hunter River": 561
+   },
+   "R_fts5_max": 561
+  },
+  {
+   "key": "2hop__46550_85990|0",
+   "qid": "2hop__46550_85990",
+   "hop": 0,
+   "golds": [
+    "the Republican Party"
+   ],
+   "per_gold": {
+    "the Republican Party": 13645
+   },
+   "R_fts5_max": 13645
+  },
+  {
+   "key": "2hop__46550_85990|1",
+   "qid": "2hop__46550_85990",
+   "hop": 1,
+   "golds": [
+    "anti-slavery activists, modernizers, ex Whigs and ex Free Soilers"
+   ],
+   "per_gold": {
+    "anti-slavery activists, modernizers, ex Whigs and ex Free Soilers": 0
+   },
+   "R_fts5_max": 0
+  },
+  {
+   "key": "2hop__30741_85990|0",
+   "qid": "2hop__30741_85990",
+   "hop": 0,
+   "golds": [
+    "Republican Party"
+   ],
+   "per_gold": {
+    "Republican Party": 23979
+   },
+   "R_fts5_max": 23979
+  },
+  {
+   "key": "2hop__30741_85990|1",
+   "qid": "2hop__30741_85990",
+   "hop": 1,
+   "golds": [
+    "anti-slavery activists, modernizers, ex Whigs and ex Free Soilers"
+   ],
+   "per_gold": {
+    "anti-slavery activists, modernizers, ex Whigs and ex Free Soilers": 0
+   },
+   "R_fts5_max": 0
+  },
+  {
+   "key": "2hop__66149_85990|0",
+   "qid": "2hop__66149_85990",
+   "hop": 0,
+   "golds": [
+    "Republican Party"
+   ],
+   "per_gold": {
+    "Republican Party": 23979
+   },
+   "R_fts5_max": 23979
+  },
+  {
+   "key": "2hop__66149_85990|1",
+   "qid": "2hop__66149_85990",
+   "hop": 1,
+   "golds": [
+    "anti-slavery activists, modernizers, ex Whigs and ex Free Soilers"
+   ],
+   "per_gold": {
+    "anti-slavery activists, modernizers, ex Whigs and ex Free Soilers": 0
+   },
+   "R_fts5_max": 0
+  },
+  {
+   "key": "2hop__216535_370666|0",
+   "qid": "2hop__216535_370666",
+   "hop": 0,
+   "golds": [
+    "Nankai University"
+   ],
+   "per_gold": {
+    "Nankai University": 215
+   },
+   "R_fts5_max": 215
+  },
+  {
+   "key": "2hop__216535_370666|1",
+   "qid": "2hop__216535_370666",
+   "hop": 1,
+   "golds": [
+    "Tianjin"
+   ],
+   "per_gold": {
+    "Tianjin": 4836
+   },
+   "R_fts5_max": 4836
+  },
+  {
+   "key": "2hop__846388_19320|0",
+   "qid": "2hop__846388_19320",
+   "hop": 0,
+   "golds": [
+    "UNAM"
+   ],
+   "per_gold": {
+    "UNAM": 2081
+   },
+   "R_fts5_max": 2081
+  },
+  {
+   "key": "2hop__846388_19320|1",
+   "qid": "2hop__846388_19320",
+   "hop": 1,
+   "golds": [
+    "74th"
+   ],
+   "per_gold": {
+    "74th": 3431
+   },
+   "R_fts5_max": 3431
+  },
+  {
+   "key": "2hop__91211_90973|0",
+   "qid": "2hop__91211_90973",
+   "hop": 0,
+   "golds": [
+    "Meg Griffin"
+   ],
+   "per_gold": {
+    "Meg Griffin": 81
+   },
+   "R_fts5_max": 81
+  },
+  {
+   "key": "2hop__91211_90973|1",
+   "qid": "2hop__91211_90973",
+   "hop": 1,
+   "golds": [
+    "Lacey Chabert"
+   ],
+   "per_gold": {
+    "Lacey Chabert": 124
+   },
+   "R_fts5_max": 124
+  },
+  {
+   "key": "2hop__48033_90973|0",
+   "qid": "2hop__48033_90973",
+   "hop": 0,
+   "golds": [
+    "Meg Griffin"
+   ],
+   "per_gold": {
+    "Meg Griffin": 81
+   },
+   "R_fts5_max": 81
+  },
+  {
+   "key": "2hop__48033_90973|1",
+   "qid": "2hop__48033_90973",
+   "hop": 1,
+   "golds": [
+    "Lacey Chabert"
+   ],
+   "per_gold": {
+    "Lacey Chabert": 124
+   },
+   "R_fts5_max": 124
+  },
+  {
+   "key": "2hop__64175_90973|0",
+   "qid": "2hop__64175_90973",
+   "hop": 0,
+   "golds": [
+    "Meg Griffin"
+   ],
+   "per_gold": {
+    "Meg Griffin": 81
+   },
+   "R_fts5_max": 81
+  },
+  {
+   "key": "2hop__64175_90973|1",
+   "qid": "2hop__64175_90973",
+   "hop": 1,
+   "golds": [
+    "Lacey Chabert"
+   ],
+   "per_gold": {
+    "Lacey Chabert": 124
+   },
+   "R_fts5_max": 124
+  },
+  {
+   "key": "2hop__50936_90973|0",
+   "qid": "2hop__50936_90973",
+   "hop": 0,
+   "golds": [
+    "Meg Griffin"
+   ],
+   "per_gold": {
+    "Meg Griffin": 81
+   },
+   "R_fts5_max": 81
+  },
+  {
+   "key": "2hop__50936_90973|1",
+   "qid": "2hop__50936_90973",
+   "hop": 1,
+   "golds": [
+    "Lacey Chabert"
+   ],
+   "per_gold": {
+    "Lacey Chabert": 124
+   },
+   "R_fts5_max": 124
+  },
+  {
+   "key": "2hop__599396_19320|0",
+   "qid": "2hop__599396_19320",
+   "hop": 0,
+   "golds": [
+    "UNAM"
+   ],
+   "per_gold": {
+    "UNAM": 2081
+   },
+   "R_fts5_max": 2081
+  },
+  {
+   "key": "2hop__599396_19320|1",
+   "qid": "2hop__599396_19320",
+   "hop": 1,
+   "golds": [
+    "74th"
+   ],
+   "per_gold": {
+    "74th": 3431
+   },
+   "R_fts5_max": 3431
+  },
+  {
+   "key": "2hop__365236_19320|0",
+   "qid": "2hop__365236_19320",
+   "hop": 0,
+   "golds": [
+    "UNAM"
+   ],
+   "per_gold": {
+    "UNAM": 2081
+   },
+   "R_fts5_max": 2081
+  },
+  {
+   "key": "2hop__365236_19320|1",
+   "qid": "2hop__365236_19320",
+   "hop": 1,
+   "golds": [
+    "74th"
+   ],
+   "per_gold": {
+    "74th": 3431
+   },
+   "R_fts5_max": 3431
+  },
+  {
+   "key": "2hop__685045_19320|0",
+   "qid": "2hop__685045_19320",
+   "hop": 0,
+   "golds": [
+    "UNAM"
+   ],
+   "per_gold": {
+    "UNAM": 2081
+   },
+   "R_fts5_max": 2081
+  },
+  {
+   "key": "2hop__685045_19320|1",
+   "qid": "2hop__685045_19320",
+   "hop": 1,
+   "golds": [
+    "74th"
+   ],
+   "per_gold": {
+    "74th": 3431
+   },
+   "R_fts5_max": 3431
+  },
+  {
+   "key": "2hop__30384_30351|0",
+   "qid": "2hop__30384_30351",
+   "hop": 0,
+   "golds": [
+    "Ludwig von Mises"
+   ],
+   "per_gold": {
+    "Ludwig von Mises": 459
+   },
+   "R_fts5_max": 459
+  },
+  {
+   "key": "2hop__30384_30351|1",
+   "qid": "2hop__30384_30351",
+   "hop": 1,
+   "golds": [
+    "the Austrian government",
+    "Austria",
+    "AT",
+    "at"
+   ],
+   "per_gold": {
+    "the Austrian government": 729,
+    "Austria": 85953
+   },
+   "R_fts5_max": 85953
+  },
+  {
+   "key": "2hop__555792_30351|0",
+   "qid": "2hop__555792_30351",
+   "hop": 0,
+   "golds": [
+    "Ludwig von Mises"
+   ],
+   "per_gold": {
+    "Ludwig von Mises": 459
+   },
+   "R_fts5_max": 459
+  },
+  {
+   "key": "2hop__555792_30351|1",
+   "qid": "2hop__555792_30351",
+   "hop": 1,
+   "golds": [
+    "the Austrian government",
+    "Austria",
+    "AT",
+    "at",
+    "AUT"
+   ],
+   "per_gold": {
+    "the Austrian government": 729,
+    "Austria": 85953,
+    "AUT": 745
+   },
+   "R_fts5_max": 85953
+  },
+  {
+   "key": "2hop__431934_30351|0",
+   "qid": "2hop__431934_30351",
+   "hop": 0,
+   "golds": [
+    "Ludwig von Mises"
+   ],
+   "per_gold": {
+    "Ludwig von Mises": 459
+   },
+   "R_fts5_max": 459
+  },
+  {
+   "key": "2hop__431934_30351|1",
+   "qid": "2hop__431934_30351",
+   "hop": 1,
+   "golds": [
+    "the Austrian government",
+    "Austria",
+    "AT",
+    "at",
+    "AUT"
+   ],
+   "per_gold": {
+    "the Austrian government": 729,
+    "Austria": 85953,
+    "AUT": 745
+   },
+   "R_fts5_max": 85953
+  },
+  {
+   "key": "2hop__708145_30351|0",
+   "qid": "2hop__708145_30351",
+   "hop": 0,
+   "golds": [
+    "Ludwig von Mises"
+   ],
+   "per_gold": {
+    "Ludwig von Mises": 459
+   },
+   "R_fts5_max": 459
+  },
+  {
+   "key": "2hop__708145_30351|1",
+   "qid": "2hop__708145_30351",
+   "hop": 1,
+   "golds": [
+    "the Austrian government",
+    "Austria",
+    "AT",
+    "at",
+    "AUT"
+   ],
+   "per_gold": {
+    "the Austrian government": 729,
+    "Austria": 85953,
+    "AUT": 745
+   },
+   "R_fts5_max": 85953
+  },
+  {
+   "key": "2hop__837900_71701|0",
+   "qid": "2hop__837900_71701",
+   "hop": 0,
+   "golds": [
+    "Foshan"
+   ],
+   "per_gold": {
+    "Foshan": 557
+   },
+   "R_fts5_max": 557
+  },
+  {
+   "key": "2hop__837900_71701|1",
+   "qid": "2hop__837900_71701",
+   "hop": 1,
+   "golds": [
+    "November 5"
+   ],
+   "per_gold": {
+    "November 5": 11585
+   },
+   "R_fts5_max": 11585
+  },
+  {
+   "key": "2hop__278022_71701|0",
+   "qid": "2hop__278022_71701",
+   "hop": 0,
+   "golds": [
+    "Foshan"
+   ],
+   "per_gold": {
+    "Foshan": 557
+   },
+   "R_fts5_max": 557
+  },
+  {
+   "key": "2hop__278022_71701|1",
+   "qid": "2hop__278022_71701",
+   "hop": 1,
+   "golds": [
+    "November 5"
+   ],
+   "per_gold": {
+    "November 5": 11585
+   },
+   "R_fts5_max": 11585
+  },
+  {
+   "key": "2hop__10122_18974|0",
+   "qid": "2hop__10122_18974",
+   "hop": 0,
+   "golds": [
+    "with Fujian"
+   ],
+   "per_gold": {
+    "with Fujian": 35
+   },
+   "R_fts5_max": 35
+  },
+  {
+   "key": "2hop__10122_18974|1",
+   "qid": "2hop__10122_18974",
+   "hop": 1,
+   "golds": [
+    "Chen Zheng"
+   ],
+   "per_gold": {
+    "Chen Zheng": 9
+   },
+   "R_fts5_max": 9
+  },
+  {
+   "key": "2hop__370564_71701|0",
+   "qid": "2hop__370564_71701",
+   "hop": 0,
+   "golds": [
+    "Foshan"
+   ],
+   "per_gold": {
+    "Foshan": 557
+   },
+   "R_fts5_max": 557
+  },
+  {
+   "key": "2hop__370564_71701|1",
+   "qid": "2hop__370564_71701",
+   "hop": 1,
+   "golds": [
+    "November 5"
+   ],
+   "per_gold": {
+    "November 5": 11585
+   },
+   "R_fts5_max": 11585
+  },
+  {
+   "key": "2hop__753260_71701|0",
+   "qid": "2hop__753260_71701",
+   "hop": 0,
+   "golds": [
+    "Foshan"
+   ],
+   "per_gold": {
+    "Foshan": 557
+   },
+   "R_fts5_max": 557
+  },
+  {
+   "key": "2hop__753260_71701|1",
+   "qid": "2hop__753260_71701",
+   "hop": 1,
+   "golds": [
+    "November 5"
+   ],
+   "per_gold": {
+    "November 5": 11585
+   },
+   "R_fts5_max": 11585
+  },
+  {
+   "key": "2hop__631024_18974|0",
+   "qid": "2hop__631024_18974",
+   "hop": 0,
+   "golds": [
+    "Fujian"
+   ],
+   "per_gold": {
+    "Fujian": 4806
+   },
+   "R_fts5_max": 4806
+  },
+  {
+   "key": "2hop__631024_18974|1",
+   "qid": "2hop__631024_18974",
+   "hop": 1,
+   "golds": [
+    "Chen Zheng"
+   ],
+   "per_gold": {
+    "Chen Zheng": 9
+   },
+   "R_fts5_max": 9
+  },
+  {
+   "key": "2hop__36747_18974|0",
+   "qid": "2hop__36747_18974",
+   "hop": 0,
+   "golds": [
+    "Fujian"
+   ],
+   "per_gold": {
+    "Fujian": 4806
+   },
+   "R_fts5_max": 4806
+  },
+  {
+   "key": "2hop__36747_18974|1",
+   "qid": "2hop__36747_18974",
+   "hop": 1,
+   "golds": [
+    "Chen Zheng"
+   ],
+   "per_gold": {
+    "Chen Zheng": 9
+   },
+   "R_fts5_max": 9
+  },
+  {
+   "key": "2hop__10017_18974|0",
+   "qid": "2hop__10017_18974",
+   "hop": 0,
+   "golds": [
+    "Fujian"
+   ],
+   "per_gold": {
+    "Fujian": 4806
+   },
+   "R_fts5_max": 4806
+  },
+  {
+   "key": "2hop__10017_18974|1",
+   "qid": "2hop__10017_18974",
+   "hop": 1,
+   "golds": [
+    "Chen Zheng"
+   ],
+   "per_gold": {
+    "Chen Zheng": 9
+   },
+   "R_fts5_max": 9
+  },
+  {
+   "key": "2hop__810411_159673|0",
+   "qid": "2hop__810411_159673",
+   "hop": 0,
+   "golds": [
+    "Kurt Russell"
+   ],
+   "per_gold": {
+    "Kurt Russell": 488
+   },
+   "R_fts5_max": 488
+  },
+  {
+   "key": "2hop__810411_159673|1",
+   "qid": "2hop__810411_159673",
+   "hop": 1,
+   "golds": [
+    "The Hateful Eight",
+    "Hateful Eight"
+   ],
+   "per_gold": {
+    "The Hateful Eight": 126,
+    "Hateful Eight": 127
+   },
+   "R_fts5_max": 127
+  },
+  {
+   "key": "2hop__96062_159673|0",
+   "qid": "2hop__96062_159673",
+   "hop": 0,
+   "golds": [
+    "Kurt Russell"
+   ],
+   "per_gold": {
+    "Kurt Russell": 488
+   },
+   "R_fts5_max": 488
+  },
+  {
+   "key": "2hop__96062_159673|1",
+   "qid": "2hop__96062_159673",
+   "hop": 1,
+   "golds": [
+    "The Hateful Eight",
+    "Hateful Eight"
+   ],
+   "per_gold": {
+    "The Hateful Eight": 126,
+    "Hateful Eight": 127
+   },
+   "R_fts5_max": 127
+  },
+  {
+   "key": "2hop__203985_524737|0",
+   "qid": "2hop__203985_524737",
+   "hop": 0,
+   "golds": [
+    "Tucson Amigos"
+   ],
+   "per_gold": {
+    "Tucson Amigos": 17
+   },
+   "R_fts5_max": 17
+  },
+  {
+   "key": "2hop__203985_524737|1",
+   "qid": "2hop__203985_524737",
+   "hop": 1,
+   "golds": [
+    "United Soccer League",
+    "Southwest Independent Soccer League",
+    "USISL",
+    "SISL",
+    "United Soccer Leagues",
+    "USL"
+   ],
+   "per_gold": {
+    "United Soccer League": 2074,
+    "Southwest Independent Soccer League": 26,
+    "USISL": 1119,
+    "SISL": 68,
+    "United Soccer Leagues": 2074,
+    "USL": 7517
+   },
+   "R_fts5_max": 7517
+  },
+  {
+   "key": "2hop__77832_159673|0",
+   "qid": "2hop__77832_159673",
+   "hop": 0,
+   "golds": [
+    "Kurt Russell"
+   ],
+   "per_gold": {
+    "Kurt Russell": 488
+   },
+   "R_fts5_max": 488
+  },
+  {
+   "key": "2hop__77832_159673|1",
+   "qid": "2hop__77832_159673",
+   "hop": 1,
+   "golds": [
+    "The Hateful Eight",
+    "Hateful Eight"
+   ],
+   "per_gold": {
+    "The Hateful Eight": 126,
+    "Hateful Eight": 127
+   },
+   "R_fts5_max": 127
+  },
+  {
+   "key": "2hop__527400_159673|0",
+   "qid": "2hop__527400_159673",
+   "hop": 0,
+   "golds": [
+    "Kurt Russell"
+   ],
+   "per_gold": {
+    "Kurt Russell": 488
+   },
+   "R_fts5_max": 488
+  },
+  {
+   "key": "2hop__527400_159673|1",
+   "qid": "2hop__527400_159673",
+   "hop": 1,
+   "golds": [
+    "The Hateful Eight",
+    "Hateful Eight"
+   ],
+   "per_gold": {
+    "The Hateful Eight": 126,
+    "Hateful Eight": 127
+   },
+   "R_fts5_max": 127
+  },
+  {
+   "key": "2hop__766973_770570|0",
+   "qid": "2hop__766973_770570",
+   "hop": 0,
+   "golds": [
+    "Montebello"
+   ],
+   "per_gold": {
+    "Montebello": 1044
+   },
+   "R_fts5_max": 1044
+  },
+  {
+   "key": "2hop__766973_770570|1",
+   "qid": "2hop__766973_770570",
+   "hop": 1,
+   "golds": [
+    "Rockland County",
+    "Rockland County, New York"
+   ],
+   "per_gold": {
+    "Rockland County": 1073,
+    "Rockland County, New York": 527
+   },
+   "R_fts5_max": 1073
+  },
+  {
+   "key": "2hop__13592_49388|0",
+   "qid": "2hop__13592_49388",
+   "hop": 0,
+   "golds": [
+    "La Liga"
+   ],
+   "per_gold": {
+    "La Liga": 7587
+   },
+   "R_fts5_max": 7587
+  },
+  {
+   "key": "2hop__13592_49388|1",
+   "qid": "2hop__13592_49388",
+   "hop": 1,
+   "golds": [
+    "38"
+   ],
+   "per_gold": {},
+   "R_fts5_max": 0
+  },
+  {
+   "key": "2hop__34495_85544|0",
+   "qid": "2hop__34495_85544",
+   "hop": 0,
+   "golds": [
+    "La Liga"
+   ],
+   "per_gold": {
+    "La Liga": 7587
+   },
+   "R_fts5_max": 7587
+  },
+  {
+   "key": "2hop__34495_85544|1",
+   "qid": "2hop__34495_85544",
+   "hop": 1,
+   "golds": [
+    "38"
+   ],
+   "per_gold": {},
+   "R_fts5_max": 0
+  },
+  {
+   "key": "2hop__34495_49388|0",
+   "qid": "2hop__34495_49388",
+   "hop": 0,
+   "golds": [
+    "La Liga"
+   ],
+   "per_gold": {
+    "La Liga": 7587
+   },
+   "R_fts5_max": 7587
+  },
+  {
+   "key": "2hop__34495_49388|1",
+   "qid": "2hop__34495_49388",
+   "hop": 1,
+   "golds": [
+    "38"
+   ],
+   "per_gold": {},
+   "R_fts5_max": 0
+  },
+  {
+   "key": "2hop__13592_85544|0",
+   "qid": "2hop__13592_85544",
+   "hop": 0,
+   "golds": [
+    "La Liga"
+   ],
+   "per_gold": {
+    "La Liga": 7587
+   },
+   "R_fts5_max": 7587
+  },
+  {
+   "key": "2hop__13592_85544|1",
+   "qid": "2hop__13592_85544",
+   "hop": 1,
+   "golds": [
+    "38"
+   ],
+   "per_gold": {},
+   "R_fts5_max": 0
+  },
+  {
+   "key": "2hop__506035_325512|0",
+   "qid": "2hop__506035_325512",
+   "hop": 0,
+   "golds": [
+    "Poplarville"
+   ],
+   "per_gold": {
+    "Poplarville": 83
+   },
+   "R_fts5_max": 83
+  },
+  {
+   "key": "2hop__506035_325512|1",
+   "qid": "2hop__506035_325512",
+   "hop": 1,
+   "golds": [
+    "Pearl River County",
+    "Pearl River County, Mississippi"
+   ],
+   "per_gold": {
+    "Pearl River County": 76,
+    "Pearl River County, Mississippi": 19
+   },
+   "R_fts5_max": 76
+  },
+  {
+   "key": "2hop__107690_124896|0",
+   "qid": "2hop__107690_124896",
+   "hop": 0,
+   "golds": [
+    "Francis Bacon"
+   ],
+   "per_gold": {
+    "Francis Bacon": 1813
+   },
+   "R_fts5_max": 1813
+  },
+  {
+   "key": "2hop__107690_124896|1",
+   "qid": "2hop__107690_124896",
+   "hop": 1,
+   "golds": [
+    "Nicholas Bacon",
+    "Sir Nicholas Bacon"
+   ],
+   "per_gold": {
+    "Nicholas Bacon": 129,
+    "Sir Nicholas Bacon": 85
+   },
+   "R_fts5_max": 129
+  },
+  {
+   "key": "2hop__507722_124896|0",
+   "qid": "2hop__507722_124896",
+   "hop": 0,
+   "golds": [
+    "Francis Bacon"
+   ],
+   "per_gold": {
+    "Francis Bacon": 1813
+   },
+   "R_fts5_max": 1813
+  },
+  {
+   "key": "2hop__507722_124896|1",
+   "qid": "2hop__507722_124896",
+   "hop": 1,
+   "golds": [
+    "Nicholas Bacon",
+    "Sir Nicholas Bacon"
+   ],
+   "per_gold": {
+    "Nicholas Bacon": 129,
+    "Sir Nicholas Bacon": 85
+   },
+   "R_fts5_max": 129
+  },
+  {
+   "key": "2hop__107548_124896|0",
+   "qid": "2hop__107548_124896",
+   "hop": 0,
+   "golds": [
+    "Francis Bacon"
+   ],
+   "per_gold": {
+    "Francis Bacon": 1813
+   },
+   "R_fts5_max": 1813
+  },
+  {
+   "key": "2hop__107548_124896|1",
+   "qid": "2hop__107548_124896",
+   "hop": 1,
+   "golds": [
+    "Nicholas Bacon",
+    "Sir Nicholas Bacon"
+   ],
+   "per_gold": {
+    "Nicholas Bacon": 129,
+    "Sir Nicholas Bacon": 85
+   },
+   "R_fts5_max": 129
+  },
+  {
+   "key": "2hop__754682_730690|0",
+   "qid": "2hop__754682_730690",
+   "hop": 0,
+   "golds": [
+    "Herodes Atticus"
+   ],
+   "per_gold": {
+    "Herodes Atticus": 221
+   },
+   "R_fts5_max": 221
+  },
+  {
+   "key": "2hop__754682_730690|1",
+   "qid": "2hop__754682_730690",
+   "hop": 1,
+   "golds": [
+    "Second Sophistic"
+   ],
+   "per_gold": {
+    "Second Sophistic": 63
+   },
+   "R_fts5_max": 63
+  },
+  {
+   "key": "2hop__68590_27619|0",
+   "qid": "2hop__68590_27619",
+   "hop": 0,
+   "golds": [
+    "European Central Bank"
+   ],
+   "per_gold": {
+    "European Central Bank": 960
+   },
+   "R_fts5_max": 960
+  },
+  {
+   "key": "2hop__68590_27619|1",
+   "qid": "2hop__68590_27619",
+   "hop": 1,
+   "golds": [
+    "Article 2 of the Statute of the ECB"
+   ],
+   "per_gold": {
+    "Article 2 of the Statute of the ECB": 1
+   },
+   "R_fts5_max": 1
+  },
+  {
+   "key": "2hop__269076_449113|0",
+   "qid": "2hop__269076_449113",
+   "hop": 0,
+   "golds": [
+    "Air France"
+   ],
+   "per_gold": {
+    "Air France": 1873
+   },
+   "R_fts5_max": 1873
+  },
+  {
+   "key": "2hop__269076_449113|1",
+   "qid": "2hop__269076_449113",
+   "hop": 1,
+   "golds": [
+    "Paris-Charles de Gaulle Airport",
+    "Paris"
+   ],
+   "per_gold": {
+    "Paris-Charles de Gaulle Airport": 119,
+    "Paris": 231873
+   },
+   "R_fts5_max": 231873
+  },
+  {
+   "key": "2hop__27650_27619|0",
+   "qid": "2hop__27650_27619",
+   "hop": 0,
+   "golds": [
+    "The European Central Bank"
+   ],
+   "per_gold": {
+    "The European Central Bank": 789
+   },
+   "R_fts5_max": 789
+  },
+  {
+   "key": "2hop__27650_27619|1",
+   "qid": "2hop__27650_27619",
+   "hop": 1,
+   "golds": [
+    "Article 2 of the Statute of the ECB"
+   ],
+   "per_gold": {
+    "Article 2 of the Statute of the ECB": 1
+   },
+   "R_fts5_max": 1
+  },
+  {
+   "key": "2hop__68590_27628|0",
+   "qid": "2hop__68590_27628",
+   "hop": 0,
+   "golds": [
+    "European Central Bank"
+   ],
+   "per_gold": {
+    "European Central Bank": 960
+   },
+   "R_fts5_max": 960
+  },
+  {
+   "key": "2hop__68590_27628|1",
+   "qid": "2hop__68590_27628",
+   "hop": 1,
+   "golds": [
+    "Vitor Const\u00e2ncio"
+   ],
+   "per_gold": {
+    "Vitor Const\u00e2ncio": 21
+   },
+   "R_fts5_max": 21
+  },
+  {
+   "key": "2hop__809785_606637|0",
+   "qid": "2hop__809785_606637",
+   "hop": 0,
+   "golds": [
+    "Patrick Watson"
+   ],
+   "per_gold": {
+    "Patrick Watson": 161
+   },
+   "R_fts5_max": 161
+  },
+  {
+   "key": "2hop__809785_606637|1",
+   "qid": "2hop__809785_606637",
+   "hop": 1,
+   "golds": [
+    "Secret City Records"
+   ],
+   "per_gold": {
+    "Secret City Records": 23
+   },
+   "R_fts5_max": 23
+  },
+  {
+   "key": "2hop__27650_27628|0",
+   "qid": "2hop__27650_27628",
+   "hop": 0,
+   "golds": [
+    "The European Central Bank"
+   ],
+   "per_gold": {
+    "The European Central Bank": 789
+   },
+   "R_fts5_max": 789
+  },
+  {
+   "key": "2hop__27650_27628|1",
+   "qid": "2hop__27650_27628",
+   "hop": 1,
+   "golds": [
+    "Vitor Const\u00e2ncio"
+   ],
+   "per_gold": {
+    "Vitor Const\u00e2ncio": 21
+   },
+   "R_fts5_max": 21
+  },
+  {
+   "key": "2hop__656411_345851|0",
+   "qid": "2hop__656411_345851",
+   "hop": 0,
+   "golds": [
+    "Zendaya"
+   ],
+   "per_gold": {
+    "Zendaya": 270
+   },
+   "R_fts5_max": 270
+  },
+  {
+   "key": "2hop__656411_345851|1",
+   "qid": "2hop__656411_345851",
+   "hop": 1,
+   "golds": [
+    "Hollywood Records"
+   ],
+   "per_gold": {
+    "Hollywood Records": 1127
+   },
+   "R_fts5_max": 1127
+  },
+  {
+   "key": "2hop__24661_66233|0",
+   "qid": "2hop__24661_66233",
+   "hop": 0,
+   "golds": [
+    "NHL"
+   ],
+   "per_gold": {
+    "NHL": 41659
+   },
+   "R_fts5_max": 41659
+  },
+  {
+   "key": "2hop__24661_66233|1",
+   "qid": "2hop__24661_66233",
+   "hop": 1,
+   "golds": [
+    "October 3, 2018"
+   ],
+   "per_gold": {
+    "October 3, 2018": 239
+   },
+   "R_fts5_max": 239
+  },
+  {
+   "key": "2hop__329676_119915|0",
+   "qid": "2hop__329676_119915",
+   "hop": 0,
+   "golds": [
+    "Ronda"
+   ],
+   "per_gold": {
+    "Ronda": 1305
+   },
+   "R_fts5_max": 1305
+  },
+  {
+   "key": "2hop__329676_119915|1",
+   "qid": "2hop__329676_119915",
+   "hop": 1,
+   "golds": [
+    "1065"
+   ],
+   "per_gold": {
+    "1065": 843
+   },
+   "R_fts5_max": 843
+  },
+  {
+   "key": "2hop__539184_119915|0",
+   "qid": "2hop__539184_119915",
+   "hop": 0,
+   "golds": [
+    "Ronda"
+   ],
+   "per_gold": {
+    "Ronda": 1305
+   },
+   "R_fts5_max": 1305
+  },
+  {
+   "key": "2hop__539184_119915|1",
+   "qid": "2hop__539184_119915",
+   "hop": 1,
+   "golds": [
+    "1065"
+   ],
+   "per_gold": {
+    "1065": 843
+   },
+   "R_fts5_max": 843
+  },
+  {
+   "key": "2hop__26642_81961|0",
+   "qid": "2hop__26642_81961",
+   "hop": 0,
+   "golds": [
+    "NHL"
+   ],
+   "per_gold": {
+    "NHL": 41659
+   },
+   "R_fts5_max": 41659
+  },
+  {
+   "key": "2hop__26642_81961|1",
+   "qid": "2hop__26642_81961",
+   "hop": 1,
+   "golds": [
+    "October 4, 2017"
+   ],
+   "per_gold": {
+    "October 4, 2017": 274
+   },
+   "R_fts5_max": 274
+  },
+  {
+   "key": "2hop__24661_81961|0",
+   "qid": "2hop__24661_81961",
+   "hop": 0,
+   "golds": [
+    "NHL"
+   ],
+   "per_gold": {
+    "NHL": 41659
+   },
+   "R_fts5_max": 41659
+  },
+  {
+   "key": "2hop__24661_81961|1",
+   "qid": "2hop__24661_81961",
+   "hop": 1,
+   "golds": [
+    "October 4, 2017"
+   ],
+   "per_gold": {
+    "October 4, 2017": 274
+   },
+   "R_fts5_max": 274
+  },
+  {
+   "key": "2hop__233551_746883|0",
+   "qid": "2hop__233551_746883",
+   "hop": 0,
+   "golds": [
+    "Robert Curthose"
+   ],
+   "per_gold": {
+    "Robert Curthose": 227
+   },
+   "R_fts5_max": 227
+  },
+  {
+   "key": "2hop__233551_746883|1",
+   "qid": "2hop__233551_746883",
+   "hop": 1,
+   "golds": [
+    "William the Conqueror",
+    "William I"
+   ],
+   "per_gold": {
+    "William the Conqueror": 2464,
+    "William I": 3451
+   },
+   "R_fts5_max": 3451
+  },
+  {
+   "key": "2hop__26642_66233|0",
+   "qid": "2hop__26642_66233",
+   "hop": 0,
+   "golds": [
+    "NHL"
+   ],
+   "per_gold": {
+    "NHL": 41659
+   },
+   "R_fts5_max": 41659
+  },
+  {
+   "key": "2hop__26642_66233|1",
+   "qid": "2hop__26642_66233",
+   "hop": 1,
+   "golds": [
+    "October 3, 2018"
+   ],
+   "per_gold": {
+    "October 3, 2018": 239
+   },
+   "R_fts5_max": 239
+  },
+  {
+   "key": "2hop__124933_653666|0",
+   "qid": "2hop__124933_653666",
+   "hop": 0,
+   "golds": [
+    "Joseph Smith"
+   ],
+   "per_gold": {
+    "Joseph Smith": 3947
+   },
+   "R_fts5_max": 3947
+  },
+  {
+   "key": "2hop__124933_653666|1",
+   "qid": "2hop__124933_653666",
+   "hop": 1,
+   "golds": [
+    "Lucy Mack Smith"
+   ],
+   "per_gold": {
+    "Lucy Mack Smith": 94
+   },
+   "R_fts5_max": 94
+  },
+  {
+   "key": "2hop__76402_653666|0",
+   "qid": "2hop__76402_653666",
+   "hop": 0,
+   "golds": [
+    "Joseph Smith"
+   ],
+   "per_gold": {
+    "Joseph Smith": 3947
+   },
+   "R_fts5_max": 3947
+  },
+  {
+   "key": "2hop__76402_653666|1",
+   "qid": "2hop__76402_653666",
+   "hop": 1,
+   "golds": [
+    "Lucy Mack Smith"
+   ],
+   "per_gold": {
+    "Lucy Mack Smith": 94
+   },
+   "R_fts5_max": 94
+  },
+  {
+   "key": "2hop__73717_653666|0",
+   "qid": "2hop__73717_653666",
+   "hop": 0,
+   "golds": [
+    "Joseph Smith"
+   ],
+   "per_gold": {
+    "Joseph Smith": 3947
+   },
+   "R_fts5_max": 3947
+  },
+  {
+   "key": "2hop__73717_653666|1",
+   "qid": "2hop__73717_653666",
+   "hop": 1,
+   "golds": [
+    "Lucy Mack Smith"
+   ],
+   "per_gold": {
+    "Lucy Mack Smith": 94
+   },
+   "R_fts5_max": 94
+  },
+  {
+   "key": "2hop__252521_80650|0",
+   "qid": "2hop__252521_80650",
+   "hop": 0,
+   "golds": [
+    "Jack Frost"
+   ],
+   "per_gold": {
+    "Jack Frost": 345
+   },
+   "R_fts5_max": 345
+  },
+  {
+   "key": "2hop__252521_80650|1",
+   "qid": "2hop__252521_80650",
+   "hop": 1,
+   "golds": [
+    "Martin Short"
+   ],
+   "per_gold": {
+    "Martin Short": 468
+   },
+   "R_fts5_max": 468
+  },
+  {
+   "key": "2hop__538735_3296|0",
+   "qid": "2hop__538735_3296",
+   "hop": 0,
+   "golds": [
+    "Ace Young"
+   ],
+   "per_gold": {
+    "Ace Young": 70
+   },
+   "R_fts5_max": 70
+  },
+  {
+   "key": "2hop__538735_3296|1",
+   "qid": "2hop__538735_3296",
+   "hop": 1,
+   "golds": [
+    "Diana DeGarmo"
+   ],
+   "per_gold": {
+    "Diana DeGarmo": 83
+   },
+   "R_fts5_max": 83
+  },
+  {
+   "key": "2hop__538735_3299|0",
+   "qid": "2hop__538735_3299",
+   "hop": 0,
+   "golds": [
+    "Ace Young"
+   ],
+   "per_gold": {
+    "Ace Young": 70
+   },
+   "R_fts5_max": 70
+  },
+  {
+   "key": "2hop__538735_3299|1",
+   "qid": "2hop__538735_3299",
+   "hop": 1,
+   "golds": [
+    "season five"
+   ],
+   "per_gold": {
+    "season five": 2364
+   },
+   "R_fts5_max": 2364
+  },
+  {
+   "key": "2hop__811015_3300|0",
+   "qid": "2hop__811015_3300",
+   "hop": 0,
+   "golds": [
+    "Diana DeGarmo"
+   ],
+   "per_gold": {
+    "Diana DeGarmo": 83
+   },
+   "R_fts5_max": 83
+  },
+  {
+   "key": "2hop__811015_3300|1",
+   "qid": "2hop__811015_3300",
+   "hop": 1,
+   "golds": [
+    "season three"
+   ],
+   "per_gold": {
+    "season three": 4164
+   },
+   "R_fts5_max": 4164
+  },
+  {
+   "key": "2hop__3131_3300|0",
+   "qid": "2hop__3131_3300",
+   "hop": 0,
+   "golds": [
+    "Diana DeGarmo"
+   ],
+   "per_gold": {
+    "Diana DeGarmo": 83
+   },
+   "R_fts5_max": 83
+  },
+  {
+   "key": "2hop__3131_3300|1",
+   "qid": "2hop__3131_3300",
+   "hop": 1,
+   "golds": [
+    "season three"
+   ],
+   "per_gold": {
+    "season three": 4164
+   },
+   "R_fts5_max": 4164
+  },
+  {
+   "key": "2hop__143915_68489|0",
+   "qid": "2hop__143915_68489",
+   "hop": 0,
+   "golds": [
+    "David Hasselhoff"
+   ],
+   "per_gold": {
+    "David Hasselhoff": 471
+   },
+   "R_fts5_max": 471
+  },
+  {
+   "key": "2hop__143915_68489|1",
+   "qid": "2hop__143915_68489",
+   "hop": 1,
+   "golds": [
+    "Snapper Foster"
+   ],
+   "per_gold": {
+    "Snapper Foster": 33
+   },
+   "R_fts5_max": 33
+  },
+  {
+   "key": "2hop__593688_292889|0",
+   "qid": "2hop__593688_292889",
+   "hop": 0,
+   "golds": [
+    "ASC HLM"
+   ],
+   "per_gold": {
+    "ASC HLM": 11
+   },
+   "R_fts5_max": 11
+  },
+  {
+   "key": "2hop__593688_292889|1",
+   "qid": "2hop__593688_292889",
+   "hop": 1,
+   "golds": [
+    "Senegal",
+    "SEN"
+   ],
+   "per_gold": {
+    "Senegal": 10218,
+    "SEN": 15252
+   },
+   "R_fts5_max": 15252
+  },
+  {
+   "key": "2hop__598467_68489|0",
+   "qid": "2hop__598467_68489",
+   "hop": 0,
+   "golds": [
+    "David Hasselhoff"
+   ],
+   "per_gold": {
+    "David Hasselhoff": 471
+   },
+   "R_fts5_max": 471
+  },
+  {
+   "key": "2hop__598467_68489|1",
+   "qid": "2hop__598467_68489",
+   "hop": 1,
+   "golds": [
+    "Snapper Foster"
+   ],
+   "per_gold": {
+    "Snapper Foster": 33
+   },
+   "R_fts5_max": 33
+  },
+  {
+   "key": "2hop__142842_68489|0",
+   "qid": "2hop__142842_68489",
+   "hop": 0,
+   "golds": [
+    "David Hasselhoff"
+   ],
+   "per_gold": {
+    "David Hasselhoff": 471
+   },
+   "R_fts5_max": 471
+  },
+  {
+   "key": "2hop__142842_68489|1",
+   "qid": "2hop__142842_68489",
+   "hop": 1,
+   "golds": [
+    "Snapper Foster"
+   ],
+   "per_gold": {
+    "Snapper Foster": 33
+   },
+   "R_fts5_max": 33
+  },
+  {
+   "key": "2hop__230022_68489|0",
+   "qid": "2hop__230022_68489",
+   "hop": 0,
+   "golds": [
+    "David Hasselhoff"
+   ],
+   "per_gold": {
+    "David Hasselhoff": 471
+   },
+   "R_fts5_max": 471
+  },
+  {
+   "key": "2hop__230022_68489|1",
+   "qid": "2hop__230022_68489",
+   "hop": 1,
+   "golds": [
+    "Snapper Foster"
+   ],
+   "per_gold": {
+    "Snapper Foster": 33
+   },
+   "R_fts5_max": 33
+  },
+  {
+   "key": "2hop__78756_198548|0",
+   "qid": "2hop__78756_198548",
+   "hop": 0,
+   "golds": [
+    "Sam Elliott"
+   ],
+   "per_gold": {
+    "Sam Elliott": 234
+   },
+   "R_fts5_max": 234
+  },
+  {
+   "key": "2hop__78756_198548|1",
+   "qid": "2hop__78756_198548",
+   "hop": 1,
+   "golds": [
+    "Katharine Ross"
+   ],
+   "per_gold": {
+    "Katharine Ross": 103
+   },
+   "R_fts5_max": 103
+  },
+  {
+   "key": "2hop__47808_198548|0",
+   "qid": "2hop__47808_198548",
+   "hop": 0,
+   "golds": [
+    "Sam Elliott"
+   ],
+   "per_gold": {
+    "Sam Elliott": 234
+   },
+   "R_fts5_max": 234
+  },
+  {
+   "key": "2hop__47808_198548|1",
+   "qid": "2hop__47808_198548",
+   "hop": 1,
+   "golds": [
+    "Katharine Ross"
+   ],
+   "per_gold": {
+    "Katharine Ross": 103
+   },
+   "R_fts5_max": 103
+  },
+  {
+   "key": "2hop__70584_198548|0",
+   "qid": "2hop__70584_198548",
+   "hop": 0,
+   "golds": [
+    "Sam Elliott"
+   ],
+   "per_gold": {
+    "Sam Elliott": 234
+   },
+   "R_fts5_max": 234
+  },
+  {
+   "key": "2hop__70584_198548|1",
+   "qid": "2hop__70584_198548",
+   "hop": 1,
+   "golds": [
+    "Katharine Ross"
+   ],
+   "per_gold": {
+    "Katharine Ross": 103
+   },
+   "R_fts5_max": 103
+  },
+  {
+   "key": "2hop__84172_198548|0",
+   "qid": "2hop__84172_198548",
+   "hop": 0,
+   "golds": [
+    "Sam Elliott"
+   ],
+   "per_gold": {
+    "Sam Elliott": 234
+   },
+   "R_fts5_max": 234
+  },
+  {
+   "key": "2hop__84172_198548|1",
+   "qid": "2hop__84172_198548",
+   "hop": 1,
+   "golds": [
+    "Katharine Ross"
+   ],
+   "per_gold": {
+    "Katharine Ross": 103
+   },
+   "R_fts5_max": 103
+  },
+  {
+   "key": "2hop__415518_616002|0",
+   "qid": "2hop__415518_616002",
+   "hop": 0,
+   "golds": [
+    "Thornton Wilder"
+   ],
+   "per_gold": {
+    "Thornton Wilder": 418
+   },
+   "R_fts5_max": 418
+  },
+  {
+   "key": "2hop__415518_616002|1",
+   "qid": "2hop__415518_616002",
+   "hop": 1,
+   "golds": [
+    "Pulitzer Prize for Drama"
+   ],
+   "per_gold": {
+    "Pulitzer Prize for Drama": 530
+   },
+   "R_fts5_max": 530
+  },
+  {
+   "key": "2hop__75207_46837|0",
+   "qid": "2hop__75207_46837",
+   "hop": 0,
+   "golds": [
+    "In Chile"
+   ],
+   "per_gold": {
+    "In Chile": 10186
+   },
+   "R_fts5_max": 10186
+  },
+  {
+   "key": "2hop__75207_46837|1",
+   "qid": "2hop__75207_46837",
+   "hop": 1,
+   "golds": [
+    "June",
+    "Jun"
+   ],
+   "per_gold": {
+    "June": 974243,
+    "Jun": 9560
+   },
+   "R_fts5_max": 974243
+  },
+  {
+   "key": "2hop__75207_7363|0",
+   "qid": "2hop__75207_7363",
+   "hop": 0,
+   "golds": [
+    "In Chile"
+   ],
+   "per_gold": {
+    "In Chile": 10186
+   },
+   "R_fts5_max": 10186
+  },
+  {
+   "key": "2hop__75207_7363|1",
+   "qid": "2hop__75207_7363",
+   "hop": 1,
+   "golds": [
+    "24:00"
+   ],
+   "per_gold": {
+    "24:00": 477
+   },
+   "R_fts5_max": 477
+  },
+  {
+   "key": "2hop__671664_646310|0",
+   "qid": "2hop__671664_646310",
+   "hop": 0,
+   "golds": [
+    "Stanly County"
+   ],
+   "per_gold": {
+    "Stanly County": 135
+   },
+   "R_fts5_max": 135
+  },
+  {
+   "key": "2hop__671664_646310|1",
+   "qid": "2hop__671664_646310",
+   "hop": 1,
+   "golds": [
+    "Albemarle"
+   ],
+   "per_gold": {
+    "Albemarle": 2598
+   },
+   "R_fts5_max": 2598
+  },
+  {
+   "key": "2hop__75207_365216|0",
+   "qid": "2hop__75207_365216",
+   "hop": 0,
+   "golds": [
+    "In Chile"
+   ],
+   "per_gold": {
+    "In Chile": 10186
+   },
+   "R_fts5_max": 10186
+  },
+  {
+   "key": "2hop__75207_365216|1",
+   "qid": "2hop__75207_365216",
+   "hop": 1,
+   "golds": [
+    "Talca Province"
+   ],
+   "per_gold": {
+    "Talca Province": 48
+   },
+   "R_fts5_max": 48
+  },
+  {
+   "key": "2hop__75207_53316|0",
+   "qid": "2hop__75207_53316",
+   "hop": 0,
+   "golds": [
+    "In Chile"
+   ],
+   "per_gold": {
+    "In Chile": 10186
+   },
+   "R_fts5_max": 10186
+  },
+  {
+   "key": "2hop__75207_53316|1",
+   "qid": "2hop__75207_53316",
+   "hop": 1,
+   "golds": [
+    "Salvador Allende"
+   ],
+   "per_gold": {
+    "Salvador Allende": 927
+   },
+   "R_fts5_max": 927
+  }
+ ]
+}

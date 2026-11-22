@@ -259,6 +259,9 @@ def wilson(k, n, z=1.96):
 def cmd_analyze(a):
     recs, DS, saved, judged = load()
     answers, verdicts = load_answers(), load_verdicts()
+    if a.firstpass:                                                   # the reads registered in T2-AMEND-2, before the bracket was closed
+        first = {(d["dataset"], d["key"], d["row"]) for d in map(json.loads, open(f"{OUT}/plan_firstpass.jsonl"))}
+        answers = {k: v for k, v in answers.items() if k in first}
     planned = {}
     for p in map(json.loads, open(f"{OUT}/plan.jsonl")):
         planned.setdefault((p["dataset"], p["key"]), set()).add(p["row"])
@@ -273,7 +276,8 @@ def cmd_analyze(a):
         top100 = {t for row, t, lab in DS[k[0]]["lists"][k[1]][:100] if lab == "GOLD" and known.get(row)}
         grounded = {t for row, t in gold if known.get(row)}
         read = {row for row, _, _ in votes}
-        unread = max(0, rec["n_candidates"] - len({row for row, _ in rec["candidates"]} & read))
+        gold_arts = {t for _, t in gold}                              # a further passage of these articles adds no article
+        unread = sum(1 for row, t in rec["candidates"] if row not in read and t not in gold_arts) + max(0, rec["n_candidates"] - len(rec["candidates"]))
         hop[k] = {"N_vote": len(gold), "A_vote": len({t for _, t in gold}), "A_grounded": len(grounded),
                   "A_grounded_top10": len(top10), "A_grounded_top100": len(top100),
                   "unjudged_gold": sum(row not in known for row, _ in gold), "unread_candidates": unread}
@@ -304,7 +308,7 @@ def cmd_analyze(a):
             print(f"           both hops >= 2: {s[lab + '_chain_ge2']:.3f}; >= 3: {s[lab + '_chain_ge3']:.3f} {tuple(round(x, 3) for x in s[lab + '_chain_ge3_ci'])}; >= 5: {s[lab + '_chain_ge5']:.3f}")
         print(f"  hops under 3 voting articles with candidates left unread: {s['unresolved_hops_vote_lt3']}; chain share if all of those reached 3: {s['upper_chain_ge3']:.3f}")
         print(f"  both hops >= 3 grounded articles inside BM25's top 10: {s['grounded_chain_ge3_in_top10']:.3f}; top 100: {s['grounded_chain_ge3_in_top100']:.3f}; achieved (one vote per article, model M, k = 50): {s['achieved_one_vote_modelM_k50']:.3f}")
-    json.dump(res, open("results/h2/t2_census.json", "w"), indent=1)
+    json.dump(res, open("results/h2/t2_census_firstpass.json" if a.firstpass else "results/h2/t2_census.json", "w"), indent=1)
     mu, tw = res["summary"]["MuSiQue"], res["summary"]["2WikiMultihopQA"]
     p = {"T2-P1 vote chain ceiling at most 42.3% (MuSiQue) and 17.3% (2Wiki)": mu["vote_chain_ge3"] <= 0.423 and tw["vote_chain_ge3"] <= 0.173,
          "T2-P2 MuSiQue vote chain ceiling at least 23.4%": mu["vote_chain_ge3"] >= 2 * mu["achieved_one_vote_modelM_k50"],
@@ -322,6 +326,6 @@ if __name__ == "__main__":
     ru = sub.add_parser("run"); ru.add_argument("--cap-read", type=float, default=14.5); ru.add_argument("--probe", type=int, default=0)
     ru.add_argument("--cap-total", type=float, default=25.0); ru.add_argument("--judge-rounds", type=int, default=6)
     ex = sub.add_parser("extend"); ex.add_argument("--per-hop", type=int, default=200)
-    sub.add_parser("analyze")
+    an = sub.add_parser("analyze"); an.add_argument("--firstpass", action="store_true")
     a = ap.parse_args()
     {"plan": cmd_plan, "run": cmd_run, "extend": cmd_extend, "analyze": cmd_analyze}[a.cmd](a)

@@ -1,52 +1,52 @@
 {
  "MuSiQue": {
-  "known_questions": 73,
+  "known_questions": 79,
   "questions": 300,
   "k10": {
-   "certified": 28,
-   "certified_known": 18,
-   "share_known_among_certified": 0.6428571428571429,
-   "rate_known": 0.2465753424657534,
-   "rate_unknown": 0.04405286343612335
+   "certified": 29,
+   "certified_known": 19,
+   "share_known_among_certified": 0.6551724137931034,
+   "rate_known": 0.24050632911392406,
+   "rate_unknown": 0.04524886877828054
   },
   "k20": {
-   "certified": 37,
-   "certified_known": 20,
-   "share_known_among_certified": 0.5405405405405406,
-   "rate_known": 0.273972602739726,
-   "rate_unknown": 0.07488986784140969
+   "certified": 41,
+   "certified_known": 23,
+   "share_known_among_certified": 0.5609756097560976,
+   "rate_known": 0.2911392405063291,
+   "rate_unknown": 0.08144796380090498
   },
   "k50": {
-   "certified": 47,
-   "certified_known": 25,
-   "share_known_among_certified": 0.5319148936170213,
-   "rate_known": 0.3424657534246575,
-   "rate_unknown": 0.09691629955947137
+   "certified": 52,
+   "certified_known": 27,
+   "share_known_among_certified": 0.5192307692307693,
+   "rate_known": 0.34177215189873417,
+   "rate_unknown": 0.11312217194570136
   }
  },
  "2WikiMultihopQA": {
-  "known_questions": 50,
+  "known_questions": 52,
   "questions": 300,
   "k10": {
-   "certified": 17,
-   "certified_known": 3,
-   "share_known_among_certified": 0.17647058823529413,
-   "rate_known": 0.06,
-   "rate_unknown": 0.056
-  },
-  "k20": {
    "certified": 20,
    "certified_known": 3,
    "share_known_among_certified": 0.15,
-   "rate_known": 0.06,
-   "rate_unknown": 0.068
+   "rate_known": 0.057692307692307696,
+   "rate_unknown": 0.06854838709677419
+  },
+  "k20": {
+   "certified": 22,
+   "certified_known": 3,
+   "share_known_among_certified": 0.13636363636363635,
+   "rate_known": 0.057692307692307696,
+   "rate_unknown": 0.07661290322580645
   },
   "k50": {
-   "certified": 21,
+   "certified": 23,
    "certified_known": 3,
-   "share_known_among_certified": 0.14285714285714285,
-   "rate_known": 0.06,
-   "rate_unknown": 0.072
+   "share_known_among_certified": 0.13043478260869565,
+   "rate_known": 0.057692307692307696,
+   "rate_unknown": 0.08064516129032258
   }
  }
 }

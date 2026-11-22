@@ -1,0 +1,58 @@
+{
+ "MuSiQue": {
+  "known_whole": 0.24333333333333335,
+  "known_hops": 0.4716666666666667,
+  "I|k10": {
+   "known": 0.2465753424657534,
+   "unknown": 0.07488986784140969,
+   "n_known": 73,
+   "n_unknown": 227
+  },
+  "M|k10": {
+   "known": 0.1780821917808219,
+   "unknown": 0.03524229074889868,
+   "n_known": 73,
+   "n_unknown": 227
+  },
+  "I|k100": {
+   "known": 0.4520547945205479,
+   "unknown": 0.1894273127753304,
+   "n_known": 73,
+   "n_unknown": 227
+  },
+  "M|k100": {
+   "known": 0.3835616438356164,
+   "unknown": 0.09251101321585903,
+   "n_known": 73,
+   "n_unknown": 227
+  }
+ },
+ "2WikiMultihopQA": {
+  "known_whole": 0.16666666666666666,
+  "known_hops": 0.35333333333333333,
+  "I|k10": {
+   "known": 0.24,
+   "unknown": 0.148,
+   "n_known": 50,
+   "n_unknown": 250
+  },
+  "M|k10": {
+   "known": 0.12,
+   "unknown": 0.06,
+   "n_known": 50,
+   "n_unknown": 250
+  },
+  "I|k100": {
+   "known": 0.38,
+   "unknown": 0.18,
+   "n_known": 50,
+   "n_unknown": 250
+  },
+  "M|k100": {
+   "known": 0.2,
+   "unknown": 0.084,
+   "n_known": 50,
+   "n_unknown": 250
+  }
+ }
+}

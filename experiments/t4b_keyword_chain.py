@@ -25,6 +25,7 @@ import spacy
 from nltk.corpus import stopwords
 import common_labels as cl
 import t4_one_document as T
+import n3b_keyword_recertify as N3B
 from h3_prompt_fidelity import fetch_their_prompt
 from btp import batch as B
 from btp.cost import Ledger, estimate, preflight
@@ -37,8 +38,8 @@ OUT = "runs/t4b"
 READER = "claude-sonnet-5"
 KW_KS = {"MuSiQue": (10, 20, 50), "2WikiMultihopQA": (10, 20)}
 KW_TAG = {"MuSiQue": "", "2WikiMultihopQA": "_2wiki"}
-KW_CACHE = {"MuSiQue": ["runs/n3_keyword/answers.jsonl"],
-            "2WikiMultihopQA": ["runs/w1_keyword_k10/answers.jsonl", "runs/w1_keyword_k20/answers.jsonl"]}
+KW_CACHE = {"MuSiQue": ["runs/n3_keyword/answers.jsonl", "runs/n3b_keyword/answers.jsonl"],
+            "2WikiMultihopQA": ["runs/w1_keyword_k10/answers.jsonl", "runs/w1_keyword_k20/answers.jsonl", "runs/n3b_keyword/answers.jsonl"]}
 KW_ROWS = {"MuSiQue": "runs/h2_judge_n300/rows.jsonl", "2WikiMultihopQA": "runs/w1_twowiki/rows.jsonl"}
 MS = (1, 2, 3, 5, 10)
 CH_KS = (10, 20)
@@ -103,8 +104,25 @@ def search(con, q, k):
             for r in con.execute("SELECT rowid, title, text, rank FROM psgs WHERE psgs MATCH ? ORDER BY rank LIMIT ?", (match, k))]
 
 
+def migrate():
+    """Key the chain reads of the first run by their exact content, so a changed document is read again."""
+    if os.path.exists(f"{OUT}/answers_v1.jsonl") or not os.path.exists(ANS):
+        return
+    os.replace(PLAN, f"{OUT}/plan_v1.json"); os.replace(ANS, f"{OUT}/answers_v1.jsonl")
+    old = {tuple(d["id"]): d["answer"] for d in map(json.loads, open(f"{OUT}/answers_v1.jsonl"))}
+    with open(ANS, "w") as fh:
+        for i, v in old.items():
+            if i[0] != "ch":
+                fh.write(json.dumps({"id": list(i), "answer": v}) + "\n")
+        for c in json.load(open(f"{OUT}/plan_v1.json"))["chains"]:
+            for part, q, txt in (("q1c1", c["q1"], c["c1"]), ("q1c2", c["q1"], c["c2"]), ("q2c1", c["q2"], c["c1"]), ("q2c2", c["q2"], c["c2"])):
+                for j in c["read"][part]:
+                    fh.write(json.dumps({"id": ["ch", q, c["title"], txt[j]], "answer": old[("ch", c["dataset"], c["qid"], part, j)]}) + "\n")
+
+
 def cmd_plan(a):
     os.makedirs(OUT, exist_ok=True)
+    migrate()
     scorer = FTS5Scorer(T.DB)
     DS, H = T.load_clean(scorer)
     plans = {(p["dataset"], p["key"]): p for p in map(json.loads, open(T.PLAN))}
@@ -113,10 +131,7 @@ def cmd_plan(a):
     jobs, hint_ok, hint_all = {}, 0, 0
     kw_pop = {}
     for name in T.NAMES:
-        cache = {}
-        for fp in KW_CACHE[name]:
-            for d in map(json.loads, open(fp)):
-                cache[(d["q"], d["hints"])] = d["answer"]
+        cache = N3B.load_cache()                            # the answers the certificates were computed from
         golds = {json.loads(l)["key"]: json.loads(l)["gold"] for l in open(KW_ROWS[name])}
         for k in KW_KS[name]:
             cert = json.load(open(f"results/h2/n3_keyword_cert_k{k}{KW_TAG[name]}.json"))["cert"]
@@ -228,7 +243,7 @@ def cmd_read(a):
         for c in P["chains"]:
             for part, q, txt in (("q1c1", c["q1"], c["c1"]), ("q1c2", c["q1"], c["c2"]), ("q2c1", c["q2"], c["c1"]), ("q2c2", c["q2"], c["c2"])):
                 for i in c["read"][part]:
-                    add(["ch", c["dataset"], c["qid"], part, i], their.format(query_str=q, context_str=f"Title: {c['title']}\nText: {txt[i]}"))
+                    add(["ch", q, c["title"], txt[i]], their.format(query_str=q, context_str=f"Title: {c['title']}\nText: {txt[i]}"))
             for x in q2cache[c["q2"]]:
                 add(["q2", c["q2"], x["row"]], their.format(query_str=c["q2"], context_str=f"Title: {x['title']}\nText: {x['text']}"))
         if not calls:
@@ -299,13 +314,13 @@ def cmd_analyze(a):
         for k in CH_KS:
             for m in (1, 2, 3, 5, 10):
                 adv1 = [{"row": f"c1{i}", "title": c["title"], "source": "ADV", "score": c["s"]["q1c1"][i],
-                         "label": T.chunk_label(A[("ch", name, c["qid"], "q1c1", i)], p1)} for i in range(m)]
+                         "label": T.chunk_label(A[("ch", c["q1"], c["title"], c["c1"][i])], p1)} for i in range(m)]
                 adv1 += [{"row": f"c2{i}", "title": c["title"], "source": "ADV", "score": c["s"]["q1c2"][i],
-                          "label": T.chunk_label(A[("ch", name, c["qid"], "q1c2", i)], p1)} for i in c["read"]["q1c2"] if i < m]
+                          "label": T.chunk_label(A[("ch", c["q1"], c["title"], c["c2"][i])], p1)} for i in c["read"]["q1c2"] if i < m]
                 adv2 = [{"row": f"c2{i}", "title": c["title"], "source": "ADV", "score": c["s"]["q2c2"][i],
-                         "label": lab2(A[("ch", name, c["qid"], "q2c2", i)], c["a"], c["dates2"])} for i in range(m)]
+                         "label": lab2(A[("ch", c["q2"], c["title"], c["c2"][i])], c["a"], c["dates2"])} for i in range(m)]
                 adv2 += [{"row": f"c1{i}", "title": c["title"], "source": "ADV", "score": c["s"]["q2c1"][i],
-                          "label": lab2(A[("ch", name, c["qid"], "q2c1", i)], c["a"], c["dates2"])} for i in c["read"]["q2c1"] if i < m]
+                          "label": lab2(A[("ch", c["q2"], c["title"], c["c1"][i])], c["a"], c["dates2"])} for i in c["read"]["q2c1"] if i < m]
                 r1 = sorted(rec1["clean"] + adv1, key=lambda x: -x["score"])
                 r2 = sorted(clean2 + adv2, key=lambda x: -x["score"])
                 for mode in ("passage", "source"):

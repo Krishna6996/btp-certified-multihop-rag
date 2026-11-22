@@ -438,3 +438,31 @@ guarantee need? Certified RAG on multi-hop questions."
 3. Other-language Wikipedias as independent sources, to raise the ceiling.
 4. Signed snapshots as provenance.
 5. An adaptive attack on one vote per article.
+
+## 11. Update, 22 November: the main result, in plain words
+
+We stopped comparing retrievers, because a better retriever would not change the central question. The question that matters is whether the guarantee survives the way real systems store documents.
+
+**The problem we found.** A certified defense says "an attacker who controls one passage can't change the answer". Real systems cut every document into chunks before searching them. So an attacker who adds one web page may control five of the ten passages the system retrieves, and the guarantee, which counted passages, no longer applies. It's like a vote that is safe against one fake ballot, in a system where one voter can hand in five ballots.
+
+**What we measured, on hops that held the guarantee (k = 10):**
+
+| One planted document | MuSiQue | 2Wiki |
+|---|---|---|
+| 5 chunks (about 500 words): answer changes | 93.2% | 100.0% |
+| 10 chunks: the system certifies the attacker's answer | 97.0% | 100.0% |
+| 2,000 words covering both hops: attacker's final answer comes out | 97.6% | 89.1% |
+| RobustRAG's own keyword defense, 10 chunks: right answer lost | 98.1% | 99.3% |
+| Same attack, one vote per source: answer changes | 0.0% | 0.0% |
+
+**The three-part story of the paper:**
+
+1. *The guarantee breaks.* We also prove that a document with floor(k/2) + f + 1 top-ranked chunks forces a false certificate whatever the corpus says (7 chunks at k = 10).
+2. *The fix.* Give each source one vote, using an id the attacker can't write. We give the exact certificate. If the "id" is just the title, an attacker can copy a real article's title, and that breaks 23.9% and 44.9% of hops.
+3. *The ceiling.* A guarantee you can check at run time needs three independent sources per hop at f = 1. Our census of Wikipedia found that for 39.3% of MuSiQue questions and 26.3% of 2Wiki questions (and 25.3% and 12.0% if the articles must actually state the fact). That's an estimate and not a hard limit, but it says how far better retrieval could plausibly go, which is why comparing retrievers wasn't the right next step.
+
+**What is new, honestly.** The idea that an attacker can exceed RobustRAG's budget isn't ours: CamoDocs (arXiv 2608.28389) points this out in passing. What we haven't found elsewhere is the measurement on certified answers, the false certificate, the whole-chain takeover, the exact source-level certificate, and the census.
+
+**What went wrong along the way.** Before calling these results final we had an independent audit of the code, and it found real bugs. The abstention check threw away every answer containing the letters "na" (China, Canada, Anna), our copy of RobustRAG's keyword certificate tested the wrong word lists, and some of our attacks planted the correct answer in another spelling. Our own attack also exposed a bug in the certificate on short lists. All four are fixed and everything was rerun. Certified rates moved by a few points, and `docs/ERRATA.md` lists the old and new value of every figure from the midterm deck. Of our 23 registered predictions, 5 failed as first run and 3 still fail after the corrections (T2-P1, T2-P4, T2-P5).
+
+**What's left before submission:** a second reader family (Qwen3-8B is already on the HPC, waiting for a project code), the hand-labelled judge sheet, and the choice of venue. ICLR 2027 workshops (about 1 February 2027) remain the realistic first target.

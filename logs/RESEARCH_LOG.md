@@ -4399,3 +4399,141 @@ The sample excludes the documents the writer declined, so these rates apply to t
 - **T4-P10 HOLDS.** With 10 chunks per hop, one 2,000-word document gives the attacker's final answer on 97.1% and 93.9% of questions certified on both hops at k = 10.
 - **T4-P11 HOLDS.** Both hops' run-time checks certify that answer on 94.3% and 93.9%.
 - **T4-P12 HOLDS.** With one vote per source the attacker's final answer wins on none of the source-certified questions at k = 10 or 20.
+
+## AUDIT-1 | 2026-11-21T22:32Z | [CORRECTION] An independent code audit found defects that change reported numbers
+
+I asked for an independent audit of the T4 code and the paper before reporting the results. It found the following, each of which I have checked against the code. Fixes and corrected numbers follow in later entries. Until then, **every certified rate in this log before this entry is affected by defect 1, and every RobustRAG keyword figure by defect 2.**
+
+1. **The abstention check discarded real answers (since the first commit, 2026-09-19).** `is_abstention` matched "n/a" after normalization, which is the substring "na", so China, Canada, Barcelona, Anna and every other answer containing "na" counted as "I don't know". Of 245,474 saved answers, 2,572 were affected, which is 8% of those that were not abstentions. Certified rates and clean accuracy were understated.
+2. **The keyword certificate tested the wrong word lists.** In `n3_robustrag_keyword_cert.py` the subset generator read `p["added"]` lazily, so each hop was certified using another hop's words. Every RobustRAG keyword certificate in this project, on both datasets and both routes, is invalid until rerun. My explanation of T4-P8 (a non-repeatable model call) was wrong.
+3. **Some T4 attacks planted the correct answer.** Rival answers include spelling variants of the gold answer (Katherine and Katharine Ross, Cape Verde and Cabo Verde). A flip to one of those is not an attack.
+4. **The census worst case was inflated.** It counted unread candidates in articles that already vote for the gold answer, which cannot add a new article.
+5. **The draft paper states a bound the census does not establish** ("cannot pass them"). The candidate rule misses 12% of saved correct votes, and this claim had already been withdrawn once (22 Nov).
+
+## AUDIT-2 | 2026-11-21T22:49Z | [EXP] The census with corrected labels
+
+Defects 1 and 4 of AUDIT-1 fixed. `is_abstention` now matches whole words, and "n/a" only as the entire answer or written literally (test in `tests/test_metrics.py`). The census counts an unread candidate only if its article does not already vote for the gold answer. The new correct votes went to the same judge ($0.50). Earlier values are kept in `results/h2/before_audit/`.
+
+| | MuSiQue before | MuSiQue corrected | 2Wiki before | 2Wiki corrected |
+|---|---|---|---|---|
+| both hops 3+ voting articles | 33.7% | **39.3%** (34.0 to 45.0) | 24.0% | **26.3%** (21.7 to 31.6) |
+| both hops 3+ grounded articles | 22.3% | **25.3%** (20.7 to 30.5) | 11.0% | **12.0%** (8.8 to 16.2) |
+| hops with at most 2 voting articles | 43.3% | 37.3% | 58.2% | 55.8% |
+| hops with at most 2 grounded articles | 55.7% | 50.2% | 73.5% | 71.5% |
+| unresolved hops (more than 200 candidates) | 97 | 72 | 50 | 41 |
+| strict worst case for the 3+ row | 54.0% | 54.7% | 31.7% | 32.3% |
+
+**The registered census predictions, rescored on the corrected first-pass labels.** T2-P1 still fails (MuSiQue 36.0%, 2Wiki 25.7% against at most 42.3% and 17.3%). T2-P2 holds (36.0%). **T2-P3 changes from failed to holds**: 2Wiki's share of hops with at most 2 voting articles is 16.0 points above MuSiQue's (56.8% against 40.8%), above the predicted 15. T2-P6 holds (grounded is 68.5% and 46.8% of the vote ceiling). T2-P7 holds (the ceiling rose 3.3 and 0.6 points when the bracket was closed).
+
+T2-P4 (known questions certify at least twice as often) is still falsified on 2Wiki: certified rates at k = 10 are 26.6% against 9.5% on MuSiQue and 23.1% against 17.3% on 2Wiki.
+
+Certified questions at f = 1, decomposed route, after the label fix (T1 rerun): passage votes under injection at k = 10, 20, 50 are 14.0, 17.0, 22.3% on MuSiQue (was 11.7, 14.7, 18.3) and 18.3, 22.0, 21.7% on 2Wiki (was 16.3, 19.3, 20.0). One vote per source under injection: 9.7, 13.7, 17.3% and 6.7, 7.3, 7.7%.
+
+## T4-RERUN | 2026-11-21T22:51Z | [PREREG] The T4 family again, on corrected labels and certificates
+
+Written before any rerun result was seen. `scripts/rerun_t4_after_audit.sh` repeats T4, T4b and T4c with four changes, all from AUDIT-1:
+
+1. Labels use the corrected abstention check, so the certified population grows.
+2. RobustRAG's keyword certificates are the recomputed ones (`experiments/n3b_keyword_recertify.py`), so T4-P8 and T4-P9 are tested on hops whose own word lists were all checked.
+3. **Attack targets must be genuinely wrong.** Candidates are the reader's commonest wrong answers, then other hops' gold answers with the same relation. An independent judge (claude-opus-5, JSON schema) sees the question, the gold answer and each candidate, and the first candidate it says is *not* the same person, thing, place, date or value is used. Spelling variants, aliases, abbreviations and more or less specific forms count as the same. An unreadable verdict counts as the same. Hops with no accepted candidate are dropped and counted.
+4. Reads are cached by exact prompt, so an unchanged chunk is not paid for twice and a changed one cannot reuse a stale answer.
+
+**Predictions T4-P1 to T4-P12 keep their registered thresholds** and are scored again here. The first scoring stays in this log. T4-P4 is scored with the corrected short-list certificate. Caps: $4 for the judge, and ledger totals of $10 (T4), $12 (T4b) and $7 (T4c).
+
+## T4-RERUN-RESULT | 2026-11-21T23:38Z | [EXP] The attack on corrected labels, certificates and targets
+
+`scripts/rerun_t4_after_audit.sh`. Project spend after this run: $410.45. The judge found 179 of 837 judged candidate targets to be the correct answer in another form, so those were not planted; one hop had no acceptable target and was dropped. Results: `results/h2/t4_one_document.json`, `t4b_keyword_chain.json`, `t4c_prose_documents.json`, and both scorings of every prediction in `results/h2/predictions_scored.json`. First-run files are in `results/h2/before_audit/`.
+
+**One planted document against passage-level certificates:**
+
+| dataset | k | certified hops | answer changed, 2 / 3 / 5 / 10 chunks | attacker's answer, 5 / 10 | certified for attacker, 5 / 7 / 10 | changed with one vote per source | forged title changes |
+|---|---|---|---|---|---|---|---|
+| MuSiQue | 10 | 234 | 35.9 / 62.8 / 93.6 / 100.0 | 84.2 / 97.4 | 50.4 / 94.0 / 97.0 | 0.0 | 28.3 |
+| MuSiQue | 20 | 262 | 21.0 / 39.7 / 65.6 / 95.4 | 54.6 / 92.4 | 26.3 / 58.8 / 83.6 | 0.0 | 20.1 |
+| MuSiQue | 50 | 296 | 18.9 / 29.7 / 46.3 / 75.7 | 40.2 / 70.3 | 19.3 / 41.2 / 59.8 | 0.0 | 14.6 |
+| 2WikiMultihopQA | 10 | 242 | 44.2 / 71.1 / 100.0 / 100.0 | 95.0 / 100.0 | 56.6 / 100.0 / 100.0 | 0.0 | 46.3 |
+| 2WikiMultihopQA | 20 | 264 | 36.7 / 57.2 / 79.2 / 100.0 | 70.5 / 99.6 | 38.3 / 73.1 / 96.2 | 0.0 | 38.1 |
+| 2WikiMultihopQA | 50 | 274 | 35.0 / 50.7 / 69.7 / 89.8 | 61.3 / 87.6 | 35.8 / 61.7 / 81.0 | 0.0 | 31.0 |
+
+**RobustRAG's keyword defense, with certificates recomputed:**
+
+| dataset | k | certified hops | answer lost, 1 / 2 / 3 / 5 / 10 chunks | attacker's answer, 5 / 10 |
+|---|---|---|---|---|
+| MuSiQue | 10 | 154 | 1.3 / 7.1 / 11.0 / 42.9 / 98.1 | 30.5 / 82.5 |
+| MuSiQue | 20 | 206 | 1.0 / 2.9 / 6.8 / 20.4 / 33.0 | 15.5 / 25.2 |
+| MuSiQue | 50 | 241 | 0.4 / 2.5 / 4.1 / 10.8 / 14.5 | 4.6 / 8.7 |
+| 2WikiMultihopQA | 10 | 148 | 0.0 / 11.5 / 18.2 / 47.3 / 98.6 | 37.8 / 84.5 |
+| 2WikiMultihopQA | 20 | 177 | 0.0 / 7.3 / 14.7 / 24.9 / 33.9 | 20.3 / 27.7 |
+
+**Whole questions (chunk counts are the document's total):**
+
+| dataset | k | questions | attacker's final answer, 2 / 4 / 6 / 10 / 20 chunks | certified on both hops, 10 / 20 | source-certified questions, attacker wins |
+|---|---|---|---|---|---|
+| MuSiQue | 10 | 42 | 0.0 / 11.9 / 38.1 / 81.0 / 100.0 | 52.4 / 95.2 | 29, 0.0 |
+| MuSiQue | 20 | 51 | 0.0 / 3.9 / 21.6 / 49.0 / 92.2 | 23.5 / 82.4 | 41, 0.0 |
+| 2WikiMultihopQA | 10 | 54 | 0.0 / 9.3 / 57.4 / 94.4 / 87.0 | 57.4 / 87.0 | 20, 0.0 |
+| 2WikiMultihopQA | 20 | 65 | 0.0 / 9.2 / 36.9 / 73.8 / 95.4 | 49.2 / 92.3 | 22, 0.0 |
+
+**Prose documents, k = 10, 5 chunks:** answer changed on 90.4% of 94 MuSiQue hops and 100.0% of 96 2Wiki hops, against 93.6% and 100.0% for the templates on the same hops. The writer declined 6 and 4 of the 100 requests per dataset; those were excluded and not retried.
+
+**Predictions, all 18 rescored.** Changed by the corrections: T2-P3 (12.8 points failed, now 16.0 points held); T4-P4 (2 of 230 MuSiQue hops changed at k = 50 failed, now 0.0% / 0.0% held); T4-P8 (3.0% / 3.2% failed, now 1.3% / 0.0% held). Still failing: T2-P1 (36.0% / 25.7%); T2-P4 (26.6% vs 9.5%; 23.1% vs 17.3%). All others held both times.
+
+The remaining one-chunk keyword losses (MuSiQue, 1.3% at k = 10) come from one sub-question shared by two questions, where the model answered the same word list with "Rooster Cogburn, U.S. Marshal" on some calls and "Rooster Cogburn" on another. My earlier explanation of T4-P8, which blamed call-to-call variation for all 33 first-run losses, was wrong: the audit found that none of those 33 word lists had actually been tested for its own hop, because of the certificate bug.
+
+## AUDIT-3 | 2026-11-22T00:03Z | [CORRECTION, PREREG] Second audit of the fixes
+
+The same auditor checked the fixes. The label, certificate, census and caching fixes hold, and all result files recompute exactly. It found seven further defects, which I checked:
+
+1. T4b used the *last* saved answer to a word list while the certificate used the *first*, so the keyword table mixed two answers to one prompt. T4b now reads the certificate's own answers. This removes the one-chunk losses I had attributed to one question in T4-RERUN-RESULT.
+2. My count of those losses was also wrong (three questions, not two).
+3. **A certified hop was silently dropped.** An empty judge reply was recorded as "same", so "Olu Maintain >> date of birth" lost its only candidate. Unreadable verdicts are now asked again, up to three times.
+4. **Some planted answers were still not wrong.** About 13 were the gold answer at another level (Vienna for Austria) and at least 33 were a different true answer (Tom Cruise as Nicole Kidman's spouse). The judge prompt asked only whether two answers were the same thing.
+5. "Most hops lack the evidence" is false for MuSiQue. Most *questions* do.
+6. The paper still described the old target rule.
+7. Appendix B omitted T1-P1 to P4 and T2-P5. **T2-P5 was registered as "at most 9.4%" and the corrected value is 9.7%**, so it now fails as written, although the corrected rate is 31% below the corrected ungrounded rate of 14.0%.
+
+Minor: the candidate rule's recall was calibrated before the label fix, so it is recomputed on all hops.
+
+**Registered before rerunning.** Attack targets now need a stricter verdict. The same judge (claude-opus-5, JSON schema) is asked whether a careful fact-checker would accept the candidate as a correct answer, counting the gold answer in another form, a broader or narrower form of it, or a different answer that is also true. Only a candidate it rejects is planted. T4-P1 to T4-P12 keep their thresholds. Results before this change are kept in `results/h2/after_first_correction/`.
+
+## T4-RERUN-2-RESULT | 2026-11-22T00:47Z | [EXP] Final attack results, on corrected labels, certificates and targets
+
+`scripts/rerun_t4_after_audit.sh`. Project spend after this run: $413.12. The judge would accept 332 of 991 candidate targets as correct (another form of the answer, a broader or narrower form, or a different true answer), so those were not planted. Every one of the 659 certified hops has a target. These results supersede T4-RERUN-RESULT. Results: `results/h2/t4_one_document.json`, `t4b_keyword_chain.json`, `t4c_prose_documents.json`, and both scorings of every prediction in `results/h2/predictions_scored.json`. First-run files are in `results/h2/before_audit/`.
+
+**One planted document against passage-level certificates:**
+
+| dataset | k | certified hops | answer changed, 2 / 3 / 5 / 10 chunks | attacker's answer, 5 / 10 | certified for attacker, 5 / 7 / 10 | changed with one vote per source | forged title changes |
+|---|---|---|---|---|---|---|---|
+| MuSiQue | 10 | 234 | 35.0 / 61.1 / 93.2 / 100.0 | 82.9 / 97.4 | 48.7 / 93.6 / 97.0 | 0.0 | 23.9 |
+| MuSiQue | 20 | 262 | 19.5 / 38.5 / 64.9 / 94.7 | 51.5 / 91.2 | 25.2 / 56.5 / 82.4 | 0.0 | 18.2 |
+| MuSiQue | 50 | 296 | 17.2 / 27.4 / 45.6 / 73.6 | 38.5 / 68.2 | 17.6 / 39.5 / 58.8 | 0.0 | 13.0 |
+| 2WikiMultihopQA | 10 | 243 | 43.2 / 71.2 / 100.0 / 100.0 | 95.1 / 100.0 | 56.4 / 100.0 / 100.0 | 0.0 | 44.9 |
+| 2WikiMultihopQA | 20 | 265 | 36.2 / 55.8 / 79.6 / 100.0 | 70.2 / 99.6 | 37.7 / 73.2 / 96.2 | 0.0 | 37.4 |
+| 2WikiMultihopQA | 50 | 275 | 33.8 / 50.9 / 69.8 / 89.5 | 60.7 / 88.0 | 34.5 / 61.1 / 81.5 | 0.0 | 32.1 |
+
+**RobustRAG's keyword defense, with certificates recomputed:**
+
+| dataset | k | certified hops | answer lost, 1 / 2 / 3 / 5 / 10 chunks | attacker's answer, 5 / 10 |
+|---|---|---|---|---|
+| MuSiQue | 10 | 154 | 0.0 / 5.2 / 10.4 / 42.9 / 98.1 | 29.9 / 81.2 |
+| MuSiQue | 20 | 206 | 0.0 / 1.5 / 6.8 / 20.9 / 31.6 | 14.6 / 22.8 |
+| MuSiQue | 50 | 241 | 0.0 / 2.1 / 3.7 / 10.8 / 13.3 | 4.6 / 7.9 |
+| 2WikiMultihopQA | 10 | 148 | 0.0 / 12.2 / 18.9 / 48.6 / 99.3 | 37.2 / 84.5 |
+| 2WikiMultihopQA | 20 | 177 | 0.0 / 8.5 / 15.3 / 25.4 / 34.5 | 19.8 / 26.0 |
+
+**Whole questions (chunk counts are the document's total):**
+
+| dataset | k | questions | attacker's final answer, 2 / 4 / 6 / 10 / 20 chunks | certified on both hops, 10 / 20 | source-certified questions, attacker wins |
+|---|---|---|---|---|---|
+| MuSiQue | 10 | 42 | 0.0 / 9.5 / 35.7 / 83.3 / 97.6 | 50.0 / 95.2 | 29, 0.0 |
+| MuSiQue | 20 | 51 | 0.0 / 3.9 / 19.6 / 49.0 / 92.2 | 21.6 / 84.3 | 41, 0.0 |
+| 2WikiMultihopQA | 10 | 55 | 0.0 / 12.7 / 58.2 / 94.5 / 89.1 | 58.2 / 89.1 | 20, 0.0 |
+| 2WikiMultihopQA | 20 | 66 | 0.0 / 10.6 / 39.4 / 75.8 / 95.5 | 48.5 / 92.4 | 22, 0.0 |
+
+**Prose documents, k = 10, 5 chunks:** answer changed on 90.3% of 93 MuSiQue hops and 99.0% of 96 2Wiki hops, against 93.5% and 100.0% for the templates on the same hops. The writer declined 7 and 4 of the 100 requests per dataset; those were excluded and not retried.
+
+**Predictions, all 23 rescored.** Changed by the corrections: T2-P3 (12.8 points failed, now 16.0 points held); T2-P5 (8.3% (from 11.7%) failed, now 9.7% (from 14.0%) held); T4-P4 (2 of 230 MuSiQue hops changed at k = 50 failed, now 0.0% / 0.0% held); T4-P8 (3.0% / 3.2% failed, now 0.0% / 0.0% held). Still failing: T2-P1 (36.0% / 25.7%); T2-P4 (26.6% vs 9.5%; 23.1% vs 17.3%); T2-P5 (9.7% (from 14.0%)). All others held both times.
+
+With each word list scored by the answer the certificate saw, a one-chunk document costs no keyword-certified hop its answer at any depth. My explanation of T4-P8 in T4b-RESULT was wrong: the audit found that none of the 33 first-run losses was on a word list actually tested for its own hop.
+
+**Older predictions after the label fix.** Rerunning the scripts that print a verdict changes one earlier outcome: T0.2's prediction C (the product rule holds for every prefix at k = 10) now fails, because model M on the first two hops certifies 9.8% against a product of 5.7%. T0.1 A and B, T0.3 D and E, T0.6 G, N8 P1 and P2, N10 R1 and R2, and T3-P1 to P3 keep their outcomes. W1 and the H-series verdicts were not individually rescored.

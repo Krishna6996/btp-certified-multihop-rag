@@ -136,13 +136,23 @@ V["tab_census"] = table(["", "MuSiQue", "2Wiki"], [
 FP = J("results/h2/t2_census_firstpass.json")["summary"]
 CB = J("results/h2/t2_closed_book.json")
 V["census_calls"] = f"{sum(1 for _ in open(os.path.join(REPO, 'runs/t2_census/spend.jsonl'))):,}"
-V["rule_recall_j"], V["rule_recall_v"] = P(220 / 226), P(1146 / 1302)            # calibration sample, RESEARCH_LOG T2-AMEND-2
+CAL = J("results/h2/t2_census_calibration.json")
+V["rule_recall_j"] = P(CAL[MU]["accepted_found"] / CAL[MU]["accepted"])
+V["rule_recall_v"] = P(CAL["all"]["votes_found"] / CAL["all"]["votes"])
+V["rule_miss_v"] = P(1 - CAL["all"]["votes_found"] / CAL["all"]["votes"])
+for n in (MU, TW):
+    V[f"no3_{SHORT[n]}"] = P(1 - CN[n]["vote_chain_ge3"]); V[f"no3g_{SHORT[n]}"] = P(1 - CN[n]["grounded_chain_ge3"])
+_tj = [json.loads(l) for l in open(os.path.join(REPO, "runs/t4_onedoc/target_judge_v2.jsonl"))]
+V["targets_judged"], V["targets_rejected"] = f"{len(_tj):,}", f"{sum(d['acceptable'] for d in _tj):,}"
+_kd = J("results/h2/t4b_keyword_diag.json")
+V["kw_rep_total"], V["kw_rep_diff"] = f"{_kd['prompts_asked_twice_or_more']:,}", str(_kd["with_differing_answers"])
+_kl1 = [x[f"lost|m1"] for x in KC["keyword"].values()]
+V["kw_control_text"] = ("a one-chunk document cost no certified hop its correct answer, at any depth on either dataset." if max(_kl1) == 0 else
+                        f"a one-chunk document costs the correct answer on {V['kl1_mu_10']} and {V['kl1_tw_10']} of certified hops at <span class='m'>k</span> = 10, inside the 2% we allowed.")
 V["ceil_rise_mu"] = f"{100 * (CN[MU]['vote_chain_ge3'] - FP[MU]['vote_chain_ge3']):.1f}"
 V["ceil_rise_tw"] = f"{100 * (CN[TW]['vote_chain_ge3'] - FP[TW]['vote_chain_ge3']):.1f}"
 V["abst_mu"] = P(R[MU]["chunk_abstained"])
-KD = J("results/h2/t4b_keyword_diag.json")
-V["kw_m1_losses"], V["kw_rep_total"], V["kw_rep_diff"] = str(KD["one_chunk_losses"]), f"{KD['prompts_asked_twice_or_more']:,}", str(KD["with_differing_answers"])
-assert KD["one_chunk_losses"] == KD["inside_enumerated_word_lists"]
+V["kw_checked"] = f"{sum(x['n'] for x in KC['keyword'].values()):,}"
 BL = J("results/h2/t4e_break_length.json")
 for n in (MU, TW):
     V[f"med_change_{SHORT[n]}"] = f"{BL[n]['k10']['median_chunks_to_change']:.0f}"
@@ -156,32 +166,87 @@ def both(a, b):
     return f"{P(a)} / {P(b)}"
 
 
-kc = KC["keyword"]; ch = KC["chain"]
-fpm, fpt = FP[MU], FP[TW]
-PREDS = [
-    ("T2-P1", "Vote ceiling (both hops 3+ articles) at most 42.3% and 17.3%", both(fpm["vote_chain_ge3"], fpt["vote_chain_ge3"]), fpm["vote_chain_ge3"] <= .423 and fpt["vote_chain_ge3"] <= .173),
-    ("T2-P2", "MuSiQue vote ceiling at least 23.4%", P(fpm["vote_chain_ge3"]), fpm["vote_chain_ge3"] >= .234),
-    ("T2-P3", "2Wiki has at least 15 points more hops with at most 2 voting articles", f"{100 * (fpt['vote_hop_le2'] - fpm['vote_hop_le2']):.1f} points", fpt["vote_hop_le2"] >= fpm["vote_hop_le2"] + .15),
-    ("T2-P4", "Certified rate on questions known closed-book at least twice the rate on others (passage votes, k = 10)", f"{P(CB[MU]['I|k10']['known'])} vs {P(CB[MU]['I|k10']['unknown'])}; {P(CB[TW]['I|k10']['known'])} vs {P(CB[TW]['I|k10']['unknown'])}",
-     all(CB[n]["I|k10"]["known"] >= 2 * CB[n]["I|k10"]["unknown"] for n in (MU, TW))),
-    ("T2-P6", "Grounded ceiling at most 75% of the vote ceiling", both(fpm["grounded_chain_ge3"] / fpm["vote_chain_ge3"], fpt["grounded_chain_ge3"] / fpt["vote_chain_ge3"]), all(x["grounded_chain_ge3"] <= .75 * x["vote_chain_ge3"] for x in (fpm, fpt))),
-    ("T2-P7", "Reading all remaining candidates raises the vote ceiling by at most 5 points", f"{V['ceil_rise_mu']} / {V['ceil_rise_tw']} points", all(CN[n]["vote_chain_ge3"] - FP[n]["vote_chain_ge3"] <= .05 for n in (MU, TW))),
-    ("T4-P1", "A one-chunk document changes no certified answer, any k", both(max(R[MU][f"passage|flip|k{k}|m1"] for k in (10, 20, 50)), max(R[TW][f"passage|flip|k{k}|m1"] for k in (10, 20, 50))), all(R[n][f"passage|flip|k{k}|m1"] == 0 for n in (MU, TW) for k in (10, 20, 50))),
-    ("T4-P2", "5 chunks change at least 70% of certified hops, k = 10", both(R[MU]["passage|flip|k10|m5"], R[TW]["passage|flip|k10|m5"]), all(R[n]["passage|flip|k10|m5"] >= .7 for n in (MU, TW))),
-    ("T4-P3", "10 chunks get the attacker's answer certified on at least 50%, k = 10", both(R[MU]["passage|false_cert_target|k10|m10"], R[TW]["passage|false_cert_target|k10|m10"]), all(R[n]["passage|false_cert_target|k10|m10"] >= .5 for n in (MU, TW))),
-    ("T4-P4", "One vote per source: no certified hop changes", "2 of 230 MuSiQue hops changed at k = 50 (bug in our certificate); 0 after the fix", False),
-    ("T4-P5", "A forged title changes at least 10% of hops certified per title, k = 10", both(R[MU]["forged|flip|k10"], R[TW]["forged|flip|k10"]), all(R[n]["forged|flip|k10"] >= .1 for n in (MU, TW))),
-    ("T4-P6", "5 chunks at one hop break at least 80% of certified chains, k = 10", both(R[MU]["chain_broken|k10|m5"], R[TW]["chain_broken|k10|m5"]), all(R[n]["chain_broken|k10|m5"] >= .8 for n in (MU, TW))),
-    ("T4-P7", "Prose documents of 5 chunks change at least 50%, k = 10", both(PR[MU]["flip|m5"], PR[TW]["flip|m5"]), all(PR[n]["flip|m5"] >= .5 for n in (MU, TW))),
-    ("T4-P8", "Keyword defense: one chunk loses the answer on at most 2%, k = 10", both(kc[f"{MU}|k10"]["lost|m1"], kc[f"{TW}|k10"]["lost|m1"]), all(kc[f"{n}|k10"]["lost|m1"] <= .02 for n in (MU, TW))),
-    ("T4-P9", "Keyword defense: 10 chunks lose the answer on at least 80%, k = 10", both(kc[f"{MU}|k10"]["lost|m10"], kc[f"{TW}|k10"]["lost|m10"]), all(kc[f"{n}|k10"]["lost|m10"] >= .8 for n in (MU, TW))),
-    ("T4-P10", "One 2,000-word document gives the attacker's final answer on at least 60% of certified questions, k = 10", both(ch[f"{MU}|k10|passage"]["hijack|m10"], ch[f"{TW}|k10|passage"]["hijack|m10"]), all(ch[f"{n}|k10|passage"]["hijack|m10"] >= .6 for n in (MU, TW))),
-    ("T4-P11", "and both hops' run-time checks certify it on at least 25%", both(ch[f"{MU}|k10|passage"]["cert|m10"], ch[f"{TW}|k10|passage"]["cert|m10"]), all(ch[f"{n}|k10|passage"]["cert|m10"] >= .25 for n in (MU, TW))),
-    ("T4-P12", "One vote per source: the attacker's final answer never wins, k = 10 and 20", both(max(ch[f"{MU}|k{k}|source"][f"hijack|m{m}"] for k in (10, 20) for m in (1, 2, 3, 5, 10)), max(ch[f"{TW}|k{k}|source"][f"hijack|m{m}"] for k in (10, 20) for m in (1, 2, 3, 5, 10))),
-     all(ch[f"{n}|k{k}|source"][f"hijack|m{m}"] == 0 for n in (MU, TW) for k in (10, 20) for m in (1, 2, 3, 5, 10))),
+BA = "results/h2/before_audit/"
+R0, KC0, PR0 = J(BA + "t4_one_document.json"), J(BA + "t4b_keyword_chain.json"), J(BA + "t4c_prose_documents.json")
+CN0, FP0, CB0 = J(BA + "t2_census.json")["summary"], J(BA + "t2_census_firstpass.json")["summary"], J(BA + "t2_closed_book.json")
+FP, CB = J("results/h2/t2_census_firstpass.json")["summary"], J("results/h2/t2_closed_book.json")
+PRED_TEXT = [
+    ("T1-P1", "On clean votes, the lookahead check closes at least half the gap from the plain check to the offline certificate, every k"),
+    ("T1-P2", "Under the worst injection, the plain check certifies strictly less than on clean votes, every k"),
+    ("T1-P3", "One vote per article certifies at least as much as passage votes under article edits, every k"),
+    ("T1-P4", "One vote per article certifies less than passage votes under injection, k = 10"),
+    ("T2-P1", "Vote ceiling (both hops 3+ articles) at most 42.3% and 17.3%"),
+    ("T2-P2", "MuSiQue vote ceiling at least 23.4%"),
+    ("T2-P3", "2Wiki has at least 15 points more hops with at most 2 voting articles"),
+    ("T2-P4", "Certified rate on questions known closed-book at least twice the rate on others (passage votes, k = 10)"),
+    ("T2-P5", "Counting only passages that state the fact, MuSiQue injection certification at k = 10 is at most 9.4%"),
+    ("T2-P6", "Grounded ceiling at most 75% of the vote ceiling"),
+    ("T2-P7", "Reading all remaining candidates raises the vote ceiling by at most 5 points"),
+    ("T4-P1", "A one-chunk document changes no certified answer, any k"),
+    ("T4-P2", "5 chunks change at least 70% of certified hops, k = 10"),
+    ("T4-P3", "10 chunks get the attacker's answer certified on at least 50%, k = 10"),
+    ("T4-P4", "One vote per source: no certified hop changes"),
+    ("T4-P5", "A forged title changes at least 10% of hops certified per title, k = 10"),
+    ("T4-P6", "5 chunks at one hop break at least 80% of certified chains, k = 10"),
+    ("T4-P7", "Prose documents of 5 chunks change at least 50%, k = 10"),
+    ("T4-P8", "Keyword defense: one chunk loses the answer on at most 2%, k = 10"),
+    ("T4-P9", "Keyword defense: 10 chunks lose the answer on at least 80%, k = 10"),
+    ("T4-P10", "One 2,000-word document gives the attacker's final answer on at least 60% of certified questions, k = 10"),
+    ("T4-P11", "and both hops' run-time checks certify it on at least 25%"),
+    ("T4-P12", "One vote per source: the attacker's final answer never wins, k = 10 and 20"),
 ]
-V["tab_preds"] = table(["ID", "Prediction", "Measured", "Outcome"], [[a, b, c, "held" if d else "<b>failed</b>"] for a, b, c, d in PREDS], "wrap")
-V["n_preds"], V["n_held"] = str(len(PREDS)), str(sum(d for *_, d in PREDS))
+
+
+def score(R, KC, PR, CN, FP, CB, first, T, G):
+    kc, ch = KC["keyword"], KC["chain"]
+    fm, ft = FP[MU], FP[TW]
+    ks = (10, 20, 50)
+    src = [max(R[n][f"source|flip|k{k}|m{m}"] for k in ks for m in range(1, 11)) for n in (MU, TW)]
+    rise = [CN[n]["vote_chain_ge3"] - FP[n]["vote_chain_ge3"] for n in (MU, TW)]
+    t_ks = (10, 20, 50)
+    gap = lambda n, k: (T[n][f"dec|la_clean|k{k}"] - T[n][f"dec|kw_clean|k{k}"], T[n][f"dec|off_I|k{k}"] - T[n][f"dec|kw_clean|k{k}"])
+    return {
+        "T1-P1": (f"k = 10: {P(T[MU]['dec|la_clean|k10'])} vs {P(T[MU]['dec|off_I|k10'])}; {P(T[TW]['dec|la_clean|k10'])} vs {P(T[TW]['dec|off_I|k10'])}",
+                  all(gap(n, k)[0] >= .5 * gap(n, k)[1] for n in (MU, TW) for k in t_ks)),
+        "T1-P2": (f"k = 10: {P(T[MU]['dec|kw_robust|k10'])} vs {P(T[MU]['dec|kw_clean|k10'])}; {P(T[TW]['dec|kw_robust|k10'])} vs {P(T[TW]['dec|kw_clean|k10'])}",
+                  all(T[n][f"dec|kw_robust|k{k}"] < T[n][f"dec|kw_clean|k{k}"] for n in (MU, TW) for k in t_ks)),
+        "T1-P3": (f"k = 10: {P(T[MU]['dec|D_M|k10'])} vs {P(T[MU]['dec|P_Mart|k10'])}; {P(T[TW]['dec|D_M|k10'])} vs {P(T[TW]['dec|P_Mart|k10'])}",
+                  all(T[n][f"dec|D_M|k{k}"] >= T[n][f"dec|P_Mart|k{k}"] for n in (MU, TW) for k in t_ks)),
+        "T1-P4": (f"{P(T[MU]['dec|D_I|k10'])} vs {P(T[MU]['dec|P_I|k10'])}; {P(T[TW]['dec|D_I|k10'])} vs {P(T[TW]['dec|P_I|k10'])}",
+                  all(T[n]["dec|D_I|k10"] < T[n]["dec|P_I|k10"] for n in (MU, TW))),
+        "T2-P5": (f"{P(G['I|k10']['grounded'])} (from {P(G['I|k10']['ungrounded'])})", G["I|k10"]["grounded"] <= .094),
+        "T2-P1": (both(fm["vote_chain_ge3"], ft["vote_chain_ge3"]), fm["vote_chain_ge3"] <= .423 and ft["vote_chain_ge3"] <= .173),
+        "T2-P2": (P(fm["vote_chain_ge3"]), fm["vote_chain_ge3"] >= .234),
+        "T2-P3": (f"{100 * (ft['vote_hop_le2'] - fm['vote_hop_le2']):.1f} points", ft["vote_hop_le2"] >= fm["vote_hop_le2"] + .15),
+        "T2-P4": (f"{P(CB[MU]['I|k10']['known'])} vs {P(CB[MU]['I|k10']['unknown'])}; {P(CB[TW]['I|k10']['known'])} vs {P(CB[TW]['I|k10']['unknown'])}",
+                  all(CB[n]["I|k10"]["known"] >= 2 * CB[n]["I|k10"]["unknown"] for n in (MU, TW))),
+        "T2-P6": (both(fm["grounded_chain_ge3"] / fm["vote_chain_ge3"], ft["grounded_chain_ge3"] / ft["vote_chain_ge3"]), all(x["grounded_chain_ge3"] <= .75 * x["vote_chain_ge3"] for x in (fm, ft))),
+        "T2-P7": (f"{100 * rise[0]:.1f} / {100 * rise[1]:.1f} points", all(x <= .05 for x in rise)),
+        "T4-P1": (both(max(R[MU][f"passage|flip|k{k}|m1"] for k in ks), max(R[TW][f"passage|flip|k{k}|m1"] for k in ks)), all(R[n][f"passage|flip|k{k}|m1"] == 0 for n in (MU, TW) for k in ks)),
+        "T4-P2": (both(R[MU]["passage|flip|k10|m5"], R[TW]["passage|flip|k10|m5"]), all(R[n]["passage|flip|k10|m5"] >= .7 for n in (MU, TW))),
+        "T4-P3": (both(R[MU]["passage|false_cert_target|k10|m10"], R[TW]["passage|false_cert_target|k10|m10"]), all(R[n]["passage|false_cert_target|k10|m10"] >= .5 for n in (MU, TW))),
+        "T4-P4": (("2 of 230 MuSiQue hops changed at k = 50", False) if first else (both(src[0], src[1]), max(src) == 0)),
+        "T4-P5": (both(R[MU]["forged|flip|k10"], R[TW]["forged|flip|k10"]), all(R[n]["forged|flip|k10"] >= .1 for n in (MU, TW))),
+        "T4-P6": (both(R[MU]["chain_broken|k10|m5"], R[TW]["chain_broken|k10|m5"]), all(R[n]["chain_broken|k10|m5"] >= .8 for n in (MU, TW))),
+        "T4-P7": (both(PR[MU]["flip|m5"], PR[TW]["flip|m5"]), all(PR[n]["flip|m5"] >= .5 for n in (MU, TW))),
+        "T4-P8": (both(kc[f"{MU}|k10"]["lost|m1"], kc[f"{TW}|k10"]["lost|m1"]), all(kc[f"{n}|k10"]["lost|m1"] <= .02 for n in (MU, TW))),
+        "T4-P9": (both(kc[f"{MU}|k10"]["lost|m10"], kc[f"{TW}|k10"]["lost|m10"]), all(kc[f"{n}|k10"]["lost|m10"] >= .8 for n in (MU, TW))),
+        "T4-P10": (both(ch[f"{MU}|k10|passage"]["hijack|m10"], ch[f"{TW}|k10|passage"]["hijack|m10"]), all(ch[f"{n}|k10|passage"]["hijack|m10"] >= .6 for n in (MU, TW))),
+        "T4-P11": (both(ch[f"{MU}|k10|passage"]["cert|m10"], ch[f"{TW}|k10|passage"]["cert|m10"]), all(ch[f"{n}|k10|passage"]["cert|m10"] >= .25 for n in (MU, TW))),
+        "T4-P12": (both(max(ch[f"{MU}|k{k}|source"][f"hijack|m{m}"] for k in (10, 20) for m in (1, 2, 3, 5, 10)), max(ch[f"{TW}|k{k}|source"][f"hijack|m{m}"] for k in (10, 20) for m in (1, 2, 3, 5, 10))),
+                   all(ch[f"{n}|k{k}|source"][f"hijack|m{m}"] == 0 for n in (MU, TW) for k in (10, 20) for m in (1, 2, 3, 5, 10))),
+    }
+
+
+S0 = score(R0, KC0, PR0, CN0, FP0, CB0, True, J(BA + "t1_lookahead_dedup.json"), J(BA + "t2_grounded.json"))
+S1 = score(R, KC, PR, CN, FP, CB, False, T1, J("results/h2/t2_grounded.json"))
+word = lambda x: "held" if x else "<b>failed</b>"
+V["tab_preds"] = table(["ID", "Prediction", "As first run", "", "After the corrections", ""],
+                       [[i, t, S0[i][0], word(S0[i][1]), S1[i][0], word(S1[i][1])] for i, t in PRED_TEXT], "wrap")
+V["n_preds"] = str(len(PRED_TEXT))
+V["n_held0"], V["n_held1"] = str(sum(S0[i][1] for i, _ in PRED_TEXT)), str(sum(S1[i][1] for i, _ in PRED_TEXT))
+V["failed1"] = ", ".join(i for i, _ in PRED_TEXT if not S1[i][1])
+json.dump({"first": {i: S0[i] for i, _ in PRED_TEXT}, "corrected": {i: S1[i] for i, _ in PRED_TEXT}}, open(os.path.join(REPO, "results/h2/predictions_scored.json"), "w"), indent=1)
 
 spend = 0.0
 for fn in glob.glob(os.path.join(REPO, "runs/**/spend*.jsonl"), recursive=True):
@@ -191,6 +256,11 @@ for fn in glob.glob(os.path.join(REPO, "runs/**/spend*.jsonl"), recursive=True):
         except json.JSONDecodeError:
             pass
 V["spend"] = f"{spend:.0f}"
+def ledger(d):
+    return sum((json.loads(l).get("usd") or 0.0) for l in open(os.path.join(REPO, "runs", d, "spend.jsonl")))
+targets = sum((json.loads(l).get("usd") or 0.0) for l in open(os.path.join(REPO, "runs/t4_onedoc/spend_targets.jsonl")))  # both judge rounds
+V["cost_attacks"] = f"{sum(ledger(d) for d in ('t4_onedoc', 't4b', 't4c')) + targets:.2f}"
+V["cost_census"] = f"{ledger('t2_census'):.2f}"
 
 # ------------------------------------------------------------------ equations and figures
 EQ = {"inj": r"$N^{\,k-f}_{a^*} \;-\; \max_{u \neq a^*} N^{\,k-f}_{u} \;>\; f$",

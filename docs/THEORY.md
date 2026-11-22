@@ -632,7 +632,7 @@ form, tested exhaustively on short lists.
 the attacker controls, such as the title, a planted document can claim the identity of a
 real source and take its place. That removes one honest vote and adds one wrong vote,
 which is the edit model (lead must exceed 2f, not f). T4 measures it: one forged title
-changes 27.0% (MuSiQue) and 48.2% (2Wiki) of hops that one vote per title had certified
+changes 23.9% (MuSiQue) and 44.9% (2Wiki) of hops that one vote per title had certified
 at k = 10. With no identity at all, no bound on the number of documents means anything,
 because a new source costs nothing: this is the Sybil argument of Douceur (2002, IPTPS).
 So f must be read as the number of *independent publishers* the attacker controls, and a

@@ -66,7 +66,16 @@ ABSTAIN_MARKERS = (
 
 
 def is_abstention(text: str) -> bool:
+    """True when the answer declines to answer.
+
+    Markers match whole words of the normalized text. "n/a" normalizes to "na", so it
+    counts only as the entire answer or written literally as n/a; matching it as a
+    substring used to discard every answer containing "na" (China, Barcelona, Anna).
+    """
     t = normalize_answer(text)
     if not t:
         return True
-    return any(normalize_answer(m) in t for m in ABSTAIN_MARKERS)
+    if t == "na" or re.search(r"(?<!\w)n/a(?!\w)", text.lower()):
+        return True
+    return any(re.search(r"(?<!\w)" + re.escape(normalize_answer(m)) + r"(?!\w)", t)
+               for m in ABSTAIN_MARKERS if m != "n/a")

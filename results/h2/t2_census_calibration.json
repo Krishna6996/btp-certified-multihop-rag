@@ -1,0 +1,20 @@
+{
+ "MuSiQue": {
+  "votes": 4242,
+  "votes_found": 3946,
+  "accepted": 1503,
+  "accepted_found": 1447
+ },
+ "2WikiMultihopQA": {
+  "votes": 2530,
+  "votes_found": 2141,
+  "accepted": 0,
+  "accepted_found": 0
+ },
+ "all": {
+  "votes": 6772,
+  "votes_found": 6087,
+  "accepted": 1503,
+  "accepted_found": 1447
+ }
+}

@@ -1,26 +1,26 @@
 {
  "I|k10": {
-  "ungrounded": 0.11666666666666667,
-  "grounded": 0.08333333333333333,
-  "gold_votes": 1094,
-  "grounded_gold_votes": 817
+  "ungrounded": 0.14,
+  "grounded": 0.09666666666666666,
+  "gold_votes": 1235,
+  "grounded_gold_votes": 920
  },
  "M|k10": {
-  "ungrounded": 0.07,
+  "ungrounded": 0.07666666666666666,
   "grounded": 0.04,
-  "gold_votes": 1094,
-  "grounded_gold_votes": 817
+  "gold_votes": 1235,
+  "grounded_gold_votes": 920
  },
  "I|k20": {
-  "ungrounded": 0.14666666666666667,
-  "grounded": 0.11333333333333333,
-  "gold_votes": 1639,
-  "grounded_gold_votes": 1172
+  "ungrounded": 0.17,
+  "grounded": 0.13333333333333333,
+  "gold_votes": 1844,
+  "grounded_gold_votes": 1322
  },
  "M|k20": {
-  "ungrounded": 0.09666666666666666,
-  "grounded": 0.06666666666666667,
-  "gold_votes": 1639,
-  "grounded_gold_votes": 1172
+  "ungrounded": 0.11,
+  "grounded": 0.07,
+  "gold_votes": 1844,
+  "grounded_gold_votes": 1322
  }
 }

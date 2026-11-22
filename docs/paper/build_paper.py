@@ -1,7 +1,9 @@
 """Build the full technical report, docs/paper/technical_report.pdf, from saved results.
 
-This is the long record of the project through T1. The focused paper is built by
-docs/paper/build_main.py into docs/paper/paper.pdf.
+This is the long record of the project through T1, FROZEN at the numbers it was written
+with. AUDIT-1 (logs/RESEARCH_LOG.md) found that those numbers are affected by two bugs; see
+docs/ERRATA.md. The focused, corrected paper is built by docs/paper/build_main.py into
+docs/paper/paper.pdf.
 
 Every number comes from slides/deck_v2.json (recomputed from raw runs by
 slides/extract_numbers_v2.py), from results files, or from the cost ledgers.
@@ -399,7 +401,7 @@ else:
                        "next version. No number from it is used anywhere in this draft.</p>")
 
 # ------------------------------------------------------------------ Tier 0 content
-T1 = json.load(open(os.path.join(REPO, "results/h2/t1_lookahead_dedup.json")))
+T1 = json.load(open(os.path.join(REPO, "results/h2/before_audit/t1_lookahead_dedup.json")))   # this report is frozen at its pre-audit numbers
 SP7, BUD, CD, OV, ST, C6 = N["t07_spread"], N["t01_budget"], N["t02_clean_depth"], N["t03_overlap"], N["t05_stability"], N["t06_cascade"]
 mus = sorted([r for r in SP7 if r["dataset"] == "MuSiQue"], key=lambda r: r["k10"]); tws = [r for r in SP7 if r["dataset"] == "2Wiki"]
 V["spread_lo"], V["spread_hi"] = P(mus[0]["k10"]), P(mus[-1]["k10"])

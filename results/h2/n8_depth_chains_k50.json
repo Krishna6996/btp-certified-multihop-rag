@@ -10,16 +10,16 @@
    "hop_instances_seen_in_2hop_set": 0,
    "M": {
     "per_position": [
-     0.28,
+     0.37,
      0.67,
-     0.2233
+     0.2833
     ],
-    "product": 0.0419,
-    "e2e": 0.0167,
-    "e2e_count": 5,
+    "product": 0.0702,
+    "e2e": 0.04,
+    "e2e_count": 12,
     "e2e_wilson": [
-     0.0071,
-     0.0384
+     0.023,
+     0.0686
     ],
     "product_inside_ci": false,
     "undecomposed": 0.05,
@@ -28,33 +28,33 @@
      0.0305,
      0.0808
     ],
-    "decomposed_only": 5,
+    "decomposed_only": 12,
     "undecomposed_only": 15,
-    "mcnemar_p": 0.0414
+    "mcnemar_p": 0.7011
    },
    "I": {
     "per_position": [
-     0.39,
-     0.6867,
-     0.2733
+     0.4833,
+     0.7,
+     0.3333
     ],
-    "product": 0.0732,
-    "e2e": 0.0567,
-    "e2e_count": 17,
+    "product": 0.1128,
+    "e2e": 0.0933,
+    "e2e_count": 28,
     "e2e_wilson": [
-     0.0357,
-     0.0889
+     0.0654,
+     0.1316
     ],
     "product_inside_ci": true,
-    "undecomposed": 0.0767,
-    "undecomposed_count": 23,
+    "undecomposed": 0.0867,
+    "undecomposed_count": 26,
     "undecomposed_wilson": [
-     0.0516,
-     0.1124
+     0.0598,
+     0.124
     ],
-    "decomposed_only": 15,
-    "undecomposed_only": 21,
-    "mcnemar_p": 0.405
+    "decomposed_only": 26,
+    "undecomposed_only": 24,
+    "mcnemar_p": 0.8877
    }
   },
   "4": {
@@ -64,17 +64,17 @@
    "hop_instances_seen_in_2hop_set": 0,
    "M": {
     "per_position": [
-     0.3156,
-     0.4303,
+     0.3361,
+     0.459,
      0.4344,
-     0.2828
+     0.2951
     ],
-    "product": 0.0167,
-    "e2e": 0.0164,
-    "e2e_count": 4,
+    "product": 0.0198,
+    "e2e": 0.0246,
+    "e2e_count": 6,
     "e2e_wilson": [
-     0.0064,
-     0.0414
+     0.0113,
+     0.0526
     ],
     "product_inside_ci": true,
     "undecomposed": 0.0246,
@@ -83,23 +83,23 @@
      0.0113,
      0.0526
     ],
-    "decomposed_only": 4,
+    "decomposed_only": 6,
     "undecomposed_only": 6,
-    "mcnemar_p": 0.7539
+    "mcnemar_p": 1.0
    },
    "I": {
     "per_position": [
-     0.4016,
-     0.459,
+     0.4344,
+     0.4877,
      0.4672,
-     0.3279
+     0.3484
     ],
-    "product": 0.0282,
-    "e2e": 0.0656,
-    "e2e_count": 16,
+    "product": 0.0345,
+    "e2e": 0.0779,
+    "e2e_count": 19,
     "e2e_wilson": [
-     0.0408,
-     0.1039
+     0.0504,
+     0.1184
     ],
     "product_inside_ci": false,
     "undecomposed": 0.0533,
@@ -108,9 +108,9 @@
      0.0314,
      0.089
     ],
-    "decomposed_only": 14,
+    "decomposed_only": 17,
     "undecomposed_only": 11,
-    "mcnemar_p": 0.69
+    "mcnemar_p": 0.3449
    }
   }
  }

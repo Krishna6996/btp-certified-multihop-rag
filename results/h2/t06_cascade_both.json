@@ -1,82 +1,82 @@
 {
  "MuSiQue|I|k10": {
-  "fb_WD": 38,
+  "fb_WD": 45,
   "fb_DW": 30,
-  "alone_D": 35,
+  "alone_D": 42,
   "alone_W": 26,
-  "analytic_fb_WD": 38,
+  "analytic_fb_WD": 45,
   "violations": 0,
   "analytic_fb_DW": 30,
-  "either": 53
+  "either": 59
  },
  "MuSiQue|M|k10": {
-  "fb_WD": 23,
-  "fb_DW": 17,
-  "alone_D": 21,
+  "fb_WD": 24,
+  "fb_DW": 18,
+  "alone_D": 23,
   "alone_W": 12,
-  "analytic_fb_WD": 20,
+  "analytic_fb_WD": 21,
   "violations": 0,
   "analytic_fb_DW": 16,
-  "either": 28
+  "either": 30
  },
  "MuSiQue|I|k20": {
-  "fb_WD": 48,
-  "fb_DW": 43,
-  "alone_D": 44,
-  "alone_W": 35,
-  "analytic_fb_WD": 48,
+  "fb_WD": 54,
+  "fb_DW": 45,
+  "alone_D": 51,
+  "alone_W": 37,
+  "analytic_fb_WD": 54,
   "violations": 0,
-  "analytic_fb_DW": 43,
-  "either": 65
+  "analytic_fb_DW": 45,
+  "either": 73
  },
  "MuSiQue|M|k20": {
-  "fb_WD": 32,
-  "fb_DW": 30,
-  "alone_D": 29,
+  "fb_WD": 35,
+  "fb_DW": 32,
+  "alone_D": 33,
   "alone_W": 22,
-  "analytic_fb_WD": 30,
+  "analytic_fb_WD": 33,
   "violations": 0,
   "analytic_fb_DW": 28,
-  "either": 42
+  "either": 46
  },
  "2WikiMultihopQA|I|k10": {
-  "fb_WD": 47,
-  "fb_DW": 29,
-  "alone_D": 49,
-  "alone_W": 25,
-  "analytic_fb_WD": 47,
+  "fb_WD": 53,
+  "fb_DW": 32,
+  "alone_D": 55,
+  "alone_W": 27,
+  "analytic_fb_WD": 53,
   "violations": 0,
-  "analytic_fb_DW": 29,
-  "either": 60
+  "analytic_fb_DW": 32,
+  "either": 66
  },
  "2WikiMultihopQA|M|k10": {
-  "fb_WD": 19,
-  "fb_DW": 9,
-  "alone_D": 21,
+  "fb_WD": 20,
+  "fb_DW": 10,
+  "alone_D": 22,
   "alone_W": 8,
-  "analytic_fb_WD": 18,
+  "analytic_fb_WD": 19,
   "violations": 0,
-  "analytic_fb_DW": 9,
-  "either": 23
+  "analytic_fb_DW": 10,
+  "either": 24
  },
  "2WikiMultihopQA|I|k20": {
-  "fb_WD": 55,
-  "fb_DW": 28,
-  "alone_D": 58,
-  "alone_W": 24,
-  "analytic_fb_WD": 55,
+  "fb_WD": 63,
+  "fb_DW": 31,
+  "alone_D": 66,
+  "alone_W": 26,
+  "analytic_fb_WD": 63,
   "violations": 0,
-  "analytic_fb_DW": 28,
-  "either": 65
+  "analytic_fb_DW": 31,
+  "either": 75
  },
  "2WikiMultihopQA|M|k20": {
-  "fb_WD": 23,
+  "fb_WD": 28,
   "fb_DW": 13,
-  "alone_D": 26,
+  "alone_D": 30,
   "alone_W": 11,
-  "analytic_fb_WD": 22,
+  "analytic_fb_WD": 26,
   "violations": 0,
   "analytic_fb_DW": 13,
-  "either": 30
+  "either": 34
  }
 }

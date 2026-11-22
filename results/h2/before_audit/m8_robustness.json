@@ -1,0 +1,114 @@
+{
+  "A_f1_k20_hop0": {
+    "cert": 67,
+    "starved": 133,
+    "thin": 91,
+    "contested": 9,
+    "coverage": 0.9613733905579399
+  },
+  "A_f1_k20_hop1": {
+    "cert": 74,
+    "starved": 129,
+    "thin": 88,
+    "contested": 9,
+    "coverage": 0.9601769911504425
+  },
+  "A_f1_k75_hop0": {
+    "cert": 83,
+    "starved": 115,
+    "thin": 84,
+    "contested": 18,
+    "coverage": 0.9170506912442397
+  },
+  "A_f1_k75_hop1": {
+    "cert": 105,
+    "starved": 91,
+    "thin": 83,
+    "contested": 21,
+    "coverage": 0.8923076923076924
+  },
+  "A_f2_k20_hop0": {
+    "cert": 30,
+    "starved": 133,
+    "thin": 135,
+    "contested": 2,
+    "coverage": 0.9925925925925926
+  },
+  "A_f2_k20_hop1": {
+    "cert": 46,
+    "starved": 129,
+    "thin": 115,
+    "contested": 10,
+    "coverage": 0.9606299212598425
+  },
+  "A_f2_k75_hop0": {
+    "cert": 50,
+    "starved": 115,
+    "thin": 130,
+    "contested": 5,
+    "coverage": 0.98
+  },
+  "A_f2_k75_hop1": {
+    "cert": 71,
+    "starved": 91,
+    "thin": 122,
+    "contested": 16,
+    "coverage": 0.9301310043668122
+  },
+  "B_f1_k20_hop0": {
+    "cert": 87,
+    "starved": 114,
+    "thin": 88,
+    "contested": 11,
+    "coverage": 0.9483568075117371
+  },
+  "B_f1_k20_hop1": {
+    "cert": 88,
+    "starved": 104,
+    "thin": 90,
+    "contested": 18,
+    "coverage": 0.9150943396226415
+  },
+  "B_f1_k75_hop0": {
+    "cert": 102,
+    "starved": 95,
+    "thin": 85,
+    "contested": 18,
+    "coverage": 0.9090909090909091
+  },
+  "B_f1_k75_hop1": {
+    "cert": 126,
+    "starved": 70,
+    "thin": 76,
+    "contested": 28,
+    "coverage": 0.8390804597701149
+  },
+  "B_f2_k20_hop0": {
+    "cert": 54,
+    "starved": 114,
+    "thin": 122,
+    "contested": 10,
+    "coverage": 0.959349593495935
+  },
+  "B_f2_k20_hop1": {
+    "cert": 61,
+    "starved": 104,
+    "thin": 127,
+    "contested": 8,
+    "coverage": 0.9665271966527197
+  },
+  "B_f2_k75_hop0": {
+    "cert": 77,
+    "starved": 95,
+    "thin": 117,
+    "contested": 11,
+    "coverage": 0.9506726457399103
+  },
+  "B_f2_k75_hop1": {
+    "cert": 102,
+    "starved": 70,
+    "thin": 111,
+    "contested": 17,
+    "coverage": 0.9141414141414141
+  }
+}
