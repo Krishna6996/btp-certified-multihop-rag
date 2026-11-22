@@ -9,6 +9,10 @@ A1-P3 & Full ranking: no certified hop changes, any k, up to 150 chunks & 0 hops
 A2-P1 & At most 10\% of prompts get different votes across three fresh reads & 1.8\% & held & \texttt{375563d} \\
 A2-P2 & At most 5\% of fresh reads differ from the saved vote & 2.1\% & held & \texttt{375563d} \\
 A2-P3 & Keeping the first saved answer moves no attack-table cell by more than 1 point & 0.85 points & held & \texttt{375563d} \\
+B1-P1 & Half or more of question-first chunks reach the dense top 10 & 96.6\% / 96.6\% & held & \texttt{9adc61a} \\
+B1-P2 & Dense retrieval: ten question-first chunks change at least 50\% of certified hops, k = 10 & 98.9\% / 99.4\% & held & \texttt{9adc61a} \\
+B1-P3 & Dense plus reranker: the same & 98.9\% / 100.0\% & held & \texttt{9adc61a} \\
+B1-P4 & One vote per source: no certified hop changes under either retriever & 0 changes & held & \texttt{9adc61a} \\
 B6-P1 & Near-duplicate filter: at most 10\% changed by templates and at least 70\% by prose & 20.1\% / 29.6\%; 90.3\% / 99.0\% & \textbf{failed} & \texttt{0cc6259} \\
 B6-P2 & MMR: at least 50\% changed by prose & 90.3\% / 100.0\% & held & \texttt{0cc6259} \\
 B6-P3 & No hop certified on a capped list at budget c x f changes & 0 changes & held & \texttt{0cc6259} \\

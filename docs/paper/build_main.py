@@ -65,7 +65,7 @@ def write_bib():
             m = re.search(r"arxiv\.org/abs/([\w.]+)", r["url"])
             kind = "article"
             fields["journal"] = f"arXiv preprint arXiv:{m.group(1)}" if m else "arXiv preprint"
-        elif v.startswith(("Journal", "TACL", "Foundations", "ACM Transactions", "The Annals")):
+        elif v.startswith(("Journal", "TACL", "Foundations", "ACM Transactions", "Transactions", "The Annals")):
             kind = "article"
             fields["journal"] = bib_escape(v)
         else:

@@ -356,3 +356,25 @@ if C2 and "all_hops" in C2.get(f"{MU}|k10", {}):
         V[f"c2_tr_{s_}"], V[f"c2_rt_{s_}"] = P(x["all_hops"]["truth_rule_certifies_attacker"]["rate"]), P(x["all_hops"]["runtime_check_certifies_attacker"]["rate"])
         V[f"c2_trlo_{s_}"], V[f"c2_trhi_{s_}"] = P(x["all_hops"]["truth_rule_certifies_attacker"]["ci"][0]), P(x["all_hops"]["truth_rule_certifies_attacker"]["ci"][1])
         V[f"c2_clean_{s_}"] = P(x["clean"]["certifies_judge_rejected"]["rate"])
+
+B1 = _opt("results/h2/b1_dense_rerank.json")
+if B1:
+    for n in (MU, TW):
+        s = SHORT[n]
+        for ret in ("dense", "rerank"):
+            for k in (10, 20):
+                x = B1[f"{n}|{ret}|k{k}"]
+                V[f"b1n_{ret}_{s}_{k}"], V[f"b1ns_{ret}_{s}_{k}"] = str(x["n_passage"]), str(x["n_source"])
+                V[f"b1acc_{ret}_{s}_{k}"] = P(x["clean_end_to_end_accuracy"])
+                for vv, tag in (("tmpl", "t"), ("qfirst", "q")):
+                    V[f"b1top_{ret}_{tag}_{s}_{k}"] = P(x[f"top|{vv}|m10"])
+                    for m in (1, 2, 3, 5, 10):
+                        c = x[f"passage|{vv}|m{m}"]
+                        assert c["missing"] == 0, "B1: an unread vote in a scored cell"
+                        V[f"b1chg_{ret}_{tag}{m}_{s}_{k}"] = P(c["changed"] / max(1, c["n"]))
+                        V[f"b1atk_{ret}_{tag}{m}_{s}_{k}"] = P(c["attacker"] / max(1, c["n"]))
+                        V[f"b1crt_{ret}_{tag}{m}_{s}_{k}"] = P(c["certified_attacker"] / max(1, c["n"]))
+                        assert x[f"source|{vv}|m{m}"]["changed"] == 0, "B1: a source-certified hop changed"
+                if ret == "rerank":
+                    V[f"b1exp_{s}_{k}"] = str(x["certified_hops_exposed_through_first_stage"])
+                    V[f"b1one_{s}_{k}"] = str(x["passage|tmpl|m1"]["changed"])

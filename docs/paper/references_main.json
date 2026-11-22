@@ -283,5 +283,23 @@
   "title": "Illusory Truth or Salient Anomaly? Model-Dependent Responses to Repeated Poisoned Passages in RAG-Style Contexts",
   "venue": "arXiv preprint",
   "url": "https://arxiv.org/abs/2610.41012"
+ },
+ {
+  "key": "contriever",
+  "short": "Izacard et al., 2022",
+  "authors": "G. Izacard, M. Caron, L. Hosseini, S. Riedel, P. Bojanowski, A. Joulin, E. Grave",
+  "year": 2022,
+  "title": "Unsupervised Dense Information Retrieval with Contrastive Learning",
+  "venue": "Transactions on Machine Learning Research",
+  "url": "https://arxiv.org/abs/2112.09118"
+ },
+ {
+  "key": "msmarco",
+  "short": "Bajaj et al., 2016",
+  "authors": "P. Bajaj, D. Campos, N. Craswell, L. Deng, J. Gao, X. Liu, R. Majumder, A. McNamara, B. Mitra, et al.",
+  "year": 2016,
+  "title": "MS MARCO: A Human Generated MAchine Reading COmprehension Dataset",
+  "venue": "arXiv preprint",
+  "url": "https://arxiv.org/abs/1611.09268"
  }
 ]

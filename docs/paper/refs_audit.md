@@ -4,7 +4,7 @@ Checked on 22 November 2026 against `docs/paper/main_template.html` and `docs/pa
 
 ## Summary
 
-- 29 rows: the 26 references plus 3 additions. 14 are OK, 10 need a claim fix, 8 need a bibliography fix (four rows need both), and 1 could not be opened (hampel).
+- 31 rows: the 26 references plus 5 additions (Contriever and MS MARCO were added for task B1 and opened by hand). 14 are OK, 10 need a claim fix, 8 need a bibliography fix (four rows need both), and 1 could not be opened (hampel).
 - The plan's four venue claims all hold: RobustRAG is in the SaTML 2026 proceedings, ReliabilityRAG is a NeurIPS 2025 poster, CamoDocs is in EMNLP 2026, and SecureCollaRAG is in WWW 2026.
 - Two more venues are out of date in the JSON and were not in the plan: RAGSentinel (EMNLP 2026) and RARE (ACL 2026).
 - The plan's label for RAGShield, provenance attestation, fits its first arXiv version. The current version is about verifying numerical claims.
@@ -43,6 +43,8 @@ Checked on 22 November 2026 against `docs/paper/main_template.html` and `docs/pa
 | toxicrag (addition) | https://arxiv.org/abs/2609.11082 ; https://arxiv.org/html/2609.11082 | arXiv preprint (10 Sep 2026). No acceptance noted. | Not yet cited. The plan describes it as one document per target. | Abstract; Sec. 3.2 (threat model); Sec. 5.1 (k = 5, one injected document per target). | "a one-document-per-target attack that expresses misinformation as a coherent knowledge-update narrative" | OK |
 | ragshield (addition) | https://arxiv.org/abs/2604.00387 ; https://arxiv.org/html/2604.00387 (v2, 4 Apr 2026) ; https://arxiv.org/abs/2604.00387v1 | arXiv preprint. No acceptance noted. The title changed between versions: v1 was framed around provenance-verified defense, and v2 is Detecting Numerical Claim Manipulation in Government RAG Systems. | Not yet cited. The plan describes it as provenance attestation. | Abstract; Sec. V-B, V-D (provenance is a first layer only); Sec. IV Proposition 1 (provenance alone is insufficient); Sec. V-E Proposition 4 (tolerance counted in sources). | "verifies every claim against a cross-source registry built from the corpus itself" | CLAIM NEEDS FIX (plan's label, Fix 7) |
 | ranking-not-deciding (addition) | https://arxiv.org/abs/2610.33849 ; https://arxiv.org/pdf/2610.33849 (no arXiv HTML version exists) | arXiv preprint (24 Oct 2026). No acceptance noted. | Not yet cited. The plan asks to read it for overlap. | Abstract; Sec. II-E; Table XI, which lists RobustRAG as a system with a certified budget that cannot be scored on its shared candidate set. | "12 report no false-positive rate at the operating point they deploy" | OK (no overlap) |
+| contriever (addition) | https://arxiv.org/abs/2112.09118 ; https://github.com/facebookresearch/contriever ; https://api.openreview.net/notes/search (record y-7DnWMpUzM) | Transactions on Machine Learning Research, 2022. Proof: OpenReview's bibliographic record. | Sec. 4: dense retriever with published passage vectors. | Repository README, section on pre-computed passage embeddings. | "download passage embeddings pre-computed with Contriever" | OK |
+| msmarco (addition) | https://arxiv.org/abs/1611.09268 ; https://huggingface.co/datasets/ms_marco | arXiv preprint, 2016. | Sec. 4 and 7: the reranker's training data, and Bing passages with URLs. | Abstract; the dataset card lists a url field for each passage. | "passages---extracted from 3,563,535 web documents retrieved by Bing" | OK |
 
 ## Corrected wording for CLAIM NEEDS FIX rows
 

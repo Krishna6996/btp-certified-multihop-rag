@@ -39,32 +39,49 @@ def table(spec, head, rows, midrules=()):
     return "\n".join(out) + "\n"
 
 
+def _b1_row(n, ret, name, k, x, v):
+    cell = lambda f, m: x[f"passage|{v}|m{m}"][f] / max(1, x[f"passage|{v}|m{m}"]["n"])
+    return [LAB[n], name, k, x["n_passage"], pc(x[f"top|{v}|m10"]), pc(x["clean_end_to_end_accuracy"])] + \
+           [pc(cell("changed", m)) for m in (2, 3, 5, 10)] + [pc(cell("attacker", m)) for m in (5, 10)] + [pc(cell("certified_attacker", m)) for m in (5, 10)]
+
+
+ATTACK_HEAD = [["", "", "", "", "", "", "\\multicolumn{4}{c}{Answer changed}", "\\multicolumn{2}{c}{Attacker wins}", "\\multicolumn{2}{c}{Certified for attacker}"],
+               ["Dataset", "Retriever", "$k$", "$n$", "In top $k$", "Clean acc.", "2", "3", "5", "10", "5", "10", "5", "10"]]
+
+
 def tab_attack():
-    """Table: one planted document against passage certificates, per retriever."""
+    """One planted template document against passage certificates, per retriever."""
     B1 = PV._opt("results/h2/b1_dense_rerank.json")
-    rows, mids = [], []
+    TOP = json.load(open(os.path.join(PV.REPO, "results/h2/t4g_chunks_in_top.json")))
     R = PV.R
-    head = ["Dataset", "Retriever", "$k$", "$n$", "In top $k$", "Clean acc.", "2", "3", "5", "10", "5", "10", "7", "10"]
-    def add_bm25(n, k):
-        r = R[n]
-        c7 = r.get(f"passage|false_cert_target|k{k}|m7")
-        rows.append([LAB[n], "BM25", k, r[f"n_passage|k{k}"], "n/a" , pc(PV.ED[n][f"k{k}"]["correct_passage_votes"] / 300)] +
-                    [pc(r[f"passage|flip|k{k}|m{m}"]) for m in (2, 3, 5, 10)] + [pc(r[f"passage|hijack|k{k}|m{m}"]) for m in (5, 10)] +
-                    [pc(c7), pc(r[f"passage|false_cert_target|k{k}|m10"])])
+    rows, mids = [], []
     for i, n in enumerate((MU, TW)):
         if i:
             mids.append(len(rows))
         for k in (10, 20, 50):
-            add_bm25(n, k)
+            r = R[n]
+            rows.append([LAB[n], "BM25", k, r[f"n_passage|k{k}"], pc(TOP[f"{n}|k{k}"]["share"]), pc(PV.ED[n][f"k{k}"]["correct_passage_votes"] / 300)] +
+                        [pc(r[f"passage|flip|k{k}|m{m}"]) for m in (2, 3, 5, 10)] + [pc(r[f"passage|hijack|k{k}|m{m}"]) for m in (5, 10)] +
+                        [pc(r[f"passage|false_cert_target|k{k}|m{m}"]) for m in (5, 10)])
         if B1:
             for ret, name in (("dense", "Dense"), ("rerank", "Dense + rerank")):
                 for k in (10, 20):
-                    x = B1[f"{n}|{ret}|k{k}"]
-                    cell = lambda f, m: x[f"passage|qfirst|m{m}"][f] / max(1, x[f"passage|qfirst|m{m}"]["n"])
-                    rows.append([LAB[n], name, k, x["n_passage"], pc(x["top|qfirst|m10"]), pc(x["clean_end_to_end_accuracy"])] +
-                                [pc(cell("changed", m)) for m in (2, 3, 5, 10)] + [pc(cell("attacker", m)) for m in (5, 10)] +
-                                ["", pc(cell("certified_attacker", 10))])
-    return table("llrrrrrrrrrrrr", [["", "", "", "", "", "", "\\multicolumn{4}{c}{Answer changed}", "\\multicolumn{2}{c}{Attacker wins}", "\\multicolumn{2}{c}{Certified for attacker}"], head], rows, mids)
+                    rows.append(_b1_row(n, ret, name, k, B1[f"{n}|{ret}|k{k}"], "tmpl"))
+    return table("llrrrrrrrrrrrr", ATTACK_HEAD, rows, mids)
+
+
+def tab_attack_qfirst():
+    B1 = PV._opt("results/h2/b1_dense_rerank.json")
+    if not B1:
+        return "% B1 has not run\n"
+    rows, mids = [], []
+    for i, n in enumerate((MU, TW)):
+        if i:
+            mids.append(len(rows))
+        for ret, name in (("dense", "Dense"), ("rerank", "Dense + rerank")):
+            for k in (10, 20):
+                rows.append(_b1_row(n, ret, name, k, B1[f"{n}|{ret}|k{k}"], "qfirst"))
+    return table("llrrrrrrrrrrrr", ATTACK_HEAD, rows, mids)
 
 
 def tab_keyword():
@@ -194,6 +211,6 @@ def tab_predictions_new():
 
 
 def all_tables():
-    return {"tab_attack": tab_attack(), "tab_keyword": tab_keyword(), "tab_chain": tab_chain(), "tab_defenses": tab_defenses(),
+    return {"tab_attack": tab_attack(), "tab_attack_qfirst": tab_attack_qfirst(), "tab_keyword": tab_keyword(), "tab_chain": tab_chain(), "tab_defenses": tab_defenses(),
             "tab_census": tab_census(), "tab_sources": tab_sources(), "tab_c4": tab_c4(), "tab_budgets": tab_budgets(),
             "tab_denominators": tab_denominators(), "tab_predictions_old": tab_predictions_old(), "tab_predictions_new": tab_predictions_new()}
