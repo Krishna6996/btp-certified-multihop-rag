@@ -76,7 +76,7 @@ def main(repo):
             print(f"  ok already: {f}", flush=True)
             continue
         url = f"https://huggingface.co/{repo}/resolve/{rev}/{f}"
-        for attempt in range(1, 13):                          # a dropped connection resumes from the bytes already on the cluster
+        for attempt in range(1, 31):                          # a dropped connection resumes from the bytes already on the cluster
             t0 = time.time()
             offset = int(remote(f"stat -c %s {path}.part 2>/dev/null || echo 0", check=False) or 0)
             if offset > size:
@@ -95,10 +95,12 @@ def main(repo):
                 break
             if str(size) == remote(f"stat -c %s {path} 2>/dev/null || echo -1", check=False):
                 remote(f"rm -f {path}")                       # complete but failed its checksum: start this file again
+            if subprocess.run(["ssh", "-O", "check"] + SSH[1:-1] + [SSH[-1]], capture_output=True).returncode != 0:
+                sys.exit(f"CONNECTION LOST during {f}: the user must log in to {HOST} again. Rerun this command to resume.")
             print(f"  retry {attempt}: {f} (exit {code}, resuming from {remote(f'stat -c %s {path}.part 2>/dev/null || echo 0', check=False)} bytes)", flush=True)
-            time.sleep(10)
+            time.sleep(min(300, 15 * attempt))                  # ride out a short network drop
         else:
-            sys.exit(f"FAILED after 12 attempts: {f}")
+            sys.exit(f"FAILED after 30 attempts: {f}")
     remote(f"cat > {shlex.quote(dest + '/DOWNLOAD_MANIFEST.json')} <<'EOF'\n" + json.dumps({"repo": repo, "revision": rev, "files": len(files), "bytes": total}) + "\nEOF")
     print(f"verified {len(files)} files of {repo} at revision {rev}", flush=True)
 
