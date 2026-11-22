@@ -280,21 +280,21 @@ Three denominators need a note. T2-P1 and T2-P2 were scored on the census's firs
 \section{Common defenses}
 \label{app:defenses}
 
-\begin{table}[h]
-\centering\scriptsize
-\setlength{\tabcolsep}{2.2pt}
+\begin{table*}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
 \input{generated/tab_defenses}
 \caption{Percentage of hops certified per passage ($f=1$, $k=10$) whose output changes under each defense, relative to the same defense on the clean list. MMR uses $\lambda=0.5$ over the top 100 on TF-IDF cosine. The near-duplicate filter drops a passage whose 5-word shingles have Jaccard at least 0.5 with a kept passage.}
-\end{table}
+\end{table*}
 
 \section{Same-source passages in search results}
 \label{app:web}
 
-\begin{table}[h]
+\begin{table*}[t]
 \centering\footnotesize
-\setlength{\tabcolsep}{3pt}
+\setlength{\tabcolsep}{5pt}
 \input{generated/tab_c4}
 \caption{Percentage of queries with two or more passages from one page or one registrable domain. The last column counts each Wikipedia page as its own site. A site is an attacker's unit only if the attacker controls it, which is not true of most repeated domains.}
-\end{table}
+\end{table*}
 
 \end{document}

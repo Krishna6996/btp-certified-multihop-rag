@@ -115,7 +115,7 @@ def tab_census():
         ["Both hops have 5+ articles", f"{g(MU, 'vote', 5)} / {g(MU, 'grounded', 5)}", f"{g(TW, 'vote', 5)} / {g(TW, 'grounded', 5)}"],
         ["Worst case for the 3+ row if unread hops reached 3", pc(C[MU]["upper_chain_ge3"]), pc(C[TW]["upper_chain_ge3"])],
     ]
-    return table("p{4.6cm}rr", ["\\% of 300 questions", "MuSiQue", "2Wiki"], rows)
+    return table("p{3.75cm}rr", ["\\% of 300 questions", "MuSiQue", "2Wiki"], rows)
 
 
 def tab_sources():
@@ -170,7 +170,7 @@ def tab_denominators():
         rows.append([f"Questions with both hops certified, $k={k}$", KC["chain"][f"{MU}|k{k}|passage"]["n"], KC["chain"][f"{TW}|k{k}|passage"]["n"]])
     rows.append(["Prose documents written and scored (of 100 sampled)", PRX[MU]["written"], PRX[TW]["written"]])
     rows.append(["Census model calls, both datasets", f"\\multicolumn{{2}}{{r}}{{{V['census_calls']}}}", ""][:2])
-    return table("p{5.2cm}rr", ["Denominator", "MuSiQue", "2Wiki"], rows)
+    return table("p{4.7cm}rr", ["Denominator", "MuSiQue", "2Wiki"], rows)
 
 
 def _esc(x):
