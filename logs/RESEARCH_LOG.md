@@ -4664,3 +4664,24 @@ No model calls. Outputs: `results/h2/c4_url_multiplicity.json`, `experiments/c4_
 - B7-P2: with one vote per source, no certified hop changes in any cell.
 
 **Stopping rule.** One run. If B7-P2 fails, stop and report, because it would contradict Theorem 1.
+
+## B7-RESULT | 2026-11-22T07:02:33Z | [EXP] Budgets above one
+
+No model calls. Outputs: `results/h2/b7_budgets.json`, `experiments/b7_budgets.py`.
+
+| dataset | k | f | hops certified per passage | forced length (chunks) | changed at that length | certified for the attacker at that length | hops certified per source | of those, changed | questions certified, injection: passage / source | edits: passage / source |
+|---|---|---|---|---|---|---|---|---|---|---|
+| MuSiQue | 10 | 1 | 234 | 7 | 97.9% | 93.6% | 180 | 0 | 14.0% / 9.7% | 0.7% / 4.7% |
+| MuSiQue | 10 | 2 | 140 | 8 | 97.9% | 92.9% | 99 | 0 | 7.0% / 2.7% | 0.0% / 1.0% |
+| MuSiQue | 10 | 3 | 80 | 9 | 97.5% | 86.2% | 62 | 0 | 3.0% / 0.3% | 0.0% / 0.0% |
+| MuSiQue | 20 | 1 | 262 | 12 | 96.9% | 93.5% | 209 | 0 | 17.0% / 13.7% | 1.7% / 8.3% |
+| MuSiQue | 20 | 2 | 194 | 13 | 96.9% | 93.3% | 147 | 0 | 10.3% / 7.3% | 0.0% / 3.0% |
+| MuSiQue | 20 | 3 | 146 | 14 | 97.3% | 92.5% | 107 | 0 | 6.7% / 4.0% | 0.0% / 0.3% |
+| 2WikiMultihopQA | 10 | 1 | 243 | 7 | 100.0% | 100.0% | 147 | 0 | 18.3% / 6.7% | 0.3% / 2.3% |
+| 2WikiMultihopQA | 10 | 2 | 128 | 8 | 100.0% | 100.0% | 64 | 0 | 6.3% / 1.7% | 0.0% / 0.0% |
+| 2WikiMultihopQA | 10 | 3 | 63 | 9 | 100.0% | 98.4% | 30 | 0 | 0.7% / 0.0% | 0.0% / 0.0% |
+| 2WikiMultihopQA | 20 | 1 | 265 | 12 | 100.0% | 100.0% | 155 | 0 | 22.0% / 7.3% | 0.3% / 2.7% |
+| 2WikiMultihopQA | 20 | 2 | 160 | 13 | 100.0% | 100.0% | 89 | 0 | 10.0% / 3.0% | 0.0% / 0.3% |
+| 2WikiMultihopQA | 20 | 3 | 104 | 14 | 100.0% | 100.0% | 50 | 0 | 5.0% / 0.3% | 0.0% / 0.0% |
+
+**Predictions.** B7-P1 held: the lowest rate across cells with at least 20 certified hops is 86.2%. B7-P2 held: with one vote per source and f planted documents, no certified hop changed in any cell. Larger budgets shrink the certified population quickly, so at f = 3 some question-level cells are at or near zero.

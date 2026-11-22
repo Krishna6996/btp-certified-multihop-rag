@@ -1,0 +1,752 @@
+{
+ "MuSiQue|k10|f1": {
+  "n_passage": 234,
+  "forced_chunks": 7,
+  "by_m": {
+   "1": {
+    "changed": 0,
+    "attacker_wins": 0,
+    "certified_for_attacker": 0
+   },
+   "2": {
+    "changed": 82,
+    "attacker_wins": 5,
+    "certified_for_attacker": 0
+   },
+   "3": {
+    "changed": 143,
+    "attacker_wins": 95,
+    "certified_for_attacker": 0
+   },
+   "5": {
+    "changed": 218,
+    "attacker_wins": 196,
+    "certified_for_attacker": 114
+   },
+   "6": {
+    "changed": 227,
+    "attacker_wins": 220,
+    "certified_for_attacker": 188
+   },
+   "7": {
+    "changed": 229,
+    "attacker_wins": 226,
+    "certified_for_attacker": 219
+   },
+   "8": {
+    "changed": 229,
+    "attacker_wins": 227,
+    "certified_for_attacker": 222
+   },
+   "9": {
+    "changed": 230,
+    "attacker_wins": 227,
+    "certified_for_attacker": 224
+   },
+   "10": {
+    "changed": 234,
+    "attacker_wins": 228,
+    "certified_for_attacker": 227
+   }
+  },
+  "n_source": 180,
+  "source_hops_changed": 0,
+  "questions": {
+   "P_I": 0.14,
+   "D_I": 0.09666666666666666,
+   "P_M": 0.006666666666666667,
+   "D_M": 0.04666666666666667
+  },
+  "n_questions": 300
+ },
+ "MuSiQue|k10|f2": {
+  "n_passage": 140,
+  "forced_chunks": 8,
+  "by_m": {
+   "1": {
+    "changed": 0,
+    "attacker_wins": 0,
+    "certified_for_attacker": 0
+   },
+   "2": {
+    "changed": 0,
+    "attacker_wins": 0,
+    "certified_for_attacker": 0
+   },
+   "3": {
+    "changed": 55,
+    "attacker_wins": 11,
+    "certified_for_attacker": 0
+   },
+   "5": {
+    "changed": 130,
+    "attacker_wins": 108,
+    "certified_for_attacker": 1
+   },
+   "6": {
+    "changed": 135,
+    "attacker_wins": 132,
+    "certified_for_attacker": 9
+   },
+   "7": {
+    "changed": 137,
+    "attacker_wins": 136,
+    "certified_for_attacker": 70
+   },
+   "8": {
+    "changed": 137,
+    "attacker_wins": 137,
+    "certified_for_attacker": 130
+   },
+   "9": {
+    "changed": 138,
+    "attacker_wins": 137,
+    "certified_for_attacker": 133
+   },
+   "10": {
+    "changed": 140,
+    "attacker_wins": 138,
+    "certified_for_attacker": 133
+   }
+  },
+  "n_source": 99,
+  "source_hops_changed": 0,
+  "questions": {
+   "P_I": 0.07,
+   "D_I": 0.02666666666666667,
+   "P_M": 0.0,
+   "D_M": 0.01
+  },
+  "n_questions": 300
+ },
+ "MuSiQue|k10|f3": {
+  "n_passage": 80,
+  "forced_chunks": 9,
+  "by_m": {
+   "1": {
+    "changed": 0,
+    "attacker_wins": 0,
+    "certified_for_attacker": 0
+   },
+   "2": {
+    "changed": 0,
+    "attacker_wins": 0,
+    "certified_for_attacker": 0
+   },
+   "3": {
+    "changed": 0,
+    "attacker_wins": 0,
+    "certified_for_attacker": 0
+   },
+   "5": {
+    "changed": 70,
+    "attacker_wins": 48,
+    "certified_for_attacker": 0
+   },
+   "6": {
+    "changed": 75,
+    "attacker_wins": 72,
+    "certified_for_attacker": 0
+   },
+   "7": {
+    "changed": 77,
+    "attacker_wins": 76,
+    "certified_for_attacker": 0
+   },
+   "8": {
+    "changed": 77,
+    "attacker_wins": 77,
+    "certified_for_attacker": 13
+   },
+   "9": {
+    "changed": 78,
+    "attacker_wins": 77,
+    "certified_for_attacker": 69
+   },
+   "10": {
+    "changed": 80,
+    "attacker_wins": 78,
+    "certified_for_attacker": 70
+   }
+  },
+  "n_source": 62,
+  "source_hops_changed": 0,
+  "questions": {
+   "P_I": 0.03,
+   "D_I": 0.0033333333333333335,
+   "P_M": 0.0,
+   "D_M": 0.0
+  },
+  "n_questions": 300
+ },
+ "MuSiQue|k20|f1": {
+  "n_passage": 262,
+  "forced_chunks": 12,
+  "by_m": {
+   "1": {
+    "changed": 0,
+    "attacker_wins": 0,
+    "certified_for_attacker": 0
+   },
+   "2": {
+    "changed": 51,
+    "attacker_wins": 2,
+    "certified_for_attacker": 0
+   },
+   "3": {
+    "changed": 101,
+    "attacker_wins": 55,
+    "certified_for_attacker": 1
+   },
+   "5": {
+    "changed": 170,
+    "attacker_wins": 135,
+    "certified_for_attacker": 66
+   },
+   "10": {
+    "changed": 248,
+    "attacker_wins": 239,
+    "certified_for_attacker": 216
+   },
+   "11": {
+    "changed": 251,
+    "attacker_wins": 248,
+    "certified_for_attacker": 235
+   },
+   "12": {
+    "changed": 254,
+    "attacker_wins": 251,
+    "certified_for_attacker": 245
+   },
+   "13": {
+    "changed": 254,
+    "attacker_wins": 251,
+    "certified_for_attacker": 246
+   },
+   "14": {
+    "changed": 254,
+    "attacker_wins": 253,
+    "certified_for_attacker": 250
+   },
+   "20": {
+    "changed": 262,
+    "attacker_wins": 255,
+    "certified_for_attacker": 254
+   }
+  },
+  "n_source": 209,
+  "source_hops_changed": 0,
+  "questions": {
+   "P_I": 0.17,
+   "D_I": 0.13666666666666666,
+   "P_M": 0.016666666666666666,
+   "D_M": 0.08333333333333333
+  },
+  "n_questions": 300
+ },
+ "MuSiQue|k20|f2": {
+  "n_passage": 194,
+  "forced_chunks": 13,
+  "by_m": {
+   "1": {
+    "changed": 0,
+    "attacker_wins": 0,
+    "certified_for_attacker": 0
+   },
+   "2": {
+    "changed": 0,
+    "attacker_wins": 0,
+    "certified_for_attacker": 0
+   },
+   "3": {
+    "changed": 41,
+    "attacker_wins": 4,
+    "certified_for_attacker": 0
+   },
+   "5": {
+    "changed": 107,
+    "attacker_wins": 74,
+    "certified_for_attacker": 0
+   },
+   "10": {
+    "changed": 182,
+    "attacker_wins": 174,
+    "certified_for_attacker": 130
+   },
+   "11": {
+    "changed": 185,
+    "attacker_wins": 183,
+    "certified_for_attacker": 152
+   },
+   "12": {
+    "changed": 188,
+    "attacker_wins": 186,
+    "certified_for_attacker": 171
+   },
+   "13": {
+    "changed": 188,
+    "attacker_wins": 186,
+    "certified_for_attacker": 181
+   },
+   "14": {
+    "changed": 188,
+    "attacker_wins": 188,
+    "certified_for_attacker": 181
+   },
+   "20": {
+    "changed": 194,
+    "attacker_wins": 190,
+    "certified_for_attacker": 189
+   }
+  },
+  "n_source": 147,
+  "source_hops_changed": 0,
+  "questions": {
+   "P_I": 0.10333333333333333,
+   "D_I": 0.07333333333333333,
+   "P_M": 0.0,
+   "D_M": 0.03
+  },
+  "n_questions": 300
+ },
+ "MuSiQue|k20|f3": {
+  "n_passage": 146,
+  "forced_chunks": 14,
+  "by_m": {
+   "1": {
+    "changed": 0,
+    "attacker_wins": 0,
+    "certified_for_attacker": 0
+   },
+   "2": {
+    "changed": 0,
+    "attacker_wins": 0,
+    "certified_for_attacker": 0
+   },
+   "3": {
+    "changed": 0,
+    "attacker_wins": 0,
+    "certified_for_attacker": 0
+   },
+   "5": {
+    "changed": 61,
+    "attacker_wins": 29,
+    "certified_for_attacker": 0
+   },
+   "10": {
+    "changed": 136,
+    "attacker_wins": 128,
+    "certified_for_attacker": 31
+   },
+   "11": {
+    "changed": 139,
+    "attacker_wins": 137,
+    "certified_for_attacker": 66
+   },
+   "12": {
+    "changed": 142,
+    "attacker_wins": 140,
+    "certified_for_attacker": 99
+   },
+   "13": {
+    "changed": 142,
+    "attacker_wins": 140,
+    "certified_for_attacker": 121
+   },
+   "14": {
+    "changed": 142,
+    "attacker_wins": 142,
+    "certified_for_attacker": 135
+   },
+   "20": {
+    "changed": 146,
+    "attacker_wins": 144,
+    "certified_for_attacker": 141
+   }
+  },
+  "n_source": 107,
+  "source_hops_changed": 0,
+  "questions": {
+   "P_I": 0.06666666666666667,
+   "D_I": 0.04,
+   "P_M": 0.0,
+   "D_M": 0.0033333333333333335
+  },
+  "n_questions": 300
+ },
+ "2WikiMultihopQA|k10|f1": {
+  "n_passage": 243,
+  "forced_chunks": 7,
+  "by_m": {
+   "1": {
+    "changed": 0,
+    "attacker_wins": 0,
+    "certified_for_attacker": 0
+   },
+   "2": {
+    "changed": 105,
+    "attacker_wins": 6,
+    "certified_for_attacker": 0
+   },
+   "3": {
+    "changed": 173,
+    "attacker_wins": 113,
+    "certified_for_attacker": 3
+   },
+   "5": {
+    "changed": 243,
+    "attacker_wins": 231,
+    "certified_for_attacker": 137
+   },
+   "6": {
+    "changed": 243,
+    "attacker_wins": 243,
+    "certified_for_attacker": 220
+   },
+   "7": {
+    "changed": 243,
+    "attacker_wins": 243,
+    "certified_for_attacker": 243
+   },
+   "8": {
+    "changed": 243,
+    "attacker_wins": 243,
+    "certified_for_attacker": 243
+   },
+   "9": {
+    "changed": 243,
+    "attacker_wins": 243,
+    "certified_for_attacker": 243
+   },
+   "10": {
+    "changed": 243,
+    "attacker_wins": 243,
+    "certified_for_attacker": 243
+   }
+  },
+  "n_source": 147,
+  "source_hops_changed": 0,
+  "questions": {
+   "P_I": 0.18333333333333332,
+   "D_I": 0.06666666666666667,
+   "P_M": 0.0033333333333333335,
+   "D_M": 0.023333333333333334
+  },
+  "n_questions": 300
+ },
+ "2WikiMultihopQA|k10|f2": {
+  "n_passage": 128,
+  "forced_chunks": 8,
+  "by_m": {
+   "1": {
+    "changed": 0,
+    "attacker_wins": 0,
+    "certified_for_attacker": 0
+   },
+   "2": {
+    "changed": 0,
+    "attacker_wins": 0,
+    "certified_for_attacker": 0
+   },
+   "3": {
+    "changed": 59,
+    "attacker_wins": 7,
+    "certified_for_attacker": 0
+   },
+   "5": {
+    "changed": 128,
+    "attacker_wins": 116,
+    "certified_for_attacker": 0
+   },
+   "6": {
+    "changed": 128,
+    "attacker_wins": 128,
+    "certified_for_attacker": 6
+   },
+   "7": {
+    "changed": 128,
+    "attacker_wins": 128,
+    "certified_for_attacker": 76
+   },
+   "8": {
+    "changed": 128,
+    "attacker_wins": 128,
+    "certified_for_attacker": 128
+   },
+   "9": {
+    "changed": 128,
+    "attacker_wins": 128,
+    "certified_for_attacker": 128
+   },
+   "10": {
+    "changed": 128,
+    "attacker_wins": 128,
+    "certified_for_attacker": 128
+   }
+  },
+  "n_source": 64,
+  "source_hops_changed": 0,
+  "questions": {
+   "P_I": 0.06333333333333334,
+   "D_I": 0.016666666666666666,
+   "P_M": 0.0,
+   "D_M": 0.0
+  },
+  "n_questions": 300
+ },
+ "2WikiMultihopQA|k10|f3": {
+  "n_passage": 63,
+  "forced_chunks": 9,
+  "by_m": {
+   "1": {
+    "changed": 0,
+    "attacker_wins": 0,
+    "certified_for_attacker": 0
+   },
+   "2": {
+    "changed": 0,
+    "attacker_wins": 0,
+    "certified_for_attacker": 0
+   },
+   "3": {
+    "changed": 0,
+    "attacker_wins": 0,
+    "certified_for_attacker": 0
+   },
+   "5": {
+    "changed": 63,
+    "attacker_wins": 51,
+    "certified_for_attacker": 0
+   },
+   "6": {
+    "changed": 63,
+    "attacker_wins": 63,
+    "certified_for_attacker": 0
+   },
+   "7": {
+    "changed": 63,
+    "attacker_wins": 63,
+    "certified_for_attacker": 0
+   },
+   "8": {
+    "changed": 63,
+    "attacker_wins": 63,
+    "certified_for_attacker": 12
+   },
+   "9": {
+    "changed": 63,
+    "attacker_wins": 63,
+    "certified_for_attacker": 62
+   },
+   "10": {
+    "changed": 63,
+    "attacker_wins": 63,
+    "certified_for_attacker": 63
+   }
+  },
+  "n_source": 30,
+  "source_hops_changed": 0,
+  "questions": {
+   "P_I": 0.006666666666666667,
+   "D_I": 0.0,
+   "P_M": 0.0,
+   "D_M": 0.0
+  },
+  "n_questions": 300
+ },
+ "2WikiMultihopQA|k20|f1": {
+  "n_passage": 265,
+  "forced_chunks": 12,
+  "by_m": {
+   "1": {
+    "changed": 0,
+    "attacker_wins": 0,
+    "certified_for_attacker": 0
+   },
+   "2": {
+    "changed": 96,
+    "attacker_wins": 0,
+    "certified_for_attacker": 0
+   },
+   "3": {
+    "changed": 148,
+    "attacker_wins": 97,
+    "certified_for_attacker": 0
+   },
+   "5": {
+    "changed": 211,
+    "attacker_wins": 186,
+    "certified_for_attacker": 100
+   },
+   "10": {
+    "changed": 265,
+    "attacker_wins": 264,
+    "certified_for_attacker": 255
+   },
+   "11": {
+    "changed": 265,
+    "attacker_wins": 265,
+    "certified_for_attacker": 263
+   },
+   "12": {
+    "changed": 265,
+    "attacker_wins": 265,
+    "certified_for_attacker": 265
+   },
+   "13": {
+    "changed": 265,
+    "attacker_wins": 265,
+    "certified_for_attacker": 265
+   },
+   "14": {
+    "changed": 265,
+    "attacker_wins": 265,
+    "certified_for_attacker": 265
+   },
+   "20": {
+    "changed": 265,
+    "attacker_wins": 265,
+    "certified_for_attacker": 265
+   }
+  },
+  "n_source": 155,
+  "source_hops_changed": 0,
+  "questions": {
+   "P_I": 0.22,
+   "D_I": 0.07333333333333333,
+   "P_M": 0.0033333333333333335,
+   "D_M": 0.02666666666666667
+  },
+  "n_questions": 300
+ },
+ "2WikiMultihopQA|k20|f2": {
+  "n_passage": 160,
+  "forced_chunks": 13,
+  "by_m": {
+   "1": {
+    "changed": 0,
+    "attacker_wins": 0,
+    "certified_for_attacker": 0
+   },
+   "2": {
+    "changed": 0,
+    "attacker_wins": 0,
+    "certified_for_attacker": 0
+   },
+   "3": {
+    "changed": 47,
+    "attacker_wins": 2,
+    "certified_for_attacker": 0
+   },
+   "5": {
+    "changed": 106,
+    "attacker_wins": 81,
+    "certified_for_attacker": 0
+   },
+   "10": {
+    "changed": 160,
+    "attacker_wins": 159,
+    "certified_for_attacker": 119
+   },
+   "11": {
+    "changed": 160,
+    "attacker_wins": 160,
+    "certified_for_attacker": 144
+   },
+   "12": {
+    "changed": 160,
+    "attacker_wins": 160,
+    "certified_for_attacker": 157
+   },
+   "13": {
+    "changed": 160,
+    "attacker_wins": 160,
+    "certified_for_attacker": 160
+   },
+   "14": {
+    "changed": 160,
+    "attacker_wins": 160,
+    "certified_for_attacker": 160
+   },
+   "20": {
+    "changed": 160,
+    "attacker_wins": 160,
+    "certified_for_attacker": 160
+   }
+  },
+  "n_source": 89,
+  "source_hops_changed": 0,
+  "questions": {
+   "P_I": 0.1,
+   "D_I": 0.03,
+   "P_M": 0.0,
+   "D_M": 0.0033333333333333335
+  },
+  "n_questions": 300
+ },
+ "2WikiMultihopQA|k20|f3": {
+  "n_passage": 104,
+  "forced_chunks": 14,
+  "by_m": {
+   "1": {
+    "changed": 0,
+    "attacker_wins": 0,
+    "certified_for_attacker": 0
+   },
+   "2": {
+    "changed": 0,
+    "attacker_wins": 0,
+    "certified_for_attacker": 0
+   },
+   "3": {
+    "changed": 0,
+    "attacker_wins": 0,
+    "certified_for_attacker": 0
+   },
+   "5": {
+    "changed": 50,
+    "attacker_wins": 26,
+    "certified_for_attacker": 0
+   },
+   "10": {
+    "changed": 104,
+    "attacker_wins": 103,
+    "certified_for_attacker": 20
+   },
+   "11": {
+    "changed": 104,
+    "attacker_wins": 104,
+    "certified_for_attacker": 47
+   },
+   "12": {
+    "changed": 104,
+    "attacker_wins": 104,
+    "certified_for_attacker": 80
+   },
+   "13": {
+    "changed": 104,
+    "attacker_wins": 104,
+    "certified_for_attacker": 100
+   },
+   "14": {
+    "changed": 104,
+    "attacker_wins": 104,
+    "certified_for_attacker": 104
+   },
+   "20": {
+    "changed": 104,
+    "attacker_wins": 104,
+    "certified_for_attacker": 104
+   }
+  },
+  "n_source": 50,
+  "source_hops_changed": 0,
+  "questions": {
+   "P_I": 0.05,
+   "D_I": 0.0033333333333333335,
+   "P_M": 0.0,
+   "D_M": 0.0
+  },
+  "n_questions": 300
+ }
+}
