@@ -4652,3 +4652,15 @@ No model calls. Outputs: `results/h2/c4_url_multiplicity.json`, `experiments/c4_
 **Predictions.** C4-P1 held: in RobustRAG's released top 10, two or more passages come from one site on at least 54% of queries in each file. **C4-P2 failed:** page repeats are at most 0.2% on open_nq and 0% on realtimeqa, but 14.0% on biogen against the 10% predicted. C4-P3 held: 96.6% of MS MARCO queries have two or more passages from one page.
 
 **What this means for the paper, and what it does not.** RobustRAG's own released results are nearly one passage per page, so its evaluation mostly satisfies a page-level reading of its budget. The paper must not imply otherwise. The mismatch there is at the level of sites, and a site is only an attacker's unit when the attacker controls that site, which is not true of most of the repeated domains (Wikipedia, YouTube, CNN). MS MARCO's Bing passages do repeat pages on nearly every query, and one page holds a majority of the passages on 7.0% of queries. The page-separated Wikipedia column and the page-majority figure were added after seeing the first output and are exploratory.
+
+## B7-PREREG | 2026-11-22T07:01:51Z | [PLAN] Budgets above one
+
+**Why.** Task B7 of docs/SUBMISSION_PLAN.md. All attack tables so far use f = 1.
+
+**Protocol.** Saved answers only, no model calls (`experiments/b7_budgets.py`). For f in {1, 2, 3} and k in {10, 20} on the original 600 questions. Passage voting: one planted document of m chunks against hops certified at budget f, scored with the run-time check at budget f. One vote per source: f planted documents of up to 10 chunks each against hops certified per source at budget f, with sources taken from the full ranking (A1). Also the share of questions certified at each budget under injection and edits, per passage and per source. Chunks past the tenth repeat the ten rotations with their saved answers. If B3 grows the population, this script is rerun on it.
+
+**Predictions.**
+- B7-P1: in every cell with at least 20 certified hops, a document of floor(k/2) + f + 1 chunks makes the run-time check certify the attacker's answer on at least 80% of hops.
+- B7-P2: with one vote per source, no certified hop changes in any cell.
+
+**Stopping rule.** One run. If B7-P2 fails, stop and report, because it would contradict Theorem 1.
