@@ -4622,3 +4622,18 @@ Cost $0.65. Outputs: `results/h2/a2_reader_noise.json`, `runs/a2_noise/`.
 - B1-P4: with one vote per source collected from the full ranking, no certified hop changes under either retriever.
 
 **Stopping rules.** Before scanning, re-encode 200 passages from our own index. If fewer than 99% reach cosine 0.99 with the published vectors, stop and report. Reader cost for B1 on the original 600 questions is capped at $20.
+
+## C4-PREREG | 2026-11-22T06:57:00Z | [PLAN] Do real search results return several passages from one source?
+
+**Why.** Task C4 of docs/SUBMISSION_PLAN.md. RobustRAG was evaluated on web-search passages, so the objection is that the unit mismatch only exists in chunked corpora. Its released retrieval files carry a URL for each passage (commit 9bc35b2fa5fa7d1088383b2789ec19a512d316b1), so this can be measured on the data it was evaluated on. No model calls.
+
+**Protocol.** Data: RobustRAG's `open_nq`, `realtimeqa` and `biogen` files (500, 100 and 50 queries, passages in rank order), and the MS MARCO v2.1 validation split (101,093 queries with Bing passages and URLs). A page is the URL with scheme, leading `www.`, fragment and trailing slash removed and the host lowercased. A site is the registrable domain, from the public suffix list bundled with `tldextract`, with no network lookup. For RobustRAG, measure the top 5, top 10 and the full list. For MS MARCO, the query's full passage list.
+
+**Measures.** Share of queries where two or more passages share a page, where two or more share a site, and where one site holds more than half of the list, with Wilson intervals, and the distribution of the largest count from one site. At f = 1, a site with two passages in the top k already exceeds a budget of one passage.
+
+**Predictions.**
+- C4-P1: in RobustRAG's released top 10, at least 20% of queries have two or more passages from one site, in each of the three files.
+- C4-P2: in RobustRAG's released top 10, at most 10% of queries have two or more passages from one page, in each file.
+- C4-P3: in MS MARCO, at least 10% of queries have two or more passages from one page.
+
+**Stopping rule.** One pass over each file. The result goes in the paper whichever way it comes out.
