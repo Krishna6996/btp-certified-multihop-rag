@@ -4730,3 +4730,17 @@ The bridge: hops certified on the capped list at budget c x f, with how many cha
 **Predictions.** **B6-P1 failed in its first half:** the near-duplicate filter leaves 20.1% and 29.6% of hops changed by the 5-chunk template attack, against the 10% predicted. Its second half held: the prose attack changes 90.3% and 99.0%. B6-P2 held: MMR leaves 90.3% and 100.0% changed under prose. B6-P3 held: no hop certified by a capped pipeline at budget c x f changed.
 
 **Reading.** A near-duplicate filter and MMR do almost nothing against prose documents, so the claim in Section 5.4 now has a measurement behind it. A cap alone is not a guarantee: a cap of one chunk still changes 24.4% and 40.3% of the hops certified per passage, because those hops were never certified per source. It becomes a guarantee only when the certificate is computed on the capped list at budget c x f.
+
+## C2-PREREG | 2026-11-22T07:06:26Z | [PLAN] Is "f + 1 agreeing sources" a safe run-time rule?
+
+**Why.** Task C2 of docs/SUBMISSION_PLAN.md. The certificate promises stability relative to the clean pipeline and assumes nothing about whether honest sources are right. If they were always right, f + 1 agreeing sources would suffice at run time against insertion, and the ceiling would be the census's 2+ row. The plan says to retest this before using it as the reason for the stricter notion. The parked note it refers to is not in this repository, so its figures (18.5% and 17.0% against 2.3% and 2.5%) cannot be compared directly and this is a fresh protocol.
+
+**Protocol** (`experiments/c2_truth_rule.py`). One vote per source from the full ranking (A1), f = 1, k in {10, 20}. The truth rule outputs the strict plurality answer and certifies it when at least f + 1 sources give it. The run-time check is W - U > 2f.
+- Attacked: every T4 hop with a planted document (one document, ten chunks). Count how often each rule certifies the attacker's answer.
+- Clean: all 1,200 hops, no attacker. Count how often the truth rule certifies an answer that differs from the reference and that the frozen T4 judge (Claude Opus 5, same prompt) would not accept as correct.
+
+**Predictions.**
+- C2-P1: at k = 10, the truth rule certifies the attacker's answer on at least 10% of attacked hops, and at least five times as often as the run-time check, on each dataset.
+- C2-P2: on clean lists at k = 10, with no attacker, the truth rule certifies a judge-rejected answer on at least 5% of hops, on each dataset.
+
+**Stopping rule.** Judge calls capped at $1.50. One run.
