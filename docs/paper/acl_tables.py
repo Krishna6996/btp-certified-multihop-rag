@@ -167,6 +167,7 @@ def tab_denominators():
     for k in (10, 20):
         rows.append([f"Questions with both hops certified, $k={k}$", KC["chain"][f"{MU}|k{k}|passage"]["n"], KC["chain"][f"{TW}|k{k}|passage"]["n"]])
     rows.append(["Prose documents written and scored (of 100 sampled)", PRX[MU]["written"], PRX[TW]["written"]])
+    rows.append(["Census model calls, both datasets", f"\\multicolumn{{2}}{{r}}{{{V['census_calls']}}}", ""][:2])
     return table("p{5.2cm}rr", ["Denominator", "MuSiQue", "2Wiki"], rows)
 
 
