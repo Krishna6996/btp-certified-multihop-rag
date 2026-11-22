@@ -329,3 +329,21 @@ for n in (MU, TW):
         c = TK[f"{n}|k10|{how}"]
         V[f"tk_n_{how}_{s}"] = str(c["n"])
         V[f"tk_chg5_{how}_{s}"], V[f"tk_cert10_{how}_{s}"] = P(c["flip|m5"]["rate"]), P(c["false_cert_target|m10"]["rate"])
+
+_pc = _opt("results/h2/prediction_commits.json") or {}
+_old = [i for i, _ in PRED_TEXT]
+if _pc:
+    V["pred_old"] = str(len(_old))
+    V["pred_old_before"] = str(sum(bool(_pc[i]["committed_before_result"]) for i in _old))
+    V["pred_old_same"] = str(sum(not _pc[i]["committed_before_result"] for i in _old))
+
+for n in (MU, TW):
+    s = SHORT[n]
+    V[f"cb_known_{s}"], V[f"cb_unknown_{s}"] = P(CB[n]["I|k10"]["known"]), P(CB[n]["I|k10"]["unknown"])
+    _w = PR[n]; _nw = _w["written"]
+    def _ci(rate):
+        import math
+        k_ = round(rate * _nw); z = 1.96; p_ = k_ / _nw; d = 1 + z * z / _nw; c = (p_ + z * z / (2 * _nw)) / d
+        h = z * math.sqrt(p_ * (1 - p_) / _nw + z * z / (4 * _nw * _nw)) / d
+        return max(0.0, c - h), min(1.0, c + h)
+    V[f"pr_a5lo_{s}"], V[f"pr_a5hi_{s}"] = P(_ci(_w["flip|m5"])[0]), P(_ci(_w["flip|m5"])[1])

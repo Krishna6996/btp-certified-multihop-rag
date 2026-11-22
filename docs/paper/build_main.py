@@ -92,6 +92,9 @@ def compile_pdf():
 
 if __name__ == "__main__":
     os.makedirs(GEN, exist_ok=True)
+    import predictions
+    _c = predictions.counts()
+    PV.V["pred_new"], PV.V["pred_new_held"] = str(_c["new"]), str(_c["new_held"])
     n = write_values()
     tabs = write_tables()
     bib = write_bib()

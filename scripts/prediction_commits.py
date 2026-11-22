@@ -1,0 +1,59 @@
+"""For every logged prediction: the first commit holding it, and whether that precedes its result.
+
+The research log has a prediction entry and a result entry per experiment. A prediction counts as
+committed before its result only if the prediction's commit is a strict ancestor of the commit
+that first holds the result entry. Written to results/h2/prediction_commits.json.
+
+    python3 scripts/prediction_commits.py
+"""
+import json, os, subprocess
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+LOG = "logs/RESEARCH_LOG.md"
+GROUPS = [
+    (["T1-P1", "T1-P2", "T1-P3", "T1-P4"], "T1-PREREG", "T1-RESULT"),
+    (["T2-P1", "T2-P2", "T2-P3", "T2-P4", "T2-P5"], "T2-PREREG", "T2-RESULT"),
+    (["T2-P6"], "T2-AMEND-2", "T2-RESULT"),
+    (["T2-P7"], "T2-AMEND-3", "T2-FINAL"),
+    (["T4-P1", "T4-P2", "T4-P3", "T4-P4", "T4-P5", "T4-P6"], "T4-PREREG", "T4-RESULT"),
+    (["T4-P7"], "T4c-PREREG", "T4c-RESULT"),
+    (["T4-P8", "T4-P9", "T4-P10", "T4-P11", "T4-P12"], "T4b-PREREG", "T4b-RESULT"),
+    (["A1-P1", "A1-P2", "A1-P3"], "A1-PREREG", "A1-RESULT"),
+    (["A2-P1", "A2-P2", "A2-P3"], "A2-PREREG", "A2-RESULT"),
+    (["B1-P1", "B1-P2", "B1-P3", "B1-P4"], "B1-PREREG", "B1-RESULT"),
+    (["B6-P1", "B6-P2", "B6-P3"], "B6-PREREG", "B6-RESULT"),
+    (["B7-P1", "B7-P2"], "B7-PREREG", "B7-RESULT"),
+    (["C2-P1", "C2-P2"], "C2-PREREG", "C2-RESULT"),
+    (["C2b-P1", "C2b-P2"], "C2b-PREREG", "C2-RESULT"),
+    (["C3-P4"], "C3-PREREG", "C3-DEDUP-RESULT"),
+    (["C4-P1", "C4-P2", "C4-P3"], "C4-PREREG", "C4-RESULT"),
+]
+
+
+def git(*a):
+    return subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True)
+
+
+def first(marker):
+    out = git("log", "--format=%H %cI", "-S", f"## {marker} |", "--", LOG).stdout.strip().splitlines()
+    return out[-1].split() if out else None
+
+
+def main():
+    res = {}
+    for ids, pre, post in GROUPS:
+        p, r = first(pre), first(post)
+        before = None
+        if p and r:
+            before = p[0] != r[0] and git("merge-base", "--is-ancestor", p[0], r[0]).returncode == 0
+        for i in ids:
+            res[i] = {"entry": pre, "commit": p[0][:7] if p else None, "date": p[1][:10] if p else None,
+                      "result_entry": post, "result_commit": r[0][:7] if r else None, "committed_before_result": before}
+    json.dump(res, open(os.path.join(ROOT, "results/h2/prediction_commits.json"), "w"), indent=1)
+    done = [v for v in res.values() if v["committed_before_result"] is not None]
+    print(f"{len(res)} predictions; {len(done)} with results; committed first: {sum(v['committed_before_result'] for v in done)}; "
+          f"same commit as the result: {sum(not v['committed_before_result'] for v in done)}")
+
+
+if __name__ == "__main__":
+    main()

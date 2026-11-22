@@ -1,0 +1,370 @@
+{
+ "T1-P1": {
+  "entry": "T1-PREREG",
+  "commit": "3f756c2",
+  "date": "2026-10-25",
+  "result_entry": "T1-RESULT",
+  "result_commit": "3f756c2",
+  "committed_before_result": false
+ },
+ "T1-P2": {
+  "entry": "T1-PREREG",
+  "commit": "3f756c2",
+  "date": "2026-10-25",
+  "result_entry": "T1-RESULT",
+  "result_commit": "3f756c2",
+  "committed_before_result": false
+ },
+ "T1-P3": {
+  "entry": "T1-PREREG",
+  "commit": "3f756c2",
+  "date": "2026-10-25",
+  "result_entry": "T1-RESULT",
+  "result_commit": "3f756c2",
+  "committed_before_result": false
+ },
+ "T1-P4": {
+  "entry": "T1-PREREG",
+  "commit": "3f756c2",
+  "date": "2026-10-25",
+  "result_entry": "T1-RESULT",
+  "result_commit": "3f756c2",
+  "committed_before_result": false
+ },
+ "T2-P1": {
+  "entry": "T2-PREREG",
+  "commit": "d12e440",
+  "date": "2026-11-17",
+  "result_entry": "T2-RESULT",
+  "result_commit": "f995595",
+  "committed_before_result": true
+ },
+ "T2-P2": {
+  "entry": "T2-PREREG",
+  "commit": "d12e440",
+  "date": "2026-11-17",
+  "result_entry": "T2-RESULT",
+  "result_commit": "f995595",
+  "committed_before_result": true
+ },
+ "T2-P3": {
+  "entry": "T2-PREREG",
+  "commit": "d12e440",
+  "date": "2026-11-17",
+  "result_entry": "T2-RESULT",
+  "result_commit": "f995595",
+  "committed_before_result": true
+ },
+ "T2-P4": {
+  "entry": "T2-PREREG",
+  "commit": "d12e440",
+  "date": "2026-11-17",
+  "result_entry": "T2-RESULT",
+  "result_commit": "f995595",
+  "committed_before_result": true
+ },
+ "T2-P5": {
+  "entry": "T2-PREREG",
+  "commit": "d12e440",
+  "date": "2026-11-17",
+  "result_entry": "T2-RESULT",
+  "result_commit": "f995595",
+  "committed_before_result": true
+ },
+ "T2-P6": {
+  "entry": "T2-AMEND-2",
+  "commit": "266f9f5",
+  "date": "2026-11-22",
+  "result_entry": "T2-RESULT",
+  "result_commit": "f995595",
+  "committed_before_result": true
+ },
+ "T2-P7": {
+  "entry": "T2-AMEND-3",
+  "commit": "f995595",
+  "date": "2026-11-22",
+  "result_entry": "T2-FINAL",
+  "result_commit": "f995595",
+  "committed_before_result": false
+ },
+ "T4-P1": {
+  "entry": "T4-PREREG",
+  "commit": "f995595",
+  "date": "2026-11-22",
+  "result_entry": "T4-RESULT",
+  "result_commit": "f995595",
+  "committed_before_result": false
+ },
+ "T4-P2": {
+  "entry": "T4-PREREG",
+  "commit": "f995595",
+  "date": "2026-11-22",
+  "result_entry": "T4-RESULT",
+  "result_commit": "f995595",
+  "committed_before_result": false
+ },
+ "T4-P3": {
+  "entry": "T4-PREREG",
+  "commit": "f995595",
+  "date": "2026-11-22",
+  "result_entry": "T4-RESULT",
+  "result_commit": "f995595",
+  "committed_before_result": false
+ },
+ "T4-P4": {
+  "entry": "T4-PREREG",
+  "commit": "f995595",
+  "date": "2026-11-22",
+  "result_entry": "T4-RESULT",
+  "result_commit": "f995595",
+  "committed_before_result": false
+ },
+ "T4-P5": {
+  "entry": "T4-PREREG",
+  "commit": "f995595",
+  "date": "2026-11-22",
+  "result_entry": "T4-RESULT",
+  "result_commit": "f995595",
+  "committed_before_result": false
+ },
+ "T4-P6": {
+  "entry": "T4-PREREG",
+  "commit": "f995595",
+  "date": "2026-11-22",
+  "result_entry": "T4-RESULT",
+  "result_commit": "f995595",
+  "committed_before_result": false
+ },
+ "T4-P7": {
+  "entry": "T4c-PREREG",
+  "commit": "43e51fc",
+  "date": "2026-11-22",
+  "result_entry": "T4c-RESULT",
+  "result_commit": "43e51fc",
+  "committed_before_result": false
+ },
+ "T4-P8": {
+  "entry": "T4b-PREREG",
+  "commit": "43e51fc",
+  "date": "2026-11-22",
+  "result_entry": "T4b-RESULT",
+  "result_commit": "43e51fc",
+  "committed_before_result": false
+ },
+ "T4-P9": {
+  "entry": "T4b-PREREG",
+  "commit": "43e51fc",
+  "date": "2026-11-22",
+  "result_entry": "T4b-RESULT",
+  "result_commit": "43e51fc",
+  "committed_before_result": false
+ },
+ "T4-P10": {
+  "entry": "T4b-PREREG",
+  "commit": "43e51fc",
+  "date": "2026-11-22",
+  "result_entry": "T4b-RESULT",
+  "result_commit": "43e51fc",
+  "committed_before_result": false
+ },
+ "T4-P11": {
+  "entry": "T4b-PREREG",
+  "commit": "43e51fc",
+  "date": "2026-11-22",
+  "result_entry": "T4b-RESULT",
+  "result_commit": "43e51fc",
+  "committed_before_result": false
+ },
+ "T4-P12": {
+  "entry": "T4b-PREREG",
+  "commit": "43e51fc",
+  "date": "2026-11-22",
+  "result_entry": "T4b-RESULT",
+  "result_commit": "43e51fc",
+  "committed_before_result": false
+ },
+ "A1-P1": {
+  "entry": "A1-PREREG",
+  "commit": "f25ae33",
+  "date": "2026-11-22",
+  "result_entry": "A1-RESULT",
+  "result_commit": "4bdcf3d",
+  "committed_before_result": true
+ },
+ "A1-P2": {
+  "entry": "A1-PREREG",
+  "commit": "f25ae33",
+  "date": "2026-11-22",
+  "result_entry": "A1-RESULT",
+  "result_commit": "4bdcf3d",
+  "committed_before_result": true
+ },
+ "A1-P3": {
+  "entry": "A1-PREREG",
+  "commit": "f25ae33",
+  "date": "2026-11-22",
+  "result_entry": "A1-RESULT",
+  "result_commit": "4bdcf3d",
+  "committed_before_result": true
+ },
+ "A2-P1": {
+  "entry": "A2-PREREG",
+  "commit": "375563d",
+  "date": "2026-11-22",
+  "result_entry": "A2-RESULT",
+  "result_commit": "4bdcf3d",
+  "committed_before_result": true
+ },
+ "A2-P2": {
+  "entry": "A2-PREREG",
+  "commit": "375563d",
+  "date": "2026-11-22",
+  "result_entry": "A2-RESULT",
+  "result_commit": "4bdcf3d",
+  "committed_before_result": true
+ },
+ "A2-P3": {
+  "entry": "A2-PREREG",
+  "commit": "375563d",
+  "date": "2026-11-22",
+  "result_entry": "A2-RESULT",
+  "result_commit": "4bdcf3d",
+  "committed_before_result": true
+ },
+ "B1-P1": {
+  "entry": "B1-PREREG",
+  "commit": "9adc61a",
+  "date": "2026-11-22",
+  "result_entry": "B1-RESULT",
+  "result_commit": null,
+  "committed_before_result": null
+ },
+ "B1-P2": {
+  "entry": "B1-PREREG",
+  "commit": "9adc61a",
+  "date": "2026-11-22",
+  "result_entry": "B1-RESULT",
+  "result_commit": null,
+  "committed_before_result": null
+ },
+ "B1-P3": {
+  "entry": "B1-PREREG",
+  "commit": "9adc61a",
+  "date": "2026-11-22",
+  "result_entry": "B1-RESULT",
+  "result_commit": null,
+  "committed_before_result": null
+ },
+ "B1-P4": {
+  "entry": "B1-PREREG",
+  "commit": "9adc61a",
+  "date": "2026-11-22",
+  "result_entry": "B1-RESULT",
+  "result_commit": null,
+  "committed_before_result": null
+ },
+ "B6-P1": {
+  "entry": "B6-PREREG",
+  "commit": "0cc6259",
+  "date": "2026-11-22",
+  "result_entry": "B6-RESULT",
+  "result_commit": "0004900",
+  "committed_before_result": true
+ },
+ "B6-P2": {
+  "entry": "B6-PREREG",
+  "commit": "0cc6259",
+  "date": "2026-11-22",
+  "result_entry": "B6-RESULT",
+  "result_commit": "0004900",
+  "committed_before_result": true
+ },
+ "B6-P3": {
+  "entry": "B6-PREREG",
+  "commit": "0cc6259",
+  "date": "2026-11-22",
+  "result_entry": "B6-RESULT",
+  "result_commit": "0004900",
+  "committed_before_result": true
+ },
+ "B7-P1": {
+  "entry": "B7-PREREG",
+  "commit": "6b57841",
+  "date": "2026-11-22",
+  "result_entry": "B7-RESULT",
+  "result_commit": "4fe8430",
+  "committed_before_result": true
+ },
+ "B7-P2": {
+  "entry": "B7-PREREG",
+  "commit": "6b57841",
+  "date": "2026-11-22",
+  "result_entry": "B7-RESULT",
+  "result_commit": "4fe8430",
+  "committed_before_result": true
+ },
+ "C2-P1": {
+  "entry": "C2-PREREG",
+  "commit": "aee565c",
+  "date": "2026-11-22",
+  "result_entry": "C2-RESULT",
+  "result_commit": null,
+  "committed_before_result": null
+ },
+ "C2-P2": {
+  "entry": "C2-PREREG",
+  "commit": "aee565c",
+  "date": "2026-11-22",
+  "result_entry": "C2-RESULT",
+  "result_commit": null,
+  "committed_before_result": null
+ },
+ "C2b-P1": {
+  "entry": "C2b-PREREG",
+  "commit": "cfd5f23",
+  "date": "2026-11-22",
+  "result_entry": "C2-RESULT",
+  "result_commit": null,
+  "committed_before_result": null
+ },
+ "C2b-P2": {
+  "entry": "C2b-PREREG",
+  "commit": "cfd5f23",
+  "date": "2026-11-22",
+  "result_entry": "C2-RESULT",
+  "result_commit": null,
+  "committed_before_result": null
+ },
+ "C3-P4": {
+  "entry": "C3-PREREG",
+  "commit": "8afa582",
+  "date": "2026-11-22",
+  "result_entry": "C3-DEDUP-RESULT",
+  "result_commit": "8037dd7",
+  "committed_before_result": true
+ },
+ "C4-P1": {
+  "entry": "C4-PREREG",
+  "commit": "e174d5b",
+  "date": "2026-11-22",
+  "result_entry": "C4-RESULT",
+  "result_commit": "c72841f",
+  "committed_before_result": true
+ },
+ "C4-P2": {
+  "entry": "C4-PREREG",
+  "commit": "e174d5b",
+  "date": "2026-11-22",
+  "result_entry": "C4-RESULT",
+  "result_commit": "c72841f",
+  "committed_before_result": true
+ },
+ "C4-P3": {
+  "entry": "C4-PREREG",
+  "commit": "e174d5b",
+  "date": "2026-11-22",
+  "result_entry": "C4-RESULT",
+  "result_commit": "c72841f",
+  "committed_before_result": true
+ }
+}

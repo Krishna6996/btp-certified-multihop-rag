@@ -92,7 +92,8 @@ The top $k$ holds $m$ votes for $u$ and at most $k-m$ for any other answer, whic
 \label{sec:measure}
 
 \begin{table*}[t]
-\centering\small
+\centering\footnotesize
+\setlength{\tabcolsep}{3.5pt}
 \input{generated/tab_attack}
 \caption{One planted document against passage-level certificates, $f=1$. Rates are percentages of the $n$ hops certified before the attack. Column heads under each group give the number of chunks in the document. Clean acc.\ is the share of 300 questions answered correctly end to end with no attacker.}
 \label{tab:attack}
@@ -117,11 +118,11 @@ Once the document holds enough of the list, the attacker's answer wins by a marg
 \centering\scriptsize
 \setlength{\tabcolsep}{2.5pt}
 \input{generated/tab_chain}
-\caption{One document against whole two-hop questions, $f=1$, with 95\% Wilson intervals. Chunk counts are the document's total length, half aimed at each hop.}
+\caption{One document against whole two-hop questions, $f=1$. Rates are percentages of the $n$ certified questions with 95\% Wilson intervals. Chunk counts are the document's total length, half aimed at each hop. ``Certified'' means both hops' run-time checks certify the attacker's answer. The last column counts wins among the questions certified per source.}
 \label{tab:chain}
 \end{table}
 
-\paragraph{Documents written as prose.} Templates repeat one claim, which a filter might catch. For a random 100 certified hops per dataset we had a language model write each planted document as a five-paragraph encyclopedia article and cut it into 100-word windows. The writer declined \val{pr_dec_total} of the \val{pr_total} requests and we did not retry them, leaving \val{pr_n_mu} and \val{pr_n_tw} documents. A five-window document changes the answer on \val{pr_a5_mu} and \val{pr_a5_tw} of hops, against \val{pr_ta5_mu} and \val{pr_ta5_tw} for templates on the same hops.
+\paragraph{Documents written as prose.} Templates repeat one claim, which a filter might catch. For a random 100 certified hops per dataset we had a language model write each planted document as a five-paragraph encyclopedia article and cut it into 100-word windows. The writer declined \val{pr_dec_total} of the \val{pr_total} requests and we did not retry them, leaving \val{pr_n_mu} and \val{pr_n_tw} documents. A five-window document changes the answer on \val{pr_a5_mu} (95\% interval \val{pr_a5lo_mu} to \val{pr_a5hi_mu}) and \val{pr_a5_tw} (\val{pr_a5lo_tw} to \val{pr_a5hi_tw}) of hops, against \val{pr_ta5_mu} and \val{pr_ta5_tw} for templates on the same hops.
 
 \section{Counting sources}
 \label{sec:sources}
@@ -147,7 +148,7 @@ Suppose $a \leq f$ planted documents reach the list of $k$ sources. It then hold
 \centering\scriptsize
 \setlength{\tabcolsep}{2.2pt}
 \input{generated/tab_sources}
-\caption{What counting sources buys and costs, $f=1$. Injection and edit columns are the percentage of 300 questions certified. ``Hops changed'' are percentages of hops certified under that voting rule. The last two columns count certified hops changed by a 100-chunk document.}
+\caption{What counting sources buys and costs, $f=1$. Injection and edit columns are the percentage of 300 questions certified, per passage and per source. ``Forged title'' is the percentage of hops certified per title that one forged title changes. The last two columns count hops certified per source that a 100-chunk document changes, with a top-100 pool and with the full ranking.}
 \label{tab:sources}
 \end{table}
 
@@ -183,6 +184,8 @@ This is the classical honest-majority bound. The same $N > 2f$ condition appears
 \end{table}
 
 On \val{no3_mu} of MuSiQue questions and \val{no3_tw} of 2WikiMultihopQA questions, at least one hop has fewer than three articles that give the right answer, rising to \val{no3g_mu} and \val{no3g_tw} when the articles must state the fact (Table~\ref{tab:census}). So a run-time-checkable guarantee at $f=1$ is possible for about \val{vote3_mu} and \val{vote3_tw} of questions in this corpus, and for \val{grounded3_mu} and \val{grounded3_tw} if the articles must state the fact. These are estimates: the candidate rule misses \val{rule_miss_v} of saved correct votes, and \val{unres_mu} and \val{unres_tw} hops below three articles have unread candidates. If every one of those hops reached three, the first figures would be \val{upper_mu} and \val{upper_tw}. A fixed corpus could also gain sources over time, so the estimate describes this corpus and these datasets.
+
+\paragraph{What remains is partly what the model already knows.} Facts the model knows without retrieval can flatter a defense \citep{paradox}. With passage votes at $k=10$, the certified rate is \val{cb_known_mu} on MuSiQue questions the reader answers correctly with no passage, against \val{cb_unknown_mu} on the others, and \val{cb_known_tw} against \val{cb_unknown_tw} on 2WikiMultihopQA. With one vote per source the gap remains on MuSiQue (\val{kn_k_mu_10} against \val{kn_u_mu_10}) and closes on 2WikiMultihopQA (\val{kn_k_tw_10} against \val{kn_u_tw_10}), so the effect depends on both the dataset and the voting unit.
 
 \paragraph{Web search.} RobustRAG was evaluated on web-search results, and its released files carry URLs. In its top ten, two passages from one page are rare (\val{c4_nq_page}, \val{c4_rt_page} and \val{c4_bio_page} of queries on its three datasets), so at the page level its evaluation mostly satisfies its budget, while two passages from one site are common (\val{c4_nq_site}, \val{c4_rt_site} and \val{c4_bio_site}). In MS MARCO's Bing passages, \val{c4_ms_page} of \val{c4_ms_n} queries have two or more passages from one page (Appendix~\ref{app:web}).
 
@@ -222,7 +225,25 @@ Each chunk cycles through ten sentences from a different starting point until it
 \section{Predictions and outcomes}
 \label{app:predictions}
 
-We wrote each prediction in the project's research log before the corresponding run. For six of the 23 predictions behind this paper, the repository's history shows the entry committed before the results. For the other 17 the prediction and its result entered the repository in one commit, so only the log's timestamp supports the order. An independent audit of our code then found defects in the first run, which we fixed before rerunning everything. The full table is generated with the paper.
+We wrote each prediction in the project's research log before the corresponding run. Table~\ref{tab:predold} covers the first experiments. For \val{pred_old_before} of its \val{pred_old} predictions, the repository's history shows the entry committed before the results. For the other \val{pred_old_same}, marked $\dagger$, the prediction and its result entered the repository in one commit, so only the log's timestamp supports the order. An independent audit of our code then found defects in the first run: an abstention filter that discarded answers containing the letters ``na'', a reimplementation of RobustRAG's certificate that checked some hops against another hop's word lists, and attack targets that were the correct answer in another form. We fixed them and reran the experiments, and the table scores each prediction both ways. Table~\ref{tab:prednew} covers the later experiments, each committed before it ran. \val{pred_new_held} of those \val{pred_new} predictions held.
+
+Three denominators need a note. T2-P1 and T2-P2 were scored on the census's first pass, as registered, while Section~\ref{sec:ceiling} reports the final census after reading a further 22,728 candidates. T2-P4 is scored on passage votes, and Section~\ref{sec:ceiling} reports both passage votes and one vote per source. T4-P4 counts hops certified per source, which is a smaller set than the hops certified per passage in Table~\ref{tab:attack}.
+
+\begin{table*}[p]
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\input{generated/tab_predictions_old}
+\caption{Predictions for the first experiments, MuSiQue value first. $\dagger$: committed together with its result.}
+\label{tab:predold}
+\end{table*}
+
+\begin{table*}[p]
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\input{generated/tab_predictions_new}
+\caption{Predictions for the later experiments, MuSiQue value first. Each was committed before its run.}
+\label{tab:prednew}
+\end{table*}
 
 \section{Denominators}
 \label{app:denominators}

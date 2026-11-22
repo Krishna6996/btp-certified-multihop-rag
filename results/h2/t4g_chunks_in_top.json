@@ -1,0 +1,32 @@
+{
+ "MuSiQue|k10": {
+  "hops": 234,
+  "chunks_in_top_k": 2340,
+  "share": 1.0
+ },
+ "MuSiQue|k20": {
+  "hops": 262,
+  "chunks_in_top_k": 2620,
+  "share": 1.0
+ },
+ "MuSiQue|k50": {
+  "hops": 296,
+  "chunks_in_top_k": 2960,
+  "share": 1.0
+ },
+ "2WikiMultihopQA|k10": {
+  "hops": 243,
+  "chunks_in_top_k": 2430,
+  "share": 1.0
+ },
+ "2WikiMultihopQA|k20": {
+  "hops": 265,
+  "chunks_in_top_k": 2650,
+  "share": 1.0
+ },
+ "2WikiMultihopQA|k50": {
+  "hops": 275,
+  "chunks_in_top_k": 2750,
+  "share": 1.0
+ }
+}

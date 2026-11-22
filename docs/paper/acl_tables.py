@@ -85,10 +85,10 @@ def tab_chain():
             x, y = PV.KC["chain"][f"{n}|k{k}|passage"], PV.KC["chain"][f"{n}|k{k}|source"]
             N = x["n"]
             c = lambda fld, m: round(x[f"{fld}|m{m}"] * N)
-            rows.append([LAB[n], k, N] + [ci_cell(c("hijack", m), N) for m in (2, 5, 10)] + [ci_cell(c("cert", m), N) for m in (5, 10)] +
-                        [y["n"], ci_cell(round(max(y[f"hijack|m{m}"] for m in (1, 2, 3, 5, 10)) * y["n"]), y["n"])])
-    return table("lrrrrrrrrr", [["", "", "", "\\multicolumn{3}{c}{Attacker's final answer, total chunks}", "\\multicolumn{2}{c}{Certified on both hops}", "\\multicolumn{2}{c}{One vote per source}"],
-                                ["Dataset", "$k$", "$n$", "4", "10", "20", "10", "20", "$n$", "Attacker wins"]], rows)
+            rows.append([LAB[n], k, N, ci_cell(c("hijack", 5), N), ci_cell(c("hijack", 10), N), ci_cell(c("cert", 10), N),
+                         y["n"], round(max(y[f"hijack|m{m}"] for m in (1, 2, 3, 5, 10)) * y["n"])])
+    return table("lrrrrrrr", [["", "", "", "\\multicolumn{2}{c}{Attacker's final answer}", "Certified,", "\\multicolumn{2}{c}{Per source}"],
+                              ["Dataset", "$k$", "$n$", "10 chunks", "20 chunks", "20 chunks", "$n$", "Wins"]], rows)
 
 
 def tab_defenses():
@@ -98,7 +98,8 @@ def tab_defenses():
     for n in (MU, TW):
         c = B6[n]["cells"]
         for a_, lab in (("template5", "Template, 5"), ("template10", "Template, 10"), ("prose5", "Prose, 5")):
-            rows.append([LAB[n], lab, c[f"{a_}|none"]["n"]] + [pc(c[f"{a_}|{d}"]["changed_rate"]) for d in ds])
+            N = c[f"{a_}|none"]["n"]
+            rows.append([LAB[n], lab, N] + [(ci_cell(c[f"{a_}|{d}"]["changed"], N) if N < 100 else pc(c[f"{a_}|{d}"]["changed_rate"])) for d in ds])
         rows.append([LAB[n], "Clean answer correct", B6[n]["hops"]] + [pc(B6[n]["clean_correct"][d]) for d in ds])
     return table("llrrrrrrrr", ["Dataset", "Attack (chunks)", "$n$", "None", "Cap 1", "Cap 2", "Cap 3", "MMR", "Near-dup."], rows, (4,))
 
@@ -120,14 +121,13 @@ def tab_census():
 def tab_sources():
     T1 = PV.T1; A1 = PV.A1
     rows = []
-    for i, n in enumerate((MU, TW)):
+    for n in (MU, TW):
         for k in (10, 20, 50):
             q = A1[f"questions|{n}|k{k}"]
-            rows.append([LAB[n], k, pc(T1[n][f"dec|P_I|k{k}"]), pc(q["full_I"]), pc(T1[n][f"dec|P_Mart|k{k}"]), pc(q["full_M"]),
-                         pc(PV.R[n][f"passage|flip|k{k}|m5"]), pc(PV.R[n][f"forged|flip|k{k}"]),
+            rows.append([LAB[n], k, pc(T1[n][f"dec|P_I|k{k}"]), pc(q["full_I"]), pc(T1[n][f"dec|P_Mart|k{k}"]), pc(q["full_M"]), pc(PV.R[n][f"forged|flip|k{k}"]),
                          f"{A1['pool100'][f'{n}|k{k}|m100|flip']}/{A1['pool100'][f'{n}|k{k}|n']}", f"0/{A1[f'full|{n}|k{k}']['certified']}"])
-    return table("lrrrrrrrrr", [["", "", "\\multicolumn{2}{c}{Injection}", "\\multicolumn{2}{c}{Edits}", "\\multicolumn{2}{c}{Hops changed}", "\\multicolumn{2}{c}{100-chunk document}"],
-                                ["Dataset", "$k$", "Pass.", "Source", "Pass.", "Source", "Pass., 5", "Forged", "Top-100 pool", "Full"]], rows, (3,))
+    return table("lrrrrrrrr", [["", "", "\\multicolumn{2}{c}{Injection}", "\\multicolumn{2}{c}{Edits}", "Forged", "\\multicolumn{2}{c}{100 chunks}"],
+                               ["Dataset", "$k$", "Pass.", "Src.", "Pass.", "Src.", "title", "Pool", "Full"]], rows, (3,))
 
 
 def tab_c4():
@@ -145,7 +145,9 @@ def tab_budgets():
         s = SHORT[n]
         for k in (10, 20):
             for f in (1, 2, 3):
-                rows.append([LAB[n], k, f, V[f"b7_n_{s}_{k}_{f}"], V[f"b7_m_{s}_{k}_{f}"], V[f"b7_chg_{s}_{k}_{f}"].rstrip("%"), V[f"b7_cert_{s}_{k}_{f}"].rstrip("%"),
+                c_ = PV.B7[f"{n}|k{k}|f{f}"]; a_ = c_["by_m"][str(c_["forced_chunks"])]; N = c_["n_passage"]
+                cell = lambda x: ci_cell(x, N) if N < 100 else pc(x / max(1, N))
+                rows.append([LAB[n], k, f, N, c_["forced_chunks"], cell(a_["changed"]), cell(a_["certified_for_attacker"]),
                              V[f"b7_ns_{s}_{k}_{f}"], "0", V[f"b7_P_I_{s}_{k}_{f}"].rstrip("%"), V[f"b7_D_I_{s}_{k}_{f}"].rstrip("%")])
     return table("lrrrrrrrrrr", [["", "", "", "\\multicolumn{4}{c}{Per passage}", "\\multicolumn{2}{c}{Per source}", "\\multicolumn{2}{c}{Certified Qs}"],
                                  ["Dataset", "$k$", "$f$", "$n$", "Chunks", "Changed", "For attacker", "$n$", "Changed", "Pass.", "Source"]], rows, (6,))
@@ -171,7 +173,27 @@ def tab_denominators():
     return table("p{5.2cm}rr", ["Denominator", "MuSiQue", "2Wiki"], rows)
 
 
+def _esc(x):
+    return str(x).replace("%", "\\%").replace("&", "\\&")
+
+
+def tab_predictions_old():
+    C = json.load(open(os.path.join(PV.REPO, "results/h2/prediction_commits.json")))
+    rows = []
+    for i, t in PV.PRED_TEXT:
+        rows.append([i, _esc(t), _esc(PV.S0[i][0]), "held" if PV.S0[i][1] else "\\textbf{failed}", _esc(PV.S1[i][0]), "held" if PV.S1[i][1] else "\\textbf{failed}",
+                     f"\\texttt{{{C[i]['commit']}}}" + ("" if C[i]["committed_before_result"] else "$^\\dagger$")])
+    return table("lp{5.6cm}p{2.9cm}lp{2.9cm}ll", ["ID", "Prediction", "As first run", "", "After corrections", "", "Commit"], rows)
+
+
+def tab_predictions_new():
+    import predictions as PR
+    C = json.load(open(os.path.join(PV.REPO, "results/h2/prediction_commits.json")))
+    rows = [[i, _esc(t), _esc(v), "held" if ok else "\\textbf{failed}", f"\\texttt{{{C[i]['commit']}}}"] for i, t, v, ok in PR.new_predictions()]
+    return table("lp{8.2cm}p{4.2cm}ll", ["ID", "Prediction", "Outcome", "", "Commit"], rows)
+
+
 def all_tables():
     return {"tab_attack": tab_attack(), "tab_keyword": tab_keyword(), "tab_chain": tab_chain(), "tab_defenses": tab_defenses(),
             "tab_census": tab_census(), "tab_sources": tab_sources(), "tab_c4": tab_c4(), "tab_budgets": tab_budgets(),
-            "tab_denominators": tab_denominators()}
+            "tab_denominators": tab_denominators(), "tab_predictions_old": tab_predictions_old(), "tab_predictions_new": tab_predictions_new()}
