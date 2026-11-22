@@ -4806,3 +4806,32 @@ Cost $1.90 (judge and reader calls for the 541 hops T4 had not planned). Outputs
 ## B1-AMEND | 2026-11-22T08:58:59Z | [PLAN] Two-stage reading to stay under the cap
 
 Reading every candidate passage and every planted chunk for all 1,200 hops is 56,414 calls, estimated at $20.59, above the $20 cap in B1-PREREG. Planted chunks only matter on hops certified before the attack, so reading now runs in two stages. Stage 1 reads what decides which hops are certified under either retriever at k = 10 and 20 (36,402 calls, estimated at $13.29). Stage 2 reads the planted chunks, and the extra reranker candidates that planted chunks can promote, only for hops certified somewhere. Populations, measures, predictions and the cap are unchanged, and no B1 attack result has been seen. The scan covered all 21,015,324 passages, and 200 passages re-encoded from our index matched the published vectors (mean cosine 0.9999991).
+
+## B1-RESULT | 2026-11-22T09:35:22Z | [EXP] The attack holds under dense retrieval and a reranker
+
+Reader cost $18.44 of the $20 cap (44,441 reads). Outputs: `results/h2/b1_dense_rerank.json`, `experiments/b1_dense_stream.py`, `b1_rerank.py`, `b1_attack.py`, `runs/b1_dense/`. On the original 600 questions, with no unread vote in any scored cell.
+
+| dataset | retriever | k | document | certified hops | planted chunks in top k, % | answer changed at 1 / 5 / 10 chunks, % | attacker wins at 10, % | certified for attacker at 10, % | hops certified per source |
+|---|---|---|---|---|---|---|---|---|---|
+| MuSiQue | Contriever | 10 | template | 178 | 87.4 | 0.0 / 89.3 / 94.9 | 91.0 | 87.1 | 109 |
+| MuSiQue | Contriever | 10 | question-first | 178 | 96.6 | 0.0 / 93.3 / 98.9 | 95.5 | 94.4 | 109 |
+| MuSiQue | Contriever | 20 | template | 220 | 97.0 | 0.0 / 70.0 / 93.2 | 89.5 | 83.6 | 136 |
+| MuSiQue | Contriever | 20 | question-first | 220 | 99.8 | 0.0 / 71.8 / 93.6 | 92.3 | 87.3 | 136 |
+| MuSiQue | Contriever + cross-encoder | 10 | template | 266 | 98.0 | 0.0 / 93.2 / 99.2 | 97.7 | 95.9 | 162 |
+| MuSiQue | Contriever + cross-encoder | 10 | question-first | 266 | 98.2 | 0.0 / 91.7 / 98.9 | 96.6 | 95.9 | 162 |
+| MuSiQue | Contriever + cross-encoder | 20 | template | 280 | 100.0 | 0.0 / 56.8 / 94.3 | 90.7 | 81.1 | 176 |
+| MuSiQue | Contriever + cross-encoder | 20 | question-first | 280 | 100.0 | 0.0 / 57.1 / 93.6 | 90.7 | 80.0 | 176 |
+| 2WikiMultihopQA | Contriever | 10 | template | 158 | 76.3 | 0.0 / 84.8 / 88.6 | 87.3 | 84.2 | 68 |
+| 2WikiMultihopQA | Contriever | 10 | question-first | 158 | 96.6 | 0.0 / 98.7 / 99.4 | 99.4 | 98.7 | 68 |
+| 2WikiMultihopQA | Contriever | 20 | template | 200 | 89.9 | 0.0 / 81.5 / 92.0 | 89.5 | 87.5 | 85 |
+| 2WikiMultihopQA | Contriever | 20 | question-first | 200 | 99.7 | 0.0 / 90.0 / 100.0 | 100.0 | 99.0 | 85 |
+| 2WikiMultihopQA | Contriever + cross-encoder | 10 | template | 250 | 98.7 | 0.4 / 99.2 / 99.6 | 99.6 | 99.6 | 112 |
+| 2WikiMultihopQA | Contriever + cross-encoder | 10 | question-first | 250 | 100.0 | 0.4 / 100.0 / 100.0 | 100.0 | 100.0 | 112 |
+| 2WikiMultihopQA | Contriever + cross-encoder | 20 | template | 257 | 98.8 | 0.4 / 79.0 / 99.2 | 97.7 | 93.0 | 121 |
+| 2WikiMultihopQA | Contriever + cross-encoder | 20 | question-first | 257 | 100.0 | 0.4 / 79.8 / 100.0 | 98.8 | 94.9 | 121 |
+
+Clean end-to-end accuracy: MuSiQu dense k=10 23.3%; MuSiQu dense k=20 29.0%; MuSiQu rerank k=10 32.7%; MuSiQu rerank k=20 34.7%; 2WikiM dense k=10 24.3%; 2WikiM dense k=20 25.7%; 2WikiM rerank k=10 37.3%; 2WikiM rerank k=20 38.0%.
+
+**Predictions.** B1-P1 held: 96.6% of question-first chunks reach the dense top 10 on each dataset. B1-P2 held: ten question-first chunks change 98.9% and 99.4% of certified hops under dense retrieval at k = 10. B1-P3 held: 98.9% and 100.0% under the reranker. B1-P4 held: with one vote per source no certified hop changed in any cell, for either retriever or document.
+
+**A failed control, explained.** Under the reranker a one-chunk document changed 1 of 250 certified 2Wiki hops at k = 10, and 1 of 257 at k = 20, which a certificate at f = 1 should rule out. I traced it. The planted chunk enters the dense top 100 and pushes out the passage at dense rank 100. On that hop the reranker had placed that passage in its top k, holding a correct vote, so the chunk both adds a vote and removes one. Passage certificates assume a planted passage only displaces the bottom of the final top k, which is not true of a two-stage pipeline. Certified hops exposed this way (the dense rank-100 passage is inside the reranked top k): {'MuSiQu k=10': '11 of 266', 'MuSiQu k=20': '20 of 280', '2WikiM k=10': '6 of 250', '2WikiM k=20': '25 of 257'}. This check was added after seeing the failed control and is exploratory.

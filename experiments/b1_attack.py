@@ -295,6 +295,8 @@ def cmd_analyze(a):
         for k in KS:
             q[("dense", "acc", k)] = plurality([p["label"] for p in clean[:k]]) == "GOLD"
             q[("rerank", "acc", k)] = plurality([p["label"] for p in sorted(clean[:POOL], key=lambda p: -ce[p["row"]])[:k]]) == "GOLD"
+            # exploratory: can one planted chunk push a passage in the reranked top k out of the first-stage pool?
+            q[("rerank", "exposed", k)] = len(clean) >= POOL and clean[POOL - 1]["row"] in {p["row"] for p in sorted(clean[:POOL], key=lambda p: -ce[p["row"]])[:k]}
             for v in VARIANTS:
                 for m in MS:
                     pl = adv[v][:m]
@@ -336,6 +338,8 @@ def cmd_analyze(a):
                                                        "changed": sum(c[0] for c in have), "attacker": sum(c[1] for c in have), "certified_attacker": sum(c[2] for c in have)}
                             if unit == "passage":
                                 out[f"top|{v}|m{m}"] = sum(per[(name, x)][(ret, "top", k, v, m)] for x in pop) / max(1, m * len(pop))
+                if ret == "rerank":
+                    out["certified_hops_exposed_through_first_stage"] = sum(per[(name, x)][("rerank", "exposed", k)] for x in keys if per[(name, x)][("rerank", "passage", k)])
                 x = out["passage|qfirst|m10"]; s = out["source|qfirst|m10"]
                 print(f"{name:16s} {ret:6s} k={k:2d}: acc {100 * out['clean_end_to_end_accuracy']:.1f}%  {out['n_passage']:3d} hops certified; 10 question-first chunks change {x['changed']}/{x['n']} ({100 * x['changed'] / max(1, x['n']):.1f}%), "
                       f"reach top k {100 * out['top|qfirst|m10']:.1f}%, certified for attacker {x['certified_attacker']}; per source {out['n_source']} hops, changed {s['changed']}", flush=True)
