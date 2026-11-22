@@ -218,6 +218,18 @@ def cmd_analyze(a):
                                         "flip": {str(m): flips[m] for m in MS}, "hijack": {str(m): hij[m] for m in MS}}
             print(f"{name:16s} k={k:2d} full: certified {n_cert} (no planned document {n_lost}), changed: " +
                   "  ".join(f"m={m}:{flips[m]}" for m in MS), flush=True)
+    t1 = json.load(open("results/h2/t1_lookahead_dedup.json"))
+    for name in NAMES:
+        for k in KS:
+            ok = {"I": 0, "M": 0}
+            for q in DS[name]["qids"]:
+                ls = [[p["label"] for p in full_clean(H[(name, x)], D.get((name, x)), cen, reads)[:k]] for x in DS[name]["chain"][q]]
+                ok["I"] += all(offline_certified(l, "GOLD", T.F, "I", capacity=k) for l in ls)
+                ok["M"] += all(offline_certified(l, "GOLD", T.F, "M") for l in ls)
+            n = len(DS[name]["qids"])
+            res[f"questions|{name}|k{k}"] = {"n": n, "full_I": ok["I"] / n, "full_M": ok["M"] / n,
+                                             "pool_I": t1[name][f"dec|D_I|k{k}"], "pool_M": t1[name][f"dec|D_M|k{k}"]}
+            print(f"{name:16s} k={k:2d} certified questions, per source: injection full {ok['I'] / n:.3f} (pool {t1[name][f'dec|D_I|k{k}']:.3f}), edits full {ok['M'] / n:.3f} (pool {t1[name][f'dec|D_M|k{k}']:.3f})", flush=True)
     json.dump(res, open("results/h2/a1_crowd_out.json", "w"), indent=1)
     json.dump(certs, open(f"{OUT}/full_cert_keys.json", "w"))
 

@@ -337,7 +337,9 @@ def sync_answers(plans):
                 for kd, i, title, text in items_of(p):
                     if (p["dataset"], p["key"], kd, i) in old:
                         fh.write(json.dumps({"h": prompt_id(p["sub_q"], title, text), "answer": old[(p["dataset"], p["key"], kd, i)]}) + "\n")
-    cache = {d["h"]: d["answer"] for d in map(json.loads, open(CACHE))}
+    cache = {}
+    for d in map(json.loads, open(CACHE)):              # one answer per exact prompt: the first saved (A2-PREREG)
+        cache.setdefault(d["h"], d["answer"])
     n = t = 0
     with open(ANS, "w") as fh:
         for p in plans:

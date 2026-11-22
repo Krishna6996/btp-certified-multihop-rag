@@ -4571,3 +4571,30 @@ Two pipelines:
 - A2-P3: moving T4 to the first answer changes no cell of the attack table at 5 or 10 chunks by more than 1 point.
 
 **Stopping rule.** One batch, capped at $1.50. If A2-P2 fails, stop and report, because differences of that size in the tables could not be interpreted.
+
+## A1-RESULT | 2026-11-22T06:49:51Z | [EXP] One vote per source needs the full ranking
+
+A top-100 pool can be crowded out, and collecting sources from the full ranking cannot. Cost $0.50 for 1,232 reads of deeper sources (232 more were reused from the census). Outputs: `results/h2/a1_crowd_out.json`, `runs/a1_crowd_out/`; test: `tests/test_crowd_out.py`.
+
+| dataset | k | certified hops, pool | hops changed at 20 / 50 / 100 / 150 chunks (pool) | | | | certified hops, full | most hops changed at any length, full | questions certified, injection, full (pool) | edits, full (pool) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| MuSiQue | 10 | 180 | 0 | 0 | 180 | 180 | 180 | 0 | 9.7% (9.7%) | 4.7% (4.7%) |
+| MuSiQue | 20 | 209 | 0 | 1 | 209 | 209 | 209 | 0 | 13.7% (13.7%) | 8.3% (8.3%) |
+| MuSiQue | 50 | 246 | 1 | 13 | 246 | 246 | 248 | 0 | 17.3% (17.3%) | 14.0% (13.7%) |
+| 2WikiMultihopQA | 10 | 147 | 0 | 0 | 147 | 147 | 147 | 0 | 6.7% (6.7%) | 2.3% (2.3%) |
+| 2WikiMultihopQA | 20 | 155 | 0 | 0 | 155 | 155 | 155 | 0 | 7.3% (7.3%) | 2.7% (2.7%) |
+| 2WikiMultihopQA | 50 | 168 | 1 | 13 | 168 | 168 | 171 | 0 | 8.0% (7.7%) | 3.3% (3.3%) |
+
+**Predictions.** A1-P1 held: at m = 150 every source-certified hop at k = 10 changes under pool100 (180 of 180 and 147 of 147). A1-P2 held: none changes at m = 20, k = 10. A1-P3 held: under the full ranking, no certified hop changes at any depth for any length up to 150 chunks.
+
+**What changes in the paper.** Theorem 1's list L must be the distinct sources of the full ranking, and the paper must state that a pipeline which fetches a fixed top-N of passages and then groups them is not covered. The pool version stays as the named baseline `pool100`. Rates at k = 10 and 20 are identical under both; at k = 50 they differ by at most 0.3 points.
+
+## A2-RESULT | 2026-11-22T06:49:51Z | [EXP] One answer per prompt, and the reader's noise floor
+
+Cost $0.65. Outputs: `results/h2/a2_reader_noise.json`, `runs/a2_noise/`.
+
+- Across three fresh reads, 9 of 500 prompts got different votes: 1.8% (95% interval 0.9 to 3.4). Clean passages 2.8%, planted chunks 0.8%.
+- 31 of 1500 fresh reads differ from the cached vote: 2.1% (95% interval 1.5 to 2.9). Clean passages 3.5%, planted chunks 0.7%.
+- T4 now keeps the first saved answer per prompt, as the keyword runs do. No cell of the attack table at 5 or 10 chunks moved by more than 0.9 points (largest: MuSiQue, k = 10, attacker wins at 5 chunks, 82.9% to 83.8%).
+
+**Predictions.** A2-P1 held, A2-P2 held and A2-P3 held. The non-monotone chain cell stays, because it is real (see A2-PREREG): at 20 chunks, the document's own first-hop chunks fill the second hop's top 10 on the questions it loses.
