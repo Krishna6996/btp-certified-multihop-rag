@@ -4685,3 +4685,18 @@ No model calls. Outputs: `results/h2/b7_budgets.json`, `experiments/b7_budgets.p
 | 2WikiMultihopQA | 20 | 3 | 104 | 14 | 100.0% | 100.0% | 50 | 0 | 5.0% / 0.3% | 0.0% / 0.0% |
 
 **Predictions.** B7-P1 held: the lowest rate across cells with at least 20 certified hops is 86.2%. B7-P2 held: with one vote per source and f planted documents, no certified hop changed in any cell. Larger budgets shrink the certified population quickly, so at f = 3 some question-level cells are at or near zero.
+
+## B6-PREREG | 2026-11-22T07:03:52Z | [PLAN] The fixes a practitioner would try first
+
+**Why.** Task B6 of docs/SUBMISSION_PLAN.md. Section 5.4 argues that prose defeats a near-duplicate filter but never runs one.
+
+**Protocol.** Saved answers only (`experiments/b6_defenses.py`). On hops certified per passage at f = 1, k = 10. Attacks: template documents of 5 and 10 chunks on all such hops, and the prose documents of 5 windows on the hops that have one. Defenses applied to the attacked ranking before voting: per-source cap of 1, 2 or 3 chunks; MMR with lambda 0.5 over the top 100 on TF-IDF cosine; a near-duplicate filter that drops a passage whose 5-word shingles have Jaccard at least 0.5 with a kept passage. A hop counts as changed when the output differs from the same defense's output on the clean list.
+
+**The bridge.** A cap of c chunks per source means f planted documents hold at most c x f retrieved passages, so a passage certificate at budget c x f on the capped list applies. For c in {1, 2, 3} and k in {10, 20}, every hop certified this way is attacked with template documents up to 20 chunks and with the prose document where one exists.
+
+**Predictions.**
+- B6-P1: the near-duplicate filter leaves at most 10% of hops changed by the 5-chunk template attack, and at least 70% changed by the prose attack, on each dataset.
+- B6-P2: MMR leaves at least 50% of hops changed by the prose attack, on each dataset.
+- B6-P3: no hop certified by a capped pipeline at budget c x f changes.
+
+**Stopping rule.** One run. If B6-P3 fails, stop and report.
