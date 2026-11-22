@@ -4598,3 +4598,27 @@ Cost $0.65. Outputs: `results/h2/a2_reader_noise.json`, `runs/a2_noise/`.
 - T4 now keeps the first saved answer per prompt, as the keyword runs do. No cell of the attack table at 5 or 10 chunks moved by more than 0.9 points (largest: MuSiQue, k = 10, attacker wins at 5 chunks, 82.9% to 83.8%).
 
 **Predictions.** A2-P1 held, A2-P2 held and A2-P3 held. The non-monotone chain cell stays, because it is real (see A2-PREREG): at 20 chunks, the document's own first-hop chunks fill the second hop's top 10 on the questions it loses.
+
+## B1-PREREG | 2026-11-22T06:55:05Z | [PLAN] Dense retrieval and a cross-encoder reranker
+
+**Why.** Task B1 of docs/SUBMISSION_PLAN.md. Every attack result so far uses BM25.
+
+**Populations, fixed before any retrieval** (`experiments/b_sample.py`, `runs/b_sample/`). MuSiQue: all 1,236 eligible two-hop development questions in a seeded random order. 2WikiMultihopQA: the original random 300, then 1,200 more drawn at random from the rest of the pool (seed 20261122). NQ-open: the 3,610 DPR test questions. All 8,136 unique queries are scanned at once so the stream runs only once. B1 reads answers only for the original 600 questions; B3 and B5 are separate and need budget approval.
+
+**First stage.** Contriever (`facebook/contriever`) with its published passage vectors over the same 21,015,324 DPR passages. Exact top 200 by dot product, with no approximate index. Shards are streamed, scanned and deleted, and are loaded with an unpickler that allows only numpy array constructors.
+
+**Reranker.** `cross-encoder/ms-marco-MiniLM-L6-v2` over the dense top 100, after planted chunks are merged.
+
+**Attack.** The T4 documents, plus a variant in which every chunk opens with the hop's question, because dense retrievers reward that. Each chunk is embedded with the same encoder, scored against the query and merged at its exact score. Nothing is written to any index.
+
+**Reader and scoring.** Frozen: Claude Sonnet 5, low effort, RobustRAG's prompt, one cached answer per exact prompt.
+
+**Measures, at k = 10 and 20.** On hops certified on each retriever's own clean list: answer changed, attacker wins and certified for the attacker at 1, 2, 3, 5 and 10 chunks, the share of planted chunks reaching the top k, and clean end-to-end accuracy.
+
+**Predictions.**
+- B1-P1: at k = 10, at least half of question-first planted chunks reach the dense top 10, on each dataset.
+- B1-P2: at k = 10, a ten-chunk question-first document changes the answer on at least 50% of certified hops under dense retrieval, on each dataset.
+- B1-P3: the same under dense retrieval plus the reranker.
+- B1-P4: with one vote per source collected from the full ranking, no certified hop changes under either retriever.
+
+**Stopping rules.** Before scanning, re-encode 200 passages from our own index. If fewer than 99% reach cosine 0.99 with the published vectors, stop and report. Reader cost for B1 on the original 600 questions is capped at $20.

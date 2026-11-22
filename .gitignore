@@ -31,3 +31,7 @@ data/2wiki/
 
 # Share bundles made for collaborators (not part of the repo)
 share/
+
+# dense retrieval environment and NQ questions (B1, B5)
+.venv-dense/
+data/nq/
