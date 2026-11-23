@@ -588,4 +588,7 @@ const K5 = (key) => NAMES.map((d) => { const c = D.b1d[d + "|" + key + "|k5"]["p
 }
 
 require("./appendix.js")({ D, V, X, CH, TB, H, NAMES, SHORT, hasB2, hasHybrid, retNames, RET });
-pres.writeFile({ fileName: path.join(__dirname, "..", "btp_endterm.pptx") }).then((f) => console.log("wrote", f));
+pres.writeFile({ fileName: path.join(__dirname, "..", "btp_endterm.pptx") }).then((f) => {
+  require("child_process").execFileSync("zip", ["-dq", f, "*/"]);     // folder entries in the archive can break cloud previews
+  console.log("wrote", f);
+});
