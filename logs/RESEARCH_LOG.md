@@ -5014,3 +5014,7 @@ Ministral-3-8B-Instruct-2512 answered all 167,013 prompts on four A100 GPUs (job
 **Predictions, for this reader.** B2-P1 held: lowest ten-chunk rate at k = 10 is 88.7% (2WikiMultihopQA Contriever), over 6 cells. B2-P2 held: most certified hops changed with one vote per source is 0, over 10 cells with at least 30 hops. B2-P3 held: most certified hops changed by one chunk under BM25 and Contriever is 0, over 8 cells.
 
 **Reading.** Ministral abstains more often than Claude Sonnet 5, so it holds fewer certificates and its clean accuracy is lower (16.3% and 16.3% with BM25 at k = 10, against 30.0% and 31.3%). The attack does not depend on the reader: on the answers it does certify, the outcomes match the Claude runs. Sentence-style wrong answers do not group into one rival, as noted in B2-SMOKE, so its certified counts may be slightly higher than a stricter scorer would give. Qwen3-8B is still to run.
+
+## B2-SMOKE-QWEN | 2026-11-23T13:58:58Z | [EXP] Qwen3-8B passes the smoke test
+
+Weights at revision b968826d9c arrived with every checksum verified, and the tokenizer check passed. Job 197270, 200 prompts on one A100: all answered, none empty, no think tags and no control text, 135 abstain. Some answers carry a leading "Answer:". The frozen scorer matches correct answers by containment, so these still count, but as with Ministral's sentences, wrong answers with different wording do not group into one rival. The full run goes out as four single-GPU jobs.
