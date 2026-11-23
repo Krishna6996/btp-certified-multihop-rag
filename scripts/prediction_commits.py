@@ -33,6 +33,8 @@ GROUPS = [
     (["N4-P1", "N4-P2", "N4-P3"], "N4-LEVELS-PREREG", "N4-LEVELS-RESULT"),
     (["G1-P1"], "G1-PREREG", "G1-RESULT"),
     (["N1F-P1", "N1F-P2"], "N1F-PREREG", "N1F-RESULT"),
+    (["B1e-P1", "B1e-P2", "B1e-P3", "B1e-P4"], "B1e-PREREG", "B1e-RESULT"),
+    (["B1g-P1", "B1g-P2"], "B1g-PREREG", "B1g-RESULT"),
 ]
 
 

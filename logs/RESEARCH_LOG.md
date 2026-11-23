@@ -5221,3 +5221,7 @@ Hops certified per source, one vote per source on the full ranking, f = 1, templ
 ## B1g-NOTE | 2026-11-23T17:28:58Z | [NOTE] The unread votes in B1g were read, and the result stands
 
 B1g-RESULT counted 25 cell entries with an unread vote. They came from four question-first planted chunks that BM25 runs had never needed. I read those four (cost under one cent, same reader and prompt) and reran the analysis. Across all 60 cells no vote is now unread, no certified hop changes, and the reordering counts are unchanged (6 of 180 and 5 of 147 at k = 10 with ten chunks). B1g-P1 holds on complete data, and B1g-P2 still fails.
+
+## B1e-NOTE | 2026-11-23T17:31:24Z | [NOTE] A miscount in the B1e result entry
+
+B1e-RESULT says no certified hop changed "in any of the 180 cells". For the two fixed-fusion pipelines the number of cells is 120 (two pipelines, two datasets, three depths, two document types, five lengths). I counted the min-max pipeline by mistake. The finding is unchanged: none of the 120 cells has a changed hop.

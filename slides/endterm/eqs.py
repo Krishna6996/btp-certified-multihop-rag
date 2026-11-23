@@ -33,6 +33,7 @@ E = {
     "n6": r"$\mathrm{at\ most}\ c\ \mathrm{chunks\ per\ source} \;\;\Rightarrow\;\; f\ \mathrm{documents\ hold\ at\ most}\ c \times f\ \mathrm{passages}$",
     "bm25": r"$\mathrm{BM25}(q, p) = \sum_{t \in q} \mathrm{IDF}(t)\, \frac{\mathrm{tf}(t,p)\,(k_1 + 1)}{\mathrm{tf}(t,p) + k_1\,(1 - b + b\,|p|\,/\,\mathrm{avgdl})}$",
     "dense": r"$\mathrm{score}(q, p) = E(q)^{\top} E(p)$",
+    "sf": r"$F(p) \;=\; \dfrac{b(p) - \mu_b}{\sigma_b} \;+\; \dfrac{d(p) - \mu_d}{\sigma_d}$",
     "rrf": r"$\mathrm{RRF}(p) = \sum_{r \,\in\, \{\mathrm{BM25},\ \mathrm{dense}\}} \frac{1}{60 + \mathrm{rank}_r(p)}$",
     "wilson": r"$\frac{\hat{p} + \frac{z^2}{2n} \ \pm\ z\sqrt{\frac{\hat{p}(1-\hat{p})}{n} + \frac{z^2}{4n^2}}}{1 + \frac{z^2}{n}}, \qquad z = 1.96$",
     "chain": r"$Q \;\to\; q_1 \;\to\; a_1 \;\to\; q_2(a_1) \;\to\; a_2$",

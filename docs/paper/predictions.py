@@ -116,6 +116,25 @@ def new_predictions():
         out.append(("N1F-P1", "BM25, k = 10: the exact frontier is at most 1.3 times plurality coverage", f"{gain[MU]:.2f} / {gain[TW]:.2f} times", all(x <= 1.3 for x in gain.values())))
         low = min(c10(n, r)["plurality_q"] / c10(n, r)["frontier_q"] for n in (MU, TW) for r in ("bm25", "dense", "minilm", "dbge"))
         out.append(("N1F-P2", "k = 10, four order-keeping retrievers: plurality reaches at least 70% of the frontier", f"lowest {P(low)}", low >= .7))
+    E1, HY = J("results/h2/b1e_fusion.json"), J("results/h2/b1c_hybrid.json")
+    if E1:
+        mx = max(E1[f"{n}|{r}|k{k}"][f"source|{v}|m{m}"]["changed"] for n in (MU, TW) for r in ("sf", "sf_bge") for k in (5, 10, 20) for v in ("tmpl", "qfirst") for m in (1, 2, 3, 5, 10))
+        out.append(("B1e-P1", "Fixed score fusion, with and without BGE: with one vote per source no certified hop changes", f"{mx} hops", mx == 0))
+        ch = lambda n, r: E1[f"{n}|{r}|k10"]["passage|tmpl|m10"]
+        lo = min(ch(n, r)["changed"] / ch(n, r)["n"] for n in (MU, TW) for r in ("sf", "sf_bge"))
+        out.append(("B1e-P2", "Fixed score fusion, k = 10: ten chunks change at least 70% of passage-certified hops", f"lowest {P(lo)}", lo >= .7))
+        gap = max(abs(E1[f"{n}|sf_bge|k10"][x] - HY[f"{n}|bge|k10"][x]) for n in (MU, TW) for x in ("hop_found", "clean_end_to_end_accuracy"))
+        out.append(("B1e-P3", "Fixed fusion + BGE is within 3 points of hybrid + BGE on answer found and clean accuracy, k = 10", f"largest gap {100 * gap:.1f} points", gap <= .03))
+        mv = lambda n, r: E1[f"{n}|{r}|k10"]["order_moved_at_5_chunks"]
+        mm = {n: mv(n, "mm")["moved"] / mv(n, "mm")["certified"] for n in (MU, TW)}
+        out.append(("B1e-P4", "Five chunks reorder clean sources on at least 25% of certified hops under min-max, none under fixed fusion", f"{_both(mm[MU], mm[TW])} vs {mv(MU, 'sf')['moved']} / {mv(TW, 'sf')['moved']} hops", all(x >= .25 for x in mm.values()) and mv(MU, "sf")["moved"] == 0 and mv(TW, "sf")["moved"] == 0))
+    LS = J("results/h2/b1g_live_stats.json")
+    if LS:
+        c = lambda n, v, m: LS[f"{n}|k10|{v}|m{m}|live"]
+        top = max(c(n, v, m)["changed"] / c(n, v, m)["certified"] for n in (MU, TW) for v in ("tmpl", "qfirst") for m in (1, 2, 3, 5, 10))
+        out.append(("B1g-P1", "Live BM25 statistics, k = 10: at most 2% of hops certified per source change", f"largest {P(top)}", top <= .02))
+        mvd = {n: c(n, "tmpl", 10)["order_moved"] / c(n, "tmpl", 10)["certified"] for n in (MU, TW)}
+        out.append(("B1g-P2", "Live BM25 statistics, k = 10: ten chunks reorder clean sources on at least 5% of certified hops", _both(mvd[MU], mvd[TW]), all(x >= .05 for x in mvd.values())))
     return out
 
 

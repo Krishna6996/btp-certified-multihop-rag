@@ -43,5 +43,11 @@ N4-P3 & Per source, k = 10: the undeniable share is at most the census 3+ voting
 G1-P1 & Nominate then corroborate, k = 10: the upper estimate is at least 1.5 times per-source coverage & 1.31 / 1.20 times & \textbf{failed} & \texttt{8ed97e9} \\
 N1F-P1 & BM25, k = 10: the exact frontier is at most 1.3 times plurality coverage & 1.24 / 1.45 times & \textbf{failed} & \texttt{cfbd9d0} \\
 N1F-P2 & k = 10, four order-keeping retrievers: plurality reaches at least 70\% of the frontier & lowest 57.1\% & \textbf{failed} & \texttt{cfbd9d0} \\
+B1e-P1 & Fixed score fusion, with and without BGE: with one vote per source no certified hop changes & 0 hops & held & \texttt{cbc3836} \\
+B1e-P2 & Fixed score fusion, k = 10: ten chunks change at least 70\% of passage-certified hops & lowest 97.4\% & held & \texttt{cbc3836} \\
+B1e-P3 & Fixed fusion + BGE is within 3 points of hybrid + BGE on answer found and clean accuracy, k = 10 & largest gap 1.0 points & held & \texttt{cbc3836} \\
+B1e-P4 & Five chunks reorder clean sources on at least 25\% of certified hops under min-max, none under fixed fusion & 89.7\% / 88.4\% vs 0 / 0 hops & held & \texttt{cbc3836} \\
+B1g-P1 & Live BM25 statistics, k = 10: at most 2\% of hops certified per source change & largest 0.0\% & held & \texttt{d921dea} \\
+B1g-P2 & Live BM25 statistics, k = 10: ten chunks reorder clean sources on at least 5\% of certified hops & 3.3\% / 3.4\% & \textbf{failed} & \texttt{d921dea} \\
 \bottomrule
 \end{tabular}

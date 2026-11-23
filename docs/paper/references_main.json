@@ -337,5 +337,14 @@
   "title": "Qwen3-8B (model card)",
   "venue": "Hugging Face",
   "url": "https://huggingface.co/Qwen/Qwen3-8B"
+ },
+ {
+  "key": "opensearch",
+  "short": "OpenSearch Project, 2026",
+  "authors": "OpenSearch Project",
+  "year": 2026,
+  "title": "Normalization processor",
+  "venue": "OpenSearch documentation",
+  "url": "https://docs.opensearch.org/latest/search-plugins/search-pipelines/normalization-processor/"
  }
 ]

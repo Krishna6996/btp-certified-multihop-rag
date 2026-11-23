@@ -182,7 +182,7 @@ const pts = (x) => (100 * x).toFixed(1);
   });
   BL(s, [
     "**The break is general.** It holds for BM25, dense retrieval and reranking" + (hasHybrid ? ", hybrid retrieval with a strong reranker" : "") + ", for three readers, at k = 5, 10, 20 and 50, for template and prose documents, and for whole two-hop questions.",
-    "**The repair has conditions.** Sources must come from the full ranking, adding a document must not reorder clean passages (rank fusion can), and identities must be ones the attacker cannot write.",
+    "**The repair has conditions.** Sources must come from the full ranking, adding a document must not reorder clean passages (rank fusion and per-query scaling can), and identities must be ones the attacker cannot write.",
     "**The price is real.** Counting correctly lowers certified coverage, from " + V.pi_mu_10 + " to " + V.di_mu_10 + " on MuSiQue and from " + V.pi_tw_10 + " to " + V.di_tw_10 + " on 2Wiki at k = 10.",
   ], { x: 0.5, y: 4.65, w: 12.33, h: 2.3, fontSize: 16 });
 }
@@ -520,7 +520,33 @@ if (hasHybrid && D.trace) {
     ["Before", cg.length + " (" + cg.join("; ") + ")", "0", "Correct answer certified"],
     ["After", ag.length + " (" + ag.join("; ") + "). The article " + cg[0] + " now votes through another passage and abstains", "1 (" + e.target + ")", "Tie, so the answer is lost"],
   ], [0.9, 7.2, 1.85, 2.38], { y: 4.85, fontSize: 13, rowH: 0.42 });
-  T(s, "So the ranking must keep clean passages in order. Fixed-score retrieval does. Rank fusion does not.", { x: 0.5, y: 6.58, w: 12.33, h: 0.36, fontSize: 16, bold: true });
+  T(s, "So the ranking must keep clean passages in order. Rank fusion does not, and the next slide gives a fusion that does.", { x: 0.5, y: 6.58, w: 12.33, h: 0.36, fontSize: 16, bold: true });
+}
+
+// ---------------------------------------------------------------- 20c the fix for fusion
+if (hasHybrid && D.b1e && D.b1g) {
+  const [mu, tw] = NAMES;
+  const fx = (d, r) => D.b1e[d + "|" + r + "|k10"], rr = (d, r) => D.b1c[d + "|" + r + "|k10"];
+  const moved = (d) => p1(fx(d, "mm").order_moved_at_5_chunks.moved / fx(d, "mm").order_moved_at_5_chunks.certified);
+  const live = (d) => D.b1g[d + "|k10|tmpl|m10|live"];
+  const found = (R, r) => NAMES.map((d) => p1(R(d, r).hop_found));
+  const s = slide("The fix: score fusion with constants fixed in advance",
+    "The repair for fusion is one design choice. Give every candidate both scores, and scale them by constants computed once from clean data. A clean passage's score is then a fixed number, so a planted document can only insert itself, and Theorem 1 applies again. No certified hop changed in any of the 120 settings. Scaling by the minimum and maximum of each query's list, which is OpenSearch's default, does the opposite: a planted chunk changes the scale, so clean sources move on almost nine in ten certified hops. The fix costs nothing in retrieval. One more honest condition: BM25 itself must have frozen collection statistics. A live index moved a few clean sources, although no certified answer changed.");
+  T(s, "Give every candidate **both** a BM25 score b and a Contriever score d, then add them after scaling by constants computed **once**, from clean data:", { x: 0.5, y: 1.2, w: 12.33, h: 0.62, fontSize: 16 });
+  E(s, "sf", 4.2, 1.84, 0.72);
+  const rows = [["Fusion, k = 10 (MuSiQue / 2Wiki)", "Answer in top 10", "Hops certified per source", "Changed by a 10-chunk document"]];
+  [["Rank fusion (RRF)", rr, "rrf"], ["Per-query min-max", fx, "mm"], ["Fixed constants", fx, "sf"], ["RRF + BGE reranker", rr, "bge"], ["Fixed constants + BGE reranker", fx, "sf_bge"]].forEach(([n, R, r]) => {
+    const chg = NAMES.map((d) => R(d, r)["source|tmpl|m10"].changed), good = r.startsWith("sf");
+    const o = good ? { bold: true, color: C.blue } : { bold: true, color: C.red };
+    rows.push([{ text: n, options: { bold: good } }, found(R, r).join(" / "), NAMES.map((d) => R(d, r).n_source).join(" / "), { text: chg.join(" / "), options: o }]);
+  });
+  TBL(s, rows, [3.95, 2.45, 2.85, 3.08], { y: 2.56, fontSize: 14, rowH: 0.36 });
+  BL(s, [
+    "**Why it works.** A clean passage's score is now a fixed number, so a planted document can only insert itself. No certified hop changed in any of **120** settings (two pipelines, three depths, two document types, five lengths, two datasets).",
+    "**Why per-query min-max fails.** It rescales by the largest and smallest score of the attacked list, so a planted chunk moves every clean passage. Five chunks reordered clean sources on **" + moved(mu) + "** and **" + moved(tw) + "** of certified hops. It is OpenSearch's default normalization.",
+    "**No retrieval cost.** With BGE, an answer-bearing passage reaches the top 10 on **" + found(fx, "sf_bge").join("** and **") + "** of hops, against **" + found(rr, "bge").join("** and **") + "** with rank fusion.",
+    "**BM25 needs frozen statistics too.** A live index updates document frequencies. A 10-chunk document then reordered clean sources on **" + live(mu).order_moved + " of " + live(mu).certified + "** and **" + live(tw).order_moved + " of " + live(tw).certified + "** certified hops, though no certified answer changed.",
+  ], { x: 0.5, y: 4.8, w: 12.33, h: 2.25, fontSize: 14, paraSpaceAfter: 3 });
 }
 
 // ---------------------------------------------------------------- 21 price and identity
@@ -646,7 +672,7 @@ if (hasHybrid && D.trace) {
     reader,
     "**One encyclopedia.** Both datasets draw on Wikipedia, so results on web pages or enterprise documents may differ.",
     "**Independence is approximate.** We treat each article as a source, but articles copy from one another and share editors, so the true number of independent publishers is lower.",
-    "**Retrieval.** The keyword defense, whole-question attack and census use BM25 only. The hop-level attack was repeated with stronger retrievers.",
+    "**Retrieval.** The keyword defense, whole-question attack and census use BM25 only. The hop-level attack was repeated with stronger retrievers. Attack tables hold BM25's statistics fixed; a separate check with live statistics changed no certified answer.",
     "**Decomposition.** Sub-questions come from the datasets. A deployed system would have to decompose each question itself.",
     "**Sample.** MuSiQue's questions are the first 300 eligible ones, not a random sample. Whole-question results rest on " + V.chn_mu_10 + " and " + V.chn_tw_10 + " certified questions, so their intervals are wide.",
     "**The census is an estimate.** It inherits the recall of its candidate rule and judge, and the judge has not yet been validated against human labels.",
@@ -663,7 +689,7 @@ if (hasHybrid && D.trace) {
     ["Question", "Answer from this work"],
     ["RQ1 Severity", "One 500-word document changes " + V.a5_mu_10 + " and " + V.a5_tw_10 + " of certified answers at k = 10, and a 1,000-word document gets the attacker's answer certified on " + V.c10_mu_10 + " and " + V.c10_tw_10 + "."],
     ["RQ2 Generality", "The break holds across six retrievers, three readers, four depths, template and prose documents, RobustRAG's keyword defense, and whole two-hop questions."],
-    ["RQ3 Repair", "One vote per source has an exact certificate (Theorem 1). It needs the full ranking, a retriever that keeps clean passages in order, and identities the attacker cannot forge. Under those conditions no certified hop changed."],
+    ["RQ3 Repair", "One vote per source has an exact certificate (Theorem 1). It needs the full ranking, a ranking that keeps clean passages in order, which fixed-constant score fusion provides at no retrieval cost, and identities the attacker cannot forge. Under those conditions no certified hop changed."],
     ["RQ4 Ceiling", "No neutral rule can beat the evidence floor. On our lists the exact limit reaches at most " + p1(frBest("MuSiQue")) + " and " + p1(frBest("2WikiMultihopQA")) + " of questions, while we estimate that " + V.vote2_mu + " and " + V.vote2_tw + " have two supporting articles in the corpus and " + V.vote3_mu + " and " + V.vote3_tw + " have the three an undeniable guarantee needs."],
   ], [2.3, 10.03], { y: 1.25, fontSize: 16, rowH: 0.82 });
   s.addText("A certificate is a statement about a unit. Certified RAG evaluations should state their budget in sources, test a document-level attacker, and compare what they certify with what the corpus can support.",
@@ -677,7 +703,7 @@ if (hasHybrid && D.trace) {
   if (!openReaders.includes("qwen")) steps.push(["A third reader", (hasB2 ? "Repeat the attack with Qwen3 8B, as we did with Ministral 3 8B, " : "Repeat the attack with Ministral 3 and Qwen3 on every retriever, ") + "so the result does not rest on two reader families."]);
   if (!hasHybrid) steps.push(["Stronger retrieval", "Repeat the attack under hybrid retrieval with a BGE reranker."]);
   steps.push(
-    ["Order-preserving fusion", "Replace rank fusion with a fixed score fusion, which keeps clean passages in order, and test that the per-source guarantee returns."],
+    ["Attack the live statistics", "Test an attacker who picks words to shift BM25's document frequencies in a live index, and measure whether certified answers change."],
     ["Closed-pool benchmark", "Repeat the attack on the benchmarks' own paragraph pools, the setting most multi-hop RAG papers report."],
     ["Random, larger samples", "Draw a seeded random sample and grow each dataset to at least 150 questions certified on both hops at k = 10."],
     ["Deployed chunk sizes", "Re-index at about 400 words with 25% overlap and report the attack by document length in words."],

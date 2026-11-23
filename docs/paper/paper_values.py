@@ -398,6 +398,19 @@ if _hy:
         V[f"hy_bge_acc_{_s}"] = P(_x["clean_end_to_end_accuracy"])
         V[f"hy_bge_t5_{_s}"] = P(_x["passage|tmpl|m5"]["changed"] / _x["passage|tmpl|m5"]["n"])
 
+# ------------------------------------------------------------------ score fusion (B1e) and live BM25 statistics (B1g)
+_fx, _ls = _opt("results/h2/b1e_fusion.json"), _opt("results/h2/b1g_live_stats.json")
+if _fx and _hy:
+    for _n, _s in (("MuSiQue", "mu"), ("2WikiMultihopQA", "tw")):
+        _c = _fx[f"{_n}|mm|k10"]
+        V[f"fx_mm_chg_{_s}"], V[f"fx_mm_n_{_s}"] = str(_c["source|tmpl|m10"]["changed"]), str(_c["source|tmpl|m10"]["n"])
+        _b = _fx[f"{_n}|sf_bge|k10"]
+        V[f"fx_bge_n_{_s}"], V[f"fx_bge_found_{_s}"], V[f"hy_bge_found_{_s}"] = str(_b["n_source"]), P(_b["hop_found"]), P(_hy[f"{_n}|bge|k10"]["hop_found"])
+if _ls:
+    for _n, _s in (("MuSiQue", "mu"), ("2WikiMultihopQA", "tw")):
+        _c = _ls[f"{_n}|k10|tmpl|m10|live"]
+        V[f"ls_moved_{_s}"], V[f"ls_n_{_s}"] = str(_c["order_moved"]), str(_c["certified"])
+
 # ------------------------------------------------------------------ open-weight readers (B2)
 _b2 = _opt("results/h2/b2_open_readers.json")
 if _b2 and "qwen" in _b2:
