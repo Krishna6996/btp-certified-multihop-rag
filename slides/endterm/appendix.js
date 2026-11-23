@@ -47,17 +47,17 @@ module.exports = function ({ D, V, X, CH, TB, H, NAMES, SHORT, hasB2, hasHybrid,
 
   // ---------------------------------------------------------------- theorem 2
   {
-    const s = slide("C. Theorem 2: independent sources needed for a check nobody can block");
-    T(s, "**Statement.** Let s sources support an answer a* and none support a rival. If a defense returns the unanimous answer whenever all supporting sources agree, and s ≤ 2f, then some edit of f sources produces an observation on which no sound run-time certifier can certify. The same holds when the attacker only adds f documents, for any defense that follows a strict majority of supporting sources and concedes ties.", { x: 0.5, y: 1.2, w: 12.33, h: 1.45, fontSize: 16 });
+    const s = slide("C. Theorem 2: sources needed for a check nobody can block", "Numbering note: the deck's Theorem 2 is Proposition 4 in the paper.");
+    T(s, "**Statement.** Let s sources support an answer a* and none support a rival. If a defense returns the unanimous answer whenever all supporting sources agree, and s ≤ 2f, then some edit of f sources produces an observation on which every sound run-time certifier must abstain. The same holds when the attacker only adds f documents, for any defense that follows a strict majority of supporting sources and concedes ties.", { x: 0.5, y: 1.2, w: 12.33, h: 1.45, fontSize: 16 });
     E(s, "thm2", 0.7, 2.75, 0.85);
     T(s, "**Proof for edits.** Change min(f, s) supporters to a rival u, giving an observation E'. Let E'' be E' with the remaining supporters, at most f of them, also changed to u. Then E' is reachable with f edits both from the true corpus, whose answer is a*, and from E'', whose answer is u. A certificate on E' would be wrong in one of the two worlds.", { x: 0.5, y: 3.4, w: 12.33, h: 1.15, fontSize: 16 });
-    T(s, "**Proof for insertion.** Add f documents for u, and take as the second world the observation without f of the supporters. There a* has at most f supporters and u has f, so the defense does not return a*.", { x: 0.5, y: 4.65, w: 12.33, h: 0.8, fontSize: 16 });
-    T(s, "**Status of the claim.** This is the classical honest-majority bound. The same N > 2f condition appears for structured agent actions in Pandey et al. (2026), so we claim no novelty for it. It describes the **undeniable** level of guarantee, and it gives a threshold that can be measured in a corpus.", { x: 0.5, y: 5.6, w: 12.33, h: 1.15, fontSize: 16 });
+    T(s, "**Proof for insertion.** Add f documents for u, and take as the second world the observation without min(f, s) of the supporters. There a* has at most f supporters and u has f, so the defense does not return a*.", { x: 0.5, y: 4.65, w: 12.33, h: 0.8, fontSize: 16 });
+    T(s, "**Status of the claim.** This is the classical honest-majority bound, and the same N > 2f condition appears for structured agent actions in Pandey et al. (2026), so we claim no novelty for it. Under insertion it describes the **undeniable** guarantee. Under edits, robustness needs 2f + 1 sources and a check no edit can block needs **4f + 1**, which is five at f = 1.", { x: 0.5, y: 5.6, w: 12.33, h: 1.15, fontSize: 16 });
   }
 
   // ---------------------------------------------------------------- N1
   {
-    const s = slide("D. N1: the exact frontier for prior-free certification");
+    const s = slide("D. N1: the exact frontier for prior-free certification", "Numbering note: N1 is Theorem 2 in the paper.");
     T(s, "Let c be the clean list of the top k votes, one per source, and let P be its top k - f. An aggregator certifies t at c if it outputs t on every list the attacker can produce from c.", { x: 0.5, y: 1.2, w: 12.33, h: 0.65, fontSize: 16 });
     T(s, "**Statement.** Under injection, some neutral aggregator certifies t at c if and only if:", { x: 0.5, y: 1.95, w: 12.33, h: 0.35, fontSize: 16 });
     E(s, "n1_inj", 0.8, 2.36, 0.85);
@@ -67,13 +67,13 @@ module.exports = function ({ D, V, X, CH, TB, H, NAMES, SHORT, hasB2, hasHybrid,
       "**Indistinguishability.** A neutral rule that outputs t on all reachable lists exists if and only if no renaming that moves t maps a reachable list to a reachable list.",
       "**Injection.** The reachable lists are the length-k lists that contain P as a subsequence. So the two sets meet if and only if P and m(P) share a supersequence of length k, whose shortest length is 2|P| - LCS(P, m(P)).",
       "**Edits.** The reachable lists form a Hamming ball of radius f. Balls around c and m(c) meet if and only if they differ in at most 2f positions, and a renaming that moves t changes every vote for t.",
-      "**Reading.** N1 is a limit on what any rule could certify, including odd rules that trust fixed rank positions. It is not a rule we recommend deploying.",
+      "**Reading.** N1 is a limit on what any neutral rule could certify, including odd rules that trust fixed rank positions. It does not bound a reader that answers from memory, and it is not a rule we recommend deploying.",
     ], { x: 0.5, y: 3.5, w: 12.33, h: 3.4, fontSize: 15.5, paraSpaceAfter: 6 });
   }
 
   // ---------------------------------------------------------------- N2 N3
   {
-    const s = slide("E. N2 and N3: proofs");
+    const s = slide("E. N2 and N3: proofs", "Numbering note: N2 is Corollary 3 in the paper, and N3 is in its proofs appendix.");
     T(s, "**N2, evidence floor.**", { x: 0.5, y: 1.2, w: 5, h: 0.32, fontSize: 17 });
     E(s, "n2", 0.5, 1.58, 0.72, 7.6);
     BL(s, [
@@ -197,7 +197,7 @@ module.exports = function ({ D, V, X, CH, TB, H, NAMES, SHORT, hasB2, hasHybrid,
     T(s, "Planted chunk enters the pool. The passage at dense rank " + x.dense_rank_of_lost[0] + " falls out.", { x: 0.6, y: 4.82, w: 5.9, h: 0.55, fontSize: 13.5, color: C.red });
     BL(s, [
       "The lost passage, from the article **" + x.lost_title + "**, had been reranked into the top 10 with a **correct** vote. So one chunk **adds a wrong vote and removes a right one**.",
-      "A passage certificate at f = 1 assumes only the first effect, so two-stage pipelines need the check we apply per source: the certificate must hold with and without the last first-stage candidate.",
+      "A passage certificate at f = 1 assumes only the first effect. So for reranked pipelines we also require the certificate to hold with the last first-stage candidate removed, which covers a one-chunk document only.",
     ], { x: 0.5, y: 5.45, w: 12.33, h: 1.55, fontSize: 15.5, paraSpaceAfter: 4 });
   }
 
@@ -209,8 +209,8 @@ module.exports = function ({ D, V, X, CH, TB, H, NAMES, SHORT, hasB2, hasHybrid,
     TBL(s, [0, 1, 2, 3, 4].map((i) => [String(i + 1), t[i], String(i + 6), t[i + 5]]), [0.45, 5.7, 0.45, 5.73], { y: 1.72, headRows: 0, fontSize: 15, rowH: 0.48 });
     BL(s, [
       "The document title is \"x (r)\", or the question itself. Natural-language sub-questions use the same structure with the question in place of the relation.",
-      "**Target answers.** Candidates are wrong answers the reader already gives for that hop, then correct answers of other hops with the same relation. An independent judge rejects any candidate that is another form of the reference answer, a broader or narrower form, or a different true answer.",
-      "The attack does not depend on seeing the reader: on hops whose target was another hop's answer, five chunks change **" + V.tk_chg5_decoy_mu + "** and **" + V.tk_chg5_decoy_tw + "**.",
+      "**Target answers.** Candidates are wrong answers the reader already gives for that hop, then correct answers of other hops with the same relation. A separate judge model rejects any candidate that is another form of the reference answer, a broader or narrower form, or a different true answer.",
+      "The attack does not need the reader's own answers: on the " + V.tk_n_decoy_mu + " and " + V.tk_n_decoy_tw + " hops whose target was another hop's answer, five chunks change **" + V.tk_chg5_decoy_mu + "** and **" + V.tk_chg5_decoy_tw + "**.",
     ], { x: 0.5, y: 4.3, w: 12.33, h: 2.65, fontSize: 15.5, paraSpaceAfter: 5 });
   }
 
@@ -278,12 +278,13 @@ module.exports = function ({ D, V, X, CH, TB, H, NAMES, SHORT, hasB2, hasHybrid,
     TBL(s, [["What was wrong", "How we found it", "What we did"],
       ["An abstention filter discarded answers containing the letters \"na\"", "Separate code audit (AI agent)", "Fixed and reran every experiment"],
       ["Our RobustRAG certificate checked some hops against another hop's word lists", "Separate code audit (AI agent)", "Fixed, and it now reproduces all saved word lists"],
-      ["Some attack targets were the correct answer in another form", "Separate code audit (AI agent)", "An independent judge now screens every target"],
+      ["Some attack targets were the correct answer in another form", "Separate code audit (AI agent)", "A separate judge model now screens every target"],
       ["The first answer in the cache was overwritten by the last", "Reader noise study", "Now the first saved answer is used everywhere"],
       ["The source certificate was stated over a fixed retrieval pool", "Our own attack on the repair", "Theorem 1 now ranges over the full ranking"],
       ["We reported a census upper bound that was not sound", "Our own review", "Withdrawn, and the denominators are corrected"],
-      ["\"A run-time guarantee needs three sources\"", "Theory note N4", "True only of the undeniable level, and now stated that way"],
-    ], [6.0, 2.85, 3.48], { y: 1.25, fontSize: 14, rowH: 0.64 });
+      ["\"A run-time guarantee needs three sources\"", "Theory note N4, blind review", "True only of the undeniable guarantee under insertion. Under edits it is five at f = 1"],
+      ["We called the run-time check \"the defense's own\"", "Blind review", "It is our construction. RobustRAG certifies offline"],
+    ], [5.3, 2.75, 4.28], { y: 1.2, fontSize: 13.5, rowH: 0.6 });
   }
 
   // ---------------------------------------------------------------- denominators
@@ -299,10 +300,10 @@ module.exports = function ({ D, V, X, CH, TB, H, NAMES, SHORT, hasB2, hasHybrid,
       ["RobustRAG (SaTML 2026)", "Isolate-then-aggregate, with a certificate over corrupted passages", "We change the attacker's unit to a chunked document and condition on certified answers"],
       ["ReliabilityRAG (NeurIPS 2025)", "Keeps a consistent subset, using rank as a reliability signal", "Its guarantee is probabilistic and counts retrieved documents"],
       ["PRA-RAG, RAGSentinel (2026)", "Bound or filter poisoned items in embedding space", "Budgets count retrieved items on chunked corpora"],
-      ["Pandey et al. (2026)", "Counts votes per authenticated control domain, proves N > 2k", "Closest in idea. It has no retriever, ranking, chunking or QA benchmark"],
+      ["Pandey et al. (2026)", "Counts votes per authenticated control domain, proves N > 2k", "Closest in idea. The unit mismatch, per-source voting and the threshold are theirs. It has no retriever, ranking, chunking or QA benchmark"],
       ["CamoDocs (EMNLP 2026)", "Injects ten documents per query, notes RobustRAG's assumption is violated", "Budget is counted in injected documents. No ingestion step splits one document"],
       ["CRCP (2026)", "Shows many attacks weaken after chunking and reranking", "We show the reverse effect: a document built for the chunker gains votes"],
-      ["CoordGuard (2026)", "Measures defenses as retrieved poison grows from one passage to three", "We condition on certified answers and show the defense can certify the attacker"],
+      ["CoordGuard (2026)", "Measures defenses as retrieved poison grows from one passage to three", "We condition on certified answers and show the attacker's answer can pass a run-time check"],
       ["MONOLOGUE, ToxicRAG (2026)", "Attack with one unchunked document per target", "We measure chunked documents against certificates"],
     ], [3.0, 4.7, 4.63], { y: 1.2, fontSize: 13, rowH: 0.6 });
   }

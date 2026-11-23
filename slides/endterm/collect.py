@@ -19,6 +19,29 @@ def J(p):
     return json.load(open(p)) if os.path.exists(p) else None
 
 
+def wilson(c, n, z=1.96):
+    p, d = c / n, 1 + z * z / n
+    m, h = (p + z * z / (2 * n)) / d, z * ((p * (1 - p) + z * z / (4 * n)) / n) ** 0.5 / d
+    return max(0.0, m - h), min(1.0, m + h)
+
+
+def one_chunk():
+    """One planted chunk under per-query min-max and under fixed constants, with Wilson intervals, plus the saved trace."""
+    t, fx = J("results/h2/b1e_one_chunk_trace.json"), J("results/h2/b1e_fusion.json")
+    if not t or not fx:
+        return None
+    def cell(x):
+        lo, hi = wilson(x["changed"], x["n"])
+        return {"c": x["changed"], "n": x["n"], "p": x["changed"] / x["n"], "lo": lo, "hi": hi}
+    rows = {}
+    for d in NAMES:
+        for r in ("mm", "sf", "sf_bge"):
+            for k in (5, 10, 20):
+                rows[f"{d}|{r}|passage|k{k}"] = cell(fx[f"{d}|{r}|k{k}"]["passage|tmpl|m1"])
+        rows[f"{d}|mm|source|k10"] = cell(fx[f"{d}|mm|k10"]["source|tmpl|m1"])
+    return {"rows": rows, "cells": t["cells"], "examples": t["examples"]}
+
+
 # ------------------------------------------------------------------ paper values and tables
 def values():
     V = {}
@@ -228,7 +251,7 @@ if __name__ == "__main__":
             "charts": charts(), "ex": examples(), "levels": J("results/h2/n4_levels.json"), "b2": J("results/h2/b2_open_readers.json"),
             "refs": list({r["url"]: r for r in J("docs/paper/references_main.json") + J("slides/endterm/refs_extra.json")}.values()), "b1d": J("results/h2/b1d_k5.json"), "b1c": J("results/h2/b1c_hybrid.json"), "trace": J("results/h2/b1c_trace.json"),
             "frontier": J("results/h2/n1_frontier.json"), "g1": J("results/h2/g1_stage1.json"),
-            "b1e": J("results/h2/b1e_fusion.json"), "b1g": J("results/h2/b1g_live_stats.json")}
+            "b1e": J("results/h2/b1e_fusion.json"), "b1g": J("results/h2/b1g_live_stats.json"), "one_chunk": one_chunk()}
     json.dump(data, open("slides/endterm/data.json", "w"), indent=1, ensure_ascii=False)
     print("values", len(data["V"]), "| tables", {k: len(v["rows"]) for k, v in data["tables"].items()})
     e = data["ex"]["hop"]

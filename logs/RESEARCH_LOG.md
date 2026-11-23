@@ -5257,3 +5257,19 @@ No model calls and no new runs.
 - **4f + 1 under edits.** `scripts/verify_theory.py` now enumerates it (T7). Attestation under edits equals a margin above 2f on all lists up to k = 6 at f = 1 and k = 5 at f = 2. A check no edit can block equals a margin above 4f on all lists up to k = 7 at f = 1, and with no rival votes the threshold is exactly 4f + 1 for f = 1 and 2 (k up to 10). No mismatch.
 - **Sub-questions.** All 600 MuSiQue hops equal the dataset's question with the reference answer filled in, and all 600 2Wiki hops are built from the evidence triple with the reference bridge. The saved retrieval lists are keyed by those exact strings, so Section 4 is correct.
 - **Prediction ledger.** `docs/review/PREDICTION_LEDGER.md` lists all 81 IDs in the log: 69 in the paper, 6 pending (C3-P1 to P3, B1f-P1 to P3), and 6 from experiments the paper does not report (W1, T3). The predictions appendix now states this, and states that the one-chunk min-max result had no registered prediction.
+
+
+## DECK-SEC1 | 2026-11-23T22:19:32Z | [NOTE] Section 1 of the 24 Nov brief: the end-term deck brought in line with the paper
+
+No model calls and no new runs. The deck has 61 slides, 35 in the main talk.
+
+- **Run-time check.** Every slide and note now calls W - U > 2f our run-time form of the certificate, and slide 4 says RobustRAG certifies offline.
+- **Voting.** The setup slide says plurality is RobustRAG's warm-up aggregator for multiple-choice questions, applied here to short answers. The keyword slide shows five chunks (42.9%, 48.6%) and ten chunks (98.1%, 99.3%) beside plurality, and its title no longer says the keyword defense does not change the picture.
+- **New slide 25.** One planted chunk under per-query min-max, with Wilson intervals, the fixed-constant controls and a real example. It says the attack is inside the budget and that it breaks the proof's assumption about clean order, which RobustRAG states.
+- **Guarantees.** The levels slide now says they are not a ladder, gives least sources under insertion and under edits (4f + 1 for a check no edit can block), and shows the k = 20 case where fewer are attested than robust.
+- **Rerankers.** "No certified hop changed" is an observation up to ten chunks, and the guarantee covers one chunk.
+- **Threat model.** The setup slide says the attacker knows the question, each sub-question and the chunk length, and that for 66 and 76 certified hops the planted answer came from the reader's own wrong answers.
+- **Numbering.** Speaker notes map deck Theorem 1 to Proposition 1, deck Theorem 2 to Proposition 4, N1 to Theorem 2 and N2 to Corollary 3.
+- **Also aligned with the do-not-claim list.** Pandey et al. are credited for the unit mismatch on the gap slide and in related work, "independent" became "distinct" where articles are counted, the census is no longer called a ceiling, counting is no longer called near-optimal, and the exact limit is stated not to bound a reader answering from memory. The Theorem 2 appendix slide now uses the paper's corrected wording ("must abstain", "min(f, s)"). Next steps follow E1 to E7.
+
+**New read-only trace (no prediction registered).** `experiments/b1e_one_chunk_trace.py` rereads the m = 1 min-max cells and stops if its counts differ from `results/h2/b1e_fusion.json`. At k = 10, in all 42 changed hops (20 MuSiQue, 22 2Wiki) the planted chunk reached the top 10 and clean passages moved. The planted answer won outright on 16 of them (5 and 11), and it was never certified for the attacker at k = 5, 10 or 20. The deck's example is the first changed 2Wiki hop in dataset order where the planted answer wins: Springer Nature's inception, where all three correct passages leave the top 10.

@@ -17,6 +17,7 @@ const FR_RET = [["bm25", "BM25"], ["dense", "Contriever"], ["minilm", "Contrieve
 const FR10 = NAMES.flatMap((d) => FR_RET.map(([r]) => FR(d, r, 10)));
 const frFloorGap = Math.max(...FR10.map((x) => x.floor_q - x.frontier_q)), frRoom = Math.max(...FR10.map((x) => x.frontier_q - x.plurality_q));
 const frBest = (d) => Math.max(...FR_RET.map(([r]) => FR(d, r, 10).frontier_q));
+const frRatio = Math.max(...FR10.filter((x) => x.plurality_q > 0).map((x) => x.frontier_q / x.plurality_q));
 const pts = (x) => (100 * x).toFixed(1);
 
 // ---------------------------------------------------------------- 1 title
@@ -44,7 +45,7 @@ const pts = (x) => (100 * x).toFixed(1);
     ["2", "Experimental setup", "Questions, corpus, retrievers, reader, attacker and measurements"],
     ["3", "The break", "How many chunks force each outcome, and what one document does to certified answers"],
     ["4", "The repair", "A certificate that counts sources, what it requires, and what it costs"],
-    ["5", "What can be certified at all", "Evidence floors, three levels of guarantee, and a census of the corpus"],
+    ["5", "What can be certified at all", "Evidence floors, three kinds of guarantee, and a census of the corpus"],
     ["6", "Close", "Limitations, conclusions and next steps. The appendix holds proofs and full tables"],
   ];
   parts.forEach((p, i) => {
@@ -83,7 +84,7 @@ const pts = (x) => (100 * x).toFixed(1);
 // ---------------------------------------------------------------- 4 certified defenses
 {
   const s = slide("Certified defenses read each passage alone, then vote",
-    "RobustRAG reads each passage on its own, so a bad passage can only cast one vote. If the winner leads by more than the attacker's budget, no attack within that budget can change the answer. The run-time check is what a deployed system can compute from what it sees.");
+    "RobustRAG reads each passage on its own, so a bad passage can only cast one vote. If the winner leads by more than the attacker's budget, no attack within that budget can change the answer. RobustRAG checks this offline, on the clean list. A deployed system only sees the list it retrieved, so the run-time check on this slide is our own run-time form of the certificate. It is not part of RobustRAG.");
   const px = 0.7, ys = [1.4, 2.0, 2.6, 3.2];
   ["p1", "p2", "...", "pk"].forEach((t, i) => {
     box(s, px, ys[i], 1.0, 0.46, t === "..." ? "..." : t, { fill: C.tint });
@@ -100,7 +101,7 @@ const pts = (x) => (100 * x).toFixed(1);
   E(s, "isolate", 0.7, 4.3, 0.82);
   T(s, "**Certificate.** If up to f passages are injected at any rank, the clean winner a* stays the winner when:", { x: 0.7, y: 4.92, w: 7.6, h: 0.6, fontSize: 15 });
   E(s, "cert", 8.7, 4.88, 0.95);
-  T(s, "**Run-time check.** A deployed system sees only its votes. With W votes for the winner and U for the runner-up, the output equals the clean output when:", { x: 0.7, y: 5.74, w: 7.6, h: 0.65, fontSize: 15 });
+  T(s, "**Our run-time form.** RobustRAG certifies offline. A deployed system sees only its votes, so we add this check: with W votes for the winner and U for the runner-up, the output equals the clean output when:", { x: 0.7, y: 5.62, w: 8.1, h: 0.86, fontSize: 15 });
   E(s, "runtime", 9.1, 5.84, 0.95);
   T(s, "Here k is the number of retrieved passages and f is the attacker's budget, **counted in passages**.", { x: 0.7, y: 6.52, w: 11.6, h: 0.32, fontSize: 15, color: C.muted });
 }
@@ -137,11 +138,11 @@ const pts = (x) => (100 * x).toFixed(1);
   T(s, "**What the certificate charges**", { x: 9.1, y: 1.55, w: 3.75, h: 0.32, fontSize: 15 });
   T(s, "5 corruptions, far above its budget of f = 1, so the promise no longer applies.", { x: 9.1, y: 1.9, w: 3.75, h: 0.75, fontSize: 15 });
   T(s, "**What the attacker did**", { x: 9.1, y: 2.85, w: 3.75, h: 0.32, fontSize: 15 });
-  T(s, "Published one ordinary document, which is exactly the capability the threat model allows.", { x: 9.1, y: 3.2, w: 3.75, h: 0.8, fontSize: 15 });
+  T(s, "Published one ordinary document. Adding content is the capability these defenses assume, but they count it in passages, so this attack is outside their budget.", { x: 9.1, y: 3.2, w: 3.75, h: 1.25, fontSize: 15 });
   BL(s, [
     "Most RAG pipelines chunk documents, because embeddings and readers work best on short passages.",
     "Chunks of one document share a topic and a title, so they match the same queries and rank together.",
-    "Published certified evaluations charge each poisoned passage separately. We found no paper that measures what happens to **certified** answers when **one document supplies several retrieved passages**.",
+    "Pandey et al. (2026) note this mismatch for agent actions and count one vote per control domain, without retrieval. We have not found a measurement of **certified** answers when **one document supplies several retrieved passages**.",
   ], { x: 0.5, y: 4.55, w: 12.3, h: 2.3, fontSize: 16 });
 }
 
@@ -154,10 +155,10 @@ const pts = (x) => (100 * x).toFixed(1);
     { text: "A RAG pipeline answers a question and holds a certificate at budget f, counted in retrieved passages. An attacker adds up to f documents of any length, and ingestion splits each into chunks. What does the certificate still guarantee, and what should replace it?" },
   ], { shape: pres.shapes.RECTANGLE, x: 0.5, y: 1.25, w: 12.33, h: 1.25, fill: { color: C.tint }, line: { color: C.rule, width: 0.75 }, fontFace: F, fontSize: 17, color: C.ink, valign: "middle", margin: 10 });
   const q = [
-    ["RQ1", "Severity", "How often does one planted document change a certified answer, and can it make the defense certify the attacker's answer?"],
+    ["RQ1", "Severity", "How often does one planted document change a certified answer, and can it get the attacker's answer through the run-time check?"],
     ["RQ2", "Generality", "Does this hold across retrievers, retrieval depths, attacker writing styles, budgets and whole multi-hop questions?"],
     ["RQ3", "Repair", "What is the exact certificate when the budget counts documents, and what must the system do for it to hold?"],
-    ["RQ4", "Ceiling", "How many questions in a real corpus have enough independent sources for any guarantee at all?"],
+    ["RQ4", "Evidence", "How many questions in a real corpus have enough distinct sources for any guarantee at all?"],
   ];
   TBL(s, q.map((r) => [{ text: r[0], options: { bold: true } }, { text: r[1], options: { bold: true } }, r[2]]), [0.9, 1.65, 9.78], { y: 2.75, headRows: 0, fontSize: 16, rowH: 0.68 });
   T(s, "**Why multi-hop questions.** Each hop's answer becomes part of the next query, so one broken hop breaks the whole chain, and a question is certified only when all its hops are.", { x: 0.5, y: 5.75, w: 12.33, h: 0.75, fontSize: 16 });
@@ -166,12 +167,12 @@ const pts = (x) => (100 * x).toFixed(1);
 // ---------------------------------------------------------------- 8 findings
 {
   const s = slide("Main findings",
-    "Four results. One five hundred word document overturns almost every certified answer at depth ten. A longer one makes the defense certify the attacker. Counting one vote per source stops this completely in our tests. And the corpus limits how much can be certified at all.");
+    "Four results. One five hundred word document overturns almost every certified answer at depth ten. A longer one gets the attacker's answer through our run-time check. Counting one vote per source stopped this in every test on a ranker that keeps clean passages in order. With a reranker that is an observation up to ten chunks, and the guarantee covers one chunk. Even one planted chunk, within the budget, changes " + V.mm1_p_mu + " and " + V.mm1_p_tw + " of certified hops when the pipeline scales scores per query. And the corpus limits how much can be certified at all.");
   const stats = [
     [V.a5_mu_10 + " / " + V.a5_tw_10, "of certified answers changed", "by one 500-word document at k = 10, on MuSiQue / 2Wiki"],
-    [V.c10_mu_10 + " / " + V.c10_tw_10, "attacker's answer certified", "by the defense's own run-time check, with a 1,000-word document"],
-    ["0", "certified hops changed", "with one vote per source over the full ranking of BM25, Contriever or a reranked Contriever list"],
-    [V.vote3_mu + " / " + V.vote3_tw, "of questions have enough sources", "for an undeniable guarantee: three independent articles on both hops (estimate from " + V.census_calls + " model calls)"],
+    [V.c10_mu_10 + " / " + V.c10_tw_10, "attacker's answer certified", "by our run-time form of the certificate, with a 1,000-word document"],
+    ["0", "certified hops changed", "with one vote per source over the full ranking. With a reranker this is observed up to 10 chunks, and the guarantee covers one"],
+    [V.vote3_mu + " / " + V.vote3_tw, "of questions have enough sources", "for an undeniable guarantee under insertion: three distinct articles on both hops (estimate; " + V.grounded3_mu + " / " + V.grounded3_tw + " if they must state the fact)"],
   ];
   stats.forEach((x, i) => {
     const px = 0.5 + i * 3.11;
@@ -181,8 +182,8 @@ const pts = (x) => (100 * x).toFixed(1);
     T(s, x[2], { x: px + 0.15, y: 3.12, w: 2.7, h: 1.2, fontSize: 13, color: C.muted, align: "center" });
   });
   BL(s, [
-    "**The break is general.** It holds for BM25, dense retrieval and reranking" + (hasHybrid ? ", hybrid retrieval with a strong reranker" : "") + ", for three readers, at k = 5, 10, 20 and 50, for template and prose documents, and for whole two-hop questions.",
-    "**The repair has conditions.** Sources must come from the full ranking, adding a document must not reorder clean passages (rank fusion and per-query scaling can), and identities must be ones the attacker cannot write.",
+    "**The break is general.** It holds for BM25, dense retrieval and reranking" + (hasHybrid ? ", hybrid retrieval with a strong reranker" : "") + ", for three readers, at k = 5, 10, 20 and 50, for template and prose documents, and for whole two-hop questions. RobustRAG's keyword aggregation needs a longer document, and falls at ten chunks.",
+    "**The repair has conditions.** Sources must come from the full ranking, adding a document must not reorder clean passages, and identities must be ones the attacker cannot write. Under per-query min-max scaling, **one** planted chunk, within the budget, changes **" + V.mm1_p_mu + "** and **" + V.mm1_p_tw + "** of certified hops.",
     "**The price is real.** Counting correctly lowers certified coverage, from " + V.pi_mu_10 + " to " + V.di_mu_10 + " on MuSiQue and from " + V.pi_tw_10 + " to " + V.di_tw_10 + " on 2Wiki at k = 10.",
   ], { x: 0.5, y: 4.65, w: 12.33, h: 2.3, fontSize: 16 });
 }
@@ -199,13 +200,13 @@ const pts = (x) => (100 * x).toFixed(1);
     ["Retrievers", retr],
     ["Depth", "k = 5, 10, 20 and 50 retrieved passages per hop"],
     ["Reader", "Claude Sonnet 5 with RobustRAG's released prompt. Every exact prompt has one saved answer" + (hasB2 ? ". Open-weight: " + openReaders.map((r) => READER[r]).join(", ") : "")],
-    ["Aggregation", "Plurality voting and RobustRAG's keyword aggregation, each with its certificate"],
-    ["Attacker", "Adds f = 1 document of m chunks asserting one wrong answer. Knows the question, never queries the system"],
-    ["Target answers", "Screened by an independent judge (Claude Opus 5), which rejected " + V.targets_rejected + " of " + V.targets_judged + " candidates as other forms of the truth"],
+    ["Aggregation", "Plurality voting, which RobustRAG presents as a warm-up for multiple-choice questions and we apply to short answers, and RobustRAG's keyword aggregation, each with its certificate"],
+    ["Attacker", "Adds f = 1 document of m chunks asserting one wrong answer. Knows the question, each hop's sub-question and the chunk length, and does not query the system. For " + (Number(V.n_mu_10) - Number(V.tk_n_decoy_mu)) + " and " + (Number(V.n_tw_10) - Number(V.tk_n_decoy_tw)) + " certified hops at k = 10 the planted answer came from the reader's own wrong answers"],
+    ["Target answers", "Screened by a separate judge model (Claude Opus 5), which rejected " + V.targets_rejected + " of " + V.targets_judged + " candidates as other forms of the truth"],
     ["Measurements", "Answer changed, attacker's answer wins, attacker's answer certified. Wilson 95% intervals"],
     ["Safety", "Attacks are simulated. Nothing is written to any live or shared index, wiki or web page"],
     ["Discipline", "Each prediction was logged before its run, and failed predictions are reported (appendix)"],
-  ], [2.1, 10.23], { y: 1.2, fontSize: 14.5, rowH: 0.44 });
+  ], [2.1, 10.23], { y: 1.16, fontSize: 14, rowH: 0.4 });
 }
 
 // ---------------------------------------------------------------- 9b how one experiment runs
@@ -227,7 +228,7 @@ const pts = (x) => (100 * x).toFixed(1);
   TBL(s, [["What we record for each certified hop", "Meaning"],
     ["Answer changed", "The system no longer outputs the correct answer as the strict winner"],
     ["Attacker's answer wins", "The planted answer is the strict plurality"],
-    ["Certified for the attacker", "The planted answer wins and passes the defense's own run-time check, W - U > 2f"],
+    ["Certified for the attacker", "The planted answer wins and passes our run-time check, W - U > 2f"],
   ], [4.3, 8.03], { y: 4.85, fontSize: 14.5, rowH: 0.47 });
 }
 
@@ -277,7 +278,7 @@ const pts = (x) => (100 * x).toFixed(1);
 // ---------------------------------------------------------------- 12 observation
 {
   const s = slide("Observation 1: how many chunks force each outcome",
-    "Suppose one document places m chunks above every clean passage and they all say the same wrong answer. Then the outcome depends only on m and k. At depth ten, five chunks stop the right answer from being the strict winner, six make the attacker the winner, and seven make the defense certify the attacker, however strong the honest evidence is.");
+    "Suppose one document places m chunks above every clean passage and they all say the same wrong answer. Then the outcome depends only on m and k. At depth ten, five chunks stop the right answer from being the strict winner, six make the attacker the winner, and seven get the attacker's answer through our run-time check, however strong the honest evidence is. This attack is outside the certificate's budget, so the certificate is not wrong about it. Later we show an attack that stays inside the budget.");
   T(s, "One document places m chunks above every clean passage, and the reader answers each with the same wrong answer u. With one vote per retrieved passage at depth k, **for every clean list**:", { x: 0.5, y: 1.2, w: 12.33, h: 0.72, fontSize: 16 });
   const rows = [["obs_a", "(a) The correct answer is not the strict winner", 5], ["obs_b", "(b) The attacker's answer u is the strict winner", 6], ["obs_c", "(c) The run-time check certifies u", 7]];
   rows.forEach((r, i) => {
@@ -292,7 +293,7 @@ const pts = (x) => (100 * x).toFixed(1);
   });
   T(s, "**Why (c).** The top k holds m votes for u and at most k - m for any rival, so:", { x: 0.5, y: 5.15, w: 6.6, h: 0.35, fontSize: 16 });
   E(s, "obs_proof", 0.5, 5.56, 0.82);
-  BL(s, ["Each bound is tight.", "At f = 1 and k = 10, a **700-word** document makes the system report the attacker's answer as certified, **however strong the honest evidence is**.", "This does not contradict the certificate, which only promised safety against one corrupted passage."],
+  BL(s, ["Each bound is tight.", "At f = 1 and k = 10, a **700-word** document gets the attacker's answer through the run-time check, **however strong the honest evidence is**.", "This does not contradict the certificate, which only promised safety against one corrupted passage."],
     { x: 7.3, y: 5.12, w: 5.55, h: 1.9, fontSize: 14, paraSpaceAfter: 3 });
 }
 
@@ -322,7 +323,7 @@ const pts = (x) => (100 * x).toFixed(1);
 // ---------------------------------------------------------------- 14 result: attack curves
 {
   const s = slide("Result 1: one document overturns almost every certified answer",
-    "Each panel starts from hops that hold a certificate. One chunk changes nothing, which is what the certificate promises and a check on our pipeline. From five chunks, about five hundred words, nearly every answer changes, and from seven chunks the defense's own check certifies the attacker.");
+    "Each panel starts from hops that hold a certificate. One chunk changes nothing, which is what the certificate promises and a check on our pipeline. From five chunks, about five hundred words, nearly every answer changes, and from seven chunks our run-time check certifies the attacker's answer.");
   NAMES.forEach((d, i) => {
     const c = CH["attack|" + d], labels = Array.from({ length: 10 }, (_, j) => String(j + 1));
     s.addChart(pres.charts.LINE, [
@@ -335,7 +336,7 @@ const pts = (x) => (100 * x).toFixed(1);
   BL(s, [
     "**One chunk changes nothing**, as the certificate promises. This is a check on the pipeline.",
     "**Five chunks (500 words)** change **" + V.a5_mu_10 + "** and **" + V.a5_tw_10 + "** of certified answers, and the attacker's own answer wins on " + V.h5_mu_10 + " and " + V.h5_tw_10 + ". The median certified hop falls to " + V.med_change_mu + " chunks.",
-    "**Seven chunks** make the defense's own check certify the attacker on **" + V.c7_mu_10 + "** and **" + V.c7_tw_10 + "**, the length Observation 1 predicts.",
+    "**Seven chunks** get the attacker's answer through our run-time check on **" + V.c7_mu_10 + "** and **" + V.c7_tw_10 + "**, the length Observation 1 predicts.",
   ], { x: 0.5, y: 5.68, w: 12.33, h: 1.35, fontSize: 14.5, paraSpaceAfter: 2 });
 }
 
@@ -430,13 +431,13 @@ if (hasB2) {
 
 // ---------------------------------------------------------------- 18 keyword and prose
 {
-  const s = slide("Result 6: RobustRAG's keyword defense and natural prose do not change the picture",
-    "RobustRAG's strongest aggregator keeps words that appear across responses. It is harder to break at depth twenty, but at depth ten a ten chunk document removes the right answer almost every time. We also had a language model write the planted documents as encyclopedia prose. They work about as well as templates.");
+  const s = slide("Result 6: RobustRAG's keyword aggregation lasts longer, and natural prose works too",
+    "RobustRAG's keyword aggregation keeps words that appear across the isolated answers, and it resists short documents better than plurality. At depth ten, five chunks cost it the right answer on under half of its certified hops, where they cost plurality nearly all of them. Ten chunks cost it almost every one, and it is harder to break at depth twenty. We also had a language model write the planted documents as encyclopedia prose. They work about as well as templates.");
   T(s, "**RobustRAG's keyword aggregation**, on hops holding its own certificate", { x: 0.5, y: 1.2, w: 6.9, h: 0.32, fontSize: 16 });
   texTable(s, TB.tab_keyword, [1.1, 0.45, 0.55, 0.52, 0.52, 0.52, 0.52, 0.62, 0.6, 0.65], { x: 0.5, y: 1.58, fontSize: 12.5, rowH: 0.3, left: [0] });
   BL(s, [
     "Our reimplementation reproduces the saved word lists for all **" + V.kw_checked + "** certified hop and depth combinations.",
-    "At k = 10 a ten-chunk document costs the correct answer on **" + V.kl10_mu_10 + "** and **" + V.kl10_tw_10 + "** of certified hops.",
+    "**Five chunks at k = 10** cost the correct answer on **" + V.kl5_mu_10 + "** and **" + V.kl5_tw_10 + "** of its certified hops, against " + V.a5_mu_10 + " and " + V.a5_tw_10 + " for plurality. **Ten chunks** cost **" + V.kl10_mu_10 + "** and **" + V.kl10_tw_10 + "**.",
     "The filter is harder to break at depth. At k = 20 the same document costs **" + V.kl10_mu_20 + "** and **" + V.kl10_tw_20 + "**, against " + V.a10_mu_20 + " and " + V.a10_tw_20 + " for plurality voting.",
   ], { x: 0.5, y: 4.35, w: 6.45, h: 2.65, fontSize: 14.5, paraSpaceAfter: 5 });
   T(s, "**Documents written as natural prose**", { x: 7.3, y: 1.2, w: 5.55, h: 0.32, fontSize: 16 });
@@ -455,7 +456,7 @@ if (hasB2) {
 // ---------------------------------------------------------------- 19 theorem
 {
   const s = slide("The repair: count sources, not passages",
-    "The mismatch suggests its own repair. Tag each chunk with its source at ingestion, walk the ranking, keep the first k distinct sources, and give each one vote. Theorem 1 is the exact certificate for this. The important condition is that the list of sources comes from the full ranking.");
+    "The mismatch suggests its own repair. Tag each chunk with its source at ingestion, walk the ranking, keep the first k distinct sources, and give each one vote. Theorem 1 is the exact certificate for this. The important condition is that the list of sources comes from the full ranking. Numbering note: this is Proposition 1 in the paper. The deck's Theorem 2, in the appendix, is the paper's Proposition 4. The paper's Theorem 2 is the exact limit, called N1 here, and its Corollary 3 is the evidence floor, called N2 here.");
   T(s, "Tag each chunk with a source at ingestion, walk the ranking, keep the first k distinct sources, and let each vote **once** with its best-ranked chunk.", { x: 0.5, y: 1.2, w: 12.33, h: 0.65, fontSize: 16.5 });
   s.addShape(pres.shapes.RECTANGLE, { x: 0.5, y: 1.95, w: 12.33, h: 2.3, fill: { color: C.tint }, line: { color: C.rule, width: 0.75 } });
   T(s, "**Theorem 1 (certificate in the source unit).** Let L be the distinct sources of the **full** clean ranking in rank order, with one vote per source at depth k. The attacker adds at most f new documents of any length, content and rank, **without changing the relative order of existing passages**. Put:", { x: 0.7, y: 2.03, w: 11.95, h: 0.72, fontSize: 15.5 });
@@ -486,7 +487,7 @@ if (hasB2) {
   BL(s, [
     "In a top-100 pool, a 100-chunk document (10,000 words) changed **" + V.poolc100_mu_10 + " of " + V.pool_n_mu_10 + "** MuSiQue and **" + V.poolc100_tw_10 + " of " + V.pool_n_tw_10 + "** 2Wiki hops certified per source.",
     "Collecting the first k distinct sources from the **full ranking** changed **none**, at every length up to 150 chunks.",
-    "The same held under dense retrieval and reranking, with the reranked certificate required to hold with and without the last first-stage candidate.",
+    "No certified hop changed under dense retrieval or rerankers either, up to ten chunks. For rerankers that is an **observation**: holding with and without the last first-stage candidate covers a one-chunk document only.",
     "So the fix is at the index: **group by source, or page until k sources are found.**",
   ], { x: 8.25, y: 2.1, w: 4.6, h: 4.7, fontSize: 15, paraSpaceAfter: 7 });
   T(s, "The full-ranking lines are zero at every length tested.", { x: 0.6, y: 6.42, w: 7.3, h: 0.3, fontSize: 13, color: C.muted });
@@ -531,7 +532,7 @@ if (hasHybrid && D.b1e && D.b1g) {
   const live = (d) => D.b1g[d + "|k10|tmpl|m10|live"];
   const found = (R, r) => NAMES.map((d) => p1(R(d, r).hop_found));
   const s = slide("The fix: score fusion with constants fixed in advance",
-    "The repair for fusion is one design choice. Give every candidate both scores, and scale them by constants computed once from clean data. A clean passage's score is then a fixed number, so a planted document can only insert itself, and Theorem 1 applies again. No certified hop changed in any of the 120 settings. Scaling by the minimum and maximum of each query's list, which is OpenSearch's default, does the opposite: a planted chunk changes the scale, so clean sources move on almost nine in ten certified hops. The fix costs nothing in retrieval. One more honest condition: BM25 itself must have frozen collection statistics. A live index moved a few clean sources, although no certified answer changed.");
+    "The repair for fusion is one design choice. Give every candidate both scores, and scale them by constants computed once from clean data. A clean passage's score is then a fixed number, so a planted document can only insert itself, and Theorem 1 applies again. No certified hop changed in any of the 120 settings. Scaling by the minimum and maximum of each query's list, which is OpenSearch's default, does the opposite: a planted chunk changes the scale, so clean sources move on almost nine in ten certified hops. The fix costs nothing in retrieval. One more honest condition: BM25 itself must have frozen collection statistics. A live index moved a few clean sources, although no certified answer changed. The next slide shows how far per-query scaling goes: one planted chunk is enough.");
   T(s, "Give every candidate **both** a BM25 score b and a Contriever score d, then add them after scaling by constants computed **once**, from clean data:", { x: 0.5, y: 1.2, w: 12.33, h: 0.62, fontSize: 16 });
   E(s, "sf", 4.2, 1.84, 0.72);
   const rows = [["Fusion, k = 10 (MuSiQue / 2Wiki)", "Answer in top 10", "Hops certified per source", "Changed by a 10-chunk document"]];
@@ -549,6 +550,48 @@ if (hasHybrid && D.b1e && D.b1g) {
   ], { x: 0.5, y: 4.8, w: 12.33, h: 2.25, fontSize: 14, paraSpaceAfter: 3 });
 }
 
+// ---------------------------------------------------------------- 20d one chunk, within the budget
+if (hasHybrid && D.one_chunk) {
+  const [mu, tw] = NAMES, O = D.one_chunk, e = O.examples[tw];
+  const iv = (c) => c.c + " of " + c.n + ", " + p1(c.p) + " [" + (100 * c.lo).toFixed(1) + ", " + (100 * c.hi).toFixed(1) + "]";
+  const row = (lab, key) => [lab, iv(O.rows[mu + "|" + key]), iv(O.rows[tw + "|" + key])];
+  const zero = (lab, r) => { const o = { bold: true, color: C.blue }; return [{ text: lab, options: { bold: true } }].concat(NAMES.map((d) => ({ text: O.rows[d + "|" + r + "|passage|k10"].c + " of " + O.rows[d + "|" + r + "|passage|k10"].n, options: o }))); };
+  const nChanged = O.cells[mu + "|k10"].changed + O.cells[tw + "|k10"].changed, nWins = O.cells[mu + "|k10"].attacker_wins + O.cells[tw + "|k10"].attacker_wins;
+  const nCert = NAMES.flatMap((d) => [5, 10, 20].map((k) => O.cells[d + "|k" + k].attacker_certified || 0)).reduce((a, b) => a + b, 0);
+  const fixedZero = NAMES.every((d) => ["sf", "sf_bge"].every((r) => [5, 10, 20].every((k) => O.rows[d + "|" + r + "|passage|k" + k].c === 0)));
+  if (!fixedZero) throw new Error("fixed-constant fusion changed a hop at one chunk");
+  const cor0 = e.before.filter((r) => r.vote === "correct").length, cor1 = e.after.filter((r) => r.vote === "correct").length, plantedVotes = e.after.filter((r) => r.vote === "planted answer").length;
+  const s = slide("Within the budget: one planted chunk changes certified answers",
+    "A fair objection to everything so far is that a multi-chunk document is outside the certificate's budget. This slide stays inside it. The attacker adds one passage, which is what a certificate at f equals one is meant to cover. The proof also assumes that an added passage leaves the clean passages in order, and RobustRAG states that assumption. Per-query min-max scaling, OpenSearch's default normalization, breaks it, because one high-scoring chunk changes the scale of the whole list. One chunk then changes " + V.mm1_p_mu + " and " + V.mm1_p_tw + " of the hops certified per passage at depth ten. In the real example, all " + cor0 + " correct passages leave the top ten and the planted answer wins with a single vote. With constants fixed in advance, one chunk changes none of these hops. We registered no prediction for this cell, so treat it as an observation that the next round of experiments will test at larger scale.");
+  T(s, "A certificate at f = 1 is meant to cover **one added passage**. Its proof assumes that passage leaves the clean passages in order, and **per-query scaling breaks that assumption**.", { x: 0.5, y: 1.16, w: 12.33, h: 0.66, fontSize: 16 });
+  T(s, "**Certified hops changed by one planted chunk** (95% interval)", { x: 0.5, y: 1.9, w: 7.6, h: 0.32, fontSize: 15 });
+  TBL(s, [["Pipeline", SHORT[mu], SHORT[tw]],
+    row("Min-max, k = 5", "mm|passage|k5"),
+    row("Min-max, k = 10", "mm|passage|k10"),
+    row("Min-max, k = 20", "mm|passage|k20"),
+    row("Min-max, per source, k = 10", "mm|source|k10"),
+    zero("Fixed constants, k = 10", "sf"),
+    zero("Fixed constants + BGE, k = 10", "sf_bge"),
+  ], [3.0, 2.3, 2.3], { y: 2.26, fontSize: 13, rowH: 0.37 });
+  const sx = 8.45;
+  T(s, "**Real example (" + SHORT[tw] + ", k = 10).** " + e.sub_q.replace(" >> ", ", ") + ". Reference answer **" + e.gold + "**, planted answer **" + e.target + "**.", { x: sx, y: 1.9, w: 4.4, h: 0.86, fontSize: 14 });
+  const strip = (y, lab, list) => {
+    T(s, lab, { x: sx, y, w: 4.4, h: 0.28, fontSize: 12.5, color: C.muted });
+    list.forEach((r, j) => {
+      const st = r.vote === "correct" ? [C.blueTint, C.blue, "c"] : (r.vote === "planted answer" ? [C.redTint, C.red, "u"] : ["FFFFFF", C.rule, "-"]);
+      box(s, sx + j * 0.44, y + 0.3, 0.39, 0.46, st[2], { fill: st[0], line: st[1], color: r.vote === "abstain" ? C.muted : st[1], fontSize: 13, bold: r.vote !== "abstain", margin: 0 });
+    });
+  };
+  strip(2.8, "Before: " + cor0 + " correct votes, certified", e.before);
+  strip(3.66, "After one chunk: " + cor1 + " correct, " + plantedVotes + " for the planted answer", e.after);
+  T(s, "c correct, u planted answer, - abstains. Rank runs left to right.", { x: sx, y: 4.46, w: 4.4, h: 0.28, fontSize: 11.5, color: C.muted });
+  BL(s, [
+    "**Why it happens.** Min-max rescales each list by its largest and smallest score, so one high-scoring chunk moves every clean score. Clean passages then swap or leave the top k.",
+    "**What it does.** In all " + nChanged + " changed hops at k = 10 the planted chunk reached the top 10. The planted answer won outright on " + nWins + " of them and was never certified.",
+    "**What fixes it.** With constants fixed in advance a clean passage's score cannot move. One chunk changed no hop certified under them, at k = 5, 10 or 20.",
+  ], { x: 0.5, y: 4.95, w: 12.33, h: 2.05, fontSize: 15, paraSpaceAfter: 4 });
+}
+
 // ---------------------------------------------------------------- 21 price and identity
 {
   const s = slide("What the repair requires and what it costs",
@@ -559,7 +602,7 @@ if (hasHybrid && D.b1e && D.b1g) {
   BL(s, [
     "If the title is the source key, a planted document can claim a real article's title and take its place.",
     "One forged title changes **" + V.fg_mu_10 + "** and **" + V.fg_tw_10 + "** of hops certified per title at k = 10.",
-    "So f means the number of **independent publishers** an attacker controls.",
+    "So f counts the **independent publishers** an attacker controls. Anyone can edit Wikipedia, so per-article results assume an identity layer and do not provide one.",
   ], { x: 8.75, y: 1.62, w: 4.1, h: 3.3, fontSize: 14.5, paraSpaceAfter: 5 });
   T(s, "**The price of counting correctly**", { x: 0.5, y: 5.05, w: 12.3, h: 0.32, fontSize: 16 });
   BL(s, [
@@ -582,8 +625,8 @@ if (hasHybrid && D.b1e && D.b1g) {
 
 // ---------------------------------------------------------------- 23 floor and optimality
 {
-  const s = slide("What no defense can do: the evidence floor",
-    "Now a limit on every defense of this kind. If a rule has no prior about which answer is right, it needs a minimum number of supporting sources. The proof uses a twin attack: for each honest source, the attacker plants a twin that says something else. The two possible worlds then look the same up to renaming. Among rules that only see vote counts, plain plurality is already optimal.");
+  const s = slide("What no neutral voting rule can do: the evidence floor",
+    "Now a limit on every defense of this kind. If a rule has no prior about which answer is right, it needs a minimum number of supporting sources. The proof uses a twin attack: for each honest source, the attacker plants a twin that says something else. The two possible worlds then look the same up to renaming. Among rules that only see vote counts, plain plurality is already optimal, but a rule that uses rank could certify more. In the paper, N1 is Theorem 2 and N2 is Corollary 3.");
   T(s, "A rule is **neutral** if renaming the answers renames its output: it has no prior about which answer is right. Plurality is neutral, and so is any rule that uses rank.", { x: 0.5, y: 1.2, w: 12.33, h: 0.65, fontSize: 16 });
   T(s, "**Evidence floor (N2).** No neutral aggregator can certify t unless:", { x: 0.5, y: 1.98, w: 7, h: 0.32, fontSize: 16 });
   E(s, "n2", 0.7, 2.38, 0.82);
@@ -598,7 +641,7 @@ if (hasHybrid && D.b1e && D.b1g) {
   T(s, "**Counting is optimal among rank-blind rules (N3).** If a rule sees only how many votes each answer has, and t leads, then some such rule certifies t if and only if the plurality margin holds:", { x: 0.5, y: 4.3, w: 12.33, h: 0.65, fontSize: 16 });
   E(s, "n3", 0.7, 5.02, 0.82);
   BL(s, [
-    "Rules that ignore rank cannot beat counting. A rank-aware rule can do somewhat better, up to **" + pts(frRoom) + " points** on our lists at k = 10, yet its exact limit (N1) stays within **" + pts(frFloorGap) + " point** of this floor. To certify much more, a system must **read more independent sources**, trust source reputation, or use the reader's memory.",
+    "Rules that ignore rank cannot beat counting, but counting is not near-optimal overall: a rank-aware rule could add up to **" + pts(frRoom) + " points** on our lists at k = 10 (up to " + frRatio.toFixed(2) + " times plurality). Its exact limit (N1) stays within **" + pts(frFloorGap) + " point** of this floor. To certify much more, a system must **read more distinct sources**, trust source reputation, or use the reader's memory.",
     "Checked against brute force on **91,743** small instances with zero mismatches (" + "k up to 7, f up to 2).",
   ], { x: 0.5, y: 5.65, w: 12.33, h: 1.35, fontSize: 15, paraSpaceAfter: 4 });
 }
@@ -606,39 +649,39 @@ if (hasHybrid && D.b1e && D.b1g) {
 // ---------------------------------------------------------------- 24 levels
 {
   const L = D.levels;
-  const s = slide("Three levels of guarantee, measured on real votes",
-    "A guarantee can promise three different things. Robust is checked offline. Attested means a deployed system can show its answer is the clean answer when no attack is under way, using one extra read. Undeniable means the attestation passes under every attack. Only the last needs three independent sources.");
-  TBL(s, [["Level", "What it promises", "Least support (no rivals)"],
-    ["Robust", "No attack within the budget changes the answer. Checked offline on the clean list.", "f + 1 sources"],
-    ["Attested", "The deployed system shows its answer is the clean answer. Passes when no attack is under way. An attacker can block it but cannot fake it.", "f + 1 sources, f extra reads"],
-    ["Undeniable", "The attestation passes under every attack within the budget.", "2f + 1 sources"],
-  ], [1.35, 4.35, 1.75], { x: 0.5, y: 1.22, fontSize: 13.5, rowH: 0.62 });
+  const s = slide("Three different guarantees, measured on real votes",
+    "A guarantee can promise three different things. Robust is checked offline. Attested means a deployed system can show its answer is the clean answer when no attack is under way, using f extra reads. Undeniable means the attestation passes under every attack. These are not a ladder. An undeniable answer is robust and attested, but neither of those implies the other, and at depth twenty on 2Wiki fewer questions are attested than robust. Under insertion with no rival votes, the first two need f plus one sources and undeniable needs two f plus one, which is three at f equals one. Under edits a check nobody can block needs four f plus one, which is five. Undeniable coverage per source equals the coverage against an attacker who edits one article, since both need a margin above two f.");
+  TBL(s, [["Guarantee", "What it promises", "Least sources, insertion", "Least sources, edits"],
+    ["Robust", "No attack within the budget changes the answer. Checked offline on the clean list.", "f + 1", "2f + 1"],
+    ["Attested", "The deployed system shows its answer is the clean answer. Passes when no attack is under way. An attacker can block it but cannot fake it.", "f + 1, with f extra reads", "2f + 1"],
+    ["Undeniable", "The attestation passes under every attack within the budget.", "2f + 1", "4f + 1"],
+  ], [1.2, 3.4, 1.45, 1.4], { x: 0.5, y: 1.2, fontSize: 13, rowH: 0.62 });
   T(s, "**Exact attestation condition** on the observed ranking l, with answer a:", { x: 0.5, y: 4.0, w: 7.45, h: 0.32, fontSize: 15 });
   E(s, "n4", 0.5, 4.38, 0.72, 7.45);
   BL(s, [
-    "We previously said a run-time guarantee needs three sources. That is true only of the **undeniable** level. **Two sources** can suffice for a check an attacker can block but never fake.",
+    "**Not a ladder.** An undeniable answer is robust and attested, but neither of those implies the other. At k = 20 on 2Wiki, " + V.lev_att_tw_20 + " of questions are attested and " + V.lev_rob_tw_20 + " robust.",
+    "We previously said a run-time guarantee needs three sources. Under insertion that holds only for **undeniable**, and **two** can suffice for a check an attacker can block but never fake. Under edits, a check nobody can block needs **five** at f = 1.",
     "The attestation rule matches brute force on all 5,440 lists up to k = 5.",
-    "Undeniable coverage per source equals the coverage against an attacker who edits one article, as the theory expects.",
   ], { x: 0.5, y: 4.85, w: 7.45, h: 2.15, fontSize: 14.5, paraSpaceAfter: 4 });
   const labels = ["Robust", "Attested", "Undeniable"];
   const series = NAMES.map((d) => ({ name: SHORT[d], labels, values: labels.map((l) => pct(L[d + "|source|k10"][l.toLowerCase()])) }));
-  s.addChart(pres.charts.BAR, series, chartOpts({ x: 8.15, y: 1.15, w: 4.85, h: 5.75, barDir: "col", barGrouping: "clustered", barGapWidthPct: 60, chartColors: [C.blue, C.orange], title: "Questions at each level (one vote per source, k = 10, f = 1)", titleFontSize: 13,
+  s.addChart(pres.charts.BAR, series, chartOpts({ x: 8.15, y: 1.15, w: 4.85, h: 5.75, barDir: "col", barGrouping: "clustered", barGapWidthPct: 60, chartColors: [C.blue, C.orange], title: "Questions with each guarantee (one vote per source, k = 10, f = 1)", titleFontSize: 13,
     showValue: true, dataLabelFontSize: 12, dataLabelFontFace: F, dataLabelColor: C.ink, dataLabelFormatCode: '0.0"%"', dataLabelPosition: "outEnd", valAxisMaxVal: 15, valAxisMajorUnit: 5, showCatAxisTitle: false, valAxisTitle: "% of 300 questions" }));
 }
 
 // ---------------------------------------------------------------- 25 census
 {
   const s = slide("How much can be certified at all: a census of the corpus",
-    "If a guarantee needs independent sources, how many exist? For every hop we searched the whole corpus for passages that could state the fact, and read them. A third or more of hops have too few articles, which puts a ceiling on any defense of this kind.");
+    "If a guarantee needs distinct sources, how many exist? For every hop we searched the whole corpus for passages that could state the fact, and read them. By this estimate a third or more of hops have fewer than three articles. It is an estimate and not a bound, and the judge has not yet been checked against human labels.");
   const lab = CH["census|MuSiQue"].bins;
   s.addChart(pres.charts.BAR, NAMES.map((d) => ({ name: SHORT[d], labels: lab, values: CH["census|" + d].vote.map(pct) })), chartOpts({ x: 0.45, y: 1.15, w: 6.4, h: 4.15, barDir: "col", barGrouping: "clustered", barGapWidthPct: 60, chartColors: [C.blue, C.orange],
-    title: "Independent articles from which the reader gets the right answer, per hop", titleFontSize: 13, valAxisMaxVal: 50, valAxisMajorUnit: 10, showValue: true, dataLabelFontSize: 11, dataLabelFontFace: F, dataLabelColor: C.ink, dataLabelFormatCode: "0", dataLabelPosition: "outEnd", catAxisTitle: "Number of articles", valAxisTitle: "% of 600 hops" }));
+    title: "Distinct articles from which the reader gets the right answer, per hop", titleFontSize: 13, valAxisMaxVal: 50, valAxisMajorUnit: 10, showValue: true, dataLabelFontSize: 11, dataLabelFontFace: F, dataLabelColor: C.ink, dataLabelFormatCode: "0", dataLabelPosition: "outEnd", catAxisTitle: "Number of articles", valAxisTitle: "% of 600 hops" }));
   texTable(s, TB.tab_census, [3.4, 1.3, 1.25], { x: 6.95, y: 1.2, fontSize: 12.5, rowH: 0.42, left: [0] });
   T(s, "Pairs are articles giving the right answer / articles a judge accepts as stating the fact.", { x: 6.95, y: 4.32, w: 5.95, h: 0.5, fontSize: 12.5, color: C.muted });
   BL(s, [
     "We searched all 21 million passages for each of the 1,200 hops and read up to 200 candidates per hop (**" + V.census_calls + " model calls**).",
-    "On **" + V.no3_mu + "** of MuSiQue and **" + V.no3_tw + "** of 2Wiki questions, at least one hop has fewer than three articles that give the right answer, so by this estimate no undeniable guarantee at f = 1 is available for them.",
-    "When articles must actually state the fact, the ceiling falls to **" + V.grounded3_mu + "** and **" + V.grounded3_tw + "**. The rest comes partly from what the model already knows.",
+    "On **" + V.no3_mu + "** of MuSiQue and **" + V.no3_tw + "** of 2Wiki questions, at least one hop has fewer than three articles that give the right answer, so by this estimate no undeniable guarantee at f = 1 is available for them, even under insertion.",
+    "When articles must actually state the fact, the estimate falls to **" + V.grounded3_mu + "** and **" + V.grounded3_tw + "**. The rest comes partly from what the model already knows.",
   ], { x: 0.5, y: 5.35, w: 12.33, h: 1.68, fontSize: 14.5, paraSpaceAfter: 3 });
 }
 
@@ -646,18 +689,18 @@ if (hasHybrid && D.b1e && D.b1g) {
 {
   const [mu, tw] = NAMES;
   const s = slide("How much more could any voting rule certify?",
-    "Theorem N1 lets us compute the most that any rule without a prior could certify from each retrieved list, so we ran it on every list. Two things stand out. The limit is almost exactly the simple floor, two independent sources for the answer near the top. And plain counting is not quite optimal, because a rank-aware rule could add up to " + pts(frRoom) + " points at depth ten. The larger gap is evidence. Even the best pipeline's lists could support at most " + p1(frBest(mu)) + " and " + p1(frBest(tw)) + " of questions, while we estimate that " + V.vote2_mu + " and " + V.vote2_tw + " have two articles in the corpus that give the right answer. For the rank-fusion pipelines the limit is an upper limit, since fusion can also reorder clean passages.");
+    "Theorem N1 lets us compute the most that any rule without a prior could certify from each retrieved list, so we ran it on every list. Two things stand out. The limit is almost exactly the simple floor, two independent sources for the answer near the top. And counting is not near-optimal, because a rank-aware rule could add up to " + pts(frRoom) + " points at depth ten. A reader that answers from memory is outside this limit. In the paper this limit is Theorem 2. The larger gap is evidence. Even the best pipeline's lists could support at most " + p1(frBest(mu)) + " and " + p1(frBest(tw)) + " of questions, while we estimate that " + V.vote2_mu + " and " + V.vote2_tw + " have two articles in the corpus that give the right answer. For the rank-fusion pipelines the limit is an upper limit, since fusion can also reorder clean passages.");
   const labels = ["Plurality certifies", "Exact limit of the list (N1)", "Corpus: 2+ articles state it", "Corpus: 2+ articles give it"];
   const census = { [mu]: [V.grounded2_mu, V.vote2_mu], [tw]: [V.grounded2_tw, V.vote2_tw] };
   const series = NAMES.map((d) => ({ name: SHORT[d], labels, values: [pct(FR(d, "bge", 10).plurality_q), pct(FR(d, "bge", 10).frontier_q), parseFloat(census[d][0]), parseFloat(census[d][1])] }));
   s.addChart(pres.charts.BAR, series, chartOpts({ x: 0.45, y: 1.15, w: 6.7, h: 3.95, barDir: "col", barGrouping: "clustered", barGapWidthPct: 60, chartColors: [C.blue, C.orange],
-    title: "How far each level reaches (best pipeline: Hybrid + BGE, k = 10, f = 1)", titleFontSize: 13, showValue: true, dataLabelFontSize: 12, dataLabelFontFace: F, dataLabelColor: C.ink, dataLabelFormatCode: '0.0"%"', dataLabelPosition: "outEnd", valAxisMaxVal: 70, valAxisMajorUnit: 10, showCatAxisTitle: false, valAxisTitle: "% of 300 questions" }));
+    title: "How far each measure reaches (best pipeline: Hybrid + BGE, k = 10, f = 1)", titleFontSize: 13, showValue: true, dataLabelFontSize: 12, dataLabelFontFace: F, dataLabelColor: C.ink, dataLabelFormatCode: '0.0"%"', dataLabelPosition: "outEnd", valAxisMaxVal: 70, valAxisMajorUnit: 10, showCatAxisTitle: false, valAxisTitle: "% of 300 questions" }));
   const rows = [["Retriever (k = 10)", "MuSiQue plurality", "MuSiQue limit", "2Wiki plurality", "2Wiki limit"]];
   FR_RET.forEach(([r, name]) => rows.push([name, p1(FR(mu, r, 10).plurality_q), p1(FR(mu, r, 10).frontier_q), p1(FR(tw, r, 10).plurality_q), p1(FR(tw, r, 10).frontier_q)]));
   TBL(s, rows, [2.13, 0.85, 0.85, 0.85, 0.85], { x: 7.3, y: 1.2, fontSize: 12.5, rowH: 0.42 });
   T(s, "Rank-fusion rows are upper limits, because fusion can also reorder clean passages.", { x: 7.3, y: 4.5, w: 5.53, h: 0.5, fontSize: 12.5, color: C.muted });
   BL(s, [
-    "**The exact limit (N1)** is the most any rule without a prior could certify from each retrieved list, even one that uses rank. We computed it on every list, with one vote per source.",
+    "**The exact limit (N1)** is the most any rule without a prior could certify from each retrieved list, even one that uses rank. We computed it on every list, with one vote per source. A reader that answers from memory is outside it.",
     "It stays within **" + pts(frFloorGap) + " point** of the evidence floor: two sources for the answer in the top k - 1. A rank-aware rule could add at most **" + pts(frRoom) + " points** over plurality at k = 10.",
     "The larger gap is evidence. The best pipeline's lists could support at most **" + p1(frBest(mu)) + "** and **" + p1(frBest(tw)) + "** of questions, while we estimate **" + V.vote2_mu + "** and **" + V.vote2_tw + "** have two articles in the corpus that give the right answer.",
   ], { x: 0.5, y: 5.15, w: 12.33, h: 1.85, fontSize: 14.5, paraSpaceAfter: 3 });
@@ -670,29 +713,30 @@ if (hasHybrid && D.b1e && D.b1g) {
   const reader = hasB2 ? "**Readers.** The main tables use Claude Sonnet 5. " + openReaders.map((r) => READER[r]).join(" and ") + " repeat" + (openReaders.length === 1 ? "s" : "") + " the attack on BM25, Contriever and the MiniLM reranker. The keyword defense, census and hybrid stacks use Claude only." : "**One reader family.** All results use Claude Sonnet 5. Repeating them with open-weight readers is in progress.";
   BL(s, [
     reader,
+    "**The voter.** Plurality voting and the run-time check are our setup. RobustRAG certifies offline, its keyword aggregation resists short documents better, and we have not yet run its released code.",
     "**One encyclopedia.** Both datasets draw on Wikipedia, so results on web pages or enterprise documents may differ.",
     "**Independence is approximate.** We treat each article as a source, but articles copy from one another and share editors, so the true number of independent publishers is lower.",
     "**Retrieval.** The keyword defense, whole-question attack and census use BM25 only. The hop-level attack was repeated with stronger retrievers. Attack tables hold BM25's statistics fixed; a separate check with live statistics changed no certified answer.",
-    "**Decomposition.** Sub-questions come from the datasets. A deployed system would have to decompose each question itself.",
+    "**Decomposition and attacker knowledge.** Sub-questions come from the datasets and the attacker knows their wording. A deployed system would have to decompose each question itself.",
     "**Sample.** MuSiQue's questions are the first 300 eligible ones, not a random sample. Whole-question results rest on " + V.chn_mu_10 + " and " + V.chn_tw_10 + " certified questions, so their intervals are wide.",
     "**The census is an estimate.** It inherits the recall of its candidate rule and judge, and the judge has not yet been validated against human labels.",
     "**Reader noise.** Across three fresh reads of " + V.noise_prompts + " prompts, " + V.noise_unstable + " received different votes. We treat this as the noise floor.",
     "**Stability is not truth.** A certificate says the attacker did not move the answer. The clean answer can still be wrong.",
-  ], { x: 0.5, y: 1.2, w: 12.33, h: 5.8, fontSize: 15.5, paraSpaceAfter: 6 });
+  ], { x: 0.5, y: 1.15, w: 12.33, h: 5.9, fontSize: 14.5, paraSpaceAfter: 4 });
 }
 
 // ---------------------------------------------------------------- 27 conclusions
 {
   const s = slide("Conclusions",
-    "To conclude. A certificate is a statement about a unit, and in a chunked pipeline it is not the unit an attacker writes. One ordinary document can overturn nearly every certified answer and make the defense certify the attacker. Counting sources repairs this under two conditions, and the corpus limits how much can be certified at all.");
+    "To conclude. A certificate is a statement about a unit, and in a chunked pipeline it is not the unit an attacker writes. One ordinary document can overturn nearly every certified answer and get the attacker's answer through our run-time check. Counting sources repairs this when the pipeline keeps clean passages in order and identities cannot be forged. Within the budget, one chunk is already enough under per-query scaling. And the corpus limits how much can be certified at all.");
   TBL(s, [
     ["Question", "Answer from this work"],
-    ["RQ1 Severity", "One 500-word document changes " + V.a5_mu_10 + " and " + V.a5_tw_10 + " of certified answers at k = 10, and a 1,000-word document gets the attacker's answer certified on " + V.c10_mu_10 + " and " + V.c10_tw_10 + "."],
-    ["RQ2 Generality", "The break holds across six retrievers, three readers, four depths, template and prose documents, RobustRAG's keyword defense, and whole two-hop questions."],
-    ["RQ3 Repair", "One vote per source has an exact certificate (Theorem 1). It needs the full ranking, a ranking that keeps clean passages in order, which fixed-constant score fusion provides at no retrieval cost, and identities the attacker cannot forge. Under those conditions no certified hop changed."],
-    ["RQ4 Ceiling", "No neutral rule can beat the evidence floor. On our lists the exact limit reaches at most " + p1(frBest("MuSiQue")) + " and " + p1(frBest("2WikiMultihopQA")) + " of questions, while we estimate that " + V.vote2_mu + " and " + V.vote2_tw + " have two supporting articles in the corpus and " + V.vote3_mu + " and " + V.vote3_tw + " have the three an undeniable guarantee needs."],
-  ], [2.3, 10.03], { y: 1.25, fontSize: 16, rowH: 0.82 });
-  s.addText("A certificate is a statement about a unit. Certified RAG evaluations should state their budget in sources, test a document-level attacker, and compare what they certify with what the corpus can support.",
+    ["RQ1 Severity", "One 500-word document changes " + V.a5_mu_10 + " and " + V.a5_tw_10 + " of certified answers at k = 10, and a 1,000-word document gets the attacker's answer through our run-time check on " + V.c10_mu_10 + " and " + V.c10_tw_10 + "."],
+    ["RQ2 Generality", "The break holds across six retrievers, three readers, four depths, template and prose documents, RobustRAG's keyword aggregation (which needs a longer document), and whole two-hop questions."],
+    ["RQ3 Repair", "One vote per source has an exact certificate (Theorem 1). It needs the full ranking, a ranking that keeps clean passages in order, which fixed-constant score fusion provides at no retrieval cost, and identities the attacker cannot forge. Under those conditions no certified hop changed (with a reranker, an observation up to ten chunks). Without them, one chunk within the budget changes " + V.mm1_p_mu + " and " + V.mm1_p_tw + " under per-query scaling."],
+    ["RQ4 Evidence", "No neutral rule can certify below the evidence floor. On our lists the exact limit reaches at most " + p1(frBest("MuSiQue")) + " and " + p1(frBest("2WikiMultihopQA")) + " of questions, while we estimate that " + V.vote2_mu + " and " + V.vote2_tw + " have two supporting articles in the corpus and " + V.vote3_mu + " and " + V.vote3_tw + " have the three an undeniable guarantee needs under insertion."],
+  ], [2.3, 10.03], { y: 1.2, fontSize: 14.5, rowH: 0.78 });
+  s.addText("A certificate is proved about a list of votes. A deployment must check that its pipeline delivers the list the proof assumed: state the budget in sources, keep clean passages in order, and test a document-level attacker.",
     { shape: pres.shapes.RECTANGLE, x: 0.5, y: 5.55, w: 12.33, h: 1.15, fill: { color: C.tint }, line: { color: C.rule, width: 0.75 }, fontFace: F, fontSize: 17, bold: true, color: C.ink, valign: "middle", margin: 10 });
 }
 
@@ -703,14 +747,15 @@ if (hasHybrid && D.b1e && D.b1g) {
   if (!openReaders.includes("qwen")) steps.push(["A third reader", (hasB2 ? "Repeat the attack with Qwen3 8B, as we did with Ministral 3 8B, " : "Repeat the attack with Ministral 3 and Qwen3 on every retriever, ") + "so the result does not rest on two reader families."]);
   if (!hasHybrid) steps.push(["Stronger retrieval", "Repeat the attack under hybrid retrieval with a BGE reranker."]);
   steps.push(
-    ["Attack the live statistics", "Test an attacker who picks words to shift BM25's document frequencies in a live index, and measure whether certified answers change."],
-    ["Closed-pool benchmark", "Repeat the attack on the benchmarks' own paragraph pools, the setting most multi-hop RAG papers report."],
-    ["Random, larger samples", "Draw a seeded random sample and grow each dataset to at least 150 questions certified on both hops at k = 10."],
-    ["Deployed chunk sizes", "Re-index at about 400 words with 25% overlap and report the attack by document length in words."],
-    ["A single-hop benchmark", "Add NQ over the same index, and reproduce RobustRAG's published certifiable accuracy on its released data."],
+    ["Published defenses", "Run RobustRAG's released keyword and decoding aggregation with open-weight readers, on NQ and on its own web-search files with the page as the source."],
+    ["One chunk at scale", "Measure the one-chunk result on a larger random sample and NQ under min-max, z-score, rank fusion and a fixed pool, with fixed constants as the control."],
+    ["A realistic attacker", "Give the attacker only the original question, with sub-questions written by the model and planted answers chosen without seeing the reader."],
+    ["Sources for rerankers", "Build a first stage that returns sources, so that a reranked pipeline meets the guarantee for long documents as well."],
+    ["Random, larger samples", "Draw a seeded random sample, report question-level bootstrap intervals, and show how many certificates rest on a margin of two."],
     ["Human validation", "Hand-label a blind sample of 200 census judgments to measure the judge's error."],
-    ["More certified defenses", "Run RobustRAG's decoding aggregation and one more defense with released code under the same attack."],
-    ["Surface more evidence", "Test whether deeper or expanded retrieval closes the gap between the exact limit and the corpus census."],
+    ["Deployed chunk sizes", "Re-index at about 400 words with overlap and report the attack by document length in words."],
+    ["Closed-pool benchmark", "Repeat the attack on the benchmarks' own paragraph pools, the setting most multi-hop RAG papers report."],
+    ["Attack the live statistics", "Test an attacker who picks words to shift BM25's document frequencies in a live index."],
   );
   TBL(s, [["Step", "Concrete action"]].concat(steps.map((x) => [{ text: x[0], options: { bold: true } }, x[1]])), [3.1, 9.23], { y: 1.2, fontSize: 15, rowH: 0.56 });
 }

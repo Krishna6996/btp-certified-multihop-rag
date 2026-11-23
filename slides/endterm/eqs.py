@@ -23,7 +23,7 @@ E = {
     "thm1_def": r"$j = \max(0,\ |L| + f - k), \qquad P = L \ \mathrm{without\ its\ last}\ j\ \mathrm{entries}$",
     "thm1": r"$n_t(P) \;-\; \max_{u \neq t}\, n_u(P) \;>\; f$",
     "thm1_bound": r"$n_u \;\leq\; n_u(P) + (f - a) + a \;=\; n_u(P) + f, \qquad n_t \;\geq\; n_t(P)$",
-    "thm2": r"$s \;\leq\; 2f \;\;\Rightarrow\;\; \mathrm{no\ sound\ run\text{-}time\ certifier\ can\ certify}$",
+    "thm2": r"$s \;\leq\; 2f \;\;\Rightarrow\;\; \mathrm{every\ sound\ run\text{-}time\ certifier\ must\ abstain}$",
     "n1_inj": r"$\mathrm{LCS}(P,\ m(P)) \;<\; |P| - f \quad \mathrm{for\ every\ renaming}\ m\ \mathrm{that\ moves}\ t$",
     "n1_edit": r"$N_t(c) \;\geq\; 2f + 1$",
     "n2": r"$N_t(P) \;\geq\; f + 1 \ \ \mathrm{(injection)} \qquad\qquad N_t(c) \;\geq\; 2f + 1 \ \ \mathrm{(edits)}$",
