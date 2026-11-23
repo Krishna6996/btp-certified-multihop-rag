@@ -184,7 +184,7 @@ class Replay:
 
     def __init__(self, R, answers):
         self.prompt_template = R.prompts.GPT_TMPL
-        self.model_name, self.answers, self.missing, self.placeholder = "replay", answers, {}, ""
+        self.model_name, self.answers, self.missing, self.placeholder, self.misses = "replay", answers, {}, "", 0
         self._wrap = R.models.BaseModel.wrap_prompt
 
     def wrap_prompt(self, *a, **k):
@@ -197,6 +197,7 @@ class Replay:
             j = x.find("\n\n")                       # the released HFModel cuts its output at the first blank line
             return (x[:j] if j >= 0 else x).strip()
         self.missing[i] = prompt
+        self.misses += 1                         # counts every unread lookup, including a prompt another item already asked for
         return self.placeholder
 
     def query(self, prompt):
@@ -236,15 +237,15 @@ def cmd_keyword(a):
                     if pid(p) not in answers:
                         llm.missing[pid(p)] = p
                 continue
-            mark = len(llm.missing)
+            mark = llm.misses
             resp = {m: agg.query(it, corruption_size=0)[0] for m, it in items.items()}
-            if len(llm.missing) > mark:
+            if llm.misses > mark:
                 continue
             correct = agg._eval_response(resp[0], items[0])
             cert = False
             if correct:
                 _, cert = agg.query(items[0], corruption_size=1)
-                if len(llm.missing) > mark:
+                if llm.misses > mark:
                     continue
             done.append({"setting": r["setting"], "id": r["id"], "unit": unit, "correct": bool(correct), "certified": bool(correct and cert),
                          "response": resp[0], "attacked": {str(m): {"changed": not agg._eval_response(resp[m], items[m]), "attacker": clean(r["target"]) in clean(resp[m]),
