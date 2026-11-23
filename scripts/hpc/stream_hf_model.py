@@ -162,7 +162,7 @@ def main(repo):
                 break
             if str(size) == remote(f"stat -c %s {path} 2>/dev/null || echo -1", check=False):
                 remote(f"rm -f {path}")                       # complete but failed its checksum: start this file again
-            if subprocess.run(["ssh", "-O", "check"] + SSH[1:-1] + [SSH[-1]], capture_output=True).returncode != 0:
+            if not KEY and subprocess.run(["ssh", "-O", "check"] + SSH[1:-1] + [SSH[-1]], capture_output=True).returncode != 0:
                 sys.exit(f"CONNECTION LOST during {f}: the user must log in to {HOST} again. Rerun this command to resume.")
             print(f"  retry {attempt}: {f} (exit {code}, resuming from {remote(f'stat -c %s {path}.part 2>/dev/null || echo 0', check=False)} bytes)", flush=True)
             time.sleep(min(300, 15 * attempt))                  # ride out a short network drop
