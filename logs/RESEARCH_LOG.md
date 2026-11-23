@@ -5138,3 +5138,16 @@ Planted chunks enter at their exact scores. One vote per source works as in B1c,
 - B1e-P4: under per-query min-max, a five-chunk template document reorders clean sources on at least 25% of hops certified per source at k = 10, on both datasets. Under fixed fusion it reorders none.
 
 **Stopping rules.** Reader cost is capped at $4, and total API spend stays under $500. If the estimate is above the cap, stop and ask. GPU use is one short encoding job on `vizanalytics.spons`, inside B2's Rs 100 limit. Failed predictions are reported as they fall.
+
+## B1f-PREREG | 2026-11-23T17:01:19Z | [PLAN] The attack on the benchmarks' own closed paragraph pools
+
+**Why.** The retrieval survey (`docs/paper/retrieval_practice.md`) found that six of the eight papers reporting on MuSiQue or 2Wiki retrieve from the paragraphs shipped with the benchmark, not from Wikipedia. A reviewer can fairly ask whether the attack and the certificate behave the same way there. No closed-pool list or read exists yet.
+
+**Protocol** (`experiments/b1f_closed_pool.py`). The pool is one development split, as in KidnapRAG: 48,315 MuSiQue paragraphs and 125,760 2Wiki paragraphs, counted from the data files. Repeated paragraphs are indexed once, leaving 21,100 and 56,687. Retrievers: BM25 (FTS5, same tokenizer and query terms) and Contriever (exact top 100, same encoder and query vectors). The same 600 questions, sub-questions, planted documents (template and question-first), reader (Claude Sonnet 5 at low effort with RobustRAG's prompt) and labels. f = 1, k = 5 and 10, documents of 1, 2, 3, 5 and 10 chunks. Planted chunks are scored against each pool's own statistics and merged at their exact scores. One vote per source is by paragraph title.
+
+**Predictions.** A cell needs at least 30 certified hops to count.
+- B1f-P1: at k = 10, passage voting certifies fewer hops on the closed pool than on the Wikipedia index for the same retriever and dataset (BM25 234 and 243, Contriever 178 and 158), because a benchmark usually ships one supporting paragraph per fact.
+- B1f-P2: at k = 10, in every cell that counts, a five-chunk template document changes at least 70% of passage-certified hops.
+- B1f-P3: with one vote per source, no certified hop changes, for either retriever, at k = 5 and 10, for either document type, up to ten chunks.
+
+**Stopping rules.** Reader cost is capped at $10, and total API spend stays under $500. Reading starts only after B3's cost is known, so the budget goes to the plan's required task first. GPU use is one short encoding job on `vizanalytics.spons`, inside B2's Rs 100 limit. Failed predictions are reported as they fall.
