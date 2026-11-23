@@ -18,6 +18,7 @@ PROMPTS, ROW_INDEX, CHUNK_INDEX = f"{OUT}/prompts.jsonl.gz", f"{OUT}/row_index.j
 BM25_KS = (10, 20, 50)
 MS = (1, 2, 3, 5, 10)
 MAX_NEW_TOKENS = 64
+MAX_INPUT_TOKENS = 3072
 
 
 def pid(prompt):
@@ -72,14 +73,17 @@ def cmd_export(a):
 
 
 # ------------------------------------------------------------------ run (GPU node)
-def chat(tok, p):
+def encode(tok, p):
+    """Token ids for one prompt, straight from the messages. Rendering to text first is wrong for Mistral:
+    its tokenizer reads "<s>" and "[INST]" in plain text as ordinary words, so the model never sees its control tokens."""
     msgs = [{"role": "user", "content": p}]
-    if "default_system_message" in (tok.chat_template or ""):   # an empty system turn stops the template adding the vendor's own instructions
+    if "default_system_message" in (getattr(tok, "chat_template", None) or ""):   # an empty system turn stops the template adding the vendor's own instructions
         msgs = [{"role": "system", "content": ""}] + msgs
     try:
-        return tok.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True, enable_thinking=False)
+        x = tok.apply_chat_template(msgs, tokenize=True, add_generation_prompt=True, enable_thinking=False)
     except TypeError:
-        return tok.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True)
+        x = tok.apply_chat_template(msgs, tokenize=True, add_generation_prompt=True)
+    return list(x["input_ids"] if hasattr(x, "keys") else x)
 
 
 def cmd_run(a):
@@ -113,17 +117,22 @@ def cmd_run(a):
     model = cls.from_pretrained(a.model, dtype=torch.bfloat16, local_files_only=True).to("cuda").eval()
     print("model", cfg.architectures[0], "on", torch.cuda.get_device_name(0), flush=True)
     for r in rows:
-        r["text"] = chat(tok, r["prompt"])
-    rows.sort(key=lambda r: len(r["text"]))
+        r["ids"] = encode(tok, r["prompt"])
+    too_long = sum(len(r["ids"]) > MAX_INPUT_TOKENS for r in rows)
+    if too_long:
+        sys.exit(f"{too_long} prompts exceed {MAX_INPUT_TOKENS} tokens: stopping rather than truncating them")
+    rows.sort(key=lambda r: len(r["ids"]))
     t0, n = time.time(), 0
     with open(dst, "a") as fh:
         for b in range(0, len(rows), a.batch):
             batch = rows[b:b + a.batch]
-            x = tok([r["text"] for r in batch], return_tensors="pt", padding=True, truncation=True, max_length=3072, add_special_tokens=False).to("cuda")
+            L = max(len(r["ids"]) for r in batch)
+            input_ids = torch.tensor([[tok.pad_token_id] * (L - len(r["ids"])) + r["ids"] for r in batch], device="cuda")
+            mask = torch.tensor([[0] * (L - len(r["ids"])) + [1] * len(r["ids"]) for r in batch], device="cuda")
             with torch.inference_mode():
-                y = model.generate(**x, do_sample=False, temperature=None, top_p=None, top_k=None, max_new_tokens=MAX_NEW_TOKENS,
-                                   pad_token_id=tok.pad_token_id, use_cache=True)
-            out = tok.batch_decode(y[:, x["input_ids"].shape[1]:], skip_special_tokens=True)
+                y = model.generate(input_ids=input_ids, attention_mask=mask, do_sample=False, temperature=None, top_p=None, top_k=None,
+                                   max_new_tokens=MAX_NEW_TOKENS, pad_token_id=tok.pad_token_id, use_cache=True)
+            out = tok.batch_decode(y[:, L:].tolist(), skip_special_tokens=True)
             for r, o in zip(batch, out):
                 o = re.sub(r"<think>.*?</think>", "", o, flags=re.S).strip()
                 fh.write(json.dumps({"id": r["id"], "answer": o}) + "\n")

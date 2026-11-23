@@ -4850,3 +4850,15 @@ Clean end-to-end accuracy: MuSiQu dense k=10 23.3%; MuSiQu dense k=20 29.0%; MuS
 - B2-P3: under BM25 and dense retrieval, a one-chunk document changes no certified hop, for each reader.
 
 **Stopping rules.** A 200-prompt smoke test comes first for each model. If more than 5% of its answers are empty or it fails to load, stop and fix the setup before the full run, and report any change here. Compute is capped at Rs 100 of the group's balance without asking the user.
+
+## B2-AMEND-1 | 2026-11-23T07:22:35Z | [PLAN] Prompt encoding fixed before any reader ran
+
+**What was wrong.** `cmd_run` rendered each chat to text and then tokenized the text. Ministral loads as `MistralCommonBackend`, which reads `<s>`, `[INST]` and `[/INST]` in plain text as ordinary words. On a test string the first token ids were [1060, 1115, 110391, 3174] where the direct route gives [1, 3, ...], so the model would never have seen its control tokens and the whole Ministral run would have been invalid with no error. No answer was generated with that code, on any reader. The first version of the tokenizer check printed PASS on this, because it only failed on a repeated start token. The ids it printed showed the problem, and it now fails on it.
+
+**Change.** `encode()` goes straight from the messages to token ids through the tokenizer's own chat encoding, each batch is left-padded by hand, and the job stops rather than truncates if a prompt is over 3,072 tokens. The prompt text, decoding settings, inputs, predictions and stopping rules are unchanged.
+
+**One correction to B2-PREREG.** It says Ministral gets an explicit empty system turn. With this tokenizer class no default system prompt is added in the first place, so the encoded prompt has no system section at all: `<s>`, `[INST]`, our prompt, `[/INST]`. Qwen's is `<|im_start|>user`, our prompt, `<|im_end|>`, `<|im_start|>assistant` and an empty think block.
+
+**Check** (`scripts/hpc/b2_tokenizer_check.py`, 1,001 prompts spread over the export, run on Pragya). Both readers pass. No prompt text changed, no control token is spelled out as text, and nothing is over the limit (longest prompt 492 tokens for Ministral, 507 for Qwen). Qwen's tokenizer composes accents in 48 of the 1,001 prompts (e plus a combining mark becomes one character), which is the same text.
+
+**Environment.** A 40-second GPU job (196664.pragya) ran under `vizanalytics.spons` on an A100 80 GB with Python 3.14.2, torch 2.9.1 and transformers 5.24.0, and read all 167,013 prompts from the compute node.
