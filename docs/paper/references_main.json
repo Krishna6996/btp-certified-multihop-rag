@@ -346,5 +346,33 @@
   "title": "Normalization processor",
   "venue": "OpenSearch documentation",
   "url": "https://docs.opensearch.org/latest/search-plugins/search-pipelines/normalization-processor/"
+ },
+ {
+  "key": "consensustrap",
+  "short": "",
+  "authors": "J. Liu, S. Du, W. Du, X. Cheng, M. Guo, V. Conitzer",
+  "year": 2026,
+  "title": "The Consensus Trap: Collaborative Interleaved Generation to Defend against a Corrupted Majority",
+  "venue": "arXiv preprint",
+  "url": "https://arxiv.org/abs/2604.17139"
+ },
+ {
+  "key": "stealthlens",
+  "short": "",
+  "authors": "S. Choudhary, N. Palumbo, A. Hooda, K. D. Dvijotham, S. Jha",
+  "year": 2026,
+  "title": "Through the Stealth Lens: Attention-Aware Defenses Against Poisoning in RAG",
+  "venue": "ICML (PMLR 306)",
+  "pages": "20543-20565",
+  "url": "https://proceedings.mlr.press/v306/choudhary26b.html"
+ },
+ {
+  "key": "bruch",
+  "short": "",
+  "authors": "S. Bruch, S. Gai, A. Ingber",
+  "year": 2024,
+  "title": "An Analysis of Fusion Functions for Hybrid Retrieval",
+  "venue": "ACM Transactions on Information Systems",
+  "url": "https://arxiv.org/abs/2210.11934"
  }
 ]

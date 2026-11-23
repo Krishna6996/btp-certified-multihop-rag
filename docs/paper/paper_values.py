@@ -419,3 +419,104 @@ if _b2 and "qwen" in _b2:
         _lo = min(_b2[_o][f"{_n}|{_r}|k10"]["passage|tmpl|m10"]["changed"] / _b2[_o][f"{_n}|{_r}|k10"]["passage|tmpl|m10"]["n"] for _n in ("MuSiQue", "2WikiMultihopQA") for _r in ("bm25", "dense", "rerank"))
         V[f"rd_lo_{_t}"] = P(_lo)
 
+
+# ------------------------------------------------------------------ nine pipelines at k = 10, single-chunk effects and the exact frontier (review pass, 24 Nov)
+_RQ = _opt("results/h2/b1_retrieval_quality.json")
+_FR = _opt("results/h2/n1_frontier.json")
+PIPES = [("bm25", "BM25"), ("dense", "Contriever"), ("rerank", "Contriever + MiniLM"), ("dbge", "Contriever + BGE"),
+         ("rrf", "Rank fusion"), ("bge", "Rank fusion + BGE"), ("mm", "Min-max fusion"),
+         ("sf", "Fixed-constant fusion"), ("sf_bge", "Fixed-constant fusion + BGE")]
+
+
+def pipe_cell(n, tag, k=10):
+    """One pipeline on one dataset: retrieval quality, the attack on passage votes and the attack on one vote per source.
+
+    Counts are hops. "chg" maps a document length in chunks to the number of certified hops whose answer changed."""
+    if tag == "bm25":
+        r = R[n]; N = r[f"n_passage|k{k}"]; a = A1[f"full|{n}|k{k}"]
+        cnt = lambda key, m: round(r[f"passage|{key}|k{k}|m{m}"] * N)
+        return {"found": _RQ[f"{n}|BM25|k{k}"]["hop_found"], "acc": ED[n][f"k{k}"]["correct_passage_votes"] / 300, "n": N,
+                "chg": {m: cnt("flip", m) for m in (1, 5, 10)}, "cert10": cnt("false_cert_target", 10),
+                "ns": a["certified"], "src": {m: a["flip"][str(m)] for m in (1, 10)}}
+    if tag in ("dense", "rerank"):
+        x = B1[f"{n}|{tag}|k{k}"]
+        found = _RQ[f"{n}|{'Contriever' if tag == 'dense' else 'Contriever + cross-encoder'}|k{k}"]["hop_found"]
+    elif tag in ("dbge", "rrf", "bge"):
+        x = _hy[f"{n}|{tag}|k{k}"]; found = x["hop_found"]
+    else:
+        x = _fx[f"{n}|{tag}|k{k}"]; found = x["hop_found"]
+    for m in (1, 5, 10):
+        assert x[f"passage|tmpl|m{m}"]["missing"] == 0 and x[f"source|tmpl|m{m}"]["missing"] == 0, "an unread vote in the pipeline table"
+    return {"found": found, "acc": x["clean_end_to_end_accuracy"], "n": x["n_passage"],
+            "chg": {m: x[f"passage|tmpl|m{m}"]["changed"] for m in (1, 5, 10)}, "cert10": x["passage|tmpl|m10"]["certified_attacker"],
+            "ns": x["n_source"], "src": {m: x[f"source|tmpl|m{m}"]["changed"] for m in (1, 10)}}
+
+
+if _RQ and _fx and _hy and B1 and _b2:
+    _all5, _allc10 = [], []
+    for n in (MU, TW):
+        s = SHORT[n]
+        for tag, _name in PIPES:
+            c = pipe_cell(n, tag)
+            _all5.append(c["chg"][5] / c["n"]); _allc10.append(c["cert10"] / c["n"])
+        mm = pipe_cell(n, "mm")
+        V[f"mm1_p_{s}"] = P(mm["chg"][1] / mm["n"])                      # one planted chunk, passage votes, per-query min-max
+        V[f"mm1_pc_{s}"], V[f"mm1_pn_{s}"] = str(mm["chg"][1]), str(mm["n"])
+        V[f"mm1_sc_{s}"], V[f"mm1_sn_{s}"] = str(mm["src"][1]), str(mm["ns"])
+        _m5 = _fx[f"{n}|mm|k5"]["passage|tmpl|m1"]
+        V[f"mm1_p5_{s}"] = P(_m5["changed"] / _m5["n"])
+        for tag in ("sf", "sf_bge"):
+            c = pipe_cell(n, tag)
+            assert c["chg"][1] == 0 and c["src"][1] == 0 and c["src"][10] == 0, "fixed-constant fusion changed a hop it should not"
+        V[f"fx_sf_n_{s}"] = str(pipe_cell(n, "sf")["ns"])
+    V["one_max_order"] = str(max(pipe_cell(n, t)["chg"][1] for n in (MU, TW) for t in ("rerank", "dbge", "rrf", "bge")))
+    for _o in ("ministral", "qwen"):
+        for n in (MU, TW):
+            for _r in ("bm25", "dense", "rerank"):
+                x = _b2[_o][f"{n}|{_r}|k10"]
+                _all5.append(x["passage|tmpl|m5"]["changed"] / x["passage|tmpl|m5"]["n"])
+                _allc10.append(x["passage|tmpl|m10"]["certified_attacker"] / x["passage|tmpl|m10"]["n"])
+    V["all_settings"], V["all_lo5"], V["all_loc10"] = str(len(_all5)), P(min(_all5)), P(min(_allc10))
+
+if _FR:
+    V["fr_cells"] = str(len(_FR))
+    V["fr_gap_max"] = f"{100 * max(v['floor_q'] - v['frontier_q'] for v in _FR.values()):.1f}"
+    assert all(v["plurality_q"] <= v["frontier_q"] <= v["floor_q"] for v in _FR.values()), "N1F: plurality, limit and count are out of order"
+    for n in (MU, TW):
+        s = SHORT[n]
+        for k in (10, 20):
+            best = max((v for key, v in _FR.items() if key.startswith(n + "|") and key.endswith(f"|k{k}")), key=lambda v: v["frontier_q"])
+            V[f"fr_lim_{s}_{k}"], V[f"fr_plu_{s}_{k}"], V[f"fr_cnt_{s}_{k}"] = P(best["frontier_q"]), P(best["plurality_q"]), P(best["floor_q"])
+    for k in (10, 20):
+        V[f"fr_room_{k}"] = f"{100 * max(v['frontier_q'] - v['plurality_q'] for key, v in _FR.items() if key.endswith(f'|k{k}')):.1f}"
+
+if _lev:
+    _x = _lev["2WikiMultihopQA|source|k20"]
+    V["lev_rob_tw_20"], V["lev_att_tw_20"] = P(_x["robust"]), P(_x["attested"])
+
+if _fx:
+    _cells = [(n, t, k, v, m) for n in (MU, TW) for t in ("sf", "sf_bge") for k in (5, 10, 20) for v in ("tmpl", "qfirst") for m in (1, 2, 3, 5, 10)]
+    assert all(_fx[f"{n}|{t}|k{k}"][f"source|{v}|m{m}"]["changed"] == 0 for n, t, k, v, m in _cells), "B1e: a hop certified per source changed under fixed-constant fusion"
+    V["fx_cells"] = str(len(_cells))
+if _FR:
+    _x = _FR["2WikiMultihopQA|bm25|k10"]
+    V["fr_ratio_tw"] = f"{_x['frontier_q'] / _x['plurality_q']:.2f}"
+V["pred_old_held"] = str(sum(1 for i, _ in PRED_TEXT if S1[i][1]))
+
+# ------------------------------------------------------------------ further values for the appendices (review pass, 24 Nov)
+if C2 and "t4_hops" in C2.get(f"{MU}|k10", {}):
+    for n in (MU, TW):
+        V[f"c2_t4_{SHORT[n]}"] = P(C2[f"{n}|k10"]["t4_hops"]["truth_rule_certifies_attacker"]["rate"])
+_d5 = _opt("results/h2/b1d_k5.json")
+if _d5 and _hy:
+    _r3 = []
+    for n in (MU, TW):
+        for _src, _tags in ((_d5, ("bm25", "dense", "rerank")), (_hy, ("dbge", "rrf", "bge"))):
+            for _t in _tags:
+                _c = _src[f"{n}|{_t}|k5"]["passage|tmpl|m3"]
+                _r3.append(_c["changed"] / _c["n"])
+    V["k5_lo3"], V["k5_pipes"] = P(min(_r3)), str(len(_r3) // 2)
+_fz = os.path.join(REPO, "runs/b1e/constants.json")
+if os.path.exists(_fz):
+    _z = json.load(open(_fz))
+    V["fz_mu_b"], V["fz_sd_b"], V["fz_mu_d"], V["fz_sd_d"], V["fz_pairs"] = f"{_z['mu_b']:.2f}", f"{_z['sd_b']:.2f}", f"{_z['mu_d']:.3f}", f"{_z['sd_d']:.3f}", f"{_z['pairs']:,}"

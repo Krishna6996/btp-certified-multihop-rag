@@ -13,6 +13,14 @@
 
 # FINDINGS
 
+## Added 2026-11-24: review pass (RESEARCH_LOG REVIEW-1). No new runs, re-read from saved results.
+
+- **A single planted passage can change certified answers.** Under per-query min-max scaling of a hybrid ranking, one planted chunk changes 8.6% (MuSiQue) and 9.1% (2Wiki) of hops certified per passage at k = 10 (20 of 233 and 22 of 243), and 15 of 165 and 15 of 112 hops certified per source. This is inside the certificate's own budget of one passage. Fixed-constant fusion changes none.
+- **The run-time check is ours.** RobustRAG certifies offline. Majority voting is its warm-up aggregator for multiple-choice questions, which we apply to short answers. Its keyword aggregation resists short documents better: 42.9% and 48.6% of its certified hops lose the correct answer at five chunks, 98.1% and 99.3% at ten (k = 10).
+- **Three sources is the insertion threshold.** A run-time check no attacker can block needs 2f + 1 supporting sources under insertion and 4f + 1 under edits. Robust, attested and undeniable are not a ladder.
+- **Reranked pipelines.** The per-source certificate covers a one-chunk document. Beyond that, "no certified hop changed" is an observation up to ten chunks.
+- The paper is restructured around these points: `docs/paper/acl/main.pdf`. Review: `docs/review/REVIEW_2026-11-24.md`.
+
 ## Added 2026-11-22: the main result, after the code audit (RESEARCH_LOG AUDIT-1, T4-RERUN)
 
 All at f = 1, with one document per attack. The paper is `docs/paper/paper.pdf`. An independent audit found bugs that changed earlier numbers, including everything below this block: see `docs/ERRATA.md`.

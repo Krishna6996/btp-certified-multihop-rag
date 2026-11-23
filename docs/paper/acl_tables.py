@@ -224,7 +224,60 @@ def tab_readers():
     return table("lllrrrrrr", ["Reader", "Dataset", "Retriever", "Clean acc.", "$n$", "5 chunks", "10 chunks", "Certified, 10", "Per source"], rows, midrules=mids)
 
 
+def tab_pipelines():
+    """Nine retrieval pipelines at k = 10: one planted template document against passage votes and against one vote per source."""
+    rows, mids = [], []
+    for i, n in enumerate((MU, TW)):
+        if i:
+            mids.append(len(rows))
+        for tag, name in PV.PIPES:
+            c = PV.pipe_cell(n, tag); N = c["n"]
+            rows.append([LAB[n], name, pc(c["found"]), pc(c["acc"]), N] + [pc(c["chg"][m] / N) for m in (1, 5, 10)] +
+                        [pc(c["cert10"] / N), c["ns"], c["src"][1], c["src"][10]])
+    head = [["", "", "", "", "\\multicolumn{5}{c}{One vote per passage}", "\\multicolumn{3}{c}{One vote per source}"],
+            ["Dataset", "Retrieval pipeline", "Found", "Acc.", "$n$", "1", "5", "10", "Cert., 10", "$n$", "1", "10"]]
+    return table("llrrrrrrrrrr", head, rows, mids)
+
+
+def tab_frontier(ks=(10,)):
+    """What plurality certifies, the exact limit for prior-free rules (N1) and the evidence count (N2), per source, f = 1."""
+    F = PV._FR
+    rows, mids = [], []
+    for k in ks:
+        if rows:
+            mids.append(len(rows))
+        for tag, name in (("bm25", "BM25"), ("dense", "Contriever"), ("minilm", "Contr.\\ + MiniLM"), ("dbge", "Contr.\\ + BGE"),
+                          ("rrf", "Rank fusion$^\\dagger$"), ("bge", "Rank fusion + BGE$^\\dagger$")):
+            cells = []
+            for n in (MU, TW):
+                x = F[f"{n}|{tag}|k{k}"]
+                cells += [pc(x["plurality_q"]), pc(x["frontier_q"]), pc(x["floor_q"])]
+            rows.append([name, k] + cells)
+    head = [["", "", "\\multicolumn{3}{c}{MuSiQue}", "\\multicolumn{3}{c}{2Wiki}"],
+            ["Pipeline", "$k$", "Plur.", "Limit", "Count", "Plur.", "Limit", "Count"]]
+    return table("lrrrrrrr", head, rows, mids)
+
+
+def tab_overview():
+    """Where a list-level certificate meets the pipeline: one row per step, every number from V."""
+    tv = lambda key: V[key].replace("%", "\\%")
+    rows = [
+        ["Chunking", "One unit of attacker effort adds one entry to the list",
+         f"A five-chunk document changes {tv('a5_mu_10')} and {tv('a5_tw_10')} of certified answers", "One vote per source"],
+        ["Candidate pool", "Clean sources leave the list only from the bottom",
+         f"A 100-chunk document in a top-100 pool changes {V['poolc100_mu_10']} of {V['pool_n_mu_10']} and {V['poolc100_tw_10']} of {V['pool_n_tw_10']} hops certified per source", "Collect $k$ sources from the full ranking"],
+        ["Fusion and score scaling", "An added entry leaves the clean entries in order",
+         f"One chunk under per-query min-max scaling changes {tv('mm1_p_mu')} and {tv('mm1_p_tw')} of certified answers", "Scale scores by constants fixed in advance"],
+        ["Source identity", "A source cannot be impersonated",
+         f"One forged title changes {tv('fg_mu_10')} and {tv('fg_tw_10')} of hops certified per title", "Assign identifiers at ingestion"],
+        ["Voting", "Enough independent sources were retrieved",
+         f"No prior-free rule could certify more than {tv('fr_lim_mu_10')} and {tv('fr_lim_tw_10')} of questions", "Open: retrieve more independent evidence"],
+    ]
+    return table("p{2.3cm}p{3.5cm}p{5.5cm}p{3.0cm}", ["Pipeline step", "What the proof assumes", "What we measure when it fails", "What restores it"], rows)
+
+
 def all_tables():
     return {"tab_attack": tab_attack(), "tab_attack_qfirst": tab_attack_qfirst(), "tab_keyword": tab_keyword(), "tab_chain": tab_chain(), "tab_defenses": tab_defenses(),
             "tab_census": tab_census(), "tab_sources": tab_sources(), "tab_c4": tab_c4(), "tab_budgets": tab_budgets(),
-            "tab_denominators": tab_denominators(), "tab_predictions_old": tab_predictions_old(), "tab_predictions_new": tab_predictions_new(), "tab_readers": tab_readers()}
+            "tab_denominators": tab_denominators(), "tab_predictions_old": tab_predictions_old(), "tab_predictions_new": tab_predictions_new(), "tab_readers": tab_readers(),
+            "tab_pipelines": tab_pipelines(), "tab_frontier": tab_frontier(), "tab_frontier_full": tab_frontier((10, 20)), "tab_overview": tab_overview()}

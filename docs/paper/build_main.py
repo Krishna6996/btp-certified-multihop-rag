@@ -98,6 +98,9 @@ if __name__ == "__main__":
     import predictions
     _c = predictions.counts()
     PV.V["pred_new"], PV.V["pred_new_held"] = str(_c["new"]), str(_c["new_held"])
+    PV.V["pred_total"] = str(int(PV.V["pred_old"]) + _c["new"])
+    PV.V["pred_held"] = str(int(PV.V["pred_old_held"]) + _c["new_held"])
+    PV.V["pred_failed"] = str(int(PV.V["pred_total"]) - int(PV.V["pred_held"]))
     n = write_values()
     tabs = write_tables()
     bib = write_bib()

@@ -5225,3 +5225,23 @@ B1g-RESULT counted 25 cell entries with an unread vote. They came from four ques
 ## B1e-NOTE | 2026-11-23T17:31:24Z | [NOTE] A miscount in the B1e result entry
 
 B1e-RESULT says no certified hop changed "in any of the 180 cells". For the two fixed-fusion pipelines the number of cells is 120 (two pipelines, two datasets, three depths, two document types, five lengths). I counted the min-max pipeline by mistake. The finding is unchanged: none of the 120 cells has a changed hop.
+
+## REVIEW-1 | 2026-11-23T19:09:58Z | [NOTE] External review pass: paper restructured around the pipeline framing, no new runs
+
+**What this was.** At the user's request a separate reviewing session (Claude Fable 5.2) reviewed the external packet, ran two blind reviewer passes that saw only the paper PDF (the D8 red-team step), and ran an independent prior-work check on the web. No experiment ran and no reader, judge or writer call was made. Every number below is re-read from saved result files through `docs/paper/paper_values.py`. The full review is `docs/review/REVIEW_2026-11-24.md` and the next steps are `docs/review/AGENT_BRIEF_2026-11-24.md`.
+
+**New readings of saved results (no prediction was registered for them).**
+- One planted chunk under per-query min-max scaling (the m = 1 cells of `results/h2/b1e_fusion.json`, which B1e's protocol included): at k = 10 it changes 20 of 233 and 22 of 243 hops certified per passage (8.6% and 9.1%) and 15 of 165 and 15 of 112 hops certified per source. At k = 5 the passage figures are 22 of 188 and 30 of 218 (11.7% and 13.8%). One added passage is inside the certificate's own budget, so this is a failure inside the threat model. The earlier write-up reported only the ten-chunk per-source cell.
+- The nine-pipeline table at k = 10 in the review brief was regenerated independently from the result files and matches cell for cell. So does the 24-cell limit table.
+
+**Corrections to claims.**
+- The run-time check W - U > 2f is this project's construction. RobustRAG certifies offline only (its Sec. IV-D), so "the defense's own run-time check" was wrong wording. Majority voting is RobustRAG's warm-up aggregator for multiple-choice questions (its Sec. IV-A); we apply it to short answers.
+- "A check no attacker can block needs 2f + 1 sources" holds under insertion. Under edits, with no rival votes, f edits leave an observed margin of s - 2f, which the check needs above 2f, so the threshold is 4f + 1 (five sources at f = 1). This follows from N4's statement for edits and has not been enumerated by `verify_theory.py` yet.
+- The three levels are not a ladder: undeniable implies robust and attested, and neither of those implies the other (already visible in N4-LEVELS-RESULT at k = 20).
+- For reranked pipelines the per-source certificate with the last first-stage candidate removed covers a one-chunk document only. For longer documents "no certified hop changed" is an observation up to ten chunks.
+- The review brief's sentence that no paper tests poisoning against rank fusion is too strong. Two papers run hybrid retrieval under poisoning (arXiv 2603.18034 and 2611.04264, found by the prior-work check and not yet opened by the project). Neither treats order preservation as a condition for a certificate.
+- For 66 of 234 and 76 of 243 certified hops at k = 10 the planted answer came from the reader's own wrong answers, so "does not query the reader" was too strong. The paper now says so.
+
+**Paper.** `docs/paper/acl/main.tex` is restructured: an overview table, one table of nine pipelines, insertion stability as a named property, the exact limit (N1) and evidence count (N2) in the main text, the classical 2f + 1 bound and the census table in appendices. Title: "One Document, Many Votes: What Certified RAG Requires of the Retrieval Pipeline". New generated values and tables are at the end of `paper_values.py` and in `acl_tables.py`. Three references were added and need the A4 audit rows completed (`refs_audit.md`, last section). The body is eight pages and `tests/test_paper_numbers.py` passes. The state before this pass is tagged `pre-review-pass-2026-11-24`.
+
+**Not done here.** The end-term deck and the external review doc and PDF packet still carry the old wording.

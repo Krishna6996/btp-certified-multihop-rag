@@ -117,3 +117,15 @@ All applied on 22 November 2026. Hampel was removed, and Pandey et al., CoordGua
 ## Access notes
 
 Some publisher pages refused automated requests. The DOI pages for bm25, wilson, byzantine and securecolla returned 403. Project Euclid returned a block page for hampel and then an empty response, so I stopped there. DBLP answered with a bot check, which I did not attempt. For those rows the venue proof is the Crossref record, and the text came from an author copy or a public scan named in the row. My first batch of page requests used a browser-style user agent. I switched to an identifying one and re-fetched every page that had loaded, and the content was the same.
+
+## Added by the review pass on 24 November 2026 (rows are open until re-verified)
+
+These three references entered `references_main.json` and `main.tex` during the review pass. A separate fetch run opened each source and reported the support below as close paraphrase, so no verbatim quote is recorded yet. Open each one again, add the quote, and move the row into the table above.
+
+| Key | URL | Venue as reported | Claim in our paper | Location of support (paraphrase) | Status |
+|---|---|---|---|---|---|
+| consensustrap | https://arxiv.org/abs/2604.17139 (v2, 6 Nov 2026) | arXiv preprint, no venue. Authors Liu, Du, Du, Cheng, Guo, Conitzer. | Sec. 7, after Theorem 2: uses the renaming argument to show a majority barrier for answer-symmetric rules over agents' final answers. | Proposition 1 (Outcome-Level Majority Barrier), Sec. 4; relabeling proof in App. C.1. No ranked lists or retrieval, and no if-and-only-if result. | OPEN: add quote |
+| stealthlens | https://proceedings.mlr.press/v306/choudhary26b.html ; https://arxiv.org/abs/2506.04390 | ICML 2026, PMLR 306:20543-20565. Check the proceedings title against the arXiv title. | Sec. 7, after Theorem 2: notes that benign support must outnumber malicious passages. | Assumption 3.2 and limitation 2 (Sec. 6): at least two benign supporting passages, an even split cannot be resolved. Sec. 6 limitation 1 calls majority corruption an information-theoretic limit. | OPEN: add quote, confirm title |
+| bruch | https://arxiv.org/abs/2210.11934 | ACM Transactions on Information Systems 42(1), 2024. | Sec. 6: compares fusion functions for retrieval quality. | Defines per-query min-max over the candidate union and a theoretical-minimum variant; notes that rank fusion discards score distributions. No analysis of insertion. | OPEN: add quote, confirm volume and year |
+
+The same pass also relies on two readings of RobustRAG (arXiv 2405.15556v2) that should be added to its row: Sec. IV-A presents majority voting as a warm-up, used for multiple-choice questions (RealtimeQA-MC, Sec. V-A), and Sec. IV-D says certification runs offline on benign passages and differs from the inference algorithms. Sec. II-B states that injection cannot change benign passages' content or relative ranking. The appendix sentence on OpenSearch's fixed bounds (`lower_bounds` and `upper_bounds` of the normalization processor) rests on the page already cited as `opensearch`.
