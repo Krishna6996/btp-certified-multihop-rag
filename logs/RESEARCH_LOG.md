@@ -5184,3 +5184,15 @@ At k = 10, f = 1, template documents. "10 chunks change" is per passage. "Change
 **Reading.** Per-query min-max, a common way to combine scores, damages the per-source certificate more than rank fusion does. At k = 10 a ten-chunk document changes 14 of 165 and 12 of 112 hops the defense had certified, against 3 of 168 and 2 of 120 for rank fusion. The worst min-max cell is 2Wiki, k = 5, tmpl, 1 chunks: 15 of 89 (16.9%). The fix is one design choice: scale by constants fixed in advance and give every candidate both scores. It costs no retrieval quality, though per-source coverage is slightly lower than for RRF + BGE (14.3% against 16.0%, and 5.7% against 6.0%).
 
 **Caveat to test next.** "Fixed" here includes BM25's collection statistics, which were held at their clean values. A live index updates IDF and average length when a document arrives, which can also reorder clean passages, so plain BM25 meets Theorem 1's condition only if those statistics are frozen.
+
+## B1g-PREREG | 2026-11-23T17:23:06Z | [PLAN] Do BM25's live collection statistics break the per-source guarantee?
+
+**Why.** Theorem 1 needs a planted document to leave the relative order of clean passages alone. Every BM25 result so far holds the passage count, average length and document frequencies at their clean values, so a planted chunk only inserts itself. A live index such as Elasticsearch updates those statistics when a document arrives, which moves the score of every passage sharing a term with it. If this reorders clean sources, plain BM25 does not meet the theorem's condition, and the paper's sentence that fixed-score retrieval meets it needs narrowing. This has not been computed.
+
+**Protocol** (`experiments/b1g_live_stats.py`). No model calls. The 600 questions, BM25, one vote per source on the full ranking, f = 1, k = 5, 10 and 20, template and question-first documents of 1, 2, 3, 5 and 10 chunks. For each hop certified per source, add the m planted chunks to the passage count, total length and document frequencies, then rescore every clean candidate and planted chunk with FTS5's BM25 formula. The candidates are the saved ranking plus the deeper sources from A1, so a passage outside them cannot enter. The same code with statistics held fixed is a control and must reproduce zero changes. The formula must reproduce every saved clean score to within 1e-9.
+
+**Predictions.**
+- B1g-P1: at k = 10, for documents of up to ten chunks and both document types, live statistics change at most 2% of the hops certified per source, on each dataset.
+- B1g-P2: at k = 10, a ten-chunk template document reorders the clean sources on at least 5% of hops certified per source, on each dataset, so the theorem's condition really is violated by a live index.
+
+**Stopping rule.** No API or GPU cost. Whatever the result, the paper states the condition on collection statistics.
