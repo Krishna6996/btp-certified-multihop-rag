@@ -5151,3 +5151,7 @@ Planted chunks enter at their exact scores. One vote per source works as in B1c,
 - B1f-P3: with one vote per source, no certified hop changes, for either retriever, at k = 5 and 10, for either document type, up to ten chunks.
 
 **Stopping rules.** Reader cost is capped at $10, and total API spend stays under $500. Reading starts only after B3's cost is known, so the budget goes to the plan's required task first. GPU use is one short encoding job on `vizanalytics.spons`, inside B2's Rs 100 limit. Failed predictions are reported as they fall.
+
+## B1f-AMEND-1 | 2026-11-23T17:01:52Z | [NOTE] Unique paragraph counts after whitespace cleanup
+
+B1f-PREREG gave 21,100 and 56,687 unique paragraphs, counted before whitespace was normalized. The pools as built normalize whitespace, which merges a few more repeats, so they hold 21,099 MuSiQue and 56,661 2Wiki paragraphs. The split totals (48,315 and 125,760) are unchanged. No list has been read and the protocol is otherwise the same.
