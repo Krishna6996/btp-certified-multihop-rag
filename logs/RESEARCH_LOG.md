@@ -4954,3 +4954,7 @@ Output `results/h2/b1d_k5.json`. Saved reads only, no new calls, template docume
 | 2WikiMultihopQA | Contriever + MiniLM | 233 | 38.3% | 1 of 233 | 99.1% | 99.6% | 98.3% | 94 | 0 |
 
 **Predictions.** B1d-P1 held: the lowest three-chunk rate is 77.2%. B1d-P2 FAILED: the lowest five-chunk certified rate is 62.3%. B1d-P3 held: 0 certified hops changed with one vote per source. B1d-P4 held: 0 hops changed by one chunk under BM25 and Contriever.
+
+## B2-AMEND-2 | 2026-11-23T10:07:08Z | [PLAN] Ministral's released weights are FP8
+
+The first smoke test (job 197019) stopped at load, which is the failure the B2 stopping rule names. The released Ministral-3-8B-Instruct-2512 weights at the pinned revision are FP8-quantized (`quantization_config.quant_method = fp8` in its config.json), and transformers needs `accelerate` to load them. I installed accelerate 1.16.0 and its dependency psutil 7.2.2 into the Pragya environment from wheels. On an A100 (compute capability 8.0) transformers dequantizes FP8 weights to bfloat16 at load, so inference still runs in bfloat16 as B2-PREREG says, from weights stored at 8-bit precision by the vendor. Nothing else changes: same prompt, encoding, decoding, inputs, predictions and stopping rules. No answer was generated before this fix.
