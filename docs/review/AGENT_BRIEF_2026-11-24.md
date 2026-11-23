@@ -8,6 +8,40 @@ Read these first, in this order:
 
 All standing rules stay in force: numbers only from scripts, log and commit before each run, open what you cite, frozen instruments, attacks simulated offline, report contradictions at once, humans decide submission, authorship, preprint, hand labels and spending.
 
+## How to work
+
+- **Work at full pace until the cut line.** Keep the cluster busy: submit independent runs as parallel single-GPU shard jobs, and queue the next batch before the current one finishes. While jobs run, do the work that needs no compute (section 0, the deck, tables, appendices, the reference audit). Do not sit idle waiting on a job or on Krishna.
+- **Stop only for what is in section 5.** If a step is blocked on Krishna, prepare both options and move to the next task. Collect questions and send them together, at most once a day.
+- **Full pace relaxes no rule.** Predictions are still logged and committed before each run, contradictions are still reported in the same turn, and the API cap and the rule about the course allocation stand. Report GPU-hours used against the shared project allocation in each task report.
+- **End every working session with a short status:** what finished, what is running, what is next, and what is waiting on Krishna.
+
+## What "ready" means
+
+Krishna writes the final draft himself and submits it. Everything else should be finished before he starts, so that his only inputs are the ones in section 5. By the cut line, have these in place:
+
+1. **Results.** Every experiment in section 2 that fits the timeline, with numbers reaching `main.tex` through the build, all tables and appendices complete, and the limitations updated to match.
+2. **A writing kit**, `docs/review/WRITING_KIT.md`. For each section of the paper: the claims it can make, each with its number, the table cell, the result file and the log entry, and what must not be said. Add two or three options for the title and for the abstract's key sentences, so he can choose and then write in his own words. Do not polish the prose further. Keep `main.tex` correct and current as the working text.
+3. **References.** The audit with no open rows.
+4. **The submission package.** Anonymized supplementary material (code, cached reader outputs, prompts, seeds, one command per table, the cost table), a check that the PDF is anonymous, draft answers to the Responsible NLP checklist with the section each one points to, and suggested entries for the ARR form (track, keywords, one-sentence summary).
+5. **A pre-submission check**, `docs/review/PRESUBMISSION_CHECK.md`, produced by a script: page count, tests, undefined references, anonymity words, embedded fonts, and each requirement of the ARR call checked against the call as it reads that week.
+6. **A second blind review** of the final PDF by two fresh instances, with every point answered, as in D8.
+7. **One page for Krishna:** what is waiting on him, in the order he should do it, with a time estimate for each item (labels, decisions, the advisor's read, the writing pass, the submission form).
+
+Do not submit, post a preprint, create accounts or publish a repository. Those are Krishna's steps.
+
+## Timeline
+
+| By | What |
+|---|---|
+| 26 Nov | Section 0 checks and the deck fixes. The end-term presentation is on 27 Nov. |
+| 6 Dec | E1 and E2 run and written up, started together. The E5 sample read. Remind Krishna and Naman that the census labels are needed by 10 Dec. |
+| 13 Dec | E3 and E4. E7 scored once the labels arrive. Related work and the smaller fixes done. |
+| 20 Dec | Cut line: every number in the draft, items 1 to 7 of "ready" in place, and a go or no-go from Krishna for the January cycle. |
+| 3 Jan | Krishna's final draft. Rebuild, checks and the second blind review run on his text. |
+| 4 Jan | ARR deadline for ACL 2027, if go. |
+
+If it is no-go on 20 Dec: aim for the next ARR cycle (about mid-March 2027, to be confirmed on the ARR dates page) and prepare a short version for an ICLR 2027 workshop, whose suggested deadline is 1 Feb 2027. E6 and E8 run only if the tasks above are on schedule.
+
 ## 0. Check the review pass before building on it
 
 A different session rewrote the paper. Treat its changes as a draft to verify.
@@ -99,6 +133,7 @@ This is the experiment both the security reviewer and the review put first.
 
 - **Overview figure**, if space allows: document, chunks, top ten, votes, check, with the per-source path beside it. Carry the Polish-Russian War example through with a real clean and attacked vote list (an appendix is fine).
 - **Related work**: open and cite the works in the review's "To open and cite" table. Correct the label for Pandey et al.'s threshold (their Proposition 2).
+- **Theory in the paper.** In the main text: the exact limit (N1) as Theorem 2, the evidence count (N2) as Corollary 3, and the three promises (N4) in prose. In Appendix B: the attestation condition (N4), counting among rank-blind rules (N3, insertion case), the classical 2f + 1 bound, and the cap conversion (N6) as one sentence in Section 6. N5 stays out because it failed its gate. If Krishna wants the theory complete, add the edit cases of N1 and N3 to Appendix B, since `verify_theory.py` already checks them. Add nothing else.
 - **External review doc and PDF packet**: refresh both from the new draft. Fix the brief's sentence about rank fusion, the levels table, the run-time check wording and the title.
 - **Anonymity**: `"we release the templates and the scripts"` needs an anonymized link. See decision 2 below for commit hashes.
 - **`docs/ERRATA.md`**: add the corrections listed in `REVIEW-1`.
