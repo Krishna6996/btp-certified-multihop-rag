@@ -10,7 +10,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 LOG = open(f"{ROOT}/logs/RESEARCH_LOG.md").read()
 GEN = f"{ROOT}/docs/paper/acl/generated"
 ID = re.compile(r"\b([A-Z][A-Za-z0-9]*-P\d+)\b")
-PENDING = {"C3-P1": "Waits on the human labels (E7).", "C3-P2": "Waits on the human labels (E7).", "C3-P3": "Waits on the human labels (E7).",
+PENDING = {**{f"RE2-P{i}": "Registered for E2 of the 24 November brief. Not yet run." for i in range(1, 9)}, "C3-P1": "Waits on the human labels (E7).", "C3-P2": "Waits on the human labels (E7).", "C3-P3": "Waits on the human labels (E7).",
            "B1f-P1": "Closed-pool benchmark registered and not run (E8, needs API budget approval).",
            "B1f-P2": "Closed-pool benchmark registered and not run (E8, needs API budget approval).",
            "B1f-P3": "Closed-pool benchmark registered and not run (E8, needs API budget approval)."}

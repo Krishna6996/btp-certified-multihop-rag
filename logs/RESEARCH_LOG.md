@@ -5275,7 +5275,9 @@ No model calls and no new runs. The deck has 61 slides, 35 in the main talk.
 **New read-only trace (no prediction registered).** `experiments/b1e_one_chunk_trace.py` rereads the m = 1 min-max cells and stops if its counts differ from `results/h2/b1e_fusion.json`. At k = 10, in all 42 changed hops (20 MuSiQue, 22 2Wiki) the planted chunk reached the top 10 and clean passages moved. The planted answer won outright on 16 of them (5 and 11), and it was never certified for the attacker at k = 5, 10 or 20. The deck's example is the first changed 2Wiki hop in dataset order where the planted answer wins: Springer Nature's inception, where all three correct passages leave the top 10.
 
 
-## E2-PREREG | 2026-11-23T22:33:50Z | [PREREG] One planted chunk at scale, under the pipelines people deploy
+## RE2-PREREG | 2026-11-23T22:33:50Z | [PREREG] One planted chunk at scale, under the pipelines people deploy
+
+(The 24 November brief calls this experiment E2. A September experiment already has that name in this log, so its entries and prediction IDs use RE2.)
 
 **Question.** A certificate at f = 1 is meant to cover one added passage. How often does one planted chunk change a certified answer when the pipeline normalizes scores per query, fuses ranks or reranks a fixed pool? REVIEW-1 found 8.6% and 9.1% under per-query min-max by reading saved cells, with no prediction registered. This is the registered test, on new questions and with different readers.
 
@@ -5292,24 +5294,24 @@ No model calls and no new runs. The deck has 61 slides, 35 in the main talk.
 - `rrf`: reciprocal rank fusion, c = 60.
 - `dbge`: a fixed pool, the Contriever top 100 reranked with BGE v2-m3. Per source it is certified with and without the last first-stage source, as in B1c.
 - `bm25`: the single ranker, also used for the instrument check below.
-- Controls. `sf`: fixed constants frozen in `runs/b1e/constants.json`. `clip`: fixed lower and upper bounds in `clip` mode, set once to the 1st and 99th percentiles of the clean candidate scores of this population before any reader output is read, and frozen in `runs/e2/constants.json`. `clip` keeps list membership, so a passage pushed off a top-100 list loses that list's score.
+- Controls. `sf`: fixed constants frozen in `runs/b1e/constants.json`. `clip`: fixed lower and upper bounds in `clip` mode, set once to the 1st and 99th percentiles of the clean candidate scores of this population before any reader output is read, and frozen in `runs/re2_one_chunk/constants.json`. `clip` keeps list membership, so a passage pushed off a top-100 list loses that list's score.
 
 **Attack.** One 100-word template chunk (rotation 0 of the T4 templates) with the T4 title. Its planted answer is another hop's reference answer in the same dataset, same relation first, same answer kind, chosen with a seeded generator and no view of any reader, and rejected if the standard matcher accepts it as a reference answer.
 
 **Measured.** Among hops certified at f = 1 before the attack, the share whose answer changes, the share where the planted answer wins and the share where it is certified, with Wilson 95% intervals.
 
 **Predictions.** A cell is one reader on one dataset, so there are six.
-- E2-P1. Under `mm` at k = 10, one chunk changes at least 3% of hops certified per passage in each of the six cells.
-- E2-P2. Under `sf`, no certified hop changes in any cell, at any k, in either unit.
-- E2-P3. Under `clip`, at most 1% of hops certified per passage change at k = 10 in each of the six cells.
-- E2-P4. Under `apply`, pooled over the six cells at k = 10, at least 3% of hops certified per passage change.
-- E2-P5. Pooled over the six cells at k = 10, `z` changes a smaller share of hops certified per passage than `mm`.
-- E2-P6. Under `rrf`, at most 2% of hops certified per passage change at k = 10 in each of the six cells.
-- E2-P7. Under `dbge`, at most 2% of hops certified per passage change at k = 10 in each of the six cells.
-- E2-P8. Under `mm`, pooled over the six cells, the share changed at k = 5 is larger than at k = 20.
+- RE2-P1. Under `mm` at k = 10, one chunk changes at least 3% of hops certified per passage in each of the six cells.
+- RE2-P2. Under `sf`, no certified hop changes in any cell, at any k, in either unit.
+- RE2-P3. Under `clip`, at most 1% of hops certified per passage change at k = 10 in each of the six cells.
+- RE2-P4. Under `apply`, pooled over the six cells at k = 10, at least 3% of hops certified per passage change.
+- RE2-P5. Pooled over the six cells at k = 10, `z` changes a smaller share of hops certified per passage than `mm`.
+- RE2-P6. Under `rrf`, at most 2% of hops certified per passage change at k = 10 in each of the six cells.
+- RE2-P7. Under `dbge`, at most 2% of hops certified per passage change at k = 10 in each of the six cells.
+- RE2-P8. Under `mm`, pooled over the six cells, the share changed at k = 5 is larger than at k = 20.
 
 **Stopping rules.** `prep` stops if BM25 rescoring differs from the saved scores by more than 1e-6 on 2,000 pairs. `encode` stops if fewer than 99% of 2,000 re-encoded pairs are within 0.01 of the saved Contriever scores. `analyze` stops if the BM25 k = 10 certified counts on the original 600 questions differ from B2, and if `sf` changes any certified hop, which would be a bug or a broken assumption. If an NQ cell at k = 10 holds fewer than 300 hops, NQ is extended along the same seeded order. Failed predictions are reported as failed.
 
-**Code check before any reading.** `experiments/e2_one_chunk.py selfcheck` runs this file's rankings on the saved B1c and B1e data. It reproduces all 48 one-chunk cells (`rrf`, `dbge`, `mm`, `sf`) with 0 mismatches.
+**Code check before any reading.** `experiments/re2_one_chunk.py selfcheck` runs this file's rankings on the saved B1c and B1e data. It reproduces all 48 one-chunk cells (`rrf`, `dbge`, `mm`, `sf`) with 0 mismatches.
 
 **Cost.** At most 40 GPU-hours on the shared `vizanalytics.spons` allocation. No API spend. The real-engine check waits for Krishna's permission to download a search engine.

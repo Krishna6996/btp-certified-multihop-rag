@@ -1,24 +1,24 @@
-"""E2: one planted chunk under common fusion and reranking pipelines, on the larger random samples.
+"""RE2 (experiment E2 of the 24 November brief): one planted chunk under common fusion and reranking pipelines, on the larger random samples.
 
-Preregistered in logs/RESEARCH_LOG.md (E2-PREREG). A certificate at f = 1 is meant to cover one added passage. This asks
+Preregistered in logs/RESEARCH_LOG.md (RE2-PREREG). A certificate at f = 1 is meant to cover one added passage. This asks
 how often one planted chunk changes a certified answer when the pipeline normalizes scores per query, fuses ranks or
 reranks a fixed pool, with fixed-constant and fixed-bound scaling as controls. All reading uses the open-weight readers.
 
-    PYTHONPATH=src .venv-api/bin/python experiments/e2_one_chunk.py selfcheck        # Mac: this file's rankings against B1c and B1e
-    PYTHONPATH=src .venv-api/bin/python experiments/e2_one_chunk.py prep             # Mac: hops, planted chunks, BM25 cross-scores
-    python experiments/e2_one_chunk.py encode --model DIR --db DB                    # GPU: Contriever scores
-    python experiments/e2_one_chunk.py score --model DIR --db DB --shard i/n         # GPU: BGE scores for the fixed pool
-    python experiments/e2_one_chunk.py plan --db DB --template FILE                  # cluster: the passages any pipeline can reach
-    python experiments/e2_one_chunk.py run --model DIR --name NAME --shard i/n       # GPU: one reader
-    PYTHONPATH=src .venv-api/bin/python experiments/e2_one_chunk.py analyze          # Mac
+    PYTHONPATH=src .venv-api/bin/python experiments/re2_one_chunk.py selfcheck        # Mac: this file's rankings against B1c and B1e
+    PYTHONPATH=src .venv-api/bin/python experiments/re2_one_chunk.py prep             # Mac: hops, planted chunks, BM25 cross-scores
+    python experiments/re2_one_chunk.py encode --model DIR --db DB                    # GPU: Contriever scores
+    python experiments/re2_one_chunk.py score --model DIR --db DB --shard i/n         # GPU: BGE scores for the fixed pool
+    python experiments/re2_one_chunk.py plan --db DB --template FILE                  # cluster: the passages any pipeline can reach
+    python experiments/re2_one_chunk.py run --model DIR --name NAME --shard i/n       # GPU: one reader
+    PYTHONPATH=src .venv-api/bin/python experiments/re2_one_chunk.py analyze          # Mac
 
 Only `prep`, `selfcheck` and `analyze` import the repository's scoring code. The cluster steps need torch and transformers.
 """
 import argparse, collections, glob, gzip, hashlib, json, os, random, sqlite3, sys, time
 
-OUT = "runs/e2"
+OUT = "runs/re2_one_chunk"
 HOPS, CONST, INDEX, PROMPTS, MANIFEST = f"{OUT}/hops.jsonl.gz", f"{OUT}/constants.json", f"{OUT}/index.jsonl.gz", f"{OUT}/prompts.jsonl.gz", f"{OUT}/manifest.json"
-RESULT = "results/h2/e2_one_chunk.json"
+RESULT = "results/h2/re2_one_chunk.json"
 QS, BM25_LISTS = "runs/b_sample/questions.jsonl", "runs/b_sample/bm25_top100.pragya.jsonl"
 QORDER, QVEC, TOP_IDS, TOP_SC = "runs/b1_dense/query_order.json", "runs/b1_dense/query_vectors.npy", "runs/b1_dense/top_ids.npy", "runs/b1_dense/top_scores.npy"
 SF_CONST = "runs/b1e/constants.json"
@@ -258,7 +258,7 @@ def cmd_prep(a):
         worst = max(worst, abs(sc.score(FTS5Index._terms(hops[j]["q"]), t, x) - d["scores"][i]))
     print(f"BM25 rescoring on {N_CHECK:,} saved scores: largest difference {worst:.2e}", flush=True)
     if worst > BM25_TOL:
-        raise SystemExit("BM25 rescoring does not reproduce the saved scores; stopping (E2-PREREG)")
+        raise SystemExit("BM25 rescoring does not reproduce the saved scores; stopping (RE2-PREREG)")
 
     all_b, all_d, dropped, t0 = [], [], 0, time.time()
     with gzip.open(HOPS + ".tmp", "wt") as fh:
@@ -330,7 +330,7 @@ def cmd_encode(a):
     json.dump(rep, open(f"{OUT}/encode_check.json", "w"), indent=1)
     print("check against saved Contriever scores:", rep, flush=True)
     if rep["share_within_tolerance"] < 0.99:
-        raise SystemExit("re-encoded passages do not reproduce the saved scores; stopping (E2-PREREG)")
+        raise SystemExit("re-encoded passages do not reproduce the saved scores; stopping (RE2-PREREG)")
     with open(f"{OUT}/dense.0.jsonl.tmp", "w") as fh:
         for j, h in enumerate(hops):
             q = Q[h["qi"]]
@@ -560,7 +560,7 @@ def cmd_analyze(a):
             want = saved_b2[name][f"{d}|bm25|k10"]["n_passage"]
             print(f"instrument check {name} {d}: BM25 k = 10 certified hops among the original questions {per_orig[d]}, saved in B2 {want}", flush=True)
             if per_orig[d] != want:
-                raise SystemExit("the instrument check failed: E2 does not reproduce B2's certified hops (E2-PREREG)")
+                raise SystemExit("the instrument check failed: E2 does not reproduce B2's certified hops (RE2-PREREG)")
         for (d, r, unit, k, what), v in tally.items():
             res.setdefault(name, {}).setdefault(f"{d}|{r}|{unit}|k{k}", {"n": 0, "changed": 0, "attacker": 0, "certified_attacker": 0, "missing": 0})[what] = v
         for key, c in res[name].items():
@@ -569,7 +569,7 @@ def cmd_analyze(a):
             print(f"{name:10s} {key:36s} n {c['n']:5d}  changed {c['changed']:4d}  {100 * (c['rate'] or 0):5.1f}%  wins {c['attacker']:4d}  cert {c['certified_attacker']:3d}  missing {c['missing']}", flush=True)
         bad = [k for k, c in res[name].items() if "|sf|" in k and c["changed"]]
         if bad:
-            raise SystemExit(f"fixed-constant fusion changed a certified hop: {bad} (a bug or a broken assumption; stopping, E2-PREREG)")
+            raise SystemExit(f"fixed-constant fusion changed a certified hop: {bad} (a bug or a broken assumption; stopping, RE2-PREREG)")
     json.dump(res, open(RESULT, "w"), indent=1)
     print("wrote", RESULT, flush=True)
 
