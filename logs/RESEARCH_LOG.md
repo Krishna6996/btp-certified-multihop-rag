@@ -5155,3 +5155,32 @@ Planted chunks enter at their exact scores. One vote per source works as in B1c,
 ## B1f-AMEND-1 | 2026-11-23T17:01:52Z | [NOTE] Unique paragraph counts after whitespace cleanup
 
 B1f-PREREG gave 21,100 and 56,687 unique paragraphs, counted before whitespace was normalized. The pools as built normalize whitespace, which merges a few more repeats, so they hold 21,099 MuSiQue and 56,661 2Wiki paragraphs. The split totals (48,315 and 125,760) are unchanged. No list has been read and the protocol is otherwise the same.
+
+## B1e-RESULT | 2026-11-23T17:21:11Z | [EXP] Fixed score fusion restores the per-source guarantee at no retrieval cost, and per-query min-max breaks it
+
+Output \`results/h2/b1e_fusion.json\`. Reader cost \$1.43 (3,528 reads). Both checks passed before reading: BM25 rescoring reproduced 2,000 saved scores to within 1.4e-14, and re-encoded passages reproduced 2,000 saved Contriever scores to within 0.0007. The frozen constants are in \`runs/b1e/constants.json\`. They come from clean scores only, with no labels.
+
+At k = 10, f = 1, template documents. "10 chunks change" is per passage. "Changed" is hops certified per source that a ten-chunk document changes. "Order moved" is certified hops whose clean sources were reordered by a five-chunk document.
+
+| dataset | pipeline | answer in top 10 | clean acc. | 10 chunks change | certified per source | changed | questions certified per source | order moved |
+|---|---|---|---|---|---|---|---|---|
+| MuSiQue | Rank fusion (RRF) | 72.8% | 31.0% | 242/243 (99.6%) | 168 | 3 | 8.0% | see B1c trace |
+| MuSiQue | Per-query min-max | 71.5% | 32.3% | 232/233 (99.6%) | 165 | 14 | 8.3% | 148/165 |
+| MuSiQue | Fixed score fusion | 71.7% | 32.0% | 237/238 (99.6%) | 177 | 0 | 9.0% | 0/177 |
+| MuSiQue | RRF + BGE | 78.5% | 39.7% | 305/313 (97.4%) | 243 | 2 | 16.0% | see B1c trace |
+| MuSiQue | Fixed score fusion + BGE | 79.3% | 40.0% | 300/308 (97.4%) | 236 | 0 | 14.3% | see B1c trace |
+| 2Wiki | Rank fusion (RRF) | 68.5% | 34.3% | 240/242 (99.2%) | 120 | 2 | 4.0% | see B1c trace |
+| 2Wiki | Per-query min-max | 69.2% | 34.7% | 242/243 (99.6%) | 112 | 12 | 3.3% | 99/112 |
+| 2Wiki | Fixed score fusion | 70.5% | 35.7% | 253/254 (99.6%) | 127 | 0 | 5.0% | 0/127 |
+| 2Wiki | RRF + BGE | 76.8% | 39.3% | 285/285 (100.0%) | 151 | 1 | 6.0% | see B1c trace |
+| 2Wiki | Fixed score fusion + BGE | 77.5% | 40.3% | 284/284 (100.0%) | 150 | 0 | 5.7% | see B1c trace |
+
+**Predictions.** All four held.
+- B1e-P1 HELD: with one vote per source, no certified hop changed under fixed fusion, with or without BGE, in any of the 180 cells (k = 5, 10, 20; both document types; 1 to 10 chunks; both datasets).
+- B1e-P2 HELD: ten chunks change 99.6% and 99.6% of passage-certified hops under fixed fusion, and 97.4% and 100.0% with BGE. One vote per passage stays broken.
+- B1e-P3 HELD: against hybrid + BGE, fixed fusion + BGE moves the answer-in-top-10 share by +0.8 and +0.7 points and clean accuracy by +0.3 and +1.0 points.
+- B1e-P4 HELD: a five-chunk document reorders clean sources on 89.7% and 88.4% of hops certified per source under per-query min-max, and on none under fixed fusion.
+
+**Reading.** Per-query min-max, a common way to combine scores, damages the per-source certificate more than rank fusion does. At k = 10 a ten-chunk document changes 14 of 165 and 12 of 112 hops the defense had certified, against 3 of 168 and 2 of 120 for rank fusion. The worst min-max cell is 2Wiki, k = 5, tmpl, 1 chunks: 15 of 89 (16.9%). The fix is one design choice: scale by constants fixed in advance and give every candidate both scores. It costs no retrieval quality, though per-source coverage is slightly lower than for RRF + BGE (14.3% against 16.0%, and 5.7% against 6.0%).
+
+**Caveat to test next.** "Fixed" here includes BM25's collection statistics, which were held at their clean values. A live index updates IDF and average length when a document arrives, which can also reorder clean passages, so plain BM25 meets Theorem 1's condition only if those statistics are frozen.
