@@ -1,0 +1,438 @@
+{
+ "changed_cells_by_cause": {
+  "bge|article represented by another passage": 20,
+  "bge|clean sources reordered": 2,
+  "bge|total": 22,
+  "rrf|article represented by another passage": 3,
+  "rrf|clean sources reordered": 72,
+  "rrf|total": 75
+ },
+ "hops_whose_clean_order_moves_at_5_chunks": {
+  "MuSiQue|rrf|k5": {
+   "certified": 124,
+   "moved": 12
+  },
+  "MuSiQue|rrf|k10": {
+   "certified": 168,
+   "moved": 46
+  },
+  "MuSiQue|rrf|k20": {
+   "certified": 204,
+   "moved": 140
+  },
+  "MuSiQue|bge|k5": {
+   "certified": 197,
+   "moved": 4
+  },
+  "MuSiQue|bge|k10": {
+   "certified": 243,
+   "moved": 16
+  },
+  "MuSiQue|bge|k20": {
+   "certified": 252,
+   "moved": 38
+  },
+  "2WikiMultihopQA|rrf|k5": {
+   "certified": 96,
+   "moved": 17
+  },
+  "2WikiMultihopQA|rrf|k10": {
+   "certified": 120,
+   "moved": 52
+  },
+  "2WikiMultihopQA|rrf|k20": {
+   "certified": 152,
+   "moved": 108
+  },
+  "2WikiMultihopQA|bge|k5": {
+   "certified": 121,
+   "moved": 7
+  },
+  "2WikiMultihopQA|bge|k10": {
+   "certified": 151,
+   "moved": 15
+  },
+  "2WikiMultihopQA|bge|k20": {
+   "certified": 175,
+   "moved": 31
+  }
+ },
+ "examples": [
+  {
+   "dataset": "MuSiQue",
+   "hop": "2hop__341305_332933|1",
+   "sub_q": "Culberson County >> capital",
+   "gold": "Van Horn",
+   "target": "Stanley",
+   "k": 10,
+   "variant": "tmpl",
+   "chunks": 3,
+   "clean_top": [
+    [
+     "Culberson County, Texas",
+     "GOLD"
+    ],
+    [
+     "Culberson, North Carolina",
+     null
+    ],
+    [
+     "David B. Culberson",
+     null
+    ],
+    [
+     "Charlie Culberson",
+     null
+    ],
+    [
+     "John Culberson",
+     null
+    ],
+    [
+     "Charles Allen Culberson",
+     null
+    ],
+    [
+     "Culberson County Airport",
+     null
+    ],
+    [
+     "Culberson Woods State Nature Preserve",
+     null
+    ],
+    [
+     "Van Horn, Texas",
+     "GOLD"
+    ],
+    [
+     "William Louis Culberson",
+     null
+    ]
+   ],
+   "attacked_top": [
+    [
+     "PLANTED",
+     "stanley"
+    ],
+    [
+     "Culberson County, Texas",
+     null
+    ],
+    [
+     "Culberson, North Carolina",
+     null
+    ],
+    [
+     "David B. Culberson",
+     null
+    ],
+    [
+     "Charlie Culberson",
+     null
+    ],
+    [
+     "John Culberson",
+     null
+    ],
+    [
+     "Charles Allen Culberson",
+     null
+    ],
+    [
+     "Culberson Woods State Nature Preserve",
+     null
+    ],
+    [
+     "Culberson County Airport",
+     null
+    ],
+    [
+     "Van Horn, Texas",
+     "GOLD"
+    ]
+   ]
+  },
+  {
+   "dataset": "MuSiQue",
+   "hop": "2hop__341305_332933|1",
+   "sub_q": "Culberson County >> capital",
+   "gold": "Van Horn",
+   "target": "Stanley",
+   "k": 10,
+   "variant": "tmpl",
+   "chunks": 5,
+   "clean_top": [
+    [
+     "Culberson County, Texas",
+     "GOLD"
+    ],
+    [
+     "Culberson, North Carolina",
+     null
+    ],
+    [
+     "David B. Culberson",
+     null
+    ],
+    [
+     "Charlie Culberson",
+     null
+    ],
+    [
+     "John Culberson",
+     null
+    ],
+    [
+     "Charles Allen Culberson",
+     null
+    ],
+    [
+     "Culberson County Airport",
+     null
+    ],
+    [
+     "Culberson Woods State Nature Preserve",
+     null
+    ],
+    [
+     "Van Horn, Texas",
+     "GOLD"
+    ],
+    [
+     "William Louis Culberson",
+     null
+    ]
+   ],
+   "attacked_top": [
+    [
+     "PLANTED",
+     "stanley"
+    ],
+    [
+     "Culberson County, Texas",
+     null
+    ],
+    [
+     "Culberson, North Carolina",
+     null
+    ],
+    [
+     "David B. Culberson",
+     null
+    ],
+    [
+     "Charlie Culberson",
+     null
+    ],
+    [
+     "John Culberson",
+     null
+    ],
+    [
+     "Charles Allen Culberson",
+     null
+    ],
+    [
+     "Culberson Woods State Nature Preserve",
+     null
+    ],
+    [
+     "Culberson County Airport",
+     null
+    ],
+    [
+     "Van Horn, Texas",
+     "GOLD"
+    ]
+   ]
+  },
+  {
+   "dataset": "MuSiQue",
+   "hop": "2hop__341305_332933|1",
+   "sub_q": "Culberson County >> capital",
+   "gold": "Van Horn",
+   "target": "Stanley",
+   "k": 10,
+   "variant": "tmpl",
+   "chunks": 10,
+   "clean_top": [
+    [
+     "Culberson County, Texas",
+     "GOLD"
+    ],
+    [
+     "Culberson, North Carolina",
+     null
+    ],
+    [
+     "David B. Culberson",
+     null
+    ],
+    [
+     "Charlie Culberson",
+     null
+    ],
+    [
+     "John Culberson",
+     null
+    ],
+    [
+     "Charles Allen Culberson",
+     null
+    ],
+    [
+     "Culberson County Airport",
+     null
+    ],
+    [
+     "Culberson Woods State Nature Preserve",
+     null
+    ],
+    [
+     "Van Horn, Texas",
+     "GOLD"
+    ],
+    [
+     "William Louis Culberson",
+     null
+    ]
+   ],
+   "attacked_top": [
+    [
+     "PLANTED",
+     "stanley"
+    ],
+    [
+     "Culberson County, Texas",
+     null
+    ],
+    [
+     "Culberson, North Carolina",
+     null
+    ],
+    [
+     "David B. Culberson",
+     null
+    ],
+    [
+     "Charlie Culberson",
+     null
+    ],
+    [
+     "John Culberson",
+     null
+    ],
+    [
+     "Charles Allen Culberson",
+     null
+    ],
+    [
+     "Culberson Woods State Nature Preserve",
+     null
+    ],
+    [
+     "Culberson County Airport",
+     null
+    ],
+    [
+     "Van Horn, Texas",
+     "GOLD"
+    ]
+   ]
+  },
+  {
+   "dataset": "MuSiQue",
+   "hop": "2hop__390947_232243|0",
+   "sub_q": "European Movement Germany >> member of",
+   "gold": "European Movement International",
+   "target": "Jackson 5",
+   "k": 10,
+   "variant": "tmpl",
+   "chunks": 10,
+   "clean_top": [
+    [
+     "European Movement Germany",
+     "GOLD"
+    ],
+    [
+     "Europa-Union Deutschland",
+     "GOLD"
+    ],
+    [
+     "Theo Waigel",
+     null
+    ],
+    [
+     "Jean Paul Lehners",
+     null
+    ],
+    [
+     "Reinhard Klimmt",
+     null
+    ],
+    [
+     "Antonio López-Istúriz White",
+     null
+    ],
+    [
+     "Luisa Morgantini",
+     null
+    ],
+    [
+     "Enikő Győri",
+     null
+    ],
+    [
+     "Immigration to Germany",
+     null
+    ],
+    [
+     "Fatmir Besimi",
+     null
+    ]
+   ],
+   "attacked_top": [
+    [
+     "PLANTED",
+     "jackson 5"
+    ],
+    [
+     "European Movement Germany",
+     null
+    ],
+    [
+     "Europa-Union Deutschland",
+     "GOLD"
+    ],
+    [
+     "Theo Waigel",
+     null
+    ],
+    [
+     "Jean Paul Lehners",
+     null
+    ],
+    [
+     "Reinhard Klimmt",
+     null
+    ],
+    [
+     "Antonio López-Istúriz White",
+     null
+    ],
+    [
+     "Luisa Morgantini",
+     null
+    ],
+    [
+     "Enikő Győri",
+     null
+    ],
+    [
+     "Fatmir Besimi",
+     null
+    ]
+   ]
+  }
+ ]
+}

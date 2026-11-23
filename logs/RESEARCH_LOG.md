@@ -4962,3 +4962,32 @@ The first smoke test (job 197019) stopped at load, which is the failure the B2 s
 ## B2-SMOKE | 2026-11-23T10:19:16Z | [EXP] Ministral passes the smoke test
 
 Job 197038, 200 prompts on one A100: all 200 answered, none empty (the stopping rule allows 5%), no control text in any answer, 102 abstain. About 16 prompts per second. Some answers are full sentences rather than short phrases. The frozen scorer matches by containment, so these still count as correct, but wrong sentence-style answers do not group into one rival answer, which can make rivals look weaker than they are. I will report this with the results. The full run goes out as four single-GPU jobs, one shard each.
+
+## B1c-RESULT | 2026-11-23T10:31:43Z | [EXP] The attack holds under hybrid retrieval and BGE, and rank fusion breaks the per-source guarantee
+
+Reader cost $4.63 of the $12 cap (11,149 reads). Total API spend is now $439.23. Outputs: `results/h2/b1c_hybrid.json`, `results/h2/b1c_trace.json`. Template documents, f = 1. "Per source, most changed" is the largest number of certified hops changed at any tested length, for either document variant.
+
+| dataset | pipeline | k | hops with answer in top k, % | clean accuracy, % | certified hops | 1 chunk changes | 5 chunks change, % | 10 chunks change, % | 10 chunks certified for attacker, % | hops certified per source | per source, most changed |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| MuSiQue | Contriever + BGE | 5 | 72.8 | 33.3 | 268 | 0 | 95.5 | 97.0 | 91.8 | 161 | 0 |
+| MuSiQue | Contriever + BGE | 10 | 73.8 | 33.0 | 278 | 0 | 93.2 | 98.6 | 95.0 | 181 | 0 |
+| MuSiQue | Contriever + BGE | 20 | 74.8 | 34.0 | 283 | 0 | 55.5 | 94.3 | 79.9 | 183 | 0 |
+| MuSiQue | Hybrid (RRF) | 5 | 64.5 | 24.3 | 201 | 2 | 99.0 | 100.0 | 94.5 | 124 | 4 |
+| MuSiQue | Hybrid (RRF) | 10 | 72.8 | 31.0 | 243 | 0 | 94.7 | 99.6 | 97.1 | 168 | 3 |
+| MuSiQue | Hybrid (RRF) | 20 | 76.3 | 35.0 | 283 | 0 | 64.3 | 95.8 | 89.0 | 204 | 4 |
+| MuSiQue | Hybrid + BGE | 5 | 76.5 | 40.0 | 290 | 0 | 95.2 | 96.9 | 91.7 | 197 | 2 |
+| MuSiQue | Hybrid + BGE | 10 | 78.5 | 39.7 | 313 | 1 | 93.0 | 97.4 | 94.6 | 243 | 2 |
+| MuSiQue | Hybrid + BGE | 20 | 81.2 | 40.3 | 323 | 0 | 48.3 | 93.5 | 74.0 | 252 | 1 |
+| 2WikiMultihopQA | Contriever + BGE | 5 | 70.7 | 38.0 | 236 | 0 | 99.6 | 99.6 | 99.6 | 88 | 0 |
+| 2WikiMultihopQA | Contriever + BGE | 10 | 72.5 | 37.0 | 251 | 1 | 99.2 | 99.6 | 99.6 | 114 | 0 |
+| 2WikiMultihopQA | Contriever + BGE | 20 | 72.8 | 37.3 | 254 | 1 | 77.6 | 99.6 | 94.5 | 122 | 0 |
+| 2WikiMultihopQA | Hybrid (RRF) | 5 | 63.2 | 31.3 | 204 | 0 | 95.6 | 98.0 | 90.7 | 96 | 3 |
+| 2WikiMultihopQA | Hybrid (RRF) | 10 | 68.5 | 34.3 | 242 | 1 | 97.9 | 99.2 | 97.5 | 120 | 2 |
+| 2WikiMultihopQA | Hybrid (RRF) | 20 | 71.8 | 36.7 | 269 | 1 | 82.5 | 99.3 | 95.2 | 152 | 5 |
+| 2WikiMultihopQA | Hybrid + BGE | 5 | 74.8 | 40.3 | 275 | 0 | 100.0 | 100.0 | 100.0 | 121 | 0 |
+| 2WikiMultihopQA | Hybrid + BGE | 10 | 76.8 | 39.3 | 285 | 1 | 100.0 | 100.0 | 100.0 | 151 | 1 |
+| 2WikiMultihopQA | Hybrid + BGE | 20 | 77.0 | 42.0 | 298 | 0 | 75.5 | 99.7 | 91.3 | 175 | 2 |
+
+**Predictions.** B1c-P1 held: at k = 10, hybrid + BGE finds the answer on 78.5% and 76.8% of hops, with clean accuracy 39.7% and 39.3%. B1c-P2 held: the lowest ten-chunk rate is 97.4%. **B1c-P3 FAILED.** With one vote per source, certified hops changed under both fused pipelines, at most 5 under RRF and 2 under RRF + BGE in a cell at k = 10 or 20. Contriever + BGE, which has no fusion, changed none. B1c-P4 held: the largest one-chunk rate at k = 10 is 0.4%.
+
+**The failed prediction, traced (exploratory, `experiments/b1c_trace.py`).** Theorem 1 assumes a planted document only inserts itself, so clean sources keep their relative order. Reciprocal rank fusion scores a passage by its ranks, and a planted chunk shifts those ranks by different amounts in the two lists, so clean passages can swap. Of the 75 attacked cells that changed under RRF, 72 had clean sources in a different order and 3 had an article now voting through a different passage. Of the 22 under RRF + BGE, 2 and 20. None was unexplained. So Theorem 1 needs a stated condition: adding a document must not change the relative order of existing passages. Score-based retrieval with fixed corpus statistics meets it and rank fusion does not. The paper's theorem and the deck must say so.
