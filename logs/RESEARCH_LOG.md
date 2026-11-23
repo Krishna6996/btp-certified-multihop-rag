@@ -5354,3 +5354,22 @@ No model calls and no new runs. The deck has 61 slides, 35 in the main talk.
 **Stopping rules.** Stop and report if a pinned hash differs, or if the released code cannot run offline on Pragya. A violation of RE1-P3 or RE1-P6 is reported as a failed prediction and traced before any sentence about it is written. Thresholds, prompts and readers do not change after results are seen.
 
 **Cost.** At most 40 GPU-hours on the shared `vizanalytics.spons` allocation. No API spend.
+
+
+## RE1-AMEND-1 | 2026-11-23T23:10:28Z | [AMENDMENT] Two differences between RobustRAG's released decoding code and its paper, found before the full run
+
+**How they came up.** A smoke test ran the released decoding code end to end on the first four B-NQ questions with both readers. With Qwen it answered "I don't know" on all four. Those four questions are the only decoding outputs seen before this entry, and they stay in the population.
+
+**Difference 1, the abstention filter.** Algorithm 2 line 5 of the paper keeps a passage when Pr["I don't know"] is below gamma. The released `preprocess_input` multiplies the probabilities of the tokens after the first, so it measures Pr["don't know" | "I"]. A diagnostic on 30 questions per setting (`abstain-check`, no certificates computed) compared the filter with what each reader actually answers. For Qwen the filter dropped 509 of the 522 passages the reader answered. For Ministral it kept 298 of the 303 passages on which the reader abstained. So at the released default of 0.99 the filter does not track abstention for either reader, and Qwen is left with almost no passages.
+
+**Difference 2, the certificate.** Algorithm 4 and the text of Section IV certify on the top k - k' benign passages, because injected passages can evict the bottom k'. The released `secure_decoding_certify` takes `ab_record[:-corruption_size]`, and `ab_record` has one more entry at the end for the no-retrieval prompt. At k' = 1 the slice therefore keeps all k passages, so a certificate can rest on a passage that an injected chunk evicts.
+
+**What changes.** A second arm, `decoding-paper`, subclasses the released `DecodingAgg` and applies these two steps as the paper states them. The released file stays unchanged. The arm `decoding` remains the released code exactly. Both arms run on every item. RE1-P2, P3, P5 and P6 stand as registered and apply to the released arm. Given the diagnostic we now expect RE1-P2 to fail for Qwen, and RE1-P3 may fail for the released decoding certificate.
+
+**New predictions, for `decoding-paper`.**
+- RE1-P8. On B-NQ and B-RQA, certified accuracy for each reader is within the same bands as RE1-P2: 14.0 to 51.0 on NQ, 16.0 to 52.0 on RQA.
+- RE1-P9. One planted chunk changes no certified answer, for either reader, setting or unit.
+- RE1-P10. On A-NQ per passage, it loses at least 30% of certified answers at five chunks and at least 85% at ten, for each reader.
+- RE1-P11. With one passage per source, no certified answer changes at any m, for either reader or setting.
+
+**Writing rule.** Neither difference is called a bug in the paper or deck until its measured effect is in hand and the wording has been checked against the paper and code again. If either matters, the authors should hear about it before a public claim, and that step is Krishna's.

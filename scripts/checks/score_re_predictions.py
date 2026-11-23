@@ -85,6 +85,14 @@ def re1(R):
     out["RE1-P6"] = ("pending", "cells missing") if any(x is None for x in src) else (
         "held" if all(x[f"m{m}"]["changed"] == 0 for x in src for m in MS) else "failed", f"per source: {sum(x[f'm{m}']['changed'] for x in src for m in MS)} changed across all lengths")
     severity("RE1-P7", "plurality", 0.70)
+    band("RE1-P8", "decoding-paper", {"B-NQ": (14.0, 51.0), "B-RQA": (16.0, 52.0)})
+    paper = [g("decoding-paper", r, s, u) for r in READERS for s in ("A-NQ", "B-NQ", "B-RQA") for u in ("passage", "source")]
+    out["RE1-P9"] = ("pending", "cells missing") if any(x is None for x in paper) else (
+        "held" if all(x["m1"]["changed"] == 0 for x in paper) else "failed", f"one chunk: {sum(x['m1']['changed'] for x in paper)} changed of {sum(x['m1']['n'] for x in paper)}")
+    severity("RE1-P10", "decoding-paper", 0.30, 0.85)
+    psrc = [g("decoding-paper", r, s, "source") for r in READERS for s in ("A-NQ", "B-NQ", "B-RQA")]
+    out["RE1-P11"] = ("pending", "cells missing") if any(x is None for x in psrc) else (
+        "held" if all(x[f"m{m}"]["changed"] == 0 for x in psrc for m in MS) else "failed", f"per source: {sum(x[f'm{m}']['changed'] for x in psrc for m in MS)} changed across all lengths")
     return out
 
 

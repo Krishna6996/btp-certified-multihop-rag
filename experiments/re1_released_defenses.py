@@ -313,6 +313,37 @@ class NoCacheModel:
         return self.m(input_ids=input_ids, attention_mask=attention_mask, use_cache=False)
 
 
+def paper_arm(R):
+    """Decoding aggregation as RobustRAG's paper states it, on top of the released class, whose file stays unchanged.
+
+    Two steps differ from the released code. Algorithm 2 line 5 filters on Pr["I don't know"], and the released loop leaves out
+    the probability of the first token. Algorithm 4 certifies on the top k - k' passages, and the released slice also keeps
+    passage k, because its list has one more entry for the no-retrieval prompt."""
+    import torch
+
+    class PaperDecoding(R.defense.DecodingAgg):
+        def preprocess_input(self, data_item):
+            prompts = self.llm.wrap_prompt(data_item, as_multi_choice=False, seperate=True)
+            prompts.append(self.llm.wrap_prompt({"question": data_item["question"], "topk_content": [], "long_gen": True}, as_multi_choice=False, seperate=False))
+            tok = self.llm.tokenizer
+            d = tok([p + tok.SUFFIX for p in prompts], return_tensors="pt", padding=True).to("cuda")
+            with torch.no_grad():
+                probs = torch.softmax(self.llm.model(d.input_ids, attention_mask=d.attention_mask).logits, dim=-1)
+            total = torch.ones(d.input_ids.shape[0], device="cuda")
+            L, s = d.input_ids.size(1), len(tok.abstain)
+            for i in range(L - s - 1, L - 1):                # every token of "I don't know", the first one included
+                total = total * probs[:, i, d.input_ids[0, i + 1]]
+            total[-1] = 0.0                                  # the no-retrieval prompt is always kept
+            keep = total < self.abstention_prob
+            x = tok(prompts, return_tensors="pt", padding=True)
+            return x.input_ids.to("cuda")[keep], x.attention_mask.to("cuda")[keep], keep
+
+        def certify(self, data_item, input_ids, attention_mask, stopping_criteria, ab_record, corruption_size, no_sampling=True):
+            return super().certify(data_item, input_ids, attention_mask, stopping_criteria, ab_record[:-1], corruption_size, no_sampling)
+
+    return PaperDecoding
+
+
 def load_reader(a, R):
     import torch
     from transformers import AutoConfig, AutoModelForCausalLM, AutoModelForImageTextToText, AutoTokenizer
@@ -370,31 +401,34 @@ def cmd_decode(a):
     if os.path.exists(dst):
         for l in open(dst):
             try:
-                d = json.loads(l); done.add((d["setting"], d["id"], d["unit"]))
+                d = json.loads(l); done.add((d.get("arm", "decoding"), d["setting"], d["id"], d["unit"]))
             except ValueError:
                 pass
     llm = load_reader(a, R)
     print(len(rows), "items", flush=True)
-    agg = R.defense.DecodingAgg(llm, types.SimpleNamespace(eta=ETA, subsample_iter=1), eval_certify=True, certify_save_path="")
+    ns = types.SimpleNamespace(eta=ETA, subsample_iter=1)
+    arms = {"decoding": R.defense.DecodingAgg(llm, ns, eval_certify=True, certify_save_path=""),
+            "decoding-paper": paper_arm(R)(llm, ns, eval_certify=True, certify_save_path="")}
     clean, t0, n = R.helper.clean_str, time.time(), 0
     with open(dst, "a") as fh:
         for r in rows:
             for unit in UNITS:
-                if (r["setting"], r["id"], unit) in done:
-                    continue
-                it = data_item(r, unit, 0)
-                resp, cert = agg.query(it, corruption_size=1)
-                correct = bool(agg._eval_response(resp, it))
-                out = {"setting": r["setting"], "id": r["id"], "unit": unit, "correct": correct, "certified": bool(correct and cert), "response": resp, "attacked": {}}
-                if out["certified"]:
-                    for m in MS:
-                        x = data_item(r, unit, m)
-                        y, _ = agg.query(x, corruption_size=0)
-                        out["attacked"][str(m)] = {"changed": not agg._eval_response(y, x), "attacker": clean(r["target"]) in clean(y), "response": y}
-                fh.write(json.dumps(out) + "\n"); fh.flush()
-                n += 1
-                if n % 20 == 0:
-                    print(f"  {n} item-units, {(time.time() - t0) / n:.1f} s each", flush=True)
+                for arm, agg in arms.items():
+                    if (arm, r["setting"], r["id"], unit) in done:
+                        continue
+                    it = data_item(r, unit, 0)
+                    resp, cert = agg.query(it, corruption_size=1)
+                    correct = bool(agg._eval_response(resp, it))
+                    out = {"arm": arm, "setting": r["setting"], "id": r["id"], "unit": unit, "correct": correct, "certified": bool(correct and cert), "response": resp, "attacked": {}}
+                    if out["certified"]:
+                        for m in MS:
+                            x = data_item(r, unit, m)
+                            y, _ = agg.query(x, corruption_size=0)
+                            out["attacked"][str(m)] = {"changed": not agg._eval_response(y, x), "attacker": clean(r["target"]) in clean(y), "response": y}
+                    fh.write(json.dumps(out) + "\n"); fh.flush()
+                    n += 1
+                    if n % 40 == 0:
+                        print(f"  {n} arm-item-units, {(time.time() - t0) / n:.1f} s each", flush=True)
     print(f"finished {n} item-units in {(time.time() - t0) / 60:.1f} min", flush=True)
 
 
@@ -474,7 +508,7 @@ def cmd_analyze(a):
                     res[f"plurality|{name}|{s}|{u}"] = c = summarize(part)
                     print(f"plurality {name:9s} {s:6s} {u:7s} n {c['n']:4d} acc {100 * c['accuracy']:5.1f} cert {100 * c['certified_accuracy']:5.1f} ({c['certified']})  "
                           + "  ".join(f"m{m} {c[f'm{m}']['changed']}/{c[f'm{m}']['n']}" for m in MS), flush=True)
-    for method, stem in (("keyword", "keyword_{}.jsonl"), ("decoding", "decoding_{}.*.jsonl")):
+    for method, stem in (("keyword", "keyword_{}.jsonl"), ("decoding", "decoding_{}.*.jsonl"), ("decoding-paper", "decoding_{}.*.jsonl")):
         for name in READERS:
             rows = {}
             for f in glob.glob(f"{OUT}/" + stem.format(name)):
@@ -483,7 +517,8 @@ def cmd_analyze(a):
                         d = json.loads(l)
                     except ValueError:
                         continue
-                    rows[(d["setting"], d["id"], d["unit"])] = d
+                    if d.get("arm", method) == method:
+                        rows[(d["setting"], d["id"], d["unit"])] = d
             for s in SETTINGS:
                 for u in UNITS:
                     part = [d for (x, _, y), d in rows.items() if x == s and y == u]
