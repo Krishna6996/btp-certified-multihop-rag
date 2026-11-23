@@ -175,7 +175,7 @@ const K5 = (key) => NAMES.map((d) => { const c = D.b1d[d + "|" + key + "|k5"]["p
     T(s, x[2], { x: px + 0.15, y: 3.12, w: 2.7, h: 1.2, fontSize: 13, color: C.muted, align: "center" });
   });
   BL(s, [
-    "**The break is general.** It holds for BM25, dense retrieval and reranking" + (hasHybrid ? ", hybrid retrieval with a strong reranker" : "") + ", at k = 5, 10, 20 and 50, for template and prose documents, and for whole two-hop questions.",
+    "**The break is general.** It holds for BM25, dense retrieval and reranking" + (hasHybrid ? ", hybrid retrieval with a strong reranker" : "") + ", for three readers, at k = 5, 10, 20 and 50, for template and prose documents, and for whole two-hop questions.",
     "**The repair has conditions.** Sources must come from the full ranking, adding a document must not reorder clean passages (rank fusion can), and identities must be ones the attacker cannot write.",
     "**The price is real.** Counting correctly lowers certified coverage, from " + V.pi_mu_10 + " to " + V.di_mu_10 + " on MuSiQue and from " + V.pi_tw_10 + " to " + V.di_tw_10 + " on 2Wiki at k = 10.",
   ], { x: 0.5, y: 4.65, w: 12.33, h: 2.3, fontSize: 16 });
@@ -373,7 +373,7 @@ const K5 = (key) => NAMES.map((d) => { const c = D.b1d[d + "|" + key + "|k5"]["p
 // ---------------------------------------------------------------- 16b readers
 if (hasB2) {
   const s = slide("Result 4: the attack does not depend on the reader",
-    "So far the reader was Claude Sonnet 5. We repeated the attack with open-weight models on the same prompts, passages and planted documents. The open model is a weaker reader and abstains more often, so it holds fewer certificates. But on the answers it does certify, one document changes them just as often, and one vote per source still protects them.");
+    "So far the reader was Claude Sonnet 5. We repeated the attack with two open-weight models on the same prompts, passages and planted documents. They are weaker readers and abstain more often, so they hold fewer certificates. But on the answers they do certify, one document changes them just as often, and one vote per source still protects them.");
   const rets = [["bm25", "BM25", "BM25"], ["dense", "Contriever", "Contriever"], ["rerank", "Contriever + MiniLM", "Contriever + MiniLM reranker"]];
   const series = (d, m) => [{ name: "Claude Sonnet 5", values: rets.map((r) => pct(RET(d, 10, r[2]).changed[m])) }].concat(openReaders.map((o) => ({ name: READER[o], values: rets.map((r) => { const c = D.b2[o][d + "|" + r[0] + "|k10"]["passage|tmpl|m" + m]; return pct(c.changed / c.n); }) })));
   NAMES.forEach((d, i) => {
@@ -395,7 +395,7 @@ if (hasB2) {
     rows.push([READER[o], p1(R["MuSiQue|bm25|k10"].clean_end_to_end_accuracy) + " / " + p1(R["2WikiMultihopQA|bm25|k10"].clean_end_to_end_accuracy), R["MuSiQue|bm25|k10"].n_passage + " / " + R["2WikiMultihopQA|bm25|k10"].n_passage, p1(low), String(one), String(src)]);
   });
   TBL(s, rows.map((r, i) => r.map((c, j) => ({ text: String(c), options: { align: j ? "right" : "left" } }))), [2.3, 2.3, 2.25, 2.1, 2.05, 1.33], { y: 4.65, fontSize: 12.5, rowH: 0.36 });
-  T(s, "Same prompt, passages, rankings and planted documents. The open model abstains more, so it holds fewer certificates, but one document breaks those it holds, and one vote per source still protects them.", { x: 0.5, y: 6.25, w: 12.33, h: 0.7, fontSize: 15 });
+  T(s, "Same prompt, passages, rankings and planted documents. The open models abstain more, so they hold fewer certificates, but one document breaks those they hold, and one vote per source still protects them.", { x: 0.5, y: 6.36, w: 12.33, h: 0.62, fontSize: 14.5 });
 }
 
 // ---------------------------------------------------------------- 17 whole question
@@ -635,7 +635,7 @@ if (hasHybrid && D.trace) {
   TBL(s, [
     ["Question", "Answer from this work"],
     ["RQ1 Severity", "One 500-word document changes " + V.a5_mu_10 + " and " + V.a5_tw_10 + " of certified answers at k = 10, and a 1,000-word document gets the attacker's answer certified on " + V.c10_mu_10 + " and " + V.c10_tw_10 + "."],
-    ["RQ2 Generality", "The break holds across retrievers, depths, template and prose documents, RobustRAG's keyword defense, and whole two-hop questions."],
+    ["RQ2 Generality", "The break holds across six retrievers, three readers, four depths, template and prose documents, RobustRAG's keyword defense, and whole two-hop questions."],
     ["RQ3 Repair", "One vote per source has an exact certificate (Theorem 1). It needs the full ranking, a retriever that keeps clean passages in order, and identities the attacker cannot forge. Under those conditions no certified hop changed."],
     ["RQ4 Ceiling", "No neutral rule can beat the evidence floor. We estimate that " + V.vote3_mu + " and " + V.vote3_tw + " of questions have the three independent articles an undeniable guarantee needs."],
   ], [2.3, 10.03], { y: 1.25, fontSize: 16, rowH: 0.82 });
@@ -651,6 +651,7 @@ if (hasHybrid && D.trace) {
   if (!hasHybrid) steps.push(["Stronger retrieval", "Repeat the attack under hybrid retrieval with a BGE reranker."]);
   steps.push(
     ["Order-preserving fusion", "Replace rank fusion with a fixed score fusion, which keeps clean passages in order, and test that the per-source guarantee returns."],
+    ["Closed-pool benchmark", "Repeat the attack on the benchmarks' own paragraph pools, the setting most multi-hop RAG papers report."],
     ["Random, larger samples", "Draw a seeded random sample and grow each dataset to at least 150 questions certified on both hops at k = 10."],
     ["Deployed chunk sizes", "Re-index at about 400 words with 25% overlap and report the attack by document length in words."],
     ["A single-hop benchmark", "Add NQ over the same index, and reproduce RobustRAG's published certifiable accuracy on its released data."],
@@ -658,7 +659,7 @@ if (hasHybrid && D.trace) {
     ["More certified defenses", "Run RobustRAG's decoding aggregation and one more defense with released code under the same attack."],
     ["Nominate then corroborate", "Test whether reading the corpus for each candidate answer certifies more questions (theory note N5)."],
   );
-  TBL(s, [["Step", "Concrete action"]].concat(steps.map((x) => [{ text: x[0], options: { bold: true } }, x[1]])), [3.1, 9.23], { y: 1.25, fontSize: 15.5, rowH: 0.62 });
+  TBL(s, [["Step", "Concrete action"]].concat(steps.map((x) => [{ text: x[0], options: { bold: true } }, x[1]])), [3.1, 9.23], { y: 1.2, fontSize: 15, rowH: 0.56 });
 }
 
 // ---------------------------------------------------------------- 29 thanks

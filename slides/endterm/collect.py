@@ -226,7 +226,7 @@ def examples():
 if __name__ == "__main__":
     data = {"V": values(), "tables": {t: tex_table(t) for t in ("tab_attack", "tab_attack_qfirst", "tab_chain", "tab_sources", "tab_census", "tab_defenses", "tab_budgets", "tab_keyword", "tab_c4", "tab_denominators", "tab_predictions_new", "tab_predictions_old")},
             "charts": charts(), "ex": examples(), "levels": J("results/h2/n4_levels.json"), "b2": J("results/h2/b2_open_readers.json"),
-            "refs": J("docs/paper/references_main.json") + J("slides/endterm/refs_extra.json"), "b1d": J("results/h2/b1d_k5.json"), "b1c": J("results/h2/b1c_hybrid.json"), "trace": J("results/h2/b1c_trace.json")}
+            "refs": list({r["url"]: r for r in J("docs/paper/references_main.json") + J("slides/endterm/refs_extra.json")}.values()), "b1d": J("results/h2/b1d_k5.json"), "b1c": J("results/h2/b1c_hybrid.json"), "trace": J("results/h2/b1c_trace.json")}
     json.dump(data, open("slides/endterm/data.json", "w"), indent=1, ensure_ascii=False)
     print("values", len(data["V"]), "| tables", {k: len(v["rows"]) for k, v in data["tables"].items()})
     e = data["ex"]["hop"]

@@ -308,7 +308,7 @@ module.exports = function ({ D, V, X, CH, TB, H, NAMES, SHORT, hasB2, hasHybrid,
   // ---------------------------------------------------------------- references
   {
     const refs = D.refs.slice().sort((a, b) => a.authors.localeCompare(b.authors));
-    const perCol = 11, pages = Math.ceil(refs.length / (2 * perCol));
+    const perCol = 12, pages = Math.ceil(refs.length / (2 * perCol));
     for (let p = 0; p < pages; p++) {
       const s = slide("References" + (pages > 1 ? " (" + (p + 1) + " of " + pages + ")" : ""));
       [0, 1].forEach((c) => {

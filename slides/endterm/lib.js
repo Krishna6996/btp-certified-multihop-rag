@@ -59,6 +59,7 @@ function TBL(s, rows, colW, o) {
   const none = { type: "none" }, line = { type: "solid", pt: 0.5, color: C.rule };
   const body = rows.map((r, i) => r.map((c) => {
     const cell = c !== null && typeof c === "object" ? Object.assign({}, c) : { text: String(c) };
+    cell.text = NB(cell.text);
     cell.options = Object.assign({ fontFace: F, fontSize: size, color: C.ink, valign: "middle", border: [none, none, line, none] },
       i < head ? { bold: true, fill: { color: C.tint } } : {}, (c && c.options) || {});
     return cell;
