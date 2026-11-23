@@ -54,12 +54,15 @@ def bib_escape(s):
     return s.replace("&", "\\&")
 
 
+CORPORATE = {"BAAI", "Mistral AI", "Qwen Team", "OpenSearch Project"}      # printed whole, so natbib does not cite "(AI, 2025)"
+
+
 def write_bib():
     out = []
     for r in PV.REFS:
         names = [a.strip() for a in r["authors"].split(",") if a.strip()]
         names = ["others" if a in ("et al.", "et al") else a for a in names]
-        fields = {"author": " and ".join(bib_escape(a) for a in names), "title": "{" + bib_escape(r["title"]) + "}", "year": str(r["year"])}
+        fields = {"author": " and ".join("{" + bib_escape(a) + "}" if a in CORPORATE else bib_escape(a) for a in names), "title": "{" + bib_escape(r["title"]) + "}", "year": str(r["year"])}
         v = r["venue"]
         if v.startswith("arXiv"):
             m = re.search(r"arxiv\.org/abs/([\w.]+)", r["url"])
