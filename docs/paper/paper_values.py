@@ -378,3 +378,11 @@ if B1:
                 if ret == "rerank":
                     V[f"b1exp_{s}_{k}"] = str(x["certified_hops_exposed_through_first_stage"])
                     V[f"b1one_{s}_{k}"] = str(x["passage|tmpl|m1"]["changed"])
+
+
+# ------------------------------------------------------------------ three levels of guarantee (N4-LEVELS)
+_lev = _opt("results/h2/n4_levels.json")
+if _lev:
+    for _n, _s in (("MuSiQue", "mu"), ("2WikiMultihopQA", "tw")):
+        _x = _lev[f"{_n}|source|k10"]
+        V[f"lev_rob_{_s}"], V[f"lev_att_{_s}"], V[f"lev_und_{_s}"] = P(_x["robust"]), P(_x["attested"]), P(_x["undeniable"])
