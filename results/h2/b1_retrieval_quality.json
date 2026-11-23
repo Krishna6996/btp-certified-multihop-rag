@@ -1,0 +1,122 @@
+{
+ "MuSiQue|BM25|k10": {
+  "hops": 600,
+  "questions": 300,
+  "hop_found": 0.6633333333333333,
+  "hop_vote": 0.55,
+  "question_found": 0.43666666666666665,
+  "question_vote": 0.3,
+  "hops_with_unread_passage": 0
+ },
+ "MuSiQue|BM25|k20": {
+  "hops": 600,
+  "questions": 300,
+  "hop_found": 0.7216666666666667,
+  "hop_vote": 0.5716666666666667,
+  "question_found": 0.5166666666666667,
+  "question_vote": 0.32,
+  "hops_with_unread_passage": 0
+ },
+ "MuSiQue|Contriever|k10": {
+  "hops": 600,
+  "questions": 300,
+  "hop_found": 0.58,
+  "hop_vote": 0.475,
+  "question_found": 0.33,
+  "question_vote": 0.23333333333333334,
+  "hops_with_unread_passage": 0
+ },
+ "MuSiQue|Contriever|k20": {
+  "hops": 600,
+  "questions": 300,
+  "hop_found": 0.6516666666666666,
+  "hop_vote": 0.5333333333333333,
+  "question_found": 0.4166666666666667,
+  "question_vote": 0.29,
+  "hops_with_unread_passage": 0
+ },
+ "MuSiQue|Contriever + cross-encoder|k10": {
+  "hops": 600,
+  "questions": 300,
+  "hop_found": 0.7266666666666667,
+  "hop_vote": 0.5816666666666667,
+  "question_found": 0.51,
+  "question_vote": 0.32666666666666666,
+  "hops_with_unread_passage": 0
+ },
+ "MuSiQue|Contriever + cross-encoder|k20": {
+  "hops": 600,
+  "questions": 300,
+  "hop_found": 0.7516666666666667,
+  "hop_vote": 0.6,
+  "question_found": 0.55,
+  "question_vote": 0.3466666666666667,
+  "hops_with_unread_passage": 0
+ },
+ "2WikiMultihopQA|BM25|k10": {
+  "hops": 600,
+  "questions": 300,
+  "hop_found": 0.6366666666666667,
+  "hop_vote": 0.5416666666666666,
+  "question_found": 0.43,
+  "question_vote": 0.31333333333333335,
+  "hops_with_unread_passage": 0
+ },
+ "2WikiMultihopQA|BM25|k20": {
+  "hops": 600,
+  "questions": 300,
+  "hop_found": 0.68,
+  "hop_vote": 0.5666666666666667,
+  "question_found": 0.48,
+  "question_vote": 0.3233333333333333,
+  "hops_with_unread_passage": 0
+ },
+ "2WikiMultihopQA|Contriever|k10": {
+  "hops": 600,
+  "questions": 300,
+  "hop_found": 0.5566666666666666,
+  "hop_vote": 0.47833333333333333,
+  "question_found": 0.31666666666666665,
+  "question_vote": 0.24333333333333335,
+  "hops_with_unread_passage": 0
+ },
+ "2WikiMultihopQA|Contriever|k20": {
+  "hops": 600,
+  "questions": 300,
+  "hop_found": 0.6166666666666667,
+  "hop_vote": 0.5083333333333333,
+  "question_found": 0.38333333333333336,
+  "question_vote": 0.25666666666666665,
+  "hops_with_unread_passage": 0
+ },
+ "2WikiMultihopQA|Contriever + cross-encoder|k10": {
+  "hops": 600,
+  "questions": 300,
+  "hop_found": 0.7183333333333334,
+  "hop_vote": 0.59,
+  "question_found": 0.55,
+  "question_vote": 0.37333333333333335,
+  "hops_with_unread_passage": 0
+ },
+ "2WikiMultihopQA|Contriever + cross-encoder|k20": {
+  "hops": 600,
+  "questions": 300,
+  "hop_found": 0.7283333333333334,
+  "hop_vote": 0.595,
+  "question_found": 0.57,
+  "question_vote": 0.38,
+  "hops_with_unread_passage": 0
+ },
+ "MuSiQue|combined_pool": {
+  "hop_found_at_least": 0.8633333333333333,
+  "question_found_at_least": 0.7366666666666667,
+  "mean_candidates": 279.6433333333333,
+  "share_of_candidates_read": 0.48461731014506576
+ },
+ "2WikiMultihopQA|combined_pool": {
+  "hop_found_at_least": 0.8,
+  "question_found_at_least": 0.67,
+  "mean_candidates": 276.59166666666664,
+  "share_of_candidates_read": 0.48143773914615406
+ }
+}

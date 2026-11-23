@@ -4862,3 +4862,24 @@ Clean end-to-end accuracy: MuSiQu dense k=10 23.3%; MuSiQu dense k=20 29.0%; MuS
 **Check** (`scripts/hpc/b2_tokenizer_check.py`, 1,001 prompts spread over the export, run on Pragya). Both readers pass. No prompt text changed, no control token is spelled out as text, and nothing is over the limit (longest prompt 492 tokens for Ministral, 507 for Qwen). Qwen's tokenizer composes accents in 48 of the 1,001 prompts (e plus a combining mark becomes one character), which is the same text.
 
 **Environment.** A 40-second GPU job (196664.pragya) ran under `vizanalytics.spons` on an A100 80 GB with Python 3.14.2, torch 2.9.1 and transformers 5.24.0, and read all 167,013 prompts from the compute node.
+
+## B1-RETRIEVAL | 2026-11-23T08:42:47Z | [EXP] How much of the accuracy gap is retrieval (exploratory)
+
+**Why.** The user asked whether BM25 is the weak link. This uses saved reads only, makes no new calls, and no prediction was registered. Script `experiments/b1_retrieval_quality.py`, output `results/h2/b1_retrieval_quality.json`. It reproduces the clean accuracy of every dense and reranker cell in B1 (0 cells differ) and BM25's values in Table 1. "Found" means at least one of the top k passages gave the right answer when read alone. A question counts when the measure holds on all its hops.
+
+| dataset | retriever | k | hops found, % | hops won by the vote, % | questions found on every hop, % | clean accuracy, % |
+|---|---|---|---|---|---|---|
+| MuSiQue | BM25 | 10 | 66.3 | 55.0 | 43.7 | 30.0 |
+| MuSiQue | BM25 | 20 | 72.2 | 57.2 | 51.7 | 32.0 |
+| MuSiQue | Contriever | 10 | 58.0 | 47.5 | 33.0 | 23.3 |
+| MuSiQue | Contriever | 20 | 65.2 | 53.3 | 41.7 | 29.0 |
+| MuSiQue | Contriever + cross-encoder | 10 | 72.7 | 58.2 | 51.0 | 32.7 |
+| MuSiQue | Contriever + cross-encoder | 20 | 75.2 | 60.0 | 55.0 | 34.7 |
+| 2WikiMultihopQA | BM25 | 10 | 63.7 | 54.2 | 43.0 | 31.3 |
+| 2WikiMultihopQA | BM25 | 20 | 68.0 | 56.7 | 48.0 | 32.3 |
+| 2WikiMultihopQA | Contriever | 10 | 55.7 | 47.8 | 31.7 | 24.3 |
+| 2WikiMultihopQA | Contriever | 20 | 61.7 | 50.8 | 38.3 | 25.7 |
+| 2WikiMultihopQA | Contriever + cross-encoder | 10 | 71.8 | 59.0 | 55.0 | 37.3 |
+| 2WikiMultihopQA | Contriever + cross-encoder | 20 | 72.8 | 59.5 | 57.0 | 38.0 |
+
+**What it shows.** Retrieval is a real limit on clean accuracy. BM25's top ten holds a passage with the right answer on 66.3% of MuSiQue hops and 63.7% of 2Wiki hops, so even a perfect aggregator would reach only 43.7% and 43.0% of questions. Contriever alone is weaker than BM25 on these datasets, and the cross-encoder is the strongest of the three. Across BM25's list and Contriever's top 200 (about 280 candidates per hop) a passage with the right answer exists on at least 86.3% of MuSiQue hops and 80.0% of 2Wiki hops, and on every hop of at least 73.7% and 67.0% of questions. These are lower bounds, because only 48.5% and 48.1% of those candidates have been read, and the read ones are not a random sample. So better ranking has room to help. Nothing here tests the attack under a stronger reranker.
