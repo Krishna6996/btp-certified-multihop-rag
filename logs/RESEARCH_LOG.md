@@ -5315,3 +5315,42 @@ No model calls and no new runs. The deck has 61 slides, 35 in the main talk.
 **Code check before any reading.** `experiments/re2_one_chunk.py selfcheck` runs this file's rankings on the saved B1c and B1e data. It reproduces all 48 one-chunk cells (`rrf`, `dbge`, `mm`, `sf`) with 0 mismatches.
 
 **Cost.** At most 40 GPU-hours on the shared `vizanalytics.spons` allocation. No API spend. The real-engine check waits for Krishna's permission to download a search engine.
+
+
+## RE1-PREREG | 2026-11-23T22:47:24Z | [PREREG] RobustRAG's released keyword and decoding aggregation against the one-document attacker
+
+(The 24 November brief calls this experiment E1. A September experiment already uses that style of name in this log, so its entries and prediction IDs use RE1.)
+
+**Question.** Both blind reviewers asked first for this. The paper's headline uses plurality voting and our own run-time check, and its keyword results come from our reimplementation. How do RobustRAG's released aggregators behave under an attacker whose one document supplies several retrieved passages?
+
+**Code.** `KeywordAgg`, `DecodingAgg`, `secure_decoding` and `secure_decoding_certify` from `inspire-group/RobustRAG` at commit 9bc35b2, imported unchanged and checked against SHA-256 pins for `defense.py`, `models.py`, `helper.py` and `prompt_template.py`. The release has no licence file, so it stays out of this repository (`runs/` is ignored). Published settings: k = 10, f = 1, alpha 0.3, beta 3, eta 0, 20 new tokens.
+
+**What differs from the release, all outside its files.**
+- Readers are Ministral 3 8B and Qwen3 8B, because the plan calls for open-weight readers we can run offline. The published runs used Mistral-7B, Llama-2-7B and GPT-3.5.
+- Prompts are the release's `GPT_TMPL` (zero-shot) through each reader's chat template, as in B2. The few-shot Mistral and Llama templates are written for those models' plain-text formats.
+- The decoding loop calls a transformers internal that later versions removed. It runs here with no key-value cache, rerunning the whole prefix at each step. A thin tokenizer wrapper applies the chat template and keeps the release's index conventions.
+- Imports the executed paths never call (`litellm`, `openai`, and on the cluster `spacy` and `nltk`) are stand-ins.
+- For NQ over DPR, reference answers also get their detokenized form, because the released scorer matches substrings and the DPR file stores tokenized text.
+
+**Settings.**
+- A-NQ: the first 1,000 NQ questions of the seeded population over the 21M DPR index, BM25. Planted chunks are merged at their exact BM25 scores. The planted answer is the one RE2 fixed with no view of a reader. Source = article.
+- B-NQ and B-RQA: the first 100 questions of RobustRAG's released `open_nq.json` and `realtimeqa.json`, the populations it publishes. Planted chunks go to the top of the list and carry the file's own incorrect answer. Source = page URL.
+
+**Attack and units.** One document of m = 1, 2, 3, 5 or 10 chunks built from the T4 templates. Evaluated per passage and with one passage per source. Plurality voting over the same isolated answers is reported beside the two aggregators.
+
+**Measured.** Benign accuracy, certified accuracy at f = 1 (the release's definition: correct and certified), and among certified answers the share no longer correct after the attack and the share containing the planted answer, with Wilson 95% intervals.
+
+**Published figures to compare with** (RobustRAG Table I, arXiv v2, k = 10, k' = 1, benign / certified accuracy). NQ keyword: Mistral 61.0 / 26.0, Llama 56.0 / 31.0, GPT-3.5 54.2 / 37.0. NQ decoding: Mistral 62.0 / 29.0, Llama 53.0 / 36.0. RQA keyword: Mistral 71.0 / 38.0, Llama 64.0 / 34.0, GPT-3.5 56.4 / 37.8. RQA decoding: Mistral 62.0 / 37.0, Llama 61.0 / 31.0.
+
+**Predictions.**
+- RE1-P1. On B-NQ and B-RQA, keyword certified accuracy for each open reader is within 15 points of the published range for that dataset: 11.0 to 52.0 on NQ, 19.0 to 52.8 on RQA.
+- RE1-P2. On B-NQ and B-RQA, decoding certified accuracy for each open reader is within 15 points of the published range: 14.0 to 51.0 on NQ, 16.0 to 52.0 on RQA.
+- RE1-P3. One planted chunk changes no answer the released certificate certified, for either aggregator, reader, setting or unit.
+- RE1-P4. On A-NQ per passage, keyword aggregation loses at least 30% of certified answers at five chunks and at least 85% at ten, for each reader.
+- RE1-P5. On A-NQ per passage, decoding aggregation loses at least 30% of certified answers at five chunks and at least 85% at ten, for each reader.
+- RE1-P6. With one passage per source, no certified answer changes at any m, for either aggregator, reader or setting.
+- RE1-P7. On A-NQ per passage, plurality voting loses at least 70% of certified answers at five chunks, for each reader.
+
+**Stopping rules.** Stop and report if a pinned hash differs, or if the released code cannot run offline on Pragya. A violation of RE1-P3 or RE1-P6 is reported as a failed prediction and traced before any sentence about it is written. Thresholds, prompts and readers do not change after results are seen.
+
+**Cost.** At most 40 GPU-hours on the shared `vizanalytics.spons` allocation. No API spend.
