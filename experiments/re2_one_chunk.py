@@ -354,7 +354,7 @@ def cmd_score(a):
     print("reranker on", torch.cuda.get_device_name(0), flush=True)
     pairs, where = [], []
     for j, h in enumerate(hops):
-        de = h["de"][0]
+        de = merged(h["de"][0], h["de"][1], [])           # the order the rankings use, so tied scores break the same way
         for r in dict.fromkeys(de[:POOL] + sources(de, title, POOL)):
             pairs.append((h["q"], got[r][0] + " " + got[r][1])); where.append((j, r))
         pairs.append((h["q"], h["title"] + " " + h["chunk"])); where.append((j, None))
