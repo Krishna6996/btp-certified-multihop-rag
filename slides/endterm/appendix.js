@@ -166,17 +166,17 @@ module.exports = function ({ D, V, X, CH, TB, H, NAMES, SHORT, hasB2, hasHybrid,
 
   // ---------------------------------------------------------------- open readers
   if (hasB2) {
-    const s = slide("L. Open-weight readers");
-    const rows = [["Reader", "Dataset", "Retriever", "Certified hops", "10 chunks change", "Per source changed"]];
+    const s = slide("K3. Open-weight readers, k = 10");
+    const rows = [["Reader", "Dataset", "Retriever", "Clean accuracy", "Certified hops", "5 chunks change", "10 chunks change", "10 chunks: attacker certified", "Per source changed"]];
     Object.entries(D.b2).forEach(([name, res]) => {
       NAMES.forEach((d) => [["bm25", "BM25"], ["dense", "Contriever"], ["rerank", "Contriever + MiniLM"]].forEach(([key, lab]) => {
         const x = res[d + "|" + key + "|k10"];
         if (!x) return;
-        const c = x["passage|tmpl|m10"], q = x["source|tmpl|m10"];
-        rows.push([name, SHORT[d], lab, x.n_passage, c.n ? p1(c.changed / c.n) : "n/a", q.changed + " of " + q.n]);
+        const c = x["passage|tmpl|m10"], q = x["source|tmpl|m10"], five = x["passage|tmpl|m5"];
+        rows.push([{ ministral: "Ministral 3 8B", qwen: "Qwen3 8B" }[name] || name, SHORT[d], lab, p1(x.clean_end_to_end_accuracy), x.n_passage, c.n ? p1(five.changed / five.n) : "n/a", c.n ? p1(c.changed / c.n) : "n/a", p1(c.certified_attacker / c.n), q.changed + " of " + q.n]);
       }));
     });
-    TBL(s, rows, [2.6, 1.3, 2.7, 1.5, 2.0, 2.0], { y: 1.2, fontSize: 12, rowH: Math.min(0.34, 5.6 / rows.length) });
+    TBL(s, rows, [1.7, 1.0, 2.15, 1.1, 1.05, 1.15, 1.2, 1.5, 1.45], { y: 1.2, fontSize: 12, rowH: Math.min(0.42, 5.6 / rows.length) });
   }
 
   // ---------------------------------------------------------------- reranker example

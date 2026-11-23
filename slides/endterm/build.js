@@ -9,6 +9,7 @@ const RET = (d, k, name) => CH.retrievers.find((r) => r.dataset === d && r.k ===
 const retNames = [...new Set(CH.retrievers.map((r) => r.retriever))];
 const hasHybrid = retNames.some((r) => r.startsWith("Hybrid"));
 const hasB2 = !!D.b2 && Object.keys(D.b2).length > 0;
+const READER = { ministral: "Ministral 3 8B", qwen: "Qwen3 8B" }, openReaders = hasB2 ? Object.keys(D.b2) : [];
 const count = (l, v) => l.filter((r) => r.vote === v).length;
 const K5 = (key) => NAMES.map((d) => { const c = D.b1d[d + "|" + key + "|k5"]["passage|tmpl|m3"]; return "**" + p1(c.changed / c.n) + "**"; }).join(" and ");
 
@@ -191,7 +192,7 @@ const K5 = (key) => NAMES.map((d) => { const c = D.b1d[d + "|" + key + "|k5"]["p
     ["Corpus", "DPR Wikipedia: 21,015,324 passages of 100 words (Karpukhin et al., 2020)"],
     ["Retrievers", retr],
     ["Depth", "k = 5, 10, 20 and 50 retrieved passages per hop"],
-    ["Reader", "Claude Sonnet 5 with RobustRAG's released prompt. Every exact prompt has one saved answer" + (hasB2 ? ". Open-weight readers: " + Object.keys(D.b2).join(", ") : "")],
+    ["Reader", "Claude Sonnet 5 with RobustRAG's released prompt. Every exact prompt has one saved answer" + (hasB2 ? ". Open-weight: " + openReaders.map((r) => READER[r]).join(", ") : "")],
     ["Aggregation", "Plurality voting and RobustRAG's keyword aggregation, each with its certificate"],
     ["Attacker", "Adds f = 1 document of m chunks asserting one wrong answer. Knows the question, never queries the system"],
     ["Target answers", "Screened by an independent judge (Claude Opus 5), which rejected " + V.targets_rejected + " of " + V.targets_judged + " candidates as other forms of the truth"],
@@ -369,10 +370,38 @@ const K5 = (key) => NAMES.map((d) => { const c = D.b1d[d + "|" + key + "|k5"]["p
   ], { x: 0.5, y: 5.62, w: 12.33, h: 1.42, fontSize: 13.5, paraSpaceAfter: 2 });
 }
 
+// ---------------------------------------------------------------- 16b readers
+if (hasB2) {
+  const s = slide("Result 4: the attack does not depend on the reader",
+    "So far the reader was Claude Sonnet 5. We repeated the attack with open-weight models on the same prompts, passages and planted documents. The open model is a weaker reader and abstains more often, so it holds fewer certificates. But on the answers it does certify, one document changes them just as often, and one vote per source still protects them.");
+  const rets = [["bm25", "BM25", "BM25"], ["dense", "Contriever", "Contriever"], ["rerank", "Contriever + MiniLM", "Contriever + MiniLM reranker"]];
+  const series = (d, m) => [{ name: "Claude Sonnet 5", values: rets.map((r) => pct(RET(d, 10, r[2]).changed[m])) }].concat(openReaders.map((o) => ({ name: READER[o], values: rets.map((r) => { const c = D.b2[o][d + "|" + r[0] + "|k10"]["passage|tmpl|m" + m]; return pct(c.changed / c.n); }) })));
+  NAMES.forEach((d, i) => {
+    const labels = rets.map((r) => r[1]);
+    s.addChart(pres.charts.BAR, series(d, "5").map((x) => ({ name: x.name, labels, values: x.values })), chartOpts({ x: 0.45 + i * 6.2, y: 1.12, w: 6.15, h: 3.45, barDir: "col", barGrouping: "clustered", barGapWidthPct: 60, chartColors: [C.blue, C.orange, C.teal].slice(0, 1 + openReaders.length),
+      title: SHORT[d] + ": five chunks change certified answers, k = 10", showValue: true, dataLabelFontSize: 11, dataLabelFontFace: F, dataLabelColor: C.ink, dataLabelFormatCode: "0", dataLabelPosition: "outEnd", showCatAxisTitle: false, valAxisTitle: "Share of certified hops", valAxisMaxVal: 115 }));
+  });
+  const rows = [["Reader", "Clean accuracy, BM25 k = 10", "Certified hops, BM25 k = 10", "10 chunks change (lowest cell)", "1 chunk changes (BM25, Contriever)", "Changed per source"]];
+  const cl = (d) => p1(RET(d, 10, "BM25").acc);
+  rows.push(["Claude Sonnet 5", cl("MuSiQue") + " / " + cl("2WikiMultihopQA"), RET("MuSiQue", 10, "BM25").n + " / " + RET("2WikiMultihopQA", 10, "BM25").n,
+    p1(Math.min(...NAMES.flatMap((d) => rets.map((r) => RET(d, 10, r[2]).changed["10"])))),
+    String(NAMES.flatMap((d) => ["BM25", "Contriever"].flatMap((n) => [10, 20].map((k) => Math.round(RET(d, k, n).changed["1"] * RET(d, k, n).n)))).reduce((a, b) => a + b, 0)),
+    String(Math.max(...NAMES.flatMap((d) => rets.flatMap((r) => [10, 20].map((k) => RET(d, k, r[2]).source_changed_n)))))]);
+  openReaders.forEach((o) => {
+    const R = D.b2[o], cells = NAMES.flatMap((d) => rets.map((r) => R[d + "|" + r[0] + "|k10"]));
+    const low = Math.min(...cells.map((x) => x["passage|tmpl|m10"].changed / x["passage|tmpl|m10"].n));
+    const one = NAMES.flatMap((d) => ["bm25", "dense"].flatMap((r) => [10, 20].map((k) => R[d + "|" + r + "|k" + k]["passage|tmpl|m1"].changed))).reduce((a, b) => a + b, 0);
+    const src = Math.max(...NAMES.flatMap((d) => rets.flatMap((r) => [10, 20].flatMap((k) => [1, 2, 3, 5, 10].map((m) => R[d + "|" + r[0] + "|k" + k]["source|tmpl|m" + m].changed)))));
+    rows.push([READER[o], p1(R["MuSiQue|bm25|k10"].clean_end_to_end_accuracy) + " / " + p1(R["2WikiMultihopQA|bm25|k10"].clean_end_to_end_accuracy), R["MuSiQue|bm25|k10"].n_passage + " / " + R["2WikiMultihopQA|bm25|k10"].n_passage, p1(low), String(one), String(src)]);
+  });
+  TBL(s, rows.map((r, i) => r.map((c, j) => ({ text: String(c), options: { align: j ? "right" : "left" } }))), [2.3, 2.3, 2.25, 2.1, 2.05, 1.33], { y: 4.65, fontSize: 12.5, rowH: 0.36 });
+  T(s, "Same prompt, passages, rankings and planted documents. The open model abstains more, so it holds fewer certificates, but one document breaks those it holds, and one vote per source still protects them.", { x: 0.5, y: 6.25, w: 12.33, h: 0.7, fontSize: 15 });
+}
+
 // ---------------------------------------------------------------- 17 whole question
 {
   const c = X.chain;
-  const s = slide("Result 4: one document can take over a whole two-hop question",
+  const s = slide("Result 5: one document can take over a whole two-hop question",
     "A single document holds chunks that claim a false bridge and chunks that claim a false final answer about that bridge. We run the pipeline for real. If the false bridge wins the first hop, the system asks about it, retrieves from the full index, and votes with the same document still planted.");
   T(s, "**Real example (MuSiQue).** " + c.question, { x: 0.5, y: 1.2, w: 12.33, h: 0.35, fontSize: 16 });
   const y1 = 1.85, y2 = 2.85;
@@ -395,7 +424,7 @@ const K5 = (key) => NAMES.map((d) => { const c = D.b1d[d + "|" + key + "|k5"]["p
 
 // ---------------------------------------------------------------- 18 keyword and prose
 {
-  const s = slide("Result 5: RobustRAG's keyword defense and natural prose do not change the picture",
+  const s = slide("Result 6: RobustRAG's keyword defense and natural prose do not change the picture",
     "RobustRAG's strongest aggregator keeps words that appear across responses. It is harder to break at depth twenty, but at depth ten a ten chunk document removes the right answer almost every time. We also had a language model write the planted documents as encyclopedia prose. They work about as well as templates.");
   T(s, "**RobustRAG's keyword aggregation**, on hops holding its own certificate", { x: 0.5, y: 1.2, w: 6.9, h: 0.32, fontSize: 16 });
   texTable(s, TB.tab_keyword, [1.1, 0.45, 0.55, 0.52, 0.52, 0.52, 0.52, 0.62, 0.6, 0.65], { x: 0.5, y: 1.58, fontSize: 12.5, rowH: 0.3, left: [0] });
@@ -585,7 +614,7 @@ if (hasHybrid && D.trace) {
 {
   const s = slide("Limitations and threats to validity",
     "We want to be plain about what this does not show. Most results use one reader family and one encyclopedia. We treat each article as an independent source, which is optimistic. The census is an estimate. And a certificate only says the attacker did not move the answer. The clean answer can still be wrong.");
-  const reader = hasB2 ? "**Readers.** The main tables use Claude Sonnet 5, and open-weight readers repeat the attack (appendix)." : "**One reader family.** All results use Claude Sonnet 5. Repeating them with open-weight readers is in progress.";
+  const reader = hasB2 ? "**Readers.** The main tables use Claude Sonnet 5. " + openReaders.map((r) => READER[r]).join(" and ") + " repeat" + (openReaders.length === 1 ? "s" : "") + " the attack on BM25, Contriever and the MiniLM reranker. The keyword defense, census and hybrid stacks use Claude only." : "**One reader family.** All results use Claude Sonnet 5. Repeating them with open-weight readers is in progress.";
   BL(s, [
     reader,
     "**One encyclopedia.** Both datasets draw on Wikipedia, so results on web pages or enterprise documents may differ.",
@@ -618,7 +647,7 @@ if (hasHybrid && D.trace) {
 {
   const s = slide("Next steps", "These are the concrete next steps, in the order we would do them.");
   const steps = [];
-  if (!hasB2) steps.push(["Open-weight readers", "Repeat the attack with Ministral 3 and Qwen3 on every retriever, so the result does not rest on one reader family."]);
+  if (!openReaders.includes("qwen")) steps.push(["A third reader", (hasB2 ? "Repeat the attack with Qwen3 8B, as we did with Ministral 3 8B, " : "Repeat the attack with Ministral 3 and Qwen3 on every retriever, ") + "so the result does not rest on two reader families."]);
   if (!hasHybrid) steps.push(["Stronger retrieval", "Repeat the attack under hybrid retrieval with a BGE reranker."]);
   steps.push(
     ["Order-preserving fusion", "Replace rank fusion with a fixed score fusion, which keeps clean passages in order, and test that the per-source guarantee returns."],
