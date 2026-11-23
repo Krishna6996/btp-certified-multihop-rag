@@ -5117,3 +5117,24 @@ Output `results/h2/n1_frontier.json`. The alignment test equals the brute-force 
 2. N1F-RESULT's "at most 3.7 points" covers only the four retrievers that keep clean passages in order at k = 10. Across all six pipelines the frontier is up to 5.7 points above plurality at k = 10 and 8.3 at k = 20. For the two rank-fusion pipelines the frontier is still a valid upper limit, because an attacker who can also reorder clean passages can only shrink what is certifiable.
 
 Across all 24 cells the frontier is within 1.0 points of the evidence floor. The estimated census gap is larger than the room for better counting in every cell, on both census rows. The closest cell is 2WikiMultihopQA|bge|k20, where the census row requiring articles to state the fact is 9.7 points above the frontier and the counting room is 7.3 points. The smallest gap on the voting row is 26.4 points.
+
+## B1e-PREREG | 2026-11-23T16:55:58Z | [PLAN] Score fusion that keeps clean passages in order
+
+**Why.** B1c showed that reciprocal rank fusion breaks the condition Theorem 1 needs. A planted chunk shifts ranks, clean passages swap, and one vote per source changed 3 of 168 and 2 of 120 certified hops at k = 10. The natural repair is to add raw scores after scaling them by constants fixed before any attack, so a clean passage's score cannot depend on what was planted. Production hybrid search often scales scores per query instead (min-max over the returned list), and that scale does depend on planted chunks, so it is tested as a contrast. No fused list has been computed yet.
+
+**Protocol** (`experiments/b1e_score_fusion.py`). The same 600 questions, planted documents (template and question-first), reader (Claude Sonnet 5 at low effort with RobustRAG's prompt) and labels as B1c. Candidates are the BM25 top 100 and Contriever top 200, with the top 100 of each for the passage view, as in B1c. Every candidate gets both scores: BM25 from `FTS5Scorer`, Contriever from the same encoder, query vectors and text format as the published vectors. Three pipelines:
+1. Fixed fusion: F(p) = (b(p) - mu_b) / sd_b + (d(p) - mu_d) / sd_d, equal weights, with the four constants computed once from all clean candidates and then frozen in `runs/b1e/constants.json`.
+2. Fixed fusion + BGE: the fused top 100 reordered by BAAI/bge-reranker-v2-m3, using the B1c scores.
+3. Per-query min-max (contrast): each retriever's returned list is min-max scaled as attacked, a missing score counts as 0, and the two are added.
+
+Planted chunks enter at their exact scores. One vote per source works as in B1c, including the with-and-without-last-candidate rule for the reranked pipeline. f = 1, k = 5, 10 and 20, documents of 1, 2, 3, 5 and 10 chunks.
+
+**Checks before any reading.** BM25 rescoring must reproduce 2,000 saved BM25 scores to within 1e-6. Re-encoded passages must reproduce 2,000 saved Contriever scores to within 0.01 on at least 99% of pairs. If either fails, stop.
+
+**Predictions.** A cell needs at least 30 certified hops to count.
+- B1e-P1: with one vote per source, no certified hop changes under fixed fusion, with or without BGE, at k = 5, 10 and 20, for either document type, up to ten chunks.
+- B1e-P2: at k = 10, a ten-chunk template document changes at least 70% of passage-certified hops, for fixed fusion with and without BGE, on both datasets.
+- B1e-P3: at k = 10, fixed fusion + BGE stays within 3 points of hybrid + BGE on the share of hops with an answer-bearing passage (78.5% and 76.8%) and on clean end-to-end accuracy (39.7% and 39.3%).
+- B1e-P4: under per-query min-max, a five-chunk template document reorders clean sources on at least 25% of hops certified per source at k = 10, on both datasets. Under fixed fusion it reorders none.
+
+**Stopping rules.** Reader cost is capped at $4, and total API spend stays under $500. If the estimate is above the cap, stop and ask. GPU use is one short encoding job on `vizanalytics.spons`, inside B2's Rs 100 limit. Failed predictions are reported as they fall.

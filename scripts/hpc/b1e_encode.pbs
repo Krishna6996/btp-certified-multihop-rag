@@ -1,0 +1,14 @@
+#!/bin/bash
+# B1e: encode the BM25-only candidates with Contriever and score them against each query. Submit from ~/btp.
+#PBS -N b1e_enc
+#PBS -P vizanalytics.spons
+#PBS -q standard
+#PBS -l select=1:ncpus=4:ngpus=1:mem=48G
+#PBS -l walltime=00:40:00
+#PBS -j oe
+cd "${PBS_O_WORKDIR:-$HOME/btp}"
+source /etc/profile.d/modules.sh 2>/dev/null || true
+module load conda-2025/pytorch-gpu-2.9.1/py3.14
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false
+nvidia-smi --query-gpu=name,memory.total --format=csv,noheader
+"$HOME/btp/.venv/bin/python" experiments/b1e_score_fusion.py encode --model "$HOME/flash/btp/models/contriever" --batch "${BATCH:-128}"
