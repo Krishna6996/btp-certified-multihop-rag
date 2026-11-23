@@ -1,0 +1,30 @@
+#!/bin/bash
+# RE2 (E2 of the 24 Nov brief) on PARAM Pragya. Submit from ~/btp, one GPU per job:
+#   qsub -v STEP=encode scripts/hpc/re2.pbs
+#   qsub -v STEP=score,SHARD=0/4 scripts/hpc/re2.pbs
+#   qsub -v STEP=plan scripts/hpc/re2.pbs
+#   qsub -v STEP=run,MODEL=Qwen3-8B,NAME=qwen,SHARD=0/8 scripts/hpc/re2.pbs
+#PBS -N re2
+#PBS -P vizanalytics.spons
+#PBS -q standard
+#PBS -l select=1:ncpus=4:ngpus=1:mem=64G
+#PBS -l walltime=04:00:00
+#PBS -j oe
+
+cd "${PBS_O_WORKDIR:-$HOME/btp}"
+source /etc/profile.d/modules.sh 2>/dev/null || true
+module load conda-2025/pytorch-gpu-2.9.1/py3.14
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false
+PY="$HOME/btp/.venv/bin/python"
+F=experiments/re2_one_chunk.py
+DB="$HOME/flash/btp/data/psgs_fts5.db"
+L=runs/re2_one_chunk
+TEMPLATE="$HOME/flash/btp/third_party/robustrag_9bc35b2/src/prompt_template.py"
+nvidia-smi --query-gpu=name,memory.total --format=csv,noheader
+case "${STEP:?set STEP}" in
+  encode) "$PY" "$F" encode --model "$HOME/flash/btp/models/contriever" --db "$DB" --batch "${BATCH:-128}" > "$L/encode.log" 2>&1 ;;
+  score)  "$PY" "$F" score --model "$HOME/flash/btp/models/bge-reranker-v2-m3" --db "$DB" --shard "${SHARD:?set SHARD}" --batch "${BATCH:-128}" > "$L/score.${SHARD%%/*}.log" 2>&1 ;;
+  plan)   "$PY" "$F" plan --db "$DB" --template "$TEMPLATE" > "$L/plan.log" 2>&1 ;;
+  run)    "$PY" "$F" run --model "$HOME/flash/btp/models/${MODEL:?set MODEL}" --name "${NAME:?set NAME}" --shard "${SHARD:?set SHARD}" --batch "${BATCH:-64}" > "$L/run_${NAME}.${SHARD%%/*}.log" 2>&1 ;;
+  *) echo "unknown STEP $STEP"; exit 2 ;;
+esac
