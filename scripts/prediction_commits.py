@@ -31,6 +31,8 @@ GROUPS = [
     (["B1d-P1", "B1d-P2", "B1d-P3", "B1d-P4"], "B1c-AMEND-1 and B1d-PREREG", "B1d-RESULT"),
     (["B2-P1", "B2-P2", "B2-P3"], "B2-PREREG", "B2-RESULT-MINISTRAL"),
     (["N4-P1", "N4-P2", "N4-P3"], "N4-LEVELS-PREREG", "N4-LEVELS-RESULT"),
+    (["G1-P1"], "G1-PREREG", "G1-RESULT"),
+    (["N1F-P1", "N1F-P2"], "N1F-PREREG", "N1F-RESULT"),
 ]
 
 

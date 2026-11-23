@@ -40,5 +40,8 @@ B2-P3 & Ministral and Qwen, BM25 and Contriever: one chunk changes no certified 
 N4-P1 & Per source, k = 10: the attested share is at least the robust share & 11.0\% / 7.3\% vs 9.7\% / 6.7\% & held & \texttt{bd04edf} \\
 N4-P2 & Per source, k = 10: the undeniable share is strictly below the attested share & 4.7\% / 2.3\% & held & \texttt{bd04edf} \\
 N4-P3 & Per source, k = 10: the undeniable share is at most the census 3+ voting row & 4.7\% / 2.3\% vs 39.3\% / 26.3\% & held & \texttt{bd04edf} \\
+G1-P1 & Nominate then corroborate, k = 10: the upper estimate is at least 1.5 times per-source coverage & 1.31 / 1.20 times & \textbf{failed} & \texttt{8ed97e9} \\
+N1F-P1 & BM25, k = 10: the exact frontier is at most 1.3 times plurality coverage & 1.24 / 1.45 times & \textbf{failed} & \texttt{cfbd9d0} \\
+N1F-P2 & k = 10, four order-keeping retrievers: plurality reaches at least 70\% of the frontier & lowest 57.1\% & \textbf{failed} & \texttt{cfbd9d0} \\
 \bottomrule
 \end{tabular}

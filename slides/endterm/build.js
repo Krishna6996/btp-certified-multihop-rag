@@ -12,6 +12,12 @@ const hasB2 = !!D.b2 && Object.keys(D.b2).length > 0;
 const READER = { ministral: "Ministral 3 8B", qwen: "Qwen3 8B" }, openReaders = hasB2 ? Object.keys(D.b2) : [];
 const count = (l, v) => l.filter((r) => r.vote === v).length;
 const K5 = (key) => NAMES.map((d) => { const c = D.b1d[d + "|" + key + "|k5"]["passage|tmpl|m3"]; return "**" + p1(c.changed / c.n) + "**"; }).join(" and ");
+const FR = (d, r, k) => D.frontier[d + "|" + r + "|k" + k];
+const FR_RET = [["bm25", "BM25"], ["dense", "Contriever"], ["minilm", "Contriever + MiniLM"], ["dbge", "Contriever + BGE"], ["rrf", "Hybrid (RRF)"], ["bge", "Hybrid + BGE"]];
+const FR10 = NAMES.flatMap((d) => FR_RET.map(([r]) => FR(d, r, 10)));
+const frFloorGap = Math.max(...FR10.map((x) => x.floor_q - x.frontier_q)), frRoom = Math.max(...FR10.map((x) => x.frontier_q - x.plurality_q));
+const frBest = (d) => Math.max(...FR_RET.map(([r]) => FR(d, r, 10).frontier_q));
+const pts = (x) => (100 * x).toFixed(1);
 
 // ---------------------------------------------------------------- 1 title
 {
@@ -566,7 +572,7 @@ if (hasHybrid && D.trace) {
   T(s, "**Counting is optimal among rank-blind rules (N3).** If a rule sees only how many votes each answer has, and t leads, then some such rule certifies t if and only if the plurality margin holds:", { x: 0.5, y: 4.3, w: 12.33, h: 0.65, fontSize: 16 });
   E(s, "n3", 0.7, 5.02, 0.82);
   BL(s, [
-    "Cleverer aggregation of the same votes cannot beat counting. To certify more, a system must **read more independent sources**, trust rank or reputation, or use the reader's memory.",
+    "Rules that ignore rank cannot beat counting. A rank-aware rule can do somewhat better, up to **" + pts(frRoom) + " points** on our lists at k = 10, yet its exact limit (N1) stays within **" + pts(frFloorGap) + " point** of this floor. To certify much more, a system must **read more independent sources**, trust source reputation, or use the reader's memory.",
     "Checked against brute force on **91,743** small instances with zero mismatches (" + "k up to 7, f up to 2).",
   ], { x: 0.5, y: 5.65, w: 12.33, h: 1.35, fontSize: 15, paraSpaceAfter: 4 });
 }
@@ -610,6 +616,27 @@ if (hasHybrid && D.trace) {
   ], { x: 0.5, y: 5.35, w: 12.33, h: 1.68, fontSize: 14.5, paraSpaceAfter: 3 });
 }
 
+// ---------------------------------------------------------------- 25b the exact limit on real lists
+{
+  const [mu, tw] = NAMES;
+  const s = slide("How much more could any voting rule certify?",
+    "Theorem N1 lets us compute the most that any rule without a prior could certify from each retrieved list, so we ran it on every list. Two things stand out. The limit is almost exactly the simple floor, two independent sources for the answer near the top. And plain counting is not quite optimal, because a rank-aware rule could add up to " + pts(frRoom) + " points at depth ten. The larger gap is evidence. Even the best pipeline's lists could support at most " + p1(frBest(mu)) + " and " + p1(frBest(tw)) + " of questions, while we estimate that " + V.vote2_mu + " and " + V.vote2_tw + " have two articles in the corpus that give the right answer. For the rank-fusion pipelines the limit is an upper limit, since fusion can also reorder clean passages.");
+  const labels = ["Plurality certifies", "Exact limit of the list (N1)", "Corpus: 2+ articles state it", "Corpus: 2+ articles give it"];
+  const census = { [mu]: [V.grounded2_mu, V.vote2_mu], [tw]: [V.grounded2_tw, V.vote2_tw] };
+  const series = NAMES.map((d) => ({ name: SHORT[d], labels, values: [pct(FR(d, "bge", 10).plurality_q), pct(FR(d, "bge", 10).frontier_q), parseFloat(census[d][0]), parseFloat(census[d][1])] }));
+  s.addChart(pres.charts.BAR, series, chartOpts({ x: 0.45, y: 1.15, w: 6.7, h: 3.95, barDir: "col", barGrouping: "clustered", barGapWidthPct: 60, chartColors: [C.blue, C.orange],
+    title: "How far each level reaches (best pipeline: Hybrid + BGE, k = 10, f = 1)", titleFontSize: 13, showValue: true, dataLabelFontSize: 12, dataLabelFontFace: F, dataLabelColor: C.ink, dataLabelFormatCode: '0.0"%"', dataLabelPosition: "outEnd", valAxisMaxVal: 70, valAxisMajorUnit: 10, showCatAxisTitle: false, valAxisTitle: "% of 300 questions" }));
+  const rows = [["Retriever (k = 10)", "MuSiQue plurality", "MuSiQue limit", "2Wiki plurality", "2Wiki limit"]];
+  FR_RET.forEach(([r, name]) => rows.push([name, p1(FR(mu, r, 10).plurality_q), p1(FR(mu, r, 10).frontier_q), p1(FR(tw, r, 10).plurality_q), p1(FR(tw, r, 10).frontier_q)]));
+  TBL(s, rows, [2.13, 0.85, 0.85, 0.85, 0.85], { x: 7.3, y: 1.2, fontSize: 12.5, rowH: 0.42 });
+  T(s, "Rank-fusion rows are upper limits, because fusion can also reorder clean passages.", { x: 7.3, y: 4.5, w: 5.53, h: 0.5, fontSize: 12.5, color: C.muted });
+  BL(s, [
+    "**The exact limit (N1)** is the most any rule without a prior could certify from each retrieved list, even one that uses rank. We computed it on every list, with one vote per source.",
+    "It stays within **" + pts(frFloorGap) + " point** of the evidence floor: two sources for the answer in the top k - 1. A rank-aware rule could add at most **" + pts(frRoom) + " points** over plurality at k = 10.",
+    "The larger gap is evidence. The best pipeline's lists could support at most **" + p1(frBest(mu)) + "** and **" + p1(frBest(tw)) + "** of questions, while we estimate **" + V.vote2_mu + "** and **" + V.vote2_tw + "** have two articles in the corpus that give the right answer.",
+  ], { x: 0.5, y: 5.15, w: 12.33, h: 1.85, fontSize: 14.5, paraSpaceAfter: 3 });
+}
+
 // ---------------------------------------------------------------- 26 limitations
 {
   const s = slide("Limitations and threats to validity",
@@ -637,7 +664,7 @@ if (hasHybrid && D.trace) {
     ["RQ1 Severity", "One 500-word document changes " + V.a5_mu_10 + " and " + V.a5_tw_10 + " of certified answers at k = 10, and a 1,000-word document gets the attacker's answer certified on " + V.c10_mu_10 + " and " + V.c10_tw_10 + "."],
     ["RQ2 Generality", "The break holds across six retrievers, three readers, four depths, template and prose documents, RobustRAG's keyword defense, and whole two-hop questions."],
     ["RQ3 Repair", "One vote per source has an exact certificate (Theorem 1). It needs the full ranking, a retriever that keeps clean passages in order, and identities the attacker cannot forge. Under those conditions no certified hop changed."],
-    ["RQ4 Ceiling", "No neutral rule can beat the evidence floor. We estimate that " + V.vote3_mu + " and " + V.vote3_tw + " of questions have the three independent articles an undeniable guarantee needs."],
+    ["RQ4 Ceiling", "No neutral rule can beat the evidence floor. On our lists the exact limit reaches at most " + p1(frBest("MuSiQue")) + " and " + p1(frBest("2WikiMultihopQA")) + " of questions, while we estimate that " + V.vote2_mu + " and " + V.vote2_tw + " have two supporting articles in the corpus and " + V.vote3_mu + " and " + V.vote3_tw + " have the three an undeniable guarantee needs."],
   ], [2.3, 10.03], { y: 1.25, fontSize: 16, rowH: 0.82 });
   s.addText("A certificate is a statement about a unit. Certified RAG evaluations should state their budget in sources, test a document-level attacker, and compare what they certify with what the corpus can support.",
     { shape: pres.shapes.RECTANGLE, x: 0.5, y: 5.55, w: 12.33, h: 1.15, fill: { color: C.tint }, line: { color: C.rule, width: 0.75 }, fontFace: F, fontSize: 17, bold: true, color: C.ink, valign: "middle", margin: 10 });
@@ -657,7 +684,7 @@ if (hasHybrid && D.trace) {
     ["A single-hop benchmark", "Add NQ over the same index, and reproduce RobustRAG's published certifiable accuracy on its released data."],
     ["Human validation", "Hand-label a blind sample of 200 census judgments to measure the judge's error."],
     ["More certified defenses", "Run RobustRAG's decoding aggregation and one more defense with released code under the same attack."],
-    ["Nominate then corroborate", "Test whether reading the corpus for each candidate answer certifies more questions (theory note N5)."],
+    ["Surface more evidence", "Test whether deeper or expanded retrieval closes the gap between the exact limit and the corpus census."],
   );
   TBL(s, [["Step", "Concrete action"]].concat(steps.map((x) => [{ text: x[0], options: { bold: true } }, x[1]])), [3.1, 9.23], { y: 1.2, fontSize: 15, rowH: 0.56 });
 }

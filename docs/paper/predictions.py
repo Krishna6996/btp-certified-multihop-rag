@@ -105,6 +105,17 @@ def new_predictions():
         out.append(("N4-P2", "Per source, k = 10: the undeniable share is strictly below the attested share", f"{_both(l(MU)['undeniable'], l(TW)['undeniable'])}", all(l(n)["undeniable"] < l(n)["attested"] for n in DS)))
         ceil = {MU: float(PV.V["vote3_mu"].rstrip("%")) / 100, TW: float(PV.V["vote3_tw"].rstrip("%")) / 100}
         out.append(("N4-P3", "Per source, k = 10: the undeniable share is at most the census 3+ voting row", f"{_both(l(MU)['undeniable'], l(TW)['undeniable'])} vs {_both(ceil[MU], ceil[TW])}", all(l(n)["undeniable"] <= ceil[n] for n in DS)))
+    G1 = J("results/h2/g1_stage1.json")
+    if G1:
+        gain = {n: G1[f"{n}|k10"]["n5_upper_q"] / G1[f"{n}|k10"]["robust_q"] for n in (MU, TW)}
+        out.append(("G1-P1", "Nominate then corroborate, k = 10: the upper estimate is at least 1.5 times per-source coverage", f"{gain[MU]:.2f} / {gain[TW]:.2f} times", all(x >= 1.5 for x in gain.values())))
+    FR = J("results/h2/n1_frontier.json")
+    if FR:
+        c10 = lambda n, r: FR[f"{n}|{r}|k10"]
+        gain = {n: c10(n, "bm25")["frontier_q"] / c10(n, "bm25")["plurality_q"] for n in (MU, TW)}
+        out.append(("N1F-P1", "BM25, k = 10: the exact frontier is at most 1.3 times plurality coverage", f"{gain[MU]:.2f} / {gain[TW]:.2f} times", all(x <= 1.3 for x in gain.values())))
+        low = min(c10(n, r)["plurality_q"] / c10(n, r)["frontier_q"] for n in (MU, TW) for r in ("bm25", "dense", "minilm", "dbge"))
+        out.append(("N1F-P2", "k = 10, four order-keeping retrievers: plurality reaches at least 70% of the frontier", f"lowest {P(low)}", low >= .7))
     return out
 
 

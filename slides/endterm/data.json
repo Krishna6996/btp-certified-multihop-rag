@@ -1100,7 +1100,7 @@
   "pr_top_mu": "99.8%",
   "pr_top_tw": "100.0%",
   "pr_total": "200",
-  "pred_new": "37",
+  "pred_new": "40",
   "pred_new_held": "31",
   "pred_old": "23",
   "pred_old_before": "6",
@@ -5741,6 +5741,72 @@
      },
      {
       "t": "\\texttt{bd04edf}",
+      "span": 1
+     }
+    ],
+    [
+     {
+      "t": "G1-P1",
+      "span": 1
+     },
+     {
+      "t": "Nominate then corroborate, k = 10: the upper estimate is at least 1.5 times per-source coverage",
+      "span": 1
+     },
+     {
+      "t": "1.31 / 1.20 times",
+      "span": 1
+     },
+     {
+      "t": "\\textbf{failed}",
+      "span": 1
+     },
+     {
+      "t": "\\texttt{8ed97e9}",
+      "span": 1
+     }
+    ],
+    [
+     {
+      "t": "N1F-P1",
+      "span": 1
+     },
+     {
+      "t": "BM25, k = 10: the exact frontier is at most 1.3 times plurality coverage",
+      "span": 1
+     },
+     {
+      "t": "1.24 / 1.45 times",
+      "span": 1
+     },
+     {
+      "t": "\\textbf{failed}",
+      "span": 1
+     },
+     {
+      "t": "\\texttt{cfbd9d0}",
+      "span": 1
+     }
+    ],
+    [
+     {
+      "t": "N1F-P2",
+      "span": 1
+     },
+     {
+      "t": "k = 10, four order-keeping retrievers: plurality reaches at least 70% of the frontier",
+      "span": 1
+     },
+     {
+      "t": "lowest 57.1%",
+      "span": 1
+     },
+     {
+      "t": "\\textbf{failed}",
+      "span": 1
+     },
+     {
+      "t": "\\texttt{cfbd9d0}",
       "span": 1
      }
     ]
@@ -16556,5 +16622,317 @@
     ]
    }
   ]
+ },
+ "frontier": {
+  "MuSiQue|bm25|k10": {
+   "retriever": "BM25",
+   "keeps_order": true,
+   "questions": 300,
+   "plurality_q": 0.09666666666666666,
+   "floor_q": 0.12666666666666668,
+   "frontier_q": 0.12,
+   "plurality_h": 180,
+   "floor_h": 210,
+   "frontier_h": 204
+  },
+  "MuSiQue|bm25|k20": {
+   "retriever": "BM25",
+   "keeps_order": true,
+   "questions": 300,
+   "plurality_q": 0.13666666666666666,
+   "floor_q": 0.19666666666666666,
+   "frontier_q": 0.19333333333333333,
+   "plurality_h": 209,
+   "floor_h": 256,
+   "frontier_h": 252
+  },
+  "MuSiQue|dense|k10": {
+   "retriever": "Contriever",
+   "keeps_order": true,
+   "questions": 300,
+   "plurality_q": 0.05333333333333334,
+   "floor_q": 0.07,
+   "frontier_q": 0.07,
+   "plurality_h": 109,
+   "floor_h": 134,
+   "frontier_h": 134
+  },
+  "MuSiQue|dense|k20": {
+   "retriever": "Contriever",
+   "keeps_order": true,
+   "questions": 300,
+   "plurality_q": 0.06666666666666667,
+   "floor_q": 0.09,
+   "frontier_q": 0.09,
+   "plurality_h": 136,
+   "floor_h": 163,
+   "frontier_h": 163
+  },
+  "MuSiQue|minilm|k10": {
+   "retriever": "Contriever + MiniLM",
+   "keeps_order": true,
+   "questions": 300,
+   "plurality_q": 0.08666666666666667,
+   "floor_q": 0.12,
+   "frontier_q": 0.12,
+   "plurality_h": 162,
+   "floor_h": 191,
+   "frontier_h": 190
+  },
+  "MuSiQue|minilm|k20": {
+   "retriever": "Contriever + MiniLM",
+   "keeps_order": true,
+   "questions": 300,
+   "plurality_q": 0.11,
+   "floor_q": 0.15333333333333332,
+   "frontier_q": 0.15,
+   "plurality_h": 176,
+   "floor_h": 217,
+   "frontier_h": 216
+  },
+  "MuSiQue|dbge|k10": {
+   "retriever": "Contriever + BGE",
+   "keeps_order": true,
+   "questions": 300,
+   "plurality_q": 0.10333333333333333,
+   "floor_q": 0.15,
+   "frontier_q": 0.14,
+   "plurality_h": 181,
+   "floor_h": 218,
+   "frontier_h": 214
+  },
+  "MuSiQue|dbge|k20": {
+   "retriever": "Contriever + BGE",
+   "keeps_order": true,
+   "questions": 300,
+   "plurality_q": 0.11333333333333333,
+   "floor_q": 0.16333333333333333,
+   "frontier_q": 0.15666666666666668,
+   "plurality_h": 183,
+   "floor_h": 226,
+   "frontier_h": 223
+  },
+  "MuSiQue|rrf|k10": {
+   "retriever": "Hybrid (RRF)",
+   "keeps_order": false,
+   "questions": 300,
+   "plurality_q": 0.08,
+   "floor_q": 0.12,
+   "frontier_q": 0.12,
+   "plurality_h": 168,
+   "floor_h": 212,
+   "frontier_h": 210
+  },
+  "MuSiQue|rrf|k20": {
+   "retriever": "Hybrid (RRF)",
+   "keeps_order": false,
+   "questions": 300,
+   "plurality_q": 0.13,
+   "floor_q": 0.19333333333333333,
+   "frontier_q": 0.19333333333333333,
+   "plurality_h": 204,
+   "floor_h": 259,
+   "frontier_h": 257
+  },
+  "MuSiQue|bge|k10": {
+   "retriever": "Hybrid + BGE",
+   "keeps_order": false,
+   "questions": 300,
+   "plurality_q": 0.16,
+   "floor_q": 0.22333333333333333,
+   "frontier_q": 0.21666666666666667,
+   "plurality_h": 243,
+   "floor_h": 290,
+   "frontier_h": 287
+  },
+  "MuSiQue|bge|k20": {
+   "retriever": "Hybrid + BGE",
+   "keeps_order": false,
+   "questions": 300,
+   "plurality_q": 0.18333333333333332,
+   "floor_q": 0.2733333333333333,
+   "frontier_q": 0.26666666666666666,
+   "plurality_h": 252,
+   "floor_h": 312,
+   "frontier_h": 309
+  },
+  "2WikiMultihopQA|bm25|k10": {
+   "retriever": "BM25",
+   "keeps_order": true,
+   "questions": 300,
+   "plurality_q": 0.06666666666666667,
+   "floor_q": 0.09666666666666666,
+   "frontier_q": 0.09666666666666666,
+   "plurality_h": 147,
+   "floor_h": 175,
+   "frontier_h": 175
+  },
+  "2WikiMultihopQA|bm25|k20": {
+   "retriever": "BM25",
+   "keeps_order": true,
+   "questions": 300,
+   "plurality_q": 0.07333333333333333,
+   "floor_q": 0.13666666666666666,
+   "frontier_q": 0.13666666666666666,
+   "plurality_h": 155,
+   "floor_h": 205,
+   "frontier_h": 205
+  },
+  "2WikiMultihopQA|dense|k10": {
+   "retriever": "Contriever",
+   "keeps_order": true,
+   "questions": 300,
+   "plurality_q": 0.013333333333333334,
+   "floor_q": 0.016666666666666666,
+   "frontier_q": 0.013333333333333334,
+   "plurality_h": 68,
+   "floor_h": 77,
+   "frontier_h": 74
+  },
+  "2WikiMultihopQA|dense|k20": {
+   "retriever": "Contriever",
+   "keeps_order": true,
+   "questions": 300,
+   "plurality_q": 0.02666666666666667,
+   "floor_q": 0.03666666666666667,
+   "frontier_q": 0.03333333333333333,
+   "plurality_h": 85,
+   "floor_h": 109,
+   "frontier_h": 106
+  },
+  "2WikiMultihopQA|minilm|k10": {
+   "retriever": "Contriever + MiniLM",
+   "keeps_order": true,
+   "questions": 300,
+   "plurality_q": 0.04,
+   "floor_q": 0.06666666666666667,
+   "frontier_q": 0.06333333333333334,
+   "plurality_h": 112,
+   "floor_h": 137,
+   "frontier_h": 136
+  },
+  "2WikiMultihopQA|minilm|k20": {
+   "retriever": "Contriever + MiniLM",
+   "keeps_order": true,
+   "questions": 300,
+   "plurality_q": 0.03666666666666667,
+   "floor_q": 0.08666666666666667,
+   "frontier_q": 0.08333333333333333,
+   "plurality_h": 121,
+   "floor_h": 158,
+   "frontier_h": 157
+  },
+  "2WikiMultihopQA|dbge|k10": {
+   "retriever": "Contriever + BGE",
+   "keeps_order": true,
+   "questions": 300,
+   "plurality_q": 0.04,
+   "floor_q": 0.07333333333333333,
+   "frontier_q": 0.07,
+   "plurality_h": 114,
+   "floor_h": 146,
+   "frontier_h": 144
+  },
+  "2WikiMultihopQA|dbge|k20": {
+   "retriever": "Contriever + BGE",
+   "keeps_order": true,
+   "questions": 300,
+   "plurality_q": 0.043333333333333335,
+   "floor_q": 0.10333333333333333,
+   "frontier_q": 0.10333333333333333,
+   "plurality_h": 122,
+   "floor_h": 166,
+   "frontier_h": 166
+  },
+  "2WikiMultihopQA|rrf|k10": {
+   "retriever": "Hybrid (RRF)",
+   "keeps_order": false,
+   "questions": 300,
+   "plurality_q": 0.04,
+   "floor_q": 0.06333333333333334,
+   "frontier_q": 0.06333333333333334,
+   "plurality_h": 120,
+   "floor_h": 149,
+   "frontier_h": 148
+  },
+  "2WikiMultihopQA|rrf|k20": {
+   "retriever": "Hybrid (RRF)",
+   "keeps_order": false,
+   "questions": 300,
+   "plurality_q": 0.07,
+   "floor_q": 0.09666666666666666,
+   "frontier_q": 0.09666666666666666,
+   "plurality_h": 152,
+   "floor_h": 191,
+   "frontier_h": 191
+  },
+  "2WikiMultihopQA|bge|k10": {
+   "retriever": "Hybrid + BGE",
+   "keeps_order": false,
+   "questions": 300,
+   "plurality_q": 0.06,
+   "floor_q": 0.11,
+   "frontier_q": 0.11,
+   "plurality_h": 151,
+   "floor_h": 193,
+   "frontier_h": 193
+  },
+  "2WikiMultihopQA|bge|k20": {
+   "retriever": "Hybrid + BGE",
+   "keeps_order": false,
+   "questions": 300,
+   "plurality_q": 0.08,
+   "floor_q": 0.15666666666666668,
+   "frontier_q": 0.15333333333333332,
+   "plurality_h": 175,
+   "floor_h": 228,
+   "frontier_h": 227
+  }
+ },
+ "g1": {
+  "MuSiQue|k10": {
+   "questions": 300,
+   "hops": 600,
+   "robust_q": 0.09666666666666666,
+   "nominated_q": 0.12666666666666668,
+   "n5_upper_q": 0.12666666666666668,
+   "robust_h": 180,
+   "nominated_h": 210,
+   "n5_upper_h": 204,
+   "rival_pools_to_read": 136
+  },
+  "MuSiQue|k20": {
+   "questions": 300,
+   "hops": 600,
+   "robust_q": 0.13666666666666666,
+   "nominated_q": 0.19666666666666666,
+   "n5_upper_q": 0.18333333333333332,
+   "robust_h": 209,
+   "nominated_h": 256,
+   "n5_upper_h": 239,
+   "rival_pools_to_read": 273
+  },
+  "2WikiMultihopQA|k10": {
+   "questions": 300,
+   "hops": 600,
+   "robust_q": 0.06666666666666667,
+   "nominated_q": 0.09666666666666666,
+   "n5_upper_q": 0.08,
+   "robust_h": 147,
+   "nominated_h": 175,
+   "n5_upper_h": 157,
+   "rival_pools_to_read": 90
+  },
+  "2WikiMultihopQA|k20": {
+   "questions": 300,
+   "hops": 600,
+   "robust_q": 0.07333333333333333,
+   "nominated_q": 0.13666666666666666,
+   "n5_upper_q": 0.08666666666666667,
+   "robust_h": 155,
+   "nominated_h": 205,
+   "n5_upper_h": 173,
+   "rival_pools_to_read": 193
+  }
  }
 }

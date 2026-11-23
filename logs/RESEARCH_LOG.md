@@ -5109,3 +5109,11 @@ Output `results/h2/n1_frontier.json`. The alignment test equals the brute-force 
 **Predictions.** N1F-P1 FAILED: under BM25 at k = 10 the frontier is 1.24 times plurality on MuSiQue and 1.45 times on 2Wiki, against a limit of 1.3. N1F-P2 FAILED: plurality reaches under 70% of the frontier in 3 of 8 cells (2Wiki bm25 69.0%; 2Wiki minilm 63.2%; 2Wiki dbge 57.1%). So in relative terms a rank-aware rule could certify noticeably more than plurality on some lists.
 
 **Reading.** In absolute terms the room is small. Across the four retrievers that keep clean passages in order at k = 10, the frontier is at most 3.7 points above plurality, and it reaches at most 14.0% of MuSiQue and 9.7% of 2Wiki questions. The census finds two articles giving the right answer on both hops for 59.7% and 41.7% of questions (44.7% and 25.0% if the articles must state the fact). The frontier is a per-list limit that no single rule need reach, and the census is a necessary condition, so the distance between them is an upper bound on what better retrieval could unlock.
+
+## N1F-NOTE | 2026-11-23T16:37:05Z | [NOTE] Two corrections to how N1F-RESULT reads
+
+1. N1F-RESULT calls the distance to the census an upper bound on what better retrieval could unlock. That is too strong. The census is an estimate: it inherits the recall of its candidate rule and a judge not yet validated against human labels. The paper must call this an estimated gap.
+
+2. N1F-RESULT's "at most 3.7 points" covers only the four retrievers that keep clean passages in order at k = 10. Across all six pipelines the frontier is up to 5.7 points above plurality at k = 10 and 8.3 at k = 20. For the two rank-fusion pipelines the frontier is still a valid upper limit, because an attacker who can also reorder clean passages can only shrink what is certifiable.
+
+Across all 24 cells the frontier is within 1.0 points of the evidence floor. The estimated census gap is larger than the room for better counting in every cell, on both census rows. The closest cell is 2WikiMultihopQA|bge|k20, where the census row requiring articles to state the fact is 9.7 points above the frontier and the counting room is 7.3 points. The smallest gap on the voting row is 26.4 points.

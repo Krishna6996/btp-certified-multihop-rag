@@ -478,5 +478,29 @@
   "result_entry": "N4-LEVELS-RESULT",
   "result_commit": "ad4a635",
   "committed_before_result": true
+ },
+ "G1-P1": {
+  "entry": "G1-PREREG",
+  "commit": "8ed97e9",
+  "date": "2026-11-23",
+  "result_entry": "G1-RESULT",
+  "result_commit": "ae9dcad",
+  "committed_before_result": true
+ },
+ "N1F-P1": {
+  "entry": "N1F-PREREG",
+  "commit": "cfbd9d0",
+  "date": "2026-11-23",
+  "result_entry": "N1F-RESULT",
+  "result_commit": "02ced71",
+  "committed_before_result": true
+ },
+ "N1F-P2": {
+  "entry": "N1F-PREREG",
+  "commit": "cfbd9d0",
+  "date": "2026-11-23",
+  "result_entry": "N1F-RESULT",
+  "result_commit": "02ced71",
+  "committed_before_result": true
  }
 }

@@ -103,7 +103,9 @@ module.exports = function ({ D, V, X, CH, TB, H, NAMES, SHORT, hasB2, hasHybrid,
   }
   {
     const s = slide("G. N5 and N6: reading more sources, and capping chunks");
-    T(s, "**N5, nominate then corroborate (proved, not yet tested on real data).**", { x: 0.5, y: 1.2, w: 12.33, h: 0.32, fontSize: 16.5 });
+    const g1 = (d) => D.g1[d + "|k10"];
+    T(s, "**N5, nominate then corroborate (proved, but below its gate on real lists).**", { x: 0.5, y: 1.2, w: 12.33, h: 0.32, fontSize: 16.5 });
+    T(s, "**Real-data gate.** An upper estimate of N5 reaches " + p1(g1("MuSiQue").n5_upper_q) + " and " + p1(g1("2WikiMultihopQA").n5_upper_q) + " of questions at k = 10, which is " + (g1("MuSiQue").n5_upper_q / g1("MuSiQue").robust_q).toFixed(2) + " and " + (g1("2WikiMultihopQA").n5_upper_q / g1("2WikiMultihopQA").robust_q).toFixed(2) + " times one vote per source. It needed 1.5, so N5 stays future work.", { x: 7.72, y: 3.12, w: 5.11, h: 0.72, fontSize: 12.5 });
     BL(s, [
       "Round 1: the top k sources vote, and an answer needs f + 1 votes to become a candidate.",
       "Round 2: for each candidate, read every source in the corpus that matches the question's subject and the candidate, one vote per source. Return the candidate with strictly the most votes.",
@@ -265,7 +267,7 @@ module.exports = function ({ D, V, X, CH, TB, H, NAMES, SHORT, hasB2, hasHybrid,
     const rows = [["ID", "Prediction", "Measured (MuSiQue / 2Wiki)"]];
     TB.tab_predictions_old.rows.filter(Boolean).forEach((r) => { if (clean(r[5].t) === "failed") rows.push([r[0].t, r[1].t, r[4].t]); });
     TB.tab_predictions_new.rows.filter(Boolean).forEach((r) => { if (clean(r[3].t) === "failed") rows.push([r[0].t, r[1].t, r[2].t]); });
-    TBL(s, rows, [1.0, 7.9, 3.43], { y: 1.75, fontSize: 12.5, rowH: 0.48 });
+    TBL(s, rows, [1.0, 7.9, 3.43], { y: 1.75, fontSize: 12.5, rowH: Math.min(0.48, 5.05 / rows.length) });
     const heldNew = Number(V.pred_new_held), nNew = Number(V.pred_new), failedOld = rows.length - 1 - (nNew - heldNew), nOld = Number(V.pred_old);
     T(s, "**" + (nOld - failedOld + heldNew) + " of " + (nOld + nNew) + " predictions held** after the corrections. For " + V.pred_old_same + " of the first " + nOld + ", the prediction and its result entered the repository in one commit, so only the log's timestamp supports the order.", { x: 0.5, y: 1.15, w: 12.33, h: 0.55, fontSize: 15 });
   }
