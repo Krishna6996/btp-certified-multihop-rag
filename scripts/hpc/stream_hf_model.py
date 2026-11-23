@@ -12,12 +12,20 @@ Needs the shared SSH connection described in scripts/hpc/sync_to_padum.sh.
     python3 scripts/hpc/stream_hf_model.py Qwen/Qwen3-8B [more repos ...]
     python3 scripts/hpc/stream_hf_model.py --list REPO ...     # sizes only, nothing transferred
 """
-import json, os, shlex, subprocess, sys, time, urllib.request
+import hashlib, json, os, queue, shlex, subprocess, sys, threading, time, urllib.request
 
 USER = os.environ.get("HPC_USER", "ee3230213")
 HOST = os.environ.get("HPC_HOST", "hpc.iitd.ac.in")       # HPC_HOST=pragya.iitd.ac.in for PARAM Pragya
 SCRATCH = os.environ.get("HPC_MODELS", f"/scratch/ee/btech/{USER}/btp/models")       # Pragya: ~/flash/btp/models, as an absolute path
-SSH = ["ssh", "-o", f"ControlPath={os.path.expanduser('~')}/.ssh/cm-{USER}@{HOST}:22", "-o", "BatchMode=yes", f"{USER}@{HOST}"]
+KEY = os.environ.get("HPC_KEY")                            # with a key, transfers run in parallel and reconnect by themselves
+PARALLEL = int(os.environ.get("HPC_PARALLEL", "1"))
+PIECE = 16 * 1024 * 1024
+STATE = "runs/b2_open/stream_state"
+if KEY:
+    SSH = ["ssh", "-i", KEY, "-o", "IdentitiesOnly=yes", "-o", "BatchMode=yes", "-o", "ConnectTimeout=20", "-o", "ServerAliveInterval=30",
+           "-o", "ControlMaster=no", "-o", "ControlPath=none", f"{USER}@{HOST}"]
+else:
+    SSH = ["ssh", "-o", f"ControlPath={os.path.expanduser('~')}/.ssh/cm-{USER}@{HOST}:22", "-o", "BatchMode=yes", f"{USER}@{HOST}"]
 SKIP = (".gitattributes",)
 LIST_ONLY = "--list" in sys.argv
 
@@ -42,10 +50,61 @@ def wanted(sib):
 
 
 def remote(cmd, check=True):
-    r = subprocess.run(SSH + [cmd], capture_output=True, text=True)
+    for _ in range(720 if KEY else 1):                      # with a key, wait out a network drop for up to 12 hours
+        r = subprocess.run(SSH + [cmd], capture_output=True, text=True)
+        if r.returncode != 255 or not KEY:
+            break
+        time.sleep(60)
     if check and r.returncode != 0:
         raise RuntimeError(f"remote command failed: {cmd}\n{r.stderr}")
     return r.stdout.strip()
+
+
+def put_parallel(url, qpath, size, name):
+    """Copy one file in 16 MB pieces over several connections. Finished pieces are remembered, so a stop loses little."""
+    os.makedirs(STATE, exist_ok=True)
+    sf = os.path.join(STATE, hashlib.sha256(qpath.encode()).hexdigest()[:16] + ".json")
+    total = (size + PIECE - 1) // PIECE
+    if os.path.exists(sf):
+        done = set(json.load(open(sf)))
+    else:
+        have = int(remote(f"stat -c %s {qpath}.part 2>/dev/null || echo 0", check=False) or 0)
+        done = set(range(min(have // PIECE, total))) if have <= size else set()      # an earlier sequential copy wrote these in order
+    remote(f"touch {qpath}.part && truncate -s {size} {qpath}.part")
+    json.dump(sorted(done), open(sf, "w"))
+    todo = queue.Queue()
+    for i in range(total):
+        if i not in done:
+            todo.put(i)
+    lock, t0, n0 = threading.Lock(), time.time(), len(done)
+
+    def work():
+        while True:
+            try:
+                i = todo.get_nowait()
+            except queue.Empty:
+                return
+            a, b = i * PIECE, min(size, (i + 1) * PIECE) - 1
+            while True:
+                cur = subprocess.Popen(["curl", "-sSL", "--fail", "--retry", "3", "--speed-limit", "1000", "--speed-time", "120", "-r", f"{a}-{b}", url], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+                put = subprocess.run(SSH + [f"dd of={qpath}.part bs=1M iflag=fullblock oflag=seek_bytes seek={a} conv=notrunc status=none"], stdin=cur.stdout, stderr=subprocess.DEVNULL)
+                cur.stdout.close()
+                cur.wait()
+                if cur.returncode == 0 and put.returncode == 0:
+                    break
+                time.sleep(20)
+            with lock:
+                done.add(i)
+                json.dump(sorted(done), open(sf, "w"))
+                if len(done) % 8 == 0 or len(done) == total:
+                    rate = (len(done) - n0) * PIECE / 1e6 / max(1, time.time() - t0)
+                    print(f"    {name}: {len(done)}/{total} pieces, {rate:.2f} MB/s", flush=True)
+
+    ts = [threading.Thread(target=work, daemon=True) for _ in range(PARALLEL)]
+    [t.start() for t in ts]
+    [t.join() for t in ts]
+    remote(f"mv {qpath}.part {qpath}")
+    return sf
 
 
 def main(repo):
@@ -76,6 +135,14 @@ def main(repo):
             print(f"  ok already: {f}", flush=True)
             continue
         url = f"https://huggingface.co/{repo}/resolve/{rev}/{f}"
+        if KEY and PARALLEL > 1 and size > PIECE:
+            sf = put_parallel(url, path, size, f)
+            if not ok():
+                remote(f"rm -f {path}"); os.remove(sf)
+                sys.exit(f"CHECKSUM FAILED for {f}: rerun this command to fetch it again")
+            os.remove(sf)
+            print(f"  done: {f} ({size / 1e9:.2f} GB, checksum verified)", flush=True)
+            continue
         for attempt in range(1, 31):                          # a dropped connection resumes from the bytes already on the cluster
             t0 = time.time()
             offset = int(remote(f"stat -c %s {path}.part 2>/dev/null || echo 0", check=False) or 0)
