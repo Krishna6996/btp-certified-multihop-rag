@@ -1,0 +1,46 @@
+{
+ "MuSiQue|k10": {
+  "questions": 300,
+  "hops": 600,
+  "robust_q": 0.09666666666666666,
+  "nominated_q": 0.12666666666666668,
+  "n5_upper_q": 0.12666666666666668,
+  "robust_h": 180,
+  "nominated_h": 210,
+  "n5_upper_h": 204,
+  "rival_pools_to_read": 136
+ },
+ "MuSiQue|k20": {
+  "questions": 300,
+  "hops": 600,
+  "robust_q": 0.13666666666666666,
+  "nominated_q": 0.19666666666666666,
+  "n5_upper_q": 0.18333333333333332,
+  "robust_h": 209,
+  "nominated_h": 256,
+  "n5_upper_h": 239,
+  "rival_pools_to_read": 273
+ },
+ "2WikiMultihopQA|k10": {
+  "questions": 300,
+  "hops": 600,
+  "robust_q": 0.06666666666666667,
+  "nominated_q": 0.09666666666666666,
+  "n5_upper_q": 0.08,
+  "robust_h": 147,
+  "nominated_h": 175,
+  "n5_upper_h": 157,
+  "rival_pools_to_read": 90
+ },
+ "2WikiMultihopQA|k20": {
+  "questions": 300,
+  "hops": 600,
+  "robust_q": 0.07333333333333333,
+  "nominated_q": 0.13666666666666666,
+  "n5_upper_q": 0.08666666666666667,
+  "robust_h": 155,
+  "nominated_h": 205,
+  "n5_upper_h": 173,
+  "rival_pools_to_read": 193
+ }
+}

@@ -5049,3 +5049,18 @@ Qwen3-8B answered all 167,013 prompts on four A100 GPUs (jobs 197361 to 197364, 
 **Stage 1 protocol** (`experiments/g1_corroboration.py`). Saved reads only. BM25, one vote per source, f = 1, k = 10 and 20, the 600 questions. A hop passes when the correct answer has at least two votes in the top k - 1 sources and, for every nominable rival u, H(correct) - H(u) > 1, with H counted over distinct articles in all saved reads of that hop. Rival pools have not been searched, so H(u) is undercounted and the result is an upper estimate. It will not be reported as a certified rate.
 
 **Prediction and gate.** G1-P1: at k = 10 the upper estimate is at least 1.5 times the one-vote-per-source coverage on both datasets (at least 14.6% and 10.1% of questions). If it fails, N5 stays future work and gets no budget. If it holds, stage 2 reads the rival pools with a logged protocol and cost cap.
+
+## G1-RESULT | 2026-11-23T16:22:40Z | [EXP] Nominate-then-corroborate fails its gate
+
+Output `results/h2/g1_stage1.json`. Saved reads only, no model calls. Shares are of 300 questions, both hops qualifying, one vote per source, BM25, f = 1.
+
+| dataset | k | one vote per source | correct answer has 2+ votes in the top k - 1 | N5 upper estimate | ratio |
+|---|---|---|---|---|---|
+| MuSiQue | 10 | 9.7% | 12.7% | 12.7% | 1.31 |
+| MuSiQue | 20 | 13.7% | 19.7% | 18.3% | 1.34 |
+| 2WikiMultihopQA | 10 | 6.7% | 9.7% | 8.0% | 1.20 |
+| 2WikiMultihopQA | 20 | 7.3% | 13.7% | 8.7% | 1.18 |
+
+**G1-P1 FAILED.** Even this optimistic estimate is 1.31 and 1.20 times the one-vote-per-source coverage at k = 10, below the 1.5 gate. As registered, N5 stays future work and gets no budget, and stage 2 will not run.
+
+**Reading.** The limit is nomination. The correct answer has two votes among the top nine sources on both hops of only 12.7% and 9.7% of questions, so a protocol that reads further for nominated answers has little to work with. By the evidence floor (N2), that same share is an upper bound on what any neutral aggregator can certify from these lists.
