@@ -5158,7 +5158,7 @@ B1f-PREREG gave 21,100 and 56,687 unique paragraphs, counted before whitespace w
 
 ## B1e-RESULT | 2026-11-23T17:21:11Z | [EXP] Fixed score fusion restores the per-source guarantee at no retrieval cost, and per-query min-max breaks it
 
-Output \`results/h2/b1e_fusion.json\`. Reader cost \$1.43 (3,528 reads). Both checks passed before reading: BM25 rescoring reproduced 2,000 saved scores to within 1.4e-14, and re-encoded passages reproduced 2,000 saved Contriever scores to within 0.0007. The frozen constants are in \`runs/b1e/constants.json\`. They come from clean scores only, with no labels.
+Output `results/h2/b1e_fusion.json`. Reader cost $1.43 (3,528 reads). Both checks passed before reading: BM25 rescoring reproduced 2,000 saved scores to within 1.4e-14, and re-encoded passages reproduced 2,000 saved Contriever scores to within 0.0007. The frozen constants are in `runs/b1e/constants.json`. They come from clean scores only, with no labels.
 
 At k = 10, f = 1, template documents. "10 chunks change" is per passage. "Changed" is hops certified per source that a ten-chunk document changes. "Order moved" is certified hops whose clean sources were reordered by a five-chunk document.
 
