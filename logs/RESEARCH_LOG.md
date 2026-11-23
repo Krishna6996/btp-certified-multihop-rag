@@ -4908,3 +4908,20 @@ Clean end-to-end accuracy: MuSiQu dense k=10 23.3%; MuSiQu dense k=20 29.0%; MuS
 - N4-P1: per source at k = 10, attested is at least robust on both datasets.
 - N4-P2: per source at k = 10, undeniable is strictly below attested on both datasets.
 - N4-P3: per source at k = 10, undeniable is at most the census 3+ voting row (39.3% and 26.3%), the ceiling the theory implies.
+
+## N4-LEVELS-RESULT | 2026-11-23T09:09:45Z | [EXP] Three levels of guarantee on real votes
+
+Output `results/h2/n4_levels.json`. No model calls. The attestation rule equals the brute-force definition on all 5,440 lists up to k = 5. Shares are of 300 questions, with both hops at that level.
+
+| dataset | votes | k | robust | attested | undeniable |
+|---|---|---|---|---|---|
+| MuSiQue | passage | 10 | 14.0% | 14.7% | 7.7% |
+| MuSiQue | passage | 20 | 17.0% | 17.0% | 11.0% |
+| MuSiQue | source | 10 | 9.7% | 11.0% | 4.7% |
+| MuSiQue | source | 20 | 13.7% | 13.7% | 8.3% |
+| 2WikiMultihopQA | passage | 10 | 18.3% | 19.7% | 7.3% |
+| 2WikiMultihopQA | passage | 20 | 22.0% | 21.7% | 10.0% |
+| 2WikiMultihopQA | source | 10 | 6.7% | 7.3% | 2.3% |
+| 2WikiMultihopQA | source | 20 | 7.3% | 7.0% | 2.7% |
+
+**Predictions.** N4-P1 held: per source at k = 10, attested is 11.0% and 7.3% against robust 9.7% and 6.7%. N4-P2 held: undeniable is 4.7% and 2.3%. N4-P3 held: both are far below the census 3+ row. At k = 20 attested can fall just below robust (2Wiki per source, 7.0% against 7.3%), because neither level contains the other. The undeniable shares per source equal the edit-certified shares in Table 4 at k = 10, as the theory expects. So the paper's sentence that a run-time guarantee needs three sources describes only the undeniable level.

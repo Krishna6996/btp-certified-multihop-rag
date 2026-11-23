@@ -1,0 +1,170 @@
+{
+ "MuSiQue|passage|k10": {
+  "questions": 300,
+  "robust": 0.14,
+  "robust_ci": [
+   0.1052707698510638,
+   0.18383249974730587
+  ],
+  "robust_hops": 234,
+  "attested": 0.14666666666666667,
+  "attested_ci": [
+   0.11110461424509804,
+   0.19116340961996847
+  ],
+  "attested_hops": 240,
+  "undeniable": 0.07666666666666666,
+  "undeniable_ci": [
+   0.05162723750301175,
+   0.11241086656173778
+  ],
+  "undeniable_hops": 159
+ },
+ "MuSiQue|passage|k20": {
+  "questions": 300,
+  "robust": 0.17,
+  "robust_ci": [
+   0.13172947235659208,
+   0.21661519144191346
+  ],
+  "robust_hops": 262,
+  "attested": 0.17,
+  "attested_ci": [
+   0.13172947235659208,
+   0.21661519144191346
+  ],
+  "attested_hops": 265,
+  "undeniable": 0.11,
+  "undeniable_ci": [
+   0.07940480726853252,
+   0.1504570681297013
+  ],
+  "undeniable_hops": 199
+ },
+ "MuSiQue|source|k10": {
+  "questions": 300,
+  "robust": 0.09666666666666666,
+  "robust_ci": [
+   0.06814985592393716,
+   0.13538251094090295
+  ],
+  "robust_hops": 180,
+  "attested": 0.11,
+  "attested_ci": [
+   0.07940480726853252,
+   0.1504570681297013
+  ],
+  "attested_hops": 188,
+  "undeniable": 0.04666666666666667,
+  "undeniable_ci": [
+   0.02799867455083086,
+   0.07679803531378282
+  ],
+  "undeniable_hops": 113
+ },
+ "MuSiQue|source|k20": {
+  "questions": 300,
+  "robust": 0.13666666666666666,
+  "robust_ci": [
+   0.10236459725248649,
+   0.18015629521253473
+  ],
+  "robust_hops": 209,
+  "attested": 0.13666666666666666,
+  "attested_ci": [
+   0.10236459725248649,
+   0.18015629521253473
+  ],
+  "attested_hops": 210,
+  "undeniable": 0.08333333333333333,
+  "undeniable_ci": [
+   0.05708047735632001,
+   0.12012238097512637
+  ],
+  "undeniable_hops": 153
+ },
+ "2WikiMultihopQA|passage|k10": {
+  "questions": 300,
+  "robust": 0.18333333333333332,
+  "robust_ci": [
+   0.14364461001138987,
+   0.23102956232050934
+  ],
+  "robust_hops": 243,
+  "attested": 0.19666666666666666,
+  "attested_ci": [
+   0.15564395355751642,
+   0.2453597273077765
+  ],
+  "attested_hops": 250,
+  "undeniable": 0.07333333333333333,
+  "undeniable_ci": [
+   0.048923631132474436,
+   0.10853209579892667
+  ],
+  "undeniable_hops": 137
+ },
+ "2WikiMultihopQA|passage|k20": {
+  "questions": 300,
+  "robust": 0.22,
+  "robust_ci": [
+   0.17682672204095912,
+   0.2702535987577729
+  ],
+  "robust_hops": 265,
+  "attested": 0.21666666666666667,
+  "attested_ci": [
+   0.173787117091094,
+   0.2667108265742896
+  ],
+  "attested_hops": 264,
+  "undeniable": 0.1,
+  "undeniable_ci": [
+   0.07094746564722294,
+   0.1391672783509656
+  ],
+  "undeniable_hops": 162
+ },
+ "2WikiMultihopQA|source|k10": {
+  "questions": 300,
+  "robust": 0.06666666666666667,
+  "robust_ci": [
+   0.04356717679698387,
+   0.10072379586772039
+  ],
+  "robust_hops": 147,
+  "attested": 0.07333333333333333,
+  "attested_ci": [
+   0.048923631132474436,
+   0.10853209579892667
+  ],
+  "attested_hops": 153,
+  "undeniable": 0.023333333333333334,
+  "undeniable_ci": [
+   0.01134751559829571,
+   0.04737255433287896
+  ],
+  "undeniable_hops": 70
+ },
+ "2WikiMultihopQA|source|k20": {
+  "questions": 300,
+  "robust": 0.07333333333333333,
+  "robust_ci": [
+   0.048923631132474436,
+   0.10853209579892667
+  ],
+  "robust_hops": 155,
+  "attested": 0.07,
+  "attested_ci": [
+   0.04623659396060609,
+   0.10463675583744661
+  ],
+  "attested_hops": 154,
+  "undeniable": 0.02666666666666667,
+  "undeniable_ci": [
+   0.013572906766976815,
+   0.051729540297546284
+  ],
+  "undeniable_hops": 89
+ }
+}
