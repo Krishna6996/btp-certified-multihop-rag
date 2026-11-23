@@ -4897,3 +4897,14 @@ Clean end-to-end accuracy: MuSiQu dense k=10 23.3%; MuSiQu dense k=20 29.0%; MuS
 - B1c-P4: a one-chunk document changes at most 2% of certified hops at k = 10 in each pipeline. Fusion can reorder clean passages when a chunk enters, so this control may not be exactly zero, and any change will be traced.
 
 **Stopping rules.** Reader cost is capped at $12, and total API spend stays under $500. If the estimate is above the cap, stop and ask. GPU use is one debug job on `vizanalytics.spons`, inside B2's Rs 100 limit. Failed predictions are reported as they fall.
+
+## N4-LEVELS-PREREG | 2026-11-23T09:09:20Z | [PLAN] The three levels of guarantee on real votes
+
+**Why.** The user's theory note N4 separates three promises under injection at budget f. The paper still says a run-time guarantee needs three sources, which N4 shows is too strong. This measures the three levels on saved votes, with no new model calls.
+
+**Protocol** (`experiments/n4_levels.py`). BM25, the 600 questions, f = 1, k = 10 and 20, votes per passage and per source (first distinct articles of the full ranking). All levels are counted for the correct answer, and a question counts when both hops qualify. Robust: the offline certificate on the clean list. Attested: on the clean list read to depth k + f, the answer is the strict plurality of the top k and N_a(top k+j) - N_u(top k+j) > j for j = 0..f and every rival u, including an unused label. Undeniable: attestation passes on the clean list and on every list made by inserting up to f votes, for any answer, at any rank. A hop with an unread vote in the positions used does not qualify. The attestation rule is checked against the brute-force definition in the user's `verify_theory.py` on all lists up to k = 5.
+
+**Predictions.** I have seen the passage-vote shares at k = 10 (robust 14.0% and 18.3%, attested 14.7% and 19.7%, undeniable 7.7% and 7.3%), so the predictions are about votes per source, which I have not computed.
+- N4-P1: per source at k = 10, attested is at least robust on both datasets.
+- N4-P2: per source at k = 10, undeniable is strictly below attested on both datasets.
+- N4-P3: per source at k = 10, undeniable is at most the census 3+ voting row (39.3% and 26.3%), the ceiling the theory implies.
