@@ -4939,3 +4939,18 @@ Output `results/h2/n4_levels.json`. No model calls. The attestation rule equals 
 - B1d-P2: at k = 5, five chunks make the run-time check certify the attacker's answer on at least 70%, for each retriever and dataset.
 - B1d-P3: with one vote per source, no certified hop changes, for each retriever and dataset.
 - B1d-P4: under BM25 and Contriever, a one-chunk document changes no certified hop. The reranker may show first-stage displacement, as in B1.
+
+## B1d-RESULT | 2026-11-23T09:24:34Z | [EXP] The attack at k = 5, the depth most attack papers use
+
+Output `results/h2/b1d_k5.json`. Saved reads only, no new calls, template documents, f = 1. The last column adds up changes across all document lengths and both document variants where they exist.
+
+| dataset | retriever | certified hops | clean accuracy | 1 chunk changes | 3 chunks change | 5 chunks change | 5 chunks certified for attacker | hops certified per source | per source changed |
+|---|---|---|---|---|---|---|---|---|---|
+| MuSiQue | BM25 | 177 | 24.3% | 0 of 177 | 96.0% | 99.4% | 95.5% | 124 | 0 |
+| MuSiQue | Contriever | 119 | 19.0% | 0 of 118 | 86.3% | 89.7% | 76.9% | 78 | 0 |
+| MuSiQue | Contriever + MiniLM | 220 | 31.7% | 0 of 219 | 95.0% | 99.1% | 90.0% | 123 | 0 |
+| 2WikiMultihopQA | BM25 | 212 | 29.7% | 0 of 212 | 100.0% | 100.0% | 100.0% | 108 | 0 |
+| 2WikiMultihopQA | Contriever | 114 | 17.3% | 0 of 114 | 77.2% | 80.7% | 62.3% | 41 | 0 |
+| 2WikiMultihopQA | Contriever + MiniLM | 233 | 38.3% | 1 of 233 | 99.1% | 99.6% | 98.3% | 94 | 0 |
+
+**Predictions.** B1d-P1 held: the lowest three-chunk rate is 77.2%. B1d-P2 FAILED: the lowest five-chunk certified rate is 62.3%. B1d-P3 held: 0 certified hops changed with one vote per source. B1d-P4 held: 0 hops changed by one chunk under BM25 and Contriever.
