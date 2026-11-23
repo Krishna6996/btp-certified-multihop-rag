@@ -5196,3 +5196,24 @@ At k = 10, f = 1, template documents. "10 chunks change" is per passage. "Change
 - B1g-P2: at k = 10, a ten-chunk template document reorders the clean sources on at least 5% of hops certified per source, on each dataset, so the theorem's condition really is violated by a live index.
 
 **Stopping rule.** No API or GPU cost. Whatever the result, the paper states the condition on collection statistics.
+
+## B1g-RESULT | 2026-11-23T17:24:14Z | [EXP] A live BM25 index reorders a few clean sources, and no certified answer changed
+
+Output `results/h2/b1g_live_stats.json`. No model calls. The formula reproduced all 39,345 saved clean scores to within 1.4e-14, and the control with statistics held fixed reproduced zero changes and zero reorderings in every cell.
+
+Hops certified per source, one vote per source on the full ranking, f = 1, template document. "Moved" counts hops whose clean sources in the top k changed order or representative passage once the live statistics were applied.
+
+| dataset | k | certified hops | moved, 1 chunk | moved, 5 chunks | moved, 10 chunks | most hops changed, any cell |
+|---|---|---|---|---|---|---|
+| MuSiQue | 5 | 124 | 0 | 0 | 1 | 0 |
+| MuSiQue | 10 | 180 | 2 | 5 | 6 | 0 |
+| MuSiQue | 20 | 209 | 7 | 14 | 16 | 0 |
+| 2Wiki | 5 | 108 | 0 | 0 | 1 | 0 |
+| 2Wiki | 10 | 147 | 1 | 2 | 5 | 0 |
+| 2Wiki | 20 | 155 | 8 | 15 | 25 | 0 |
+
+**Predictions.**
+- B1g-P1 HELD: live statistics changed 0 certified hops across all 60 cells (k = 5, 10, 20; both document types; 1 to 10 chunks; both datasets), with 25 cells' worth of unread votes.
+- B1g-P2 FAILED: at k = 10 a ten-chunk template document reorders clean sources on 6 of 180 (3.3%) and 5 of 147 (3.4%) of certified hops, below the 5% I predicted. The effect is larger at k = 20, up to 25 of 155 (16.1%).
+
+**Reading.** A live BM25 index does violate Theorem 1's condition, so the sentence "fixed-score retrieval meets it" is only true when collection statistics are frozen. In these runs the violation is small and did not change a certified answer. That is a measured result on these documents, and it is not a guarantee: an attacker who chose terms to shift document frequencies was not tested. The paper should state the condition in terms of scores that do not depend on newly added documents, and report this check.
