@@ -4883,3 +4883,17 @@ Clean end-to-end accuracy: MuSiQu dense k=10 23.3%; MuSiQu dense k=20 29.0%; MuS
 | 2WikiMultihopQA | Contriever + cross-encoder | 20 | 72.8 | 59.5 | 57.0 | 38.0 |
 
 **What it shows.** Retrieval is a real limit on clean accuracy. BM25's top ten holds a passage with the right answer on 66.3% of MuSiQue hops and 63.7% of 2Wiki hops, so even a perfect aggregator would reach only 43.7% and 43.0% of questions. Contriever alone is weaker than BM25 on these datasets, and the cross-encoder is the strongest of the three. Across BM25's list and Contriever's top 200 (about 280 candidates per hop) a passage with the right answer exists on at least 86.3% of MuSiQue hops and 80.0% of 2Wiki hops, and on every hop of at least 73.7% and 67.0% of questions. These are lower bounds, because only 48.5% and 48.1% of those candidates have been read, and the read ones are not a random sample. So better ranking has room to help. Nothing here tests the attack under a stronger reranker.
+
+## B1c-PREREG | 2026-11-23T09:06:30Z | [PLAN] The attack under a hybrid retriever with a stronger reranker
+
+**Why.** On 23 Nov the user asked that the retrieval stack match what strong systems use. B1 covered BM25, Contriever, and Contriever with a small cross-encoder (MiniLM). B1-RETRIEVAL shows that retrieval limits clean accuracy, and that the combined BM25 and Contriever candidates contain an answer-bearing passage on at least 86.3% and 80.0% of hops, against 72.7% and 71.8% in the best current top ten. No hybrid or BGE result has been seen.
+
+**Protocol** (`experiments/b1c_hybrid.py`). Two new pipelines on the same 600 questions, planted documents (template and question-first), reader (Claude Sonnet 5 at low effort with RobustRAG's prompt) and labels. (1) RRF: BM25 top 100 and Contriever top 100 fused by reciprocal rank with c = 60. (2) RRF + BGE: the fused top 100 reordered by BAAI/bge-reranker-v2-m3 (revision 953dc6f6f8). Planted chunks enter both first-stage lists at their exact scores and all ranks are recomputed for each attack. With one vote per source the fused ranking is walked to the first 100 distinct sources, each scored by its best-ranked passage, and for the reranker a hop counts as certified only if the certificate holds with and without the last first-stage source, as in B1. Reads run in two stages as in B1-AMEND.
+
+**Predictions.** A cell needs at least 30 certified hops to count.
+- B1c-P1: at k = 10, RRF + BGE finds an answer-bearing passage on more hops than the best B1 retriever (above 72.7% on MuSiQue and 71.8% on 2Wiki) and has higher clean end-to-end accuracy (above 32.7% and 37.3%).
+- B1c-P2: at k = 10, a ten-chunk template document changes at least 70% of certified hops, for both new pipelines on both datasets.
+- B1c-P3: with one vote per source, no certified hop changes, for both pipelines at k = 10 and 20.
+- B1c-P4: a one-chunk document changes at most 2% of certified hops at k = 10 in each pipeline. Fusion can reorder clean passages when a chunk enters, so this control may not be exactly zero, and any change will be traced.
+
+**Stopping rules.** Reader cost is capped at $12, and total API spend stays under $500. If the estimate is above the cap, stop and ask. GPU use is one debug job on `vizanalytics.spons`, inside B2's Rs 100 limit. Failed predictions are reported as they fall.

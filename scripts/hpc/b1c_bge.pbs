@@ -1,0 +1,14 @@
+#!/bin/bash
+# B1c: score every candidate passage and planted chunk with the BGE reranker. Submit from ~/btp.
+#PBS -N b1c_bge
+#PBS -P vizanalytics.spons
+#PBS -q debug
+#PBS -l select=1:ncpus=4:ngpus=1:mem=64G
+#PBS -l walltime=00:30:00
+#PBS -j oe
+cd "${PBS_O_WORKDIR:-$HOME/btp}"
+source /etc/profile.d/modules.sh 2>/dev/null || true
+module load conda-2025/pytorch-gpu-2.9.1/py3.14
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false
+nvidia-smi --query-gpu=name,memory.total --format=csv,noheader
+"$HOME/btp/.venv/bin/python" experiments/b1c_hybrid.py score --model "$HOME/flash/btp/models/bge-reranker-v2-m3" --batch "${BATCH:-256}"
