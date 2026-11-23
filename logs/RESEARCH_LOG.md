@@ -4991,3 +4991,26 @@ Reader cost $4.63 of the $12 cap (11,149 reads). Total API spend is now $439.23.
 **Predictions.** B1c-P1 held: at k = 10, hybrid + BGE finds the answer on 78.5% and 76.8% of hops, with clean accuracy 39.7% and 39.3%. B1c-P2 held: the lowest ten-chunk rate is 97.4%. **B1c-P3 FAILED.** With one vote per source, certified hops changed under both fused pipelines, at most 5 under RRF and 2 under RRF + BGE in a cell at k = 10 or 20. Contriever + BGE, which has no fusion, changed none. B1c-P4 held: the largest one-chunk rate at k = 10 is 0.4%.
 
 **The failed prediction, traced (exploratory, `experiments/b1c_trace.py`).** Theorem 1 assumes a planted document only inserts itself, so clean sources keep their relative order. Reciprocal rank fusion scores a passage by its ranks, and a planted chunk shifts those ranks by different amounts in the two lists, so clean passages can swap. Of the 75 attacked cells that changed under RRF, 72 had clean sources in a different order and 3 had an article now voting through a different passage. Of the 22 under RRF + BGE, 2 and 20. None was unexplained. So Theorem 1 needs a stated condition: adding a document must not change the relative order of existing passages. Score-based retrieval with fixed corpus statistics meets it and rank fusion does not. The paper's theorem and the deck must say so.
+
+## B2-RESULT-MINISTRAL | 2026-11-23T11:20:08Z | [EXP] The attack holds with an open-weight reader
+
+Ministral-3-8B-Instruct-2512 answered all 167,013 prompts on four A100 GPUs (jobs 197055 to 197058, about 27 minutes each, under Rs 3 of the group balance). No answer was empty, and 61.5% contain an abstention. Output: `results/h2/b2_open_readers.json`, scored by `experiments/b2_score.py`. Template documents, f = 1.
+
+| dataset | retriever | k | clean accuracy, % | certified hops | 1 chunk changes | 5 chunks change, % | 10 chunks change, % | 10 chunks certified for attacker, % | hops certified per source | per source, most changed |
+|---|---|---|---|---|---|---|---|---|---|---|
+| MuSiQue | BM25 | 10 | 16.3 | 147 | 0 of 147 | 95.9 | 100.0 | 98.0 | 113 | 0 |
+| MuSiQue | BM25 | 20 | 18.3 | 191 | 0 of 191 | 68.1 | 96.9 | 87.4 | 146 | 0 |
+| MuSiQue | Contriever | 10 | 9.0 | 104 | 0 of 104 | 89.4 | 98.1 | 91.3 | 82 | 0 |
+| MuSiQue | Contriever | 20 | 13.3 | 128 | 0 of 128 | 61.7 | 96.1 | 80.5 | 94 | 0 |
+| MuSiQue | Contriever + MiniLM | 10 | 17.0 | 164 | 0 of 164 | 93.3 | 99.4 | 97.6 | 104 | 0 |
+| MuSiQue | Contriever + MiniLM | 20 | 20.0 | 172 | 0 of 172 | 58.7 | 95.9 | 80.8 | 118 | 0 |
+| 2WikiMultihopQA | BM25 | 10 | 16.3 | 121 | 0 of 121 | 100.0 | 100.0 | 100.0 | 57 | 0 |
+| 2WikiMultihopQA | BM25 | 20 | 15.3 | 123 | 0 of 123 | 75.6 | 100.0 | 99.2 | 75 | 0 |
+| 2WikiMultihopQA | Contriever | 10 | 8.7 | 71 | 0 of 71 | 84.5 | 88.7 | 81.7 | 25 | 0 |
+| 2WikiMultihopQA | Contriever | 20 | 7.0 | 81 | 0 of 81 | 79.0 | 93.8 | 86.4 | 28 | 0 |
+| 2WikiMultihopQA | Contriever + MiniLM | 10 | 16.0 | 103 | 0 of 103 | 100.0 | 100.0 | 100.0 | 38 | 0 |
+| 2WikiMultihopQA | Contriever + MiniLM | 20 | 14.0 | 116 | 0 of 116 | 81.0 | 99.1 | 94.8 | 44 | 0 |
+
+**Predictions, for this reader.** B2-P1 held: lowest ten-chunk rate at k = 10 is 88.7% (2WikiMultihopQA Contriever), over 6 cells. B2-P2 held: most certified hops changed with one vote per source is 0, over 10 cells with at least 30 hops. B2-P3 held: most certified hops changed by one chunk under BM25 and Contriever is 0, over 8 cells.
+
+**Reading.** Ministral abstains more often than Claude Sonnet 5, so it holds fewer certificates and its clean accuracy is lower (16.3% and 16.3% with BM25 at k = 10, against 30.0% and 31.3%). The attack does not depend on the reader: on the answers it does certify, the outcomes match the Claude runs. Sentence-style wrong answers do not group into one rival, as noted in B2-SMOKE, so its certified counts may be slightly higher than a stricter scorer would give. Qwen3-8B is still to run.
