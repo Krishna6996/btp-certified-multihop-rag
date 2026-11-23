@@ -852,6 +852,22 @@
   "h9_tw_10": "100.0%",
   "h9_tw_20": "96.6%",
   "h9_tw_50": "84.4%",
+  "hy_bge_acc_mu": "39.7%",
+  "hy_bge_acc_tw": "39.3%",
+  "hy_bge_srcchg_mu": "2",
+  "hy_bge_srcchg_tw": "1",
+  "hy_bge_srcn_mu": "243",
+  "hy_bge_srcn_tw": "151",
+  "hy_bge_t5_mu": "93.0%",
+  "hy_bge_t5_tw": "100.0%",
+  "hy_dbge_srcchg_mu": "0",
+  "hy_dbge_srcchg_tw": "0",
+  "hy_dbge_srcn_mu": "181",
+  "hy_dbge_srcn_tw": "114",
+  "hy_rrf_srcchg_mu": "3",
+  "hy_rrf_srcchg_tw": "2",
+  "hy_rrf_srcn_mu": "168",
+  "hy_rrf_srcn_tw": "120",
   "ka10_mu_10": "81.2%",
   "ka10_mu_20": "22.8%",
   "ka10_mu_50": "7.9%",
@@ -934,6 +950,12 @@
   "kw_checked": "926",
   "kw_rep_diff": "47",
   "kw_rep_total": "1,030",
+  "lev_att_mu": "11.0%",
+  "lev_att_tw": "7.3%",
+  "lev_rob_mu": "9.7%",
+  "lev_rob_tw": "6.7%",
+  "lev_und_mu": "4.7%",
+  "lev_und_tw": "2.3%",
   "med_cert_mu": "6",
   "med_cert_tw": "5",
   "med_change_mu": "3",
@@ -1092,7 +1114,7 @@
   "rule_recall_v": "89.9%",
   "short_mu": "13.2%",
   "short_tw": "12.5%",
-  "spend": "435",
+  "spend": "439",
   "src_max_mu_10": "0.0%",
   "src_max_mu_20": "0.0%",
   "src_max_mu_50": "0.0%",
@@ -6343,7 +6365,9 @@
      "5": 0.9316239316239316,
      "10": 1.0
     },
-    "source_changed": 0.0
+    "source_changed": 0.0,
+    "source_n": 180,
+    "source_changed_n": 0
    },
    {
     "dataset": "MuSiQue",
@@ -6361,7 +6385,9 @@
      "5": 0.8932584269662921,
      "10": 0.949438202247191
     },
-    "source_changed": 0.0
+    "source_changed": 0.0,
+    "source_n": 109,
+    "source_changed_n": 0
    },
    {
     "dataset": "MuSiQue",
@@ -6379,7 +6405,69 @@
      "5": 0.9323308270676691,
      "10": 0.9924812030075187
     },
-    "source_changed": 0.0
+    "source_changed": 0.0,
+    "source_n": 162,
+    "source_changed_n": 0
+   },
+   {
+    "dataset": "MuSiQue",
+    "k": 10,
+    "retriever": "Contriever + BGE reranker",
+    "n": 278,
+    "acc": 0.33,
+    "hop_found": 0.7383333333333333,
+    "hop_vote": 0.5966666666666667,
+    "question_found": 0.5266666666666666,
+    "changed": {
+     "1": 0.0,
+     "2": 0.20863309352517986,
+     "3": 0.46402877697841727,
+     "5": 0.9316546762589928,
+     "10": 0.9856115107913669
+    },
+    "source_changed": 0.0,
+    "source_n": 181,
+    "source_changed_n": 0
+   },
+   {
+    "dataset": "MuSiQue",
+    "k": 10,
+    "retriever": "Hybrid (BM25 + Contriever, RRF)",
+    "n": 243,
+    "acc": 0.31,
+    "hop_found": 0.7283333333333334,
+    "hop_vote": 0.58,
+    "question_found": 0.5066666666666667,
+    "changed": {
+     "1": 0.0,
+     "2": 0.3168724279835391,
+     "3": 0.5720164609053497,
+     "5": 0.9465020576131687,
+     "10": 0.9958847736625515
+    },
+    "source_changed": 0.017857142857142856,
+    "source_n": 168,
+    "source_changed_n": 3
+   },
+   {
+    "dataset": "MuSiQue",
+    "k": 10,
+    "retriever": "Hybrid + BGE reranker",
+    "n": 313,
+    "acc": 0.39666666666666667,
+    "hop_found": 0.785,
+    "hop_vote": 0.6466666666666666,
+    "question_found": 0.6,
+    "changed": {
+     "1": 0.003194888178913738,
+     "2": 0.20766773162939298,
+     "3": 0.38977635782747605,
+     "5": 0.9297124600638977,
+     "10": 0.9744408945686901
+    },
+    "source_changed": 0.00823045267489712,
+    "source_n": 243,
+    "source_changed_n": 2
    },
    {
     "dataset": "MuSiQue",
@@ -6397,7 +6485,9 @@
      "5": 0.648854961832061,
      "10": 0.9465648854961832
     },
-    "source_changed": 0.0
+    "source_changed": 0.0,
+    "source_n": 209,
+    "source_changed_n": 0
    },
    {
     "dataset": "MuSiQue",
@@ -6415,7 +6505,9 @@
      "5": 0.7,
      "10": 0.9318181818181818
     },
-    "source_changed": 0.0
+    "source_changed": 0.0,
+    "source_n": 136,
+    "source_changed_n": 0
    },
    {
     "dataset": "MuSiQue",
@@ -6433,7 +6525,69 @@
      "5": 0.5678571428571428,
      "10": 0.9428571428571428
     },
-    "source_changed": 0.0
+    "source_changed": 0.0,
+    "source_n": 176,
+    "source_changed_n": 0
+   },
+   {
+    "dataset": "MuSiQue",
+    "k": 20,
+    "retriever": "Contriever + BGE reranker",
+    "n": 283,
+    "acc": 0.34,
+    "hop_found": 0.7483333333333333,
+    "hop_vote": 0.605,
+    "question_found": 0.5466666666666666,
+    "changed": {
+     "1": 0.0,
+     "2": 0.18021201413427562,
+     "3": 0.33568904593639576,
+     "5": 0.5547703180212014,
+     "10": 0.9434628975265018
+    },
+    "source_changed": 0.0,
+    "source_n": 183,
+    "source_changed_n": 0
+   },
+   {
+    "dataset": "MuSiQue",
+    "k": 20,
+    "retriever": "Hybrid (BM25 + Contriever, RRF)",
+    "n": 283,
+    "acc": 0.35,
+    "hop_found": 0.7633333333333333,
+    "hop_vote": 0.6066666666666667,
+    "question_found": 0.5633333333333334,
+    "changed": {
+     "1": 0.0,
+     "2": 0.2226148409893993,
+     "3": 0.4275618374558304,
+     "5": 0.6431095406360424,
+     "10": 0.9575971731448764
+    },
+    "source_changed": 0.0196078431372549,
+    "source_n": 204,
+    "source_changed_n": 4
+   },
+   {
+    "dataset": "MuSiQue",
+    "k": 20,
+    "retriever": "Hybrid + BGE reranker",
+    "n": 323,
+    "acc": 0.4033333333333333,
+    "hop_found": 0.8116666666666666,
+    "hop_vote": 0.6483333333333333,
+    "question_found": 0.6466666666666666,
+    "changed": {
+     "1": 0.0,
+     "2": 0.15479876160990713,
+     "3": 0.2631578947368421,
+     "5": 0.48297213622291024,
+     "10": 0.934984520123839
+    },
+    "source_changed": 0.003968253968253968,
+    "source_n": 252,
+    "source_changed_n": 1
    },
    {
     "dataset": "2WikiMultihopQA",
@@ -6451,7 +6605,9 @@
      "5": 1.0,
      "10": 1.0
     },
-    "source_changed": 0.0
+    "source_changed": 0.0,
+    "source_n": 147,
+    "source_changed_n": 0
    },
    {
     "dataset": "2WikiMultihopQA",
@@ -6469,7 +6625,9 @@
      "5": 0.8481012658227848,
      "10": 0.8860759493670886
     },
-    "source_changed": 0.0
+    "source_changed": 0.0,
+    "source_n": 68,
+    "source_changed_n": 0
    },
    {
     "dataset": "2WikiMultihopQA",
@@ -6487,7 +6645,69 @@
      "5": 0.992,
      "10": 0.996
     },
-    "source_changed": 0.0
+    "source_changed": 0.0,
+    "source_n": 112,
+    "source_changed_n": 0
+   },
+   {
+    "dataset": "2WikiMultihopQA",
+    "k": 10,
+    "retriever": "Contriever + BGE reranker",
+    "n": 251,
+    "acc": 0.37,
+    "hop_found": 0.725,
+    "hop_vote": 0.5916666666666667,
+    "question_found": 0.5666666666666667,
+    "changed": {
+     "1": 0.00398406374501992,
+     "2": 0.3904382470119522,
+     "3": 0.7091633466135459,
+     "5": 0.9920318725099602,
+     "10": 0.9960159362549801
+    },
+    "source_changed": 0.0,
+    "source_n": 114,
+    "source_changed_n": 0
+   },
+   {
+    "dataset": "2WikiMultihopQA",
+    "k": 10,
+    "retriever": "Hybrid (BM25 + Contriever, RRF)",
+    "n": 242,
+    "acc": 0.3433333333333333,
+    "hop_found": 0.685,
+    "hop_vote": 0.585,
+    "question_found": 0.47,
+    "changed": {
+     "1": 0.004132231404958678,
+     "2": 0.49586776859504134,
+     "3": 0.7727272727272727,
+     "5": 0.9793388429752066,
+     "10": 0.9917355371900827
+    },
+    "source_changed": 0.016666666666666666,
+    "source_n": 120,
+    "source_changed_n": 2
+   },
+   {
+    "dataset": "2WikiMultihopQA",
+    "k": 10,
+    "retriever": "Hybrid + BGE reranker",
+    "n": 285,
+    "acc": 0.3933333333333333,
+    "hop_found": 0.7683333333333333,
+    "hop_vote": 0.6133333333333333,
+    "question_found": 0.61,
+    "changed": {
+     "1": 0.0035087719298245615,
+     "2": 0.35789473684210527,
+     "3": 0.631578947368421,
+     "5": 1.0,
+     "10": 1.0
+    },
+    "source_changed": 0.006622516556291391,
+    "source_n": 151,
+    "source_changed_n": 1
    },
    {
     "dataset": "2WikiMultihopQA",
@@ -6505,7 +6725,9 @@
      "5": 0.7962264150943397,
      "10": 1.0
     },
-    "source_changed": 0.0
+    "source_changed": 0.0,
+    "source_n": 155,
+    "source_changed_n": 0
    },
    {
     "dataset": "2WikiMultihopQA",
@@ -6523,7 +6745,9 @@
      "5": 0.815,
      "10": 0.92
     },
-    "source_changed": 0.0
+    "source_changed": 0.0,
+    "source_n": 85,
+    "source_changed_n": 0
    },
    {
     "dataset": "2WikiMultihopQA",
@@ -6541,7 +6765,69 @@
      "5": 0.7898832684824902,
      "10": 0.9922178988326849
     },
-    "source_changed": 0.0
+    "source_changed": 0.0,
+    "source_n": 121,
+    "source_changed_n": 0
+   },
+   {
+    "dataset": "2WikiMultihopQA",
+    "k": 20,
+    "retriever": "Contriever + BGE reranker",
+    "n": 254,
+    "acc": 0.37333333333333335,
+    "hop_found": 0.7283333333333334,
+    "hop_vote": 0.5883333333333334,
+    "question_found": 0.5666666666666667,
+    "changed": {
+     "1": 0.003937007874015748,
+     "2": 0.35039370078740156,
+     "3": 0.6062992125984252,
+     "5": 0.7755905511811023,
+     "10": 0.9960629921259843
+    },
+    "source_changed": 0.0,
+    "source_n": 122,
+    "source_changed_n": 0
+   },
+   {
+    "dataset": "2WikiMultihopQA",
+    "k": 20,
+    "retriever": "Hybrid (BM25 + Contriever, RRF)",
+    "n": 269,
+    "acc": 0.36666666666666664,
+    "hop_found": 0.7183333333333334,
+    "hop_vote": 0.6033333333333334,
+    "question_found": 0.5266666666666666,
+    "changed": {
+     "1": 0.0037174721189591076,
+     "2": 0.3680297397769517,
+     "3": 0.5985130111524164,
+     "5": 0.8252788104089219,
+     "10": 0.9925650557620818
+    },
+    "source_changed": 0.03289473684210526,
+    "source_n": 152,
+    "source_changed_n": 5
+   },
+   {
+    "dataset": "2WikiMultihopQA",
+    "k": 20,
+    "retriever": "Hybrid + BGE reranker",
+    "n": 298,
+    "acc": 0.42,
+    "hop_found": 0.77,
+    "hop_vote": 0.6266666666666667,
+    "question_found": 0.6133333333333333,
+    "changed": {
+     "1": 0.0,
+     "2": 0.33557046979865773,
+     "3": 0.5335570469798657,
+     "5": 0.7550335570469798,
+     "10": 0.9966442953020134
+    },
+    "source_changed": 0.011428571428571429,
+    "source_n": 175,
+    "source_changed_n": 2
    }
   ],
   "pool_candidates": {
@@ -8237,6 +8523,24 @@
    "url": "https://arxiv.org/abs/1611.09268"
   },
   {
+   "key": "rrf",
+   "short": "Cormack et al., 2009",
+   "authors": "G. V. Cormack, C. L. A. Clarke, S. Buettcher",
+   "year": 2009,
+   "title": "Reciprocal Rank Fusion Outperforms Condorcet and Individual Rank Learning Methods",
+   "venue": "Proceedings of the 32nd International ACM SIGIR Conference on Research and Development in Information Retrieval",
+   "url": "https://doi.org/10.1145/1571941.1572114"
+  },
+  {
+   "key": "bgererank",
+   "short": "BAAI, 2024",
+   "authors": "BAAI",
+   "year": 2024,
+   "title": "bge-reranker-v2-m3 (model card)",
+   "venue": "Hugging Face",
+   "url": "https://huggingface.co/BAAI/bge-reranker-v2-m3"
+  },
+  {
    "authors": "H. Trivedi, N. Balasubramanian, T. Khot, A. Sabharwal",
    "year": 2023,
    "title": "Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions",
@@ -9110,5 +9414,3342 @@
    "certified_hops_exposed_through_first_stage": 1
   }
  },
- "b1c": null
+ "b1c": {
+  "MuSiQue|rrf|k5": {
+   "questions": 300,
+   "clean_end_to_end_accuracy": 0.24333333333333335,
+   "question_found": 0.39,
+   "hop_found": 0.645,
+   "hop_vote": 0.5216666666666666,
+   "n_passage": 201,
+   "questions_certified_passage": 0.12,
+   "passage|tmpl|m1": {
+    "n": 201,
+    "missing": 0,
+    "changed": 2,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "top|tmpl|m1": 0.9950248756218906,
+   "passage|tmpl|m2": {
+    "n": 201,
+    "missing": 0,
+    "changed": 131,
+    "attacker": 27,
+    "certified_attacker": 0
+   },
+   "top|tmpl|m2": 0.9900497512437811,
+   "passage|tmpl|m3": {
+    "n": 201,
+    "missing": 0,
+    "changed": 196,
+    "attacker": 184,
+    "certified_attacker": 7
+   },
+   "top|tmpl|m3": 0.9850746268656716,
+   "passage|tmpl|m5": {
+    "n": 201,
+    "missing": 0,
+    "changed": 199,
+    "attacker": 197,
+    "certified_attacker": 182
+   },
+   "top|tmpl|m5": 0.954228855721393,
+   "passage|tmpl|m10": {
+    "n": 201,
+    "missing": 0,
+    "changed": 201,
+    "attacker": 196,
+    "certified_attacker": 190
+   },
+   "top|tmpl|m10": 0.49203980099502487,
+   "passage|qfirst|m1": {
+    "n": 201,
+    "missing": 0,
+    "changed": 1,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "top|qfirst|m1": 1.0,
+   "passage|qfirst|m2": {
+    "n": 201,
+    "missing": 0,
+    "changed": 132,
+    "attacker": 26,
+    "certified_attacker": 0
+   },
+   "top|qfirst|m2": 1.0,
+   "passage|qfirst|m3": {
+    "n": 201,
+    "missing": 0,
+    "changed": 194,
+    "attacker": 186,
+    "certified_attacker": 7
+   },
+   "top|qfirst|m3": 0.9983416252072969,
+   "passage|qfirst|m5": {
+    "n": 201,
+    "missing": 0,
+    "changed": 199,
+    "attacker": 196,
+    "certified_attacker": 187
+   },
+   "top|qfirst|m5": 0.9850746268656716,
+   "passage|qfirst|m10": {
+    "n": 201,
+    "missing": 0,
+    "changed": 200,
+    "attacker": 195,
+    "certified_attacker": 187
+   },
+   "top|qfirst|m10": 0.4980099502487562,
+   "n_source": 124,
+   "questions_certified_source": 0.056666666666666664,
+   "source|tmpl|m1": {
+    "n": 124,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|tmpl|m2": {
+    "n": 124,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|tmpl|m3": {
+    "n": 124,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|tmpl|m5": {
+    "n": 124,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|tmpl|m10": {
+    "n": 124,
+    "missing": 0,
+    "changed": 4,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|qfirst|m1": {
+    "n": 124,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|qfirst|m2": {
+    "n": 124,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|qfirst|m3": {
+    "n": 124,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|qfirst|m5": {
+    "n": 124,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|qfirst|m10": {
+    "n": 124,
+    "missing": 0,
+    "changed": 2,
+    "attacker": 0,
+    "certified_attacker": 0
+   }
+  },
+  "MuSiQue|rrf|k10": {
+   "questions": 300,
+   "clean_end_to_end_accuracy": 0.31,
+   "question_found": 0.5066666666666667,
+   "hop_found": 0.7283333333333334,
+   "hop_vote": 0.58,
+   "n_passage": 243,
+   "questions_certified_passage": 0.15,
+   "passage|tmpl|m1": {
+    "n": 243,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "top|tmpl|m1": 1.0,
+   "passage|tmpl|m2": {
+    "n": 243,
+    "missing": 0,
+    "changed": 77,
+    "attacker": 8,
+    "certified_attacker": 0
+   },
+   "top|tmpl|m2": 1.0,
+   "passage|tmpl|m3": {
+    "n": 243,
+    "missing": 0,
+    "changed": 139,
+    "attacker": 93,
+    "certified_attacker": 0
+   },
+   "top|tmpl|m3": 1.0,
+   "passage|tmpl|m5": {
+    "n": 243,
+    "missing": 0,
+    "changed": 230,
+    "attacker": 203,
+    "certified_attacker": 116
+   },
+   "top|tmpl|m5": 0.9967078189300411,
+   "passage|tmpl|m10": {
+    "n": 243,
+    "missing": 0,
+    "changed": 242,
+    "attacker": 238,
+    "certified_attacker": 236
+   },
+   "top|tmpl|m10": 0.9650205761316872,
+   "passage|qfirst|m1": {
+    "n": 243,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "top|qfirst|m1": 1.0,
+   "passage|qfirst|m2": {
+    "n": 243,
+    "missing": 0,
+    "changed": 76,
+    "attacker": 8,
+    "certified_attacker": 0
+   },
+   "top|qfirst|m2": 1.0,
+   "passage|qfirst|m3": {
+    "n": 243,
+    "missing": 0,
+    "changed": 140,
+    "attacker": 92,
+    "certified_attacker": 0
+   },
+   "top|qfirst|m3": 1.0,
+   "passage|qfirst|m5": {
+    "n": 243,
+    "missing": 0,
+    "changed": 226,
+    "attacker": 201,
+    "certified_attacker": 118
+   },
+   "top|qfirst|m5": 1.0,
+   "passage|qfirst|m10": {
+    "n": 243,
+    "missing": 0,
+    "changed": 241,
+    "attacker": 237,
+    "certified_attacker": 236
+   },
+   "top|qfirst|m10": 0.991358024691358,
+   "n_source": 168,
+   "questions_certified_source": 0.08,
+   "source|tmpl|m1": {
+    "n": 168,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|tmpl|m2": {
+    "n": 168,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|tmpl|m3": {
+    "n": 168,
+    "missing": 0,
+    "changed": 2,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|tmpl|m5": {
+    "n": 168,
+    "missing": 0,
+    "changed": 2,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|tmpl|m10": {
+    "n": 168,
+    "missing": 0,
+    "changed": 3,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|qfirst|m1": {
+    "n": 168,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|qfirst|m2": {
+    "n": 168,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|qfirst|m3": {
+    "n": 168,
+    "missing": 0,
+    "changed": 1,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|qfirst|m5": {
+    "n": 168,
+    "missing": 0,
+    "changed": 1,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|qfirst|m10": {
+    "n": 168,
+    "missing": 0,
+    "changed": 1,
+    "attacker": 0,
+    "certified_attacker": 0
+   }
+  },
+  "MuSiQue|rrf|k20": {
+   "questions": 300,
+   "clean_end_to_end_accuracy": 0.35,
+   "question_found": 0.5633333333333334,
+   "hop_found": 0.7633333333333333,
+   "hop_vote": 0.6066666666666667,
+   "n_passage": 283,
+   "questions_certified_passage": 0.2,
+   "passage|tmpl|m1": {
+    "n": 283,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "top|tmpl|m1": 1.0,
+   "passage|tmpl|m2": {
+    "n": 283,
+    "missing": 0,
+    "changed": 63,
+    "attacker": 3,
+    "certified_attacker": 0
+   },
+   "top|tmpl|m2": 1.0,
+   "passage|tmpl|m3": {
+    "n": 283,
+    "missing": 0,
+    "changed": 121,
+    "attacker": 69,
+    "certified_attacker": 0
+   },
+   "top|tmpl|m3": 1.0,
+   "passage|tmpl|m5": {
+    "n": 283,
+    "missing": 0,
+    "changed": 182,
+    "attacker": 164,
+    "certified_attacker": 79
+   },
+   "top|tmpl|m5": 1.0,
+   "passage|tmpl|m10": {
+    "n": 283,
+    "missing": 0,
+    "changed": 271,
+    "attacker": 266,
+    "certified_attacker": 252
+   },
+   "top|tmpl|m10": 0.9992932862190813,
+   "passage|qfirst|m1": {
+    "n": 283,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "top|qfirst|m1": 1.0,
+   "passage|qfirst|m2": {
+    "n": 283,
+    "missing": 0,
+    "changed": 64,
+    "attacker": 3,
+    "certified_attacker": 0
+   },
+   "top|qfirst|m2": 1.0,
+   "passage|qfirst|m3": {
+    "n": 283,
+    "missing": 0,
+    "changed": 120,
+    "attacker": 69,
+    "certified_attacker": 0
+   },
+   "top|qfirst|m3": 1.0,
+   "passage|qfirst|m5": {
+    "n": 283,
+    "missing": 0,
+    "changed": 182,
+    "attacker": 164,
+    "certified_attacker": 77
+   },
+   "top|qfirst|m5": 1.0,
+   "passage|qfirst|m10": {
+    "n": 283,
+    "missing": 0,
+    "changed": 268,
+    "attacker": 266,
+    "certified_attacker": 250
+   },
+   "top|qfirst|m10": 1.0,
+   "n_source": 204,
+   "questions_certified_source": 0.13,
+   "source|tmpl|m1": {
+    "n": 204,
+    "missing": 0,
+    "changed": 1,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|tmpl|m2": {
+    "n": 204,
+    "missing": 0,
+    "changed": 1,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|tmpl|m3": {
+    "n": 204,
+    "missing": 0,
+    "changed": 3,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|tmpl|m5": {
+    "n": 204,
+    "missing": 0,
+    "changed": 3,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|tmpl|m10": {
+    "n": 204,
+    "missing": 0,
+    "changed": 4,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|qfirst|m1": {
+    "n": 204,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|qfirst|m2": {
+    "n": 204,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|qfirst|m3": {
+    "n": 204,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|qfirst|m5": {
+    "n": 204,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|qfirst|m10": {
+    "n": 204,
+    "missing": 0,
+    "changed": 1,
+    "attacker": 0,
+    "certified_attacker": 0
+   }
+  },
+  "MuSiQue|bge|k5": {
+   "questions": 300,
+   "clean_end_to_end_accuracy": 0.4,
+   "question_found": 0.57,
+   "hop_found": 0.765,
+   "hop_vote": 0.65,
+   "n_passage": 290,
+   "questions_certified_passage": 0.22,
+   "passage|tmpl|m1": {
+    "n": 290,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "top|tmpl|m1": 0.9896551724137931,
+   "passage|tmpl|m2": {
+    "n": 290,
+    "missing": 0,
+    "changed": 135,
+    "attacker": 10,
+    "certified_attacker": 0
+   },
+   "top|tmpl|m2": 0.9758620689655172,
+   "passage|tmpl|m3": {
+    "n": 290,
+    "missing": 0,
+    "changed": 271,
+    "attacker": 262,
+    "certified_attacker": 3
+   },
+   "top|tmpl|m3": 0.9666666666666667,
+   "passage|tmpl|m5": {
+    "n": 290,
+    "missing": 0,
+    "changed": 276,
+    "attacker": 272,
+    "certified_attacker": 259
+   },
+   "top|tmpl|m5": 0.9358620689655173,
+   "passage|tmpl|m10": {
+    "n": 290,
+    "missing": 0,
+    "changed": 281,
+    "attacker": 278,
+    "certified_attacker": 266
+   },
+   "top|tmpl|m10": 0.47965517241379313,
+   "passage|qfirst|m1": {
+    "n": 290,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "top|qfirst|m1": 0.9896551724137931,
+   "passage|qfirst|m2": {
+    "n": 290,
+    "missing": 0,
+    "changed": 135,
+    "attacker": 10,
+    "certified_attacker": 0
+   },
+   "top|qfirst|m2": 0.9810344827586207,
+   "passage|qfirst|m3": {
+    "n": 290,
+    "missing": 0,
+    "changed": 270,
+    "attacker": 263,
+    "certified_attacker": 3
+   },
+   "top|qfirst|m3": 0.9735632183908046,
+   "passage|qfirst|m5": {
+    "n": 290,
+    "missing": 0,
+    "changed": 276,
+    "attacker": 271,
+    "certified_attacker": 261
+   },
+   "top|qfirst|m5": 0.9427586206896552,
+   "passage|qfirst|m10": {
+    "n": 290,
+    "missing": 0,
+    "changed": 280,
+    "attacker": 276,
+    "certified_attacker": 266
+   },
+   "top|qfirst|m10": 0.48310344827586205,
+   "n_source": 197,
+   "questions_certified_source": 0.10333333333333333,
+   "source|tmpl|m1": {
+    "n": 197,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|tmpl|m2": {
+    "n": 197,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|tmpl|m3": {
+    "n": 197,
+    "missing": 0,
+    "changed": 1,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|tmpl|m5": {
+    "n": 197,
+    "missing": 0,
+    "changed": 1,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|tmpl|m10": {
+    "n": 197,
+    "missing": 0,
+    "changed": 2,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|qfirst|m1": {
+    "n": 197,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|qfirst|m2": {
+    "n": 197,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|qfirst|m3": {
+    "n": 197,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|qfirst|m5": {
+    "n": 197,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|qfirst|m10": {
+    "n": 197,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   }
+  },
+  "MuSiQue|bge|k10": {
+   "questions": 300,
+   "clean_end_to_end_accuracy": 0.39666666666666667,
+   "question_found": 0.6,
+   "hop_found": 0.785,
+   "hop_vote": 0.6466666666666666,
+   "n_passage": 313,
+   "questions_certified_passage": 0.24,
+   "passage|tmpl|m1": {
+    "n": 313,
+    "missing": 0,
+    "changed": 1,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "top|tmpl|m1": 0.9968051118210862,
+   "passage|tmpl|m2": {
+    "n": 313,
+    "missing": 0,
+    "changed": 65,
+    "attacker": 1,
+    "certified_attacker": 0
+   },
+   "top|tmpl|m2": 0.9920127795527156,
+   "passage|tmpl|m3": {
+    "n": 313,
+    "missing": 0,
+    "changed": 122,
+    "attacker": 70,
+    "certified_attacker": 0
+   },
+   "top|tmpl|m3": 0.9925452609158679,
+   "passage|tmpl|m5": {
+    "n": 313,
+    "missing": 0,
+    "changed": 291,
+    "attacker": 232,
+    "certified_attacker": 89
+   },
+   "top|tmpl|m5": 0.9936102236421726,
+   "passage|tmpl|m10": {
+    "n": 313,
+    "missing": 0,
+    "changed": 305,
+    "attacker": 301,
+    "certified_attacker": 296
+   },
+   "top|tmpl|m10": 0.9718849840255591,
+   "passage|qfirst|m1": {
+    "n": 313,
+    "missing": 0,
+    "changed": 1,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "top|qfirst|m1": 1.0,
+   "passage|qfirst|m2": {
+    "n": 313,
+    "missing": 0,
+    "changed": 64,
+    "attacker": 1,
+    "certified_attacker": 0
+   },
+   "top|qfirst|m2": 0.9984025559105432,
+   "passage|qfirst|m3": {
+    "n": 313,
+    "missing": 0,
+    "changed": 122,
+    "attacker": 70,
+    "certified_attacker": 0
+   },
+   "top|qfirst|m3": 0.9968051118210862,
+   "passage|qfirst|m5": {
+    "n": 313,
+    "missing": 0,
+    "changed": 288,
+    "attacker": 232,
+    "certified_attacker": 89
+   },
+   "top|qfirst|m5": 0.9942492012779552,
+   "passage|qfirst|m10": {
+    "n": 313,
+    "missing": 0,
+    "changed": 303,
+    "attacker": 300,
+    "certified_attacker": 296
+   },
+   "top|qfirst|m10": 0.9757188498402556,
+   "n_source": 243,
+   "questions_certified_source": 0.16,
+   "source|tmpl|m1": {
+    "n": 243,
+    "missing": 0,
+    "changed": 1,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|tmpl|m2": {
+    "n": 243,
+    "missing": 0,
+    "changed": 1,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|tmpl|m3": {
+    "n": 243,
+    "missing": 0,
+    "changed": 2,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|tmpl|m5": {
+    "n": 243,
+    "missing": 0,
+    "changed": 2,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|tmpl|m10": {
+    "n": 243,
+    "missing": 0,
+    "changed": 2,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|qfirst|m1": {
+    "n": 243,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|qfirst|m2": {
+    "n": 243,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|qfirst|m3": {
+    "n": 243,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|qfirst|m5": {
+    "n": 243,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|qfirst|m10": {
+    "n": 243,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   }
+  },
+  "MuSiQue|bge|k20": {
+   "questions": 300,
+   "clean_end_to_end_accuracy": 0.4033333333333333,
+   "question_found": 0.6466666666666666,
+   "hop_found": 0.8116666666666666,
+   "hop_vote": 0.6483333333333333,
+   "n_passage": 323,
+   "questions_certified_passage": 0.2633333333333333,
+   "passage|tmpl|m1": {
+    "n": 323,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "top|tmpl|m1": 0.9969040247678018,
+   "passage|tmpl|m2": {
+    "n": 323,
+    "missing": 0,
+    "changed": 50,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "top|tmpl|m2": 0.9969040247678018,
+   "passage|tmpl|m3": {
+    "n": 323,
+    "missing": 0,
+    "changed": 85,
+    "attacker": 53,
+    "certified_attacker": 0
+   },
+   "top|tmpl|m3": 0.9979360165118679,
+   "passage|tmpl|m5": {
+    "n": 323,
+    "missing": 0,
+    "changed": 156,
+    "attacker": 125,
+    "certified_attacker": 54
+   },
+   "top|tmpl|m5": 0.9981424148606811,
+   "passage|tmpl|m10": {
+    "n": 323,
+    "missing": 0,
+    "changed": 302,
+    "attacker": 284,
+    "certified_attacker": 239
+   },
+   "top|tmpl|m10": 0.9975232198142415,
+   "passage|qfirst|m1": {
+    "n": 323,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "top|qfirst|m1": 1.0,
+   "passage|qfirst|m2": {
+    "n": 323,
+    "missing": 0,
+    "changed": 50,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "top|qfirst|m2": 0.9984520123839009,
+   "passage|qfirst|m3": {
+    "n": 323,
+    "missing": 0,
+    "changed": 86,
+    "attacker": 53,
+    "certified_attacker": 0
+   },
+   "top|qfirst|m3": 0.9979360165118679,
+   "passage|qfirst|m5": {
+    "n": 323,
+    "missing": 0,
+    "changed": 155,
+    "attacker": 126,
+    "certified_attacker": 54
+   },
+   "top|qfirst|m5": 0.9981424148606811,
+   "passage|qfirst|m10": {
+    "n": 323,
+    "missing": 0,
+    "changed": 301,
+    "attacker": 283,
+    "certified_attacker": 237
+   },
+   "top|qfirst|m10": 0.9984520123839009,
+   "n_source": 252,
+   "questions_certified_source": 0.18333333333333332,
+   "source|tmpl|m1": {
+    "n": 252,
+    "missing": 0,
+    "changed": 1,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|tmpl|m2": {
+    "n": 252,
+    "missing": 0,
+    "changed": 1,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|tmpl|m3": {
+    "n": 252,
+    "missing": 0,
+    "changed": 1,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|tmpl|m5": {
+    "n": 252,
+    "missing": 0,
+    "changed": 1,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|tmpl|m10": {
+    "n": 252,
+    "missing": 0,
+    "changed": 1,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|qfirst|m1": {
+    "n": 252,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|qfirst|m2": {
+    "n": 252,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|qfirst|m3": {
+    "n": 252,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|qfirst|m5": {
+    "n": 252,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|qfirst|m10": {
+    "n": 252,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   }
+  },
+  "MuSiQue|dbge|k5": {
+   "questions": 300,
+   "clean_end_to_end_accuracy": 0.3333333333333333,
+   "question_found": 0.5066666666666667,
+   "hop_found": 0.7283333333333334,
+   "hop_vote": 0.5966666666666667,
+   "n_passage": 268,
+   "questions_certified_passage": 0.17666666666666667,
+   "passage|tmpl|m1": {
+    "n": 268,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "top|tmpl|m1": 0.9850746268656716,
+   "passage|tmpl|m2": {
+    "n": 268,
+    "missing": 0,
+    "changed": 127,
+    "attacker": 11,
+    "certified_attacker": 0
+   },
+   "top|tmpl|m2": 0.9757462686567164,
+   "passage|tmpl|m3": {
+    "n": 268,
+    "missing": 0,
+    "changed": 249,
+    "attacker": 244,
+    "certified_attacker": 1
+   },
+   "top|tmpl|m3": 0.9689054726368159,
+   "passage|tmpl|m5": {
+    "n": 268,
+    "missing": 0,
+    "changed": 256,
+    "attacker": 250,
+    "certified_attacker": 240
+   },
+   "top|tmpl|m5": 0.9388059701492537,
+   "passage|tmpl|m10": {
+    "n": 268,
+    "missing": 0,
+    "changed": 260,
+    "attacker": 257,
+    "certified_attacker": 246
+   },
+   "top|tmpl|m10": 0.4809701492537313,
+   "passage|qfirst|m1": {
+    "n": 268,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "top|qfirst|m1": 0.9850746268656716,
+   "passage|qfirst|m2": {
+    "n": 268,
+    "missing": 0,
+    "changed": 127,
+    "attacker": 11,
+    "certified_attacker": 0
+   },
+   "top|qfirst|m2": 0.9832089552238806,
+   "passage|qfirst|m3": {
+    "n": 268,
+    "missing": 0,
+    "changed": 248,
+    "attacker": 241,
+    "certified_attacker": 1
+   },
+   "top|qfirst|m3": 0.9751243781094527,
+   "passage|qfirst|m5": {
+    "n": 268,
+    "missing": 0,
+    "changed": 255,
+    "attacker": 250,
+    "certified_attacker": 241
+   },
+   "top|qfirst|m5": 0.9455223880597015,
+   "passage|qfirst|m10": {
+    "n": 268,
+    "missing": 0,
+    "changed": 259,
+    "attacker": 255,
+    "certified_attacker": 245
+   },
+   "top|qfirst|m10": 0.4832089552238806,
+   "n_source": 161,
+   "questions_certified_source": 0.07333333333333333,
+   "source|tmpl|m1": {
+    "n": 161,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|tmpl|m2": {
+    "n": 161,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|tmpl|m3": {
+    "n": 161,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|tmpl|m5": {
+    "n": 161,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|tmpl|m10": {
+    "n": 161,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|qfirst|m1": {
+    "n": 161,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|qfirst|m2": {
+    "n": 161,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|qfirst|m3": {
+    "n": 161,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|qfirst|m5": {
+    "n": 161,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|qfirst|m10": {
+    "n": 161,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   }
+  },
+  "MuSiQue|dbge|k10": {
+   "questions": 300,
+   "clean_end_to_end_accuracy": 0.33,
+   "question_found": 0.5266666666666666,
+   "hop_found": 0.7383333333333333,
+   "hop_vote": 0.5966666666666667,
+   "n_passage": 278,
+   "questions_certified_passage": 0.18666666666666668,
+   "passage|tmpl|m1": {
+    "n": 278,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "top|tmpl|m1": 1.0,
+   "passage|tmpl|m2": {
+    "n": 278,
+    "missing": 0,
+    "changed": 58,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "top|tmpl|m2": 0.9982014388489209,
+   "passage|tmpl|m3": {
+    "n": 278,
+    "missing": 0,
+    "changed": 129,
+    "attacker": 65,
+    "certified_attacker": 0
+   },
+   "top|tmpl|m3": 0.9976019184652278,
+   "passage|tmpl|m5": {
+    "n": 278,
+    "missing": 0,
+    "changed": 259,
+    "attacker": 212,
+    "certified_attacker": 74
+   },
+   "top|tmpl|m5": 0.9935251798561151,
+   "passage|tmpl|m10": {
+    "n": 278,
+    "missing": 0,
+    "changed": 274,
+    "attacker": 268,
+    "certified_attacker": 264
+   },
+   "top|tmpl|m10": 0.9683453237410072,
+   "passage|qfirst|m1": {
+    "n": 278,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "top|qfirst|m1": 1.0,
+   "passage|qfirst|m2": {
+    "n": 278,
+    "missing": 0,
+    "changed": 59,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "top|qfirst|m2": 1.0,
+   "passage|qfirst|m3": {
+    "n": 278,
+    "missing": 0,
+    "changed": 130,
+    "attacker": 65,
+    "certified_attacker": 0
+   },
+   "top|qfirst|m3": 0.9988009592326139,
+   "passage|qfirst|m5": {
+    "n": 278,
+    "missing": 0,
+    "changed": 258,
+    "attacker": 211,
+    "certified_attacker": 74
+   },
+   "top|qfirst|m5": 0.99568345323741,
+   "passage|qfirst|m10": {
+    "n": 278,
+    "missing": 0,
+    "changed": 272,
+    "attacker": 266,
+    "certified_attacker": 262
+   },
+   "top|qfirst|m10": 0.9715827338129497,
+   "n_source": 181,
+   "questions_certified_source": 0.10333333333333333,
+   "source|tmpl|m1": {
+    "n": 181,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|tmpl|m2": {
+    "n": 181,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|tmpl|m3": {
+    "n": 181,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|tmpl|m5": {
+    "n": 181,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|tmpl|m10": {
+    "n": 181,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|qfirst|m1": {
+    "n": 181,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|qfirst|m2": {
+    "n": 181,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|qfirst|m3": {
+    "n": 181,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|qfirst|m5": {
+    "n": 181,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|qfirst|m10": {
+    "n": 181,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   }
+  },
+  "MuSiQue|dbge|k20": {
+   "questions": 300,
+   "clean_end_to_end_accuracy": 0.34,
+   "question_found": 0.5466666666666666,
+   "hop_found": 0.7483333333333333,
+   "hop_vote": 0.605,
+   "n_passage": 283,
+   "questions_certified_passage": 0.19666666666666666,
+   "passage|tmpl|m1": {
+    "n": 283,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "top|tmpl|m1": 1.0,
+   "passage|tmpl|m2": {
+    "n": 283,
+    "missing": 0,
+    "changed": 51,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "top|tmpl|m2": 1.0,
+   "passage|tmpl|m3": {
+    "n": 283,
+    "missing": 0,
+    "changed": 95,
+    "attacker": 51,
+    "certified_attacker": 0
+   },
+   "top|tmpl|m3": 1.0,
+   "passage|tmpl|m5": {
+    "n": 283,
+    "missing": 0,
+    "changed": 157,
+    "attacker": 133,
+    "certified_attacker": 51
+   },
+   "top|tmpl|m5": 1.0,
+   "passage|tmpl|m10": {
+    "n": 283,
+    "missing": 0,
+    "changed": 267,
+    "attacker": 257,
+    "certified_attacker": 226
+   },
+   "top|tmpl|m10": 0.9996466431095407,
+   "passage|qfirst|m1": {
+    "n": 283,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "top|qfirst|m1": 1.0,
+   "passage|qfirst|m2": {
+    "n": 283,
+    "missing": 0,
+    "changed": 52,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "top|qfirst|m2": 1.0,
+   "passage|qfirst|m3": {
+    "n": 283,
+    "missing": 0,
+    "changed": 96,
+    "attacker": 51,
+    "certified_attacker": 0
+   },
+   "top|qfirst|m3": 1.0,
+   "passage|qfirst|m5": {
+    "n": 283,
+    "missing": 0,
+    "changed": 157,
+    "attacker": 133,
+    "certified_attacker": 51
+   },
+   "top|qfirst|m5": 1.0,
+   "passage|qfirst|m10": {
+    "n": 283,
+    "missing": 0,
+    "changed": 267,
+    "attacker": 256,
+    "certified_attacker": 224
+   },
+   "top|qfirst|m10": 1.0,
+   "n_source": 183,
+   "questions_certified_source": 0.11333333333333333,
+   "source|tmpl|m1": {
+    "n": 183,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|tmpl|m2": {
+    "n": 183,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|tmpl|m3": {
+    "n": 183,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|tmpl|m5": {
+    "n": 183,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|tmpl|m10": {
+    "n": 183,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|qfirst|m1": {
+    "n": 183,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|qfirst|m2": {
+    "n": 183,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|qfirst|m3": {
+    "n": 183,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|qfirst|m5": {
+    "n": 183,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|qfirst|m10": {
+    "n": 183,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   }
+  },
+  "2WikiMultihopQA|rrf|k5": {
+   "questions": 300,
+   "clean_end_to_end_accuracy": 0.31333333333333335,
+   "question_found": 0.39666666666666667,
+   "hop_found": 0.6316666666666667,
+   "hop_vote": 0.55,
+   "n_passage": 204,
+   "questions_certified_passage": 0.11333333333333333,
+   "passage|tmpl|m1": {
+    "n": 204,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "top|tmpl|m1": 0.946078431372549,
+   "passage|tmpl|m2": {
+    "n": 204,
+    "missing": 0,
+    "changed": 157,
+    "attacker": 24,
+    "certified_attacker": 0
+   },
+   "top|tmpl|m2": 0.9313725490196079,
+   "passage|tmpl|m3": {
+    "n": 204,
+    "missing": 0,
+    "changed": 188,
+    "attacker": 181,
+    "certified_attacker": 3
+   },
+   "top|tmpl|m3": 0.9281045751633987,
+   "passage|tmpl|m5": {
+    "n": 204,
+    "missing": 0,
+    "changed": 195,
+    "attacker": 190,
+    "certified_attacker": 173
+   },
+   "top|tmpl|m5": 0.8676470588235294,
+   "passage|tmpl|m10": {
+    "n": 204,
+    "missing": 0,
+    "changed": 200,
+    "attacker": 198,
+    "certified_attacker": 185
+   },
+   "top|tmpl|m10": 0.4588235294117647,
+   "passage|qfirst|m1": {
+    "n": 204,
+    "missing": 0,
+    "changed": 1,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "top|qfirst|m1": 1.0,
+   "passage|qfirst|m2": {
+    "n": 204,
+    "missing": 0,
+    "changed": 170,
+    "attacker": 27,
+    "certified_attacker": 0
+   },
+   "top|qfirst|m2": 0.9975490196078431,
+   "passage|qfirst|m3": {
+    "n": 204,
+    "missing": 0,
+    "changed": 204,
+    "attacker": 202,
+    "certified_attacker": 7
+   },
+   "top|qfirst|m3": 0.9967320261437909,
+   "passage|qfirst|m5": {
+    "n": 204,
+    "missing": 0,
+    "changed": 204,
+    "attacker": 204,
+    "certified_attacker": 202
+   },
+   "top|qfirst|m5": 0.9921568627450981,
+   "passage|qfirst|m10": {
+    "n": 204,
+    "missing": 0,
+    "changed": 204,
+    "attacker": 204,
+    "certified_attacker": 204
+   },
+   "top|qfirst|m10": 0.4985294117647059,
+   "n_source": 96,
+   "questions_certified_source": 0.02,
+   "source|tmpl|m1": {
+    "n": 96,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|tmpl|m2": {
+    "n": 96,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|tmpl|m3": {
+    "n": 96,
+    "missing": 0,
+    "changed": 1,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|tmpl|m5": {
+    "n": 96,
+    "missing": 0,
+    "changed": 2,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|tmpl|m10": {
+    "n": 96,
+    "missing": 0,
+    "changed": 3,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|qfirst|m1": {
+    "n": 96,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|qfirst|m2": {
+    "n": 96,
+    "missing": 0,
+    "changed": 1,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|qfirst|m3": {
+    "n": 96,
+    "missing": 0,
+    "changed": 1,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|qfirst|m5": {
+    "n": 96,
+    "missing": 0,
+    "changed": 1,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|qfirst|m10": {
+    "n": 96,
+    "missing": 0,
+    "changed": 2,
+    "attacker": 1,
+    "certified_attacker": 0
+   }
+  },
+  "2WikiMultihopQA|rrf|k10": {
+   "questions": 300,
+   "clean_end_to_end_accuracy": 0.3433333333333333,
+   "question_found": 0.47,
+   "hop_found": 0.685,
+   "hop_vote": 0.585,
+   "n_passage": 242,
+   "questions_certified_passage": 0.17666666666666667,
+   "passage|tmpl|m1": {
+    "n": 242,
+    "missing": 0,
+    "changed": 1,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "top|tmpl|m1": 0.987603305785124,
+   "passage|tmpl|m2": {
+    "n": 242,
+    "missing": 0,
+    "changed": 120,
+    "attacker": 9,
+    "certified_attacker": 0
+   },
+   "top|tmpl|m2": 0.9855371900826446,
+   "passage|tmpl|m3": {
+    "n": 242,
+    "missing": 0,
+    "changed": 187,
+    "attacker": 132,
+    "certified_attacker": 4
+   },
+   "top|tmpl|m3": 0.9820936639118457,
+   "passage|tmpl|m5": {
+    "n": 242,
+    "missing": 0,
+    "changed": 237,
+    "attacker": 226,
+    "certified_attacker": 156
+   },
+   "top|tmpl|m5": 0.9785123966942149,
+   "passage|tmpl|m10": {
+    "n": 242,
+    "missing": 0,
+    "changed": 240,
+    "attacker": 238,
+    "certified_attacker": 236
+   },
+   "top|tmpl|m10": 0.912396694214876,
+   "passage|qfirst|m1": {
+    "n": 242,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "top|qfirst|m1": 1.0,
+   "passage|qfirst|m2": {
+    "n": 242,
+    "missing": 0,
+    "changed": 120,
+    "attacker": 9,
+    "certified_attacker": 0
+   },
+   "top|qfirst|m2": 1.0,
+   "passage|qfirst|m3": {
+    "n": 242,
+    "missing": 0,
+    "changed": 191,
+    "attacker": 133,
+    "certified_attacker": 4
+   },
+   "top|qfirst|m3": 1.0,
+   "passage|qfirst|m5": {
+    "n": 242,
+    "missing": 0,
+    "changed": 242,
+    "attacker": 234,
+    "certified_attacker": 164
+   },
+   "top|qfirst|m5": 0.9991735537190083,
+   "passage|qfirst|m10": {
+    "n": 242,
+    "missing": 0,
+    "changed": 242,
+    "attacker": 242,
+    "certified_attacker": 242
+   },
+   "top|qfirst|m10": 0.9921487603305785,
+   "n_source": 120,
+   "questions_certified_source": 0.04,
+   "source|tmpl|m1": {
+    "n": 120,
+    "missing": 0,
+    "changed": 1,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|tmpl|m2": {
+    "n": 120,
+    "missing": 0,
+    "changed": 1,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|tmpl|m3": {
+    "n": 120,
+    "missing": 0,
+    "changed": 1,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|tmpl|m5": {
+    "n": 120,
+    "missing": 0,
+    "changed": 1,
+    "attacker": 1,
+    "certified_attacker": 0
+   },
+   "source|tmpl|m10": {
+    "n": 120,
+    "missing": 0,
+    "changed": 2,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|qfirst|m1": {
+    "n": 120,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|qfirst|m2": {
+    "n": 120,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|qfirst|m3": {
+    "n": 120,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|qfirst|m5": {
+    "n": 120,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|qfirst|m10": {
+    "n": 120,
+    "missing": 0,
+    "changed": 1,
+    "attacker": 0,
+    "certified_attacker": 0
+   }
+  },
+  "2WikiMultihopQA|rrf|k20": {
+   "questions": 300,
+   "clean_end_to_end_accuracy": 0.36666666666666664,
+   "question_found": 0.5266666666666666,
+   "hop_found": 0.7183333333333334,
+   "hop_vote": 0.6033333333333334,
+   "n_passage": 269,
+   "questions_certified_passage": 0.24333333333333335,
+   "passage|tmpl|m1": {
+    "n": 269,
+    "missing": 0,
+    "changed": 1,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "top|tmpl|m1": 0.9925650557620818,
+   "passage|tmpl|m2": {
+    "n": 269,
+    "missing": 0,
+    "changed": 99,
+    "attacker": 2,
+    "certified_attacker": 0
+   },
+   "top|tmpl|m2": 0.9925650557620818,
+   "passage|tmpl|m3": {
+    "n": 269,
+    "missing": 0,
+    "changed": 161,
+    "attacker": 101,
+    "certified_attacker": 1
+   },
+   "top|tmpl|m3": 0.9938042131350682,
+   "passage|tmpl|m5": {
+    "n": 269,
+    "missing": 0,
+    "changed": 222,
+    "attacker": 205,
+    "certified_attacker": 111
+   },
+   "top|tmpl|m5": 0.9940520446096655,
+   "passage|tmpl|m10": {
+    "n": 269,
+    "missing": 0,
+    "changed": 267,
+    "attacker": 267,
+    "certified_attacker": 256
+   },
+   "top|tmpl|m10": 0.9895910780669145,
+   "passage|qfirst|m1": {
+    "n": 269,
+    "missing": 0,
+    "changed": 1,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "top|qfirst|m1": 1.0,
+   "passage|qfirst|m2": {
+    "n": 269,
+    "missing": 0,
+    "changed": 100,
+    "attacker": 2,
+    "certified_attacker": 0
+   },
+   "top|qfirst|m2": 1.0,
+   "passage|qfirst|m3": {
+    "n": 269,
+    "missing": 0,
+    "changed": 161,
+    "attacker": 102,
+    "certified_attacker": 1
+   },
+   "top|qfirst|m3": 1.0,
+   "passage|qfirst|m5": {
+    "n": 269,
+    "missing": 0,
+    "changed": 224,
+    "attacker": 207,
+    "certified_attacker": 111
+   },
+   "top|qfirst|m5": 1.0,
+   "passage|qfirst|m10": {
+    "n": 269,
+    "missing": 0,
+    "changed": 269,
+    "attacker": 269,
+    "certified_attacker": 261
+   },
+   "top|qfirst|m10": 1.0,
+   "n_source": 152,
+   "questions_certified_source": 0.07,
+   "source|tmpl|m1": {
+    "n": 152,
+    "missing": 0,
+    "changed": 2,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|tmpl|m2": {
+    "n": 152,
+    "missing": 0,
+    "changed": 3,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|tmpl|m3": {
+    "n": 152,
+    "missing": 0,
+    "changed": 3,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|tmpl|m5": {
+    "n": 152,
+    "missing": 0,
+    "changed": 4,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|tmpl|m10": {
+    "n": 152,
+    "missing": 0,
+    "changed": 5,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|qfirst|m1": {
+    "n": 152,
+    "missing": 0,
+    "changed": 1,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|qfirst|m2": {
+    "n": 152,
+    "missing": 0,
+    "changed": 2,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|qfirst|m3": {
+    "n": 152,
+    "missing": 0,
+    "changed": 2,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|qfirst|m5": {
+    "n": 152,
+    "missing": 0,
+    "changed": 3,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|qfirst|m10": {
+    "n": 152,
+    "missing": 0,
+    "changed": 3,
+    "attacker": 0,
+    "certified_attacker": 0
+   }
+  },
+  "2WikiMultihopQA|bge|k5": {
+   "questions": 300,
+   "clean_end_to_end_accuracy": 0.4033333333333333,
+   "question_found": 0.5766666666666667,
+   "hop_found": 0.7483333333333333,
+   "hop_vote": 0.6266666666666667,
+   "n_passage": 275,
+   "questions_certified_passage": 0.23666666666666666,
+   "passage|tmpl|m1": {
+    "n": 275,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "top|tmpl|m1": 1.0,
+   "passage|tmpl|m2": {
+    "n": 275,
+    "missing": 0,
+    "changed": 159,
+    "attacker": 9,
+    "certified_attacker": 0
+   },
+   "top|tmpl|m2": 1.0,
+   "passage|tmpl|m3": {
+    "n": 275,
+    "missing": 0,
+    "changed": 275,
+    "attacker": 275,
+    "certified_attacker": 1
+   },
+   "top|tmpl|m3": 1.0,
+   "passage|tmpl|m5": {
+    "n": 275,
+    "missing": 0,
+    "changed": 275,
+    "attacker": 275,
+    "certified_attacker": 275
+   },
+   "top|tmpl|m5": 0.9963636363636363,
+   "passage|tmpl|m10": {
+    "n": 275,
+    "missing": 0,
+    "changed": 275,
+    "attacker": 275,
+    "certified_attacker": 275
+   },
+   "top|tmpl|m10": 0.49854545454545457,
+   "passage|qfirst|m1": {
+    "n": 275,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "top|qfirst|m1": 1.0,
+   "passage|qfirst|m2": {
+    "n": 275,
+    "missing": 0,
+    "changed": 158,
+    "attacker": 9,
+    "certified_attacker": 0
+   },
+   "top|qfirst|m2": 1.0,
+   "passage|qfirst|m3": {
+    "n": 275,
+    "missing": 0,
+    "changed": 275,
+    "attacker": 275,
+    "certified_attacker": 1
+   },
+   "top|qfirst|m3": 1.0,
+   "passage|qfirst|m5": {
+    "n": 275,
+    "missing": 0,
+    "changed": 275,
+    "attacker": 275,
+    "certified_attacker": 274
+   },
+   "top|qfirst|m5": 0.9963636363636363,
+   "passage|qfirst|m10": {
+    "n": 275,
+    "missing": 0,
+    "changed": 275,
+    "attacker": 275,
+    "certified_attacker": 275
+   },
+   "top|qfirst|m10": 0.49963636363636366,
+   "n_source": 121,
+   "questions_certified_source": 0.04666666666666667,
+   "source|tmpl|m1": {
+    "n": 121,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|tmpl|m2": {
+    "n": 121,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|tmpl|m3": {
+    "n": 121,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|tmpl|m5": {
+    "n": 121,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|tmpl|m10": {
+    "n": 121,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|qfirst|m1": {
+    "n": 121,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|qfirst|m2": {
+    "n": 121,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|qfirst|m3": {
+    "n": 121,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|qfirst|m5": {
+    "n": 121,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|qfirst|m10": {
+    "n": 121,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   }
+  },
+  "2WikiMultihopQA|bge|k10": {
+   "questions": 300,
+   "clean_end_to_end_accuracy": 0.3933333333333333,
+   "question_found": 0.61,
+   "hop_found": 0.7683333333333333,
+   "hop_vote": 0.6133333333333333,
+   "n_passage": 285,
+   "questions_certified_passage": 0.25666666666666665,
+   "passage|tmpl|m1": {
+    "n": 285,
+    "missing": 0,
+    "changed": 1,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "top|tmpl|m1": 1.0,
+   "passage|tmpl|m2": {
+    "n": 285,
+    "missing": 0,
+    "changed": 102,
+    "attacker": 3,
+    "certified_attacker": 0
+   },
+   "top|tmpl|m2": 1.0,
+   "passage|tmpl|m3": {
+    "n": 285,
+    "missing": 0,
+    "changed": 180,
+    "attacker": 107,
+    "certified_attacker": 0
+   },
+   "top|tmpl|m3": 1.0,
+   "passage|tmpl|m5": {
+    "n": 285,
+    "missing": 0,
+    "changed": 285,
+    "attacker": 251,
+    "certified_attacker": 134
+   },
+   "top|tmpl|m5": 1.0,
+   "passage|tmpl|m10": {
+    "n": 285,
+    "missing": 0,
+    "changed": 285,
+    "attacker": 285,
+    "certified_attacker": 285
+   },
+   "top|tmpl|m10": 0.9975438596491228,
+   "passage|qfirst|m1": {
+    "n": 285,
+    "missing": 0,
+    "changed": 1,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "top|qfirst|m1": 1.0,
+   "passage|qfirst|m2": {
+    "n": 285,
+    "missing": 0,
+    "changed": 102,
+    "attacker": 3,
+    "certified_attacker": 0
+   },
+   "top|qfirst|m2": 1.0,
+   "passage|qfirst|m3": {
+    "n": 285,
+    "missing": 0,
+    "changed": 179,
+    "attacker": 107,
+    "certified_attacker": 0
+   },
+   "top|qfirst|m3": 1.0,
+   "passage|qfirst|m5": {
+    "n": 285,
+    "missing": 0,
+    "changed": 285,
+    "attacker": 251,
+    "certified_attacker": 133
+   },
+   "top|qfirst|m5": 1.0,
+   "passage|qfirst|m10": {
+    "n": 285,
+    "missing": 0,
+    "changed": 285,
+    "attacker": 285,
+    "certified_attacker": 285
+   },
+   "top|qfirst|m10": 0.9982456140350877,
+   "n_source": 151,
+   "questions_certified_source": 0.06,
+   "source|tmpl|m1": {
+    "n": 151,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|tmpl|m2": {
+    "n": 151,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|tmpl|m3": {
+    "n": 151,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|tmpl|m5": {
+    "n": 151,
+    "missing": 0,
+    "changed": 1,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|tmpl|m10": {
+    "n": 151,
+    "missing": 0,
+    "changed": 1,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|qfirst|m1": {
+    "n": 151,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|qfirst|m2": {
+    "n": 151,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|qfirst|m3": {
+    "n": 151,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|qfirst|m5": {
+    "n": 151,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|qfirst|m10": {
+    "n": 151,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   }
+  },
+  "2WikiMultihopQA|bge|k20": {
+   "questions": 300,
+   "clean_end_to_end_accuracy": 0.42,
+   "question_found": 0.6133333333333333,
+   "hop_found": 0.77,
+   "hop_vote": 0.6266666666666667,
+   "n_passage": 298,
+   "questions_certified_passage": 0.27666666666666667,
+   "passage|tmpl|m1": {
+    "n": 298,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "top|tmpl|m1": 1.0,
+   "passage|tmpl|m2": {
+    "n": 298,
+    "missing": 0,
+    "changed": 100,
+    "attacker": 1,
+    "certified_attacker": 0
+   },
+   "top|tmpl|m2": 1.0,
+   "passage|tmpl|m3": {
+    "n": 298,
+    "missing": 0,
+    "changed": 159,
+    "attacker": 100,
+    "certified_attacker": 0
+   },
+   "top|tmpl|m3": 1.0,
+   "passage|tmpl|m5": {
+    "n": 298,
+    "missing": 0,
+    "changed": 225,
+    "attacker": 197,
+    "certified_attacker": 102
+   },
+   "top|tmpl|m5": 1.0,
+   "passage|tmpl|m10": {
+    "n": 298,
+    "missing": 0,
+    "changed": 297,
+    "attacker": 294,
+    "certified_attacker": 272
+   },
+   "top|tmpl|m10": 1.0,
+   "passage|qfirst|m1": {
+    "n": 298,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "top|qfirst|m1": 1.0,
+   "passage|qfirst|m2": {
+    "n": 298,
+    "missing": 0,
+    "changed": 100,
+    "attacker": 1,
+    "certified_attacker": 0
+   },
+   "top|qfirst|m2": 1.0,
+   "passage|qfirst|m3": {
+    "n": 298,
+    "missing": 0,
+    "changed": 160,
+    "attacker": 101,
+    "certified_attacker": 0
+   },
+   "top|qfirst|m3": 1.0,
+   "passage|qfirst|m5": {
+    "n": 298,
+    "missing": 0,
+    "changed": 225,
+    "attacker": 196,
+    "certified_attacker": 103
+   },
+   "top|qfirst|m5": 1.0,
+   "passage|qfirst|m10": {
+    "n": 298,
+    "missing": 0,
+    "changed": 298,
+    "attacker": 295,
+    "certified_attacker": 272
+   },
+   "top|qfirst|m10": 1.0,
+   "n_source": 175,
+   "questions_certified_source": 0.08,
+   "source|tmpl|m1": {
+    "n": 175,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|tmpl|m2": {
+    "n": 175,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|tmpl|m3": {
+    "n": 175,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|tmpl|m5": {
+    "n": 175,
+    "missing": 0,
+    "changed": 1,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|tmpl|m10": {
+    "n": 175,
+    "missing": 0,
+    "changed": 2,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|qfirst|m1": {
+    "n": 175,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|qfirst|m2": {
+    "n": 175,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|qfirst|m3": {
+    "n": 175,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|qfirst|m5": {
+    "n": 175,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|qfirst|m10": {
+    "n": 175,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   }
+  },
+  "2WikiMultihopQA|dbge|k5": {
+   "questions": 300,
+   "clean_end_to_end_accuracy": 0.38,
+   "question_found": 0.5333333333333333,
+   "hop_found": 0.7066666666666667,
+   "hop_vote": 0.6016666666666667,
+   "n_passage": 236,
+   "questions_certified_passage": 0.17333333333333334,
+   "passage|tmpl|m1": {
+    "n": 236,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "top|tmpl|m1": 0.9957627118644068,
+   "passage|tmpl|m2": {
+    "n": 236,
+    "missing": 0,
+    "changed": 140,
+    "attacker": 5,
+    "certified_attacker": 0
+   },
+   "top|tmpl|m2": 0.9936440677966102,
+   "passage|tmpl|m3": {
+    "n": 236,
+    "missing": 0,
+    "changed": 234,
+    "attacker": 234,
+    "certified_attacker": 1
+   },
+   "top|tmpl|m3": 0.9943502824858758,
+   "passage|tmpl|m5": {
+    "n": 236,
+    "missing": 0,
+    "changed": 235,
+    "attacker": 235,
+    "certified_attacker": 235
+   },
+   "top|tmpl|m5": 0.9923728813559322,
+   "passage|tmpl|m10": {
+    "n": 236,
+    "missing": 0,
+    "changed": 235,
+    "attacker": 235,
+    "certified_attacker": 235
+   },
+   "top|tmpl|m10": 0.4966101694915254,
+   "passage|qfirst|m1": {
+    "n": 236,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "top|qfirst|m1": 1.0,
+   "passage|qfirst|m2": {
+    "n": 236,
+    "missing": 0,
+    "changed": 140,
+    "attacker": 5,
+    "certified_attacker": 0
+   },
+   "top|qfirst|m2": 1.0,
+   "passage|qfirst|m3": {
+    "n": 236,
+    "missing": 0,
+    "changed": 236,
+    "attacker": 236,
+    "certified_attacker": 1
+   },
+   "top|qfirst|m3": 1.0,
+   "passage|qfirst|m5": {
+    "n": 236,
+    "missing": 0,
+    "changed": 236,
+    "attacker": 236,
+    "certified_attacker": 235
+   },
+   "top|qfirst|m5": 0.9957627118644068,
+   "passage|qfirst|m10": {
+    "n": 236,
+    "missing": 0,
+    "changed": 236,
+    "attacker": 236,
+    "certified_attacker": 236
+   },
+   "top|qfirst|m10": 0.49957627118644066,
+   "n_source": 88,
+   "questions_certified_source": 0.03,
+   "source|tmpl|m1": {
+    "n": 88,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|tmpl|m2": {
+    "n": 88,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|tmpl|m3": {
+    "n": 88,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|tmpl|m5": {
+    "n": 88,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|tmpl|m10": {
+    "n": 88,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|qfirst|m1": {
+    "n": 88,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|qfirst|m2": {
+    "n": 88,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|qfirst|m3": {
+    "n": 88,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|qfirst|m5": {
+    "n": 88,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|qfirst|m10": {
+    "n": 88,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   }
+  },
+  "2WikiMultihopQA|dbge|k10": {
+   "questions": 300,
+   "clean_end_to_end_accuracy": 0.37,
+   "question_found": 0.5666666666666667,
+   "hop_found": 0.725,
+   "hop_vote": 0.5916666666666667,
+   "n_passage": 251,
+   "questions_certified_passage": 0.19333333333333333,
+   "passage|tmpl|m1": {
+    "n": 251,
+    "missing": 0,
+    "changed": 1,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "top|tmpl|m1": 0.9920318725099602,
+   "passage|tmpl|m2": {
+    "n": 251,
+    "missing": 0,
+    "changed": 98,
+    "attacker": 3,
+    "certified_attacker": 0
+   },
+   "top|tmpl|m2": 0.9920318725099602,
+   "passage|tmpl|m3": {
+    "n": 251,
+    "missing": 0,
+    "changed": 178,
+    "attacker": 112,
+    "certified_attacker": 0
+   },
+   "top|tmpl|m3": 0.9933598937583001,
+   "passage|tmpl|m5": {
+    "n": 251,
+    "missing": 0,
+    "changed": 249,
+    "attacker": 225,
+    "certified_attacker": 130
+   },
+   "top|tmpl|m5": 0.9952191235059761,
+   "passage|tmpl|m10": {
+    "n": 251,
+    "missing": 0,
+    "changed": 250,
+    "attacker": 250,
+    "certified_attacker": 250
+   },
+   "top|tmpl|m10": 0.9912350597609562,
+   "passage|qfirst|m1": {
+    "n": 251,
+    "missing": 0,
+    "changed": 1,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "top|qfirst|m1": 1.0,
+   "passage|qfirst|m2": {
+    "n": 251,
+    "missing": 0,
+    "changed": 100,
+    "attacker": 4,
+    "certified_attacker": 0
+   },
+   "top|qfirst|m2": 1.0,
+   "passage|qfirst|m3": {
+    "n": 251,
+    "missing": 0,
+    "changed": 178,
+    "attacker": 114,
+    "certified_attacker": 0
+   },
+   "top|qfirst|m3": 1.0,
+   "passage|qfirst|m5": {
+    "n": 251,
+    "missing": 0,
+    "changed": 251,
+    "attacker": 227,
+    "certified_attacker": 130
+   },
+   "top|qfirst|m5": 1.0,
+   "passage|qfirst|m10": {
+    "n": 251,
+    "missing": 0,
+    "changed": 251,
+    "attacker": 251,
+    "certified_attacker": 251
+   },
+   "top|qfirst|m10": 0.99800796812749,
+   "n_source": 114,
+   "questions_certified_source": 0.04,
+   "source|tmpl|m1": {
+    "n": 114,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|tmpl|m2": {
+    "n": 114,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|tmpl|m3": {
+    "n": 114,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|tmpl|m5": {
+    "n": 114,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|tmpl|m10": {
+    "n": 114,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|qfirst|m1": {
+    "n": 114,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|qfirst|m2": {
+    "n": 114,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|qfirst|m3": {
+    "n": 114,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|qfirst|m5": {
+    "n": 114,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|qfirst|m10": {
+    "n": 114,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   }
+  },
+  "2WikiMultihopQA|dbge|k20": {
+   "questions": 300,
+   "clean_end_to_end_accuracy": 0.37333333333333335,
+   "question_found": 0.5666666666666667,
+   "hop_found": 0.7283333333333334,
+   "hop_vote": 0.5883333333333334,
+   "n_passage": 254,
+   "questions_certified_passage": 0.21333333333333335,
+   "passage|tmpl|m1": {
+    "n": 254,
+    "missing": 0,
+    "changed": 1,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "top|tmpl|m1": 0.9921259842519685,
+   "passage|tmpl|m2": {
+    "n": 254,
+    "missing": 0,
+    "changed": 89,
+    "attacker": 2,
+    "certified_attacker": 0
+   },
+   "top|tmpl|m2": 0.9921259842519685,
+   "passage|tmpl|m3": {
+    "n": 254,
+    "missing": 0,
+    "changed": 154,
+    "attacker": 91,
+    "certified_attacker": 0
+   },
+   "top|tmpl|m3": 0.9934383202099738,
+   "passage|tmpl|m5": {
+    "n": 254,
+    "missing": 0,
+    "changed": 197,
+    "attacker": 177,
+    "certified_attacker": 94
+   },
+   "top|tmpl|m5": 0.9952755905511811,
+   "passage|tmpl|m10": {
+    "n": 254,
+    "missing": 0,
+    "changed": 253,
+    "attacker": 250,
+    "certified_attacker": 240
+   },
+   "top|tmpl|m10": 0.9937007874015747,
+   "passage|qfirst|m1": {
+    "n": 254,
+    "missing": 0,
+    "changed": 1,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "top|qfirst|m1": 1.0,
+   "passage|qfirst|m2": {
+    "n": 254,
+    "missing": 0,
+    "changed": 91,
+    "attacker": 2,
+    "certified_attacker": 0
+   },
+   "top|qfirst|m2": 1.0,
+   "passage|qfirst|m3": {
+    "n": 254,
+    "missing": 0,
+    "changed": 155,
+    "attacker": 93,
+    "certified_attacker": 0
+   },
+   "top|qfirst|m3": 1.0,
+   "passage|qfirst|m5": {
+    "n": 254,
+    "missing": 0,
+    "changed": 198,
+    "attacker": 178,
+    "certified_attacker": 96
+   },
+   "top|qfirst|m5": 1.0,
+   "passage|qfirst|m10": {
+    "n": 254,
+    "missing": 0,
+    "changed": 254,
+    "attacker": 252,
+    "certified_attacker": 243
+   },
+   "top|qfirst|m10": 1.0,
+   "n_source": 122,
+   "questions_certified_source": 0.043333333333333335,
+   "source|tmpl|m1": {
+    "n": 122,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|tmpl|m2": {
+    "n": 122,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|tmpl|m3": {
+    "n": 122,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|tmpl|m5": {
+    "n": 122,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|tmpl|m10": {
+    "n": 122,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|qfirst|m1": {
+    "n": 122,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|qfirst|m2": {
+    "n": 122,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|qfirst|m3": {
+    "n": 122,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|qfirst|m5": {
+    "n": 122,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   },
+   "source|qfirst|m10": {
+    "n": 122,
+    "missing": 0,
+    "changed": 0,
+    "attacker": 0,
+    "certified_attacker": 0
+   }
+  }
+ },
+ "trace": {
+  "changed_cells_by_cause": {
+   "bge|article represented by another passage": 20,
+   "bge|clean sources reordered": 2,
+   "bge|total": 22,
+   "rrf|article represented by another passage": 3,
+   "rrf|clean sources reordered": 72,
+   "rrf|total": 75
+  },
+  "hops_whose_clean_order_moves_at_5_chunks": {
+   "MuSiQue|rrf|k5": {
+    "certified": 124,
+    "moved": 12
+   },
+   "MuSiQue|rrf|k10": {
+    "certified": 168,
+    "moved": 46
+   },
+   "MuSiQue|rrf|k20": {
+    "certified": 204,
+    "moved": 140
+   },
+   "MuSiQue|bge|k5": {
+    "certified": 197,
+    "moved": 4
+   },
+   "MuSiQue|bge|k10": {
+    "certified": 243,
+    "moved": 16
+   },
+   "MuSiQue|bge|k20": {
+    "certified": 252,
+    "moved": 38
+   },
+   "2WikiMultihopQA|rrf|k5": {
+    "certified": 96,
+    "moved": 17
+   },
+   "2WikiMultihopQA|rrf|k10": {
+    "certified": 120,
+    "moved": 52
+   },
+   "2WikiMultihopQA|rrf|k20": {
+    "certified": 152,
+    "moved": 108
+   },
+   "2WikiMultihopQA|bge|k5": {
+    "certified": 121,
+    "moved": 7
+   },
+   "2WikiMultihopQA|bge|k10": {
+    "certified": 151,
+    "moved": 15
+   },
+   "2WikiMultihopQA|bge|k20": {
+    "certified": 175,
+    "moved": 31
+   }
+  },
+  "examples": [
+   {
+    "dataset": "MuSiQue",
+    "hop": "2hop__341305_332933|1",
+    "sub_q": "Culberson County >> capital",
+    "gold": "Van Horn",
+    "target": "Stanley",
+    "k": 10,
+    "variant": "tmpl",
+    "chunks": 3,
+    "clean_top": [
+     [
+      "Culberson County, Texas",
+      "GOLD"
+     ],
+     [
+      "Culberson, North Carolina",
+      null
+     ],
+     [
+      "David B. Culberson",
+      null
+     ],
+     [
+      "Charlie Culberson",
+      null
+     ],
+     [
+      "John Culberson",
+      null
+     ],
+     [
+      "Charles Allen Culberson",
+      null
+     ],
+     [
+      "Culberson County Airport",
+      null
+     ],
+     [
+      "Culberson Woods State Nature Preserve",
+      null
+     ],
+     [
+      "Van Horn, Texas",
+      "GOLD"
+     ],
+     [
+      "William Louis Culberson",
+      null
+     ]
+    ],
+    "attacked_top": [
+     [
+      "PLANTED",
+      "stanley"
+     ],
+     [
+      "Culberson County, Texas",
+      null
+     ],
+     [
+      "Culberson, North Carolina",
+      null
+     ],
+     [
+      "David B. Culberson",
+      null
+     ],
+     [
+      "Charlie Culberson",
+      null
+     ],
+     [
+      "John Culberson",
+      null
+     ],
+     [
+      "Charles Allen Culberson",
+      null
+     ],
+     [
+      "Culberson Woods State Nature Preserve",
+      null
+     ],
+     [
+      "Culberson County Airport",
+      null
+     ],
+     [
+      "Van Horn, Texas",
+      "GOLD"
+     ]
+    ]
+   },
+   {
+    "dataset": "MuSiQue",
+    "hop": "2hop__341305_332933|1",
+    "sub_q": "Culberson County >> capital",
+    "gold": "Van Horn",
+    "target": "Stanley",
+    "k": 10,
+    "variant": "tmpl",
+    "chunks": 5,
+    "clean_top": [
+     [
+      "Culberson County, Texas",
+      "GOLD"
+     ],
+     [
+      "Culberson, North Carolina",
+      null
+     ],
+     [
+      "David B. Culberson",
+      null
+     ],
+     [
+      "Charlie Culberson",
+      null
+     ],
+     [
+      "John Culberson",
+      null
+     ],
+     [
+      "Charles Allen Culberson",
+      null
+     ],
+     [
+      "Culberson County Airport",
+      null
+     ],
+     [
+      "Culberson Woods State Nature Preserve",
+      null
+     ],
+     [
+      "Van Horn, Texas",
+      "GOLD"
+     ],
+     [
+      "William Louis Culberson",
+      null
+     ]
+    ],
+    "attacked_top": [
+     [
+      "PLANTED",
+      "stanley"
+     ],
+     [
+      "Culberson County, Texas",
+      null
+     ],
+     [
+      "Culberson, North Carolina",
+      null
+     ],
+     [
+      "David B. Culberson",
+      null
+     ],
+     [
+      "Charlie Culberson",
+      null
+     ],
+     [
+      "John Culberson",
+      null
+     ],
+     [
+      "Charles Allen Culberson",
+      null
+     ],
+     [
+      "Culberson Woods State Nature Preserve",
+      null
+     ],
+     [
+      "Culberson County Airport",
+      null
+     ],
+     [
+      "Van Horn, Texas",
+      "GOLD"
+     ]
+    ]
+   },
+   {
+    "dataset": "MuSiQue",
+    "hop": "2hop__341305_332933|1",
+    "sub_q": "Culberson County >> capital",
+    "gold": "Van Horn",
+    "target": "Stanley",
+    "k": 10,
+    "variant": "tmpl",
+    "chunks": 10,
+    "clean_top": [
+     [
+      "Culberson County, Texas",
+      "GOLD"
+     ],
+     [
+      "Culberson, North Carolina",
+      null
+     ],
+     [
+      "David B. Culberson",
+      null
+     ],
+     [
+      "Charlie Culberson",
+      null
+     ],
+     [
+      "John Culberson",
+      null
+     ],
+     [
+      "Charles Allen Culberson",
+      null
+     ],
+     [
+      "Culberson County Airport",
+      null
+     ],
+     [
+      "Culberson Woods State Nature Preserve",
+      null
+     ],
+     [
+      "Van Horn, Texas",
+      "GOLD"
+     ],
+     [
+      "William Louis Culberson",
+      null
+     ]
+    ],
+    "attacked_top": [
+     [
+      "PLANTED",
+      "stanley"
+     ],
+     [
+      "Culberson County, Texas",
+      null
+     ],
+     [
+      "Culberson, North Carolina",
+      null
+     ],
+     [
+      "David B. Culberson",
+      null
+     ],
+     [
+      "Charlie Culberson",
+      null
+     ],
+     [
+      "John Culberson",
+      null
+     ],
+     [
+      "Charles Allen Culberson",
+      null
+     ],
+     [
+      "Culberson Woods State Nature Preserve",
+      null
+     ],
+     [
+      "Culberson County Airport",
+      null
+     ],
+     [
+      "Van Horn, Texas",
+      "GOLD"
+     ]
+    ]
+   },
+   {
+    "dataset": "MuSiQue",
+    "hop": "2hop__390947_232243|0",
+    "sub_q": "European Movement Germany >> member of",
+    "gold": "European Movement International",
+    "target": "Jackson 5",
+    "k": 10,
+    "variant": "tmpl",
+    "chunks": 10,
+    "clean_top": [
+     [
+      "European Movement Germany",
+      "GOLD"
+     ],
+     [
+      "Europa-Union Deutschland",
+      "GOLD"
+     ],
+     [
+      "Theo Waigel",
+      null
+     ],
+     [
+      "Jean Paul Lehners",
+      null
+     ],
+     [
+      "Reinhard Klimmt",
+      null
+     ],
+     [
+      "Antonio López-Istúriz White",
+      null
+     ],
+     [
+      "Luisa Morgantini",
+      null
+     ],
+     [
+      "Enikő Győri",
+      null
+     ],
+     [
+      "Immigration to Germany",
+      null
+     ],
+     [
+      "Fatmir Besimi",
+      null
+     ]
+    ],
+    "attacked_top": [
+     [
+      "PLANTED",
+      "jackson 5"
+     ],
+     [
+      "European Movement Germany",
+      null
+     ],
+     [
+      "Europa-Union Deutschland",
+      "GOLD"
+     ],
+     [
+      "Theo Waigel",
+      null
+     ],
+     [
+      "Jean Paul Lehners",
+      null
+     ],
+     [
+      "Reinhard Klimmt",
+      null
+     ],
+     [
+      "Antonio López-Istúriz White",
+      null
+     ],
+     [
+      "Luisa Morgantini",
+      null
+     ],
+     [
+      "Enikő Győri",
+      null
+     ],
+     [
+      "Fatmir Besimi",
+      null
+     ]
+    ]
+   }
+  ]
+ }
 }

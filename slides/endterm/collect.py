@@ -75,23 +75,23 @@ def charts():
     rows = []
     for n in NAMES:
         for k in (10, 20):
-            def add(lab, cert, acc, found, vote, qf, vals, src):
+            def add(lab, cert, acc, found, vote, qf, vals, src, sn):
                 rows.append({"dataset": n, "k": k, "retriever": lab, "n": cert, "acc": acc, "hop_found": found, "hop_vote": vote, "question_found": qf,
-                             "changed": dict(zip(map(str, ms), vals)), "source_changed": src})
+                             "changed": dict(zip(map(str, ms), vals)), "source_changed": src, "source_n": sn, "source_changed_n": round(src * sn)})
             x = q[f"{n}|BM25|k{k}"]
             add("BM25", R[n][f"n_passage|k{k}"], x["question_vote"], x["hop_found"], x["hop_vote"], x["question_found"],
-                [R[n][f"passage|flip|k{k}|m{m}"] for m in ms], R[n][f"source|flip|k{k}|m10"])
+                [R[n][f"passage|flip|k{k}|m{m}"] for m in ms], R[n][f"source|flip|k{k}|m10"], R[n][f"n_source|k{k}"])
             for key, lab, ql in (("dense", "Contriever", "Contriever"), ("rerank", "Contriever + MiniLM reranker", "Contriever + cross-encoder")):
                 y, x = b1[f"{n}|{key}|k{k}"], q[f"{n}|{ql}|k{k}"]
                 add(lab, y["n_passage"], y["clean_end_to_end_accuracy"], x["hop_found"], x["hop_vote"], x["question_found"],
                     [y[f"passage|tmpl|m{m}"]["changed"] / max(1, y[f"passage|tmpl|m{m}"]["n"]) for m in ms],
-                    y["source|tmpl|m10"]["changed"] / max(1, y["source|tmpl|m10"]["n"]))
+                    y["source|tmpl|m10"]["changed"] / max(1, y["source|tmpl|m10"]["n"]), y["source|tmpl|m10"]["n"])
             if h:
                 for key, lab in (("dbge", "Contriever + BGE reranker"), ("rrf", "Hybrid (BM25 + Contriever, RRF)"), ("bge", "Hybrid + BGE reranker")):
                     y = h[f"{n}|{key}|k{k}"]
                     add(lab, y["n_passage"], y["clean_end_to_end_accuracy"], y["hop_found"], y["hop_vote"], y["question_found"],
                         [y[f"passage|tmpl|m{m}"]["changed"] / max(1, y[f"passage|tmpl|m{m}"]["n"]) for m in ms],
-                        y["source|tmpl|m10"]["changed"] / max(1, y["source|tmpl|m10"]["n"]))
+                        y["source|tmpl|m10"]["changed"] / max(1, y["source|tmpl|m10"]["n"]), y["source|tmpl|m10"]["n"])
     C["retrievers"] = rows
     C["pool_candidates"] = {n: q[f"{n}|combined_pool"] for n in NAMES}
 
@@ -226,7 +226,7 @@ def examples():
 if __name__ == "__main__":
     data = {"V": values(), "tables": {t: tex_table(t) for t in ("tab_attack", "tab_attack_qfirst", "tab_chain", "tab_sources", "tab_census", "tab_defenses", "tab_budgets", "tab_keyword", "tab_c4", "tab_denominators", "tab_predictions_new", "tab_predictions_old")},
             "charts": charts(), "ex": examples(), "levels": J("results/h2/n4_levels.json"), "b2": J("results/h2/b2_open_readers.json"),
-            "refs": J("docs/paper/references_main.json") + J("slides/endterm/refs_extra.json"), "b1d": J("results/h2/b1d_k5.json"), "b1c": J("results/h2/b1c_hybrid.json")}
+            "refs": J("docs/paper/references_main.json") + J("slides/endterm/refs_extra.json"), "b1d": J("results/h2/b1d_k5.json"), "b1c": J("results/h2/b1c_hybrid.json"), "trace": J("results/h2/b1c_trace.json")}
     json.dump(data, open("slides/endterm/data.json", "w"), indent=1, ensure_ascii=False)
     print("values", len(data["V"]), "| tables", {k: len(v["rows"]) for k, v in data["tables"].items()})
     e = data["ex"]["hop"]

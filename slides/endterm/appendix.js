@@ -140,26 +140,28 @@ module.exports = function ({ D, V, X, CH, TB, H, NAMES, SHORT, hasB2, hasHybrid,
     const rows = [["Dataset", "Retriever", "k", "Answer in top k, hops", "Vote right, hops", "Found on all hops, Qs", "Clean accuracy", "Certified hops", "5 chunks change", "10 chunks change"]];
     NAMES.forEach((d) => retNames.forEach((n) => [10, 20].forEach((k) => {
       const r = RET(d, k, n);
-      rows.push([SHORT[d], n.replace("Hybrid (BM25 + Contriever, RRF)", "Hybrid (RRF)").replace("Contriever + MiniLM reranker", "Contriever + MiniLM"), k, p1(r.hop_found), p1(r.hop_vote), p1(r.question_found), p1(r.acc), r.n, p1(r.changed["5"]), p1(r.changed["10"])]);
+      rows.push([SHORT[d], n.replace("Hybrid (BM25 + Contriever, RRF)", "Hybrid (RRF)").replace("Contriever + MiniLM reranker", "Contriever + MiniLM").replace("Contriever + BGE reranker", "Contriever + BGE").replace("Hybrid + BGE reranker", "Hybrid + BGE"), k, p1(r.hop_found), p1(r.hop_vote), p1(r.question_found), p1(r.acc), r.n, p1(r.changed["5"]), p1(r.changed["10"])]);
     })));
     const rowH = Math.min(0.3, 5.5 / rows.length);
     TBL(s, rows.map((r, i) => r.map((c, j) => ({ text: String(c), options: { align: j < 2 ? "left" : "right" } }))), [0.95, 2.1, 0.4, 1.3, 1.1, 1.3, 1.05, 1.0, 1.15, 1.15], { y: 1.15, fontSize: rows.length > 20 ? 10.5 : 11.5, rowH, margin: [0.01, 0.05, 0.01, 0.05] });
   }
 
   {
+    const K5All = Object.assign({}, D.b1d, D.b1c || {});
     const s = slide("K2. The attack at k = 5, the depth most attack papers use");
-    const rows = [["Dataset", "Retriever", "Certified hops", "Clean accuracy", "1 chunk changes", "3 chunks change", "5 chunks change", "5 chunks: attacker certified", "Hops certified per source", "Changed per source"]];
-    NAMES.forEach((d) => [["bm25", "BM25"], ["dense", "Contriever"], ["rerank", "Contriever + MiniLM"]].forEach(([key, lab]) => {
-      const x = D.b1d[d + "|" + key + "|k5"], c = (m) => x["passage|tmpl|m" + m];
-      const src = [1, 2, 3, 5, 10].reduce((a, m) => a + x["source|tmpl|m" + m].changed, 0);
+    const rows = [["Dataset", "Retriever", "Certified hops", "Clean accuracy", "1 chunk changes", "3 chunks change", "5 chunks change", "5 chunks: attacker certified", "Hops certified per source", "Most changed per source"]];
+    const K5 = Object.assign({}, D.b1d, D.b1c || {});
+    NAMES.forEach((d) => [["bm25", "BM25"], ["dense", "Contriever"], ["rerank", "Contriever + MiniLM"]].concat(D.b1c ? [["dbge", "Contriever + BGE"], ["rrf", "Hybrid (RRF)"], ["bge", "Hybrid + BGE"]] : []).forEach(([key, lab]) => {
+      const x = K5[d + "|" + key + "|k5"], c = (m) => x["passage|tmpl|m" + m];
+      const src = Math.max(...[1, 2, 3, 5, 10].map((m) => x["source|tmpl|m" + m].changed));      // the same hop can change at several lengths
       rows.push([SHORT[d], lab, x.n_passage, p1(x.clean_end_to_end_accuracy), c(1).changed + " of " + c(1).n, p1(c(3).changed / c(3).n), p1(c(5).changed / c(5).n), p1(c(5).certified_attacker / c(5).n), x.n_source, src]);
     }));
-    TBL(s, rows.map((r) => r.map((c, j) => ({ text: String(c), options: { align: j < 2 ? "left" : "right" } }))), [1.0, 2.15, 1.0, 1.05, 1.15, 1.1, 1.1, 1.45, 1.25, 1.08], { y: 1.25, fontSize: 13, rowH: 0.5 });
+    TBL(s, rows.map((r) => r.map((c, j) => ({ text: String(c), options: { align: j < 2 ? "left" : "right" } }))), [1.0, 2.15, 1.0, 1.05, 1.15, 1.1, 1.1, 1.45, 1.25, 1.08], { y: 1.15, fontSize: 12, rowH: 0.3 });
     BL(s, [
       "Six of the seven attack papers we opened read the top 5. Observation 1 at k = 5, f = 1 says 3 chunks make the attacker win and 4 make the run-time check certify it.",
-      "Three chunks change at least " + Math.min(...NAMES.flatMap((d) => ["bm25", "dense", "rerank"].map((k) => { const c = D.b1d[d + "|" + k + "|k5"]["passage|tmpl|m3"]; return 100 * c.changed / c.n; }))).toFixed(1) + "% of certified hops in every cell, and one vote per source changes none.",
+      "Three chunks change at least " + Math.min(...NAMES.flatMap((d) => ["bm25", "dense", "rerank"].concat(D.b1c ? ["dbge", "rrf", "bge"] : []).map((k) => { const c = K5All[d + "|" + k + "|k5"]["passage|tmpl|m3"]; return 100 * c.changed / c.n; }))).toFixed(1) + "% of certified hops in every cell. One vote per source changes none, except under rank fusion.",
       "**One prediction failed.** We expected five chunks to get the attacker certified on at least 70% of hops in every cell. Under Contriever on 2Wiki it was " + p1(D.b1d["2WikiMultihopQA|dense|k5"]["passage|tmpl|m5"].certified_attacker / D.b1d["2WikiMultihopQA|dense|k5"]["passage|tmpl|m5"].n) + ", because fewer template chunks reach a dense top 5.",
-    ], { x: 0.5, y: 4.95, w: 12.33, h: 2.0, fontSize: 15, paraSpaceAfter: 5 });
+    ], { x: 0.5, y: 5.25, w: 12.33, h: 1.75, fontSize: 14, paraSpaceAfter: 3 });
   }
 
   // ---------------------------------------------------------------- open readers

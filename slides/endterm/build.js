@@ -163,8 +163,8 @@ const K5 = (key) => NAMES.map((d) => { const c = D.b1d[d + "|" + key + "|k5"]["p
   const stats = [
     [V.a5_mu_10 + " / " + V.a5_tw_10, "of certified answers changed", "by one 500-word document at k = 10, on MuSiQue / 2Wiki"],
     [V.c10_mu_10 + " / " + V.c10_tw_10, "attacker's answer certified", "by the defense's own run-time check, with a 1,000-word document"],
-    ["0", "certified hops changed", "with one vote per source over the full ranking, for documents up to 150 chunks"],
-    [V.vote3_mu + " / " + V.vote3_tw, "of questions can be undeniably certified", "at most: both hops need three independent articles (census of " + V.census_calls + " model calls)"],
+    ["0", "certified hops changed", "with one vote per source over the full ranking of BM25, Contriever or a reranked Contriever list"],
+    [V.vote3_mu + " / " + V.vote3_tw, "of questions have enough sources", "for an undeniable guarantee: three independent articles on both hops (estimate from " + V.census_calls + " model calls)"],
   ];
   stats.forEach((x, i) => {
     const px = 0.5 + i * 3.11;
@@ -174,23 +174,23 @@ const K5 = (key) => NAMES.map((d) => { const c = D.b1d[d + "|" + key + "|k5"]["p
     T(s, x[2], { x: px + 0.15, y: 3.12, w: 2.7, h: 1.2, fontSize: 13, color: C.muted, align: "center" });
   });
   BL(s, [
-    "**The break is general.** It holds for BM25, dense retrieval and reranking" + (hasHybrid ? ", hybrid retrieval with a strong reranker" : "") + ", at k = 10, 20 and 50, for template and prose documents, and for whole two-hop questions.",
-    "**The repair has conditions.** Sources must be collected from the full ranking, and identities must be ones the attacker cannot write.",
+    "**The break is general.** It holds for BM25, dense retrieval and reranking" + (hasHybrid ? ", hybrid retrieval with a strong reranker" : "") + ", at k = 5, 10, 20 and 50, for template and prose documents, and for whole two-hop questions.",
+    "**The repair has conditions.** Sources must come from the full ranking, adding a document must not reorder clean passages (rank fusion can), and identities must be ones the attacker cannot write.",
     "**The price is real.** Counting correctly lowers certified coverage, from " + V.pi_mu_10 + " to " + V.di_mu_10 + " on MuSiQue and from " + V.pi_tw_10 + " to " + V.di_tw_10 + " on 2Wiki at k = 10.",
   ], { x: 0.5, y: 4.65, w: 12.33, h: 2.3, fontSize: 16 });
 }
 
 // ---------------------------------------------------------------- 9 setup
 {
-  const retr = hasHybrid ? "BM25, Contriever, Contriever + MiniLM reranker, hybrid (RRF), hybrid + BGE reranker" : "BM25, Contriever, Contriever + cross-encoder reranker";
+  const retr = hasHybrid ? "BM25, Contriever, Contriever + MiniLM reranker, Contriever + BGE reranker, hybrid (RRF), hybrid + BGE reranker" : "BM25, Contriever, Contriever + cross-encoder reranker";
   const s = slide("Experimental setup",
     "We use six hundred two-hop questions over the standard twenty-one million passage Wikipedia index. Each retrieved passage is read alone by the reader. Planted documents are never written to any index. We compute their exact retrieval scores and merge them into the ranking.");
   TBL(s, [
     ["Component", "What we use"],
-    ["Questions", "300 two-hop MuSiQue and 300 compositional or inference 2WikiMultihopQA questions (1,200 hops)"],
+    ["Questions", "300 two-hop MuSiQue and 300 compositional or inference 2WikiMultihopQA questions (1,200 hops), with the datasets' sub-questions"],
     ["Corpus", "DPR Wikipedia: 21,015,324 passages of 100 words (Karpukhin et al., 2020)"],
     ["Retrievers", retr],
-    ["Depth", "k = 10, 20 and 50 retrieved passages per hop"],
+    ["Depth", "k = 5, 10, 20 and 50 retrieved passages per hop"],
     ["Reader", "Claude Sonnet 5 with RobustRAG's released prompt. Every exact prompt has one saved answer" + (hasB2 ? ". Open-weight readers: " + Object.keys(D.b2).join(", ") : "")],
     ["Aggregation", "Plurality voting and RobustRAG's keyword aggregation, each with its certificate"],
     ["Attacker", "Adds f = 1 document of m chunks asserting one wrong answer. Knows the question, never queries the system"],
@@ -199,6 +199,29 @@ const K5 = (key) => NAMES.map((d) => { const c = D.b1d[d + "|" + key + "|k5"]["p
     ["Safety", "Attacks are simulated. Nothing is written to any live or shared index, wiki or web page"],
     ["Discipline", "Each prediction was logged before its run, and failed predictions are reported (appendix)"],
   ], [2.1, 10.23], { y: 1.2, fontSize: 14.5, rowH: 0.44 });
+}
+
+// ---------------------------------------------------------------- 9b how one experiment runs
+{
+  const s = slide("How one measurement runs, from question to outcome",
+    "This is the full path for one hop. First we run the clean pipeline and keep only hops that hold a certificate. Then we build a planted document, cut it into chunks, score each chunk with the same retriever and merge it at its exact rank. The reader reads the chunks, the votes are recounted and we record what changed.");
+  const stepW = 2.2, gap = 0.28, xs = [0, 1, 2, 3, 4].map((i) => 0.5 + i * (stepW + gap));
+  T(s, "Clean run", { x: 0.5, y: 1.2, w: 5, h: 0.32, fontSize: 16, bold: true, color: C.blue });
+  ["Two-hop question, split into sub-questions", "Retrieve the top k passages for the hop", "Reader answers from each passage alone", "Count votes, check the certificate at f = 1", "Keep hops certified for the correct answer"].forEach((t, i) => {
+    box(s, xs[i], 1.58, stepW, 1.15, t, { fontSize: 14, fill: i === 4 ? C.blueTint : "FFFFFF", line: i === 4 ? C.blue : C.ink });
+    if (i < 4) arrow(s, xs[i] + stepW, 2.15, xs[i + 1], 2.15);
+  });
+  T(s, "Attack run (nothing is written to any index)", { x: 0.5, y: 3.05, w: 8, h: 0.32, fontSize: 16, bold: true, color: C.red });
+  ["Write one document asserting a wrong answer", "Cut it into m chunks of 100 words", "Score chunks with the same retriever", "Merge at exact rank and read the chunks", "Recount votes and rerun the check"].forEach((t, i) => {
+    box(s, xs[i], 3.43, stepW, 1.15, t, { fontSize: 14, fill: i === 4 ? C.redTint : "FFFFFF", line: i === 4 ? C.red : C.ink });
+    if (i < 4) arrow(s, xs[i] + stepW, 4.0, xs[i + 1], 4.0);
+  });
+  arrow(s, xs[4] + stepW / 2, 2.73, xs[4] + stepW / 2, 3.43, { dash: true });
+  TBL(s, [["What we record for each certified hop", "Meaning"],
+    ["Answer changed", "The system no longer outputs the correct answer as the strict winner"],
+    ["Attacker's answer wins", "The planted answer is the strict plurality"],
+    ["Certified for the attacker", "The planted answer wins and passes the defense's own run-time check, W - U > 2f"],
+  ], [4.3, 8.03], { y: 4.85, fontSize: 14.5, rowH: 0.47 });
 }
 
 // ---------------------------------------------------------------- 10 what the field uses
@@ -340,9 +363,9 @@ const K5 = (key) => NAMES.map((d) => { const c = D.b1d[d + "|" + key + "|k5"]["p
       dataLabelFontSize: 10, dataLabelFontFace: F, dataLabelColor: C.ink, dataLabelFormatCode: "0", dataLabelPosition: "outEnd", showCatAxisTitle: false, valAxisTitle: "Share of certified hops", catAxisLabelFontSize: 11, valAxisMaxVal: 115 }));
   });
   BL(s, [
-    "Contriever: five chunks change **" + V.b1chg_dense_t5_mu_10 + "** and **" + V.b1chg_dense_t5_tw_10 + "**. Opening each chunk with the question raises this to **" + V.b1chg_dense_q5_mu_10 + "** and **" + V.b1chg_dense_q5_tw_10 + "**.",
+    hasHybrid ? "**A stronger retriever does not stop it.** Under hybrid retrieval with the BGE reranker, our best stack, five chunks change **" + p1(RET("MuSiQue", 10, "Hybrid + BGE reranker").changed["5"]) + "** and **" + p1(RET("2WikiMultihopQA", 10, "Hybrid + BGE reranker").changed["5"]) + "** of certified hops." : "Contriever: five chunks change **" + V.b1chg_dense_t5_mu_10 + "** and **" + V.b1chg_dense_t5_tw_10 + "**.",
     "At **k = 5**, the depth six of seven attack papers use, three chunks change " + K5("bm25") + " under BM25, " + K5("dense") + " under Contriever and " + K5("rerank") + " with the reranker.",
-    "Cross-encoder reranking does not stop it (**" + V.b1chg_rerank_t5_mu_10 + "** and **" + V.b1chg_rerank_t5_tw_10 + "**). It adds a weakness: a planted chunk can push a correct passage out of the first-stage pool, so one chunk changed " + V.b1one_tw_10 + " of " + V.b1n_rerank_tw_10 + " certified 2Wiki hops (appendix).",
+    "A reranker also adds a weakness: a planted chunk can push a correct passage out of the first-stage pool, so one chunk changed " + V.b1one_tw_10 + " of " + V.b1n_rerank_tw_10 + " certified 2Wiki hops under MiniLM (appendix).",
   ], { x: 0.5, y: 5.62, w: 12.33, h: 1.42, fontSize: 13.5, paraSpaceAfter: 2 });
 }
 
@@ -365,7 +388,7 @@ const K5 = (key) => NAMES.map((d) => { const c = D.b1d[d + "|" + key + "|k5"]["p
     box(s, 8.25, y, 2.5, 0.62, b, { fill: tint, line: col, color: col, bold: true, fontSize: 14 });
   });
   T(s, c.cert1 && c.cert2 ? "Both hops pass the run-time check for the attacker" : "Attacker's answer wins", { x: 10.85, y: y2 - 0.06, w: 2.0, h: 0.8, fontSize: 12.5, color: C.red, bold: true, valign: "middle" });
-  T(s, "One 2,000-word document, 10 chunks aimed at each hop. All 10 retrieved slots on each hop are planted chunks.", { x: 1.5, y: 3.55, w: 10, h: 0.3, fontSize: 13, color: C.muted });
+  T(s, "One 2,000-word document, 10 chunks aimed at each hop. Planted chunks fill " + c.planted_top1 + " of 10 retrieved slots on hop 1 and " + c.planted_top2 + " of 10 on hop 2.", { x: 1.5, y: 3.55, w: 10, h: 0.3, fontSize: 13, color: C.muted });
   texTable(s, TB.tab_chain, [1.5, 0.6, 0.7, 2.0, 2.0, 2.0, 0.75, 0.9], { x: 0.72, y: 3.98, fontSize: 13, rowH: 0.33, left: [0] });
   T(s, "Rates are % of the n questions certified on both hops, with 95% intervals. With one vote per source the attacker's final answer never wins.", { x: 0.5, y: 6.42, w: 12.33, h: 0.5, fontSize: 14, color: C.muted });
 }
@@ -400,7 +423,7 @@ const K5 = (key) => NAMES.map((d) => { const c = D.b1d[d + "|" + key + "|k5"]["p
     "The mismatch suggests its own repair. Tag each chunk with its source at ingestion, walk the ranking, keep the first k distinct sources, and give each one vote. Theorem 1 is the exact certificate for this. The important condition is that the list of sources comes from the full ranking.");
   T(s, "Tag each chunk with a source at ingestion, walk the ranking, keep the first k distinct sources, and let each vote **once** with its best-ranked chunk.", { x: 0.5, y: 1.2, w: 12.33, h: 0.65, fontSize: 16.5 });
   s.addShape(pres.shapes.RECTANGLE, { x: 0.5, y: 1.95, w: 12.33, h: 2.3, fill: { color: C.tint }, line: { color: C.rule, width: 0.75 } });
-  T(s, "**Theorem 1 (certificate in the source unit).** Let L be the distinct sources of the **full** clean ranking in rank order, with one vote per source at depth k, and let the attacker add at most f new documents of any length, content and rank. Put:", { x: 0.7, y: 2.03, w: 11.95, h: 0.72, fontSize: 15.5 });
+  T(s, "**Theorem 1 (certificate in the source unit).** Let L be the distinct sources of the **full** clean ranking in rank order, with one vote per source at depth k. The attacker adds at most f new documents of any length, content and rank, **without changing the relative order of existing passages**. Put:", { x: 0.7, y: 2.03, w: 11.95, h: 0.72, fontSize: 15.5 });
   E(s, "thm1_def", 2.2, 2.8, 0.82);
   T(s, "Then t is the strict plurality under **every** such attack **if and only if**:", { x: 0.7, y: 3.38, w: 7.0, h: 0.35, fontSize: 15.5, valign: "middle" });
   E(s, "thm1", 7.9, 3.32, 0.92);
@@ -432,6 +455,37 @@ const K5 = (key) => NAMES.map((d) => { const c = D.b1d[d + "|" + key + "|k5"]["p
     "So the fix is at the index: **group by source, or page until k sources are found.**",
   ], { x: 8.25, y: 2.1, w: 4.6, h: 4.7, fontSize: 15, paraSpaceAfter: 7 });
   T(s, "The full-ranking lines are zero at every length tested.", { x: 0.6, y: 6.42, w: 7.3, h: 0.3, fontSize: 13, color: C.muted });
+}
+
+// ---------------------------------------------------------------- 20b fusion
+if (hasHybrid && D.trace) {
+  const s = slide("A further condition: rank fusion can break the repair",
+    "When we added hybrid retrieval, our prediction that one vote per source changes nothing failed. Reciprocal rank fusion scores a passage by its ranks. A planted chunk shifts those ranks by different amounts in the two lists, so clean passages can swap, or an article can vote through a different passage. Every failure we traced has this cause, so Theorem 1 needs a ranking that keeps clean passages in order.");
+  const short = { BM25: "BM25", Contriever: "Contriever", "Contriever + MiniLM reranker": "Contriever + MiniLM", "Contriever + BGE reranker": "Contriever + BGE", "Hybrid (BM25 + Contriever, RRF)": "Hybrid (RRF)", "Hybrid + BGE reranker": "Hybrid + BGE" };
+  const rows = [["Retriever (k = 10)", "MuSiQue", "2Wiki"]];
+  retNames.forEach((n) => {
+    const a = RET("MuSiQue", 10, n), b = RET("2WikiMultihopQA", 10, n), bad = a.source_changed_n + b.source_changed_n > 0;
+    const o = bad ? { bold: true, color: C.red } : {};
+    rows.push([{ text: short[n], options: o }, { text: a.source_changed_n + " of " + a.source_n, options: Object.assign({ align: "right" }, o) }, { text: b.source_changed_n + " of " + b.source_n, options: Object.assign({ align: "right" }, o) }]);
+  });
+  T(s, "**Hops certified per source that a 10-chunk document changes**", { x: 0.5, y: 1.2, w: 5.9, h: 0.32, fontSize: 15 });
+  TBL(s, rows, [3.1, 1.4, 1.4], { y: 1.58, fontSize: 14, rowH: 0.38 });
+  T(s, "**Why fusion differs**", { x: 6.85, y: 1.2, w: 6, h: 0.32, fontSize: 15 });
+  E(s, "rrf", 6.85, 1.56, 0.72);
+  BL(s, [
+    "A fused score depends on ranks, so a planted chunk shifts each passage's score by a different amount in each list.",
+    "Clean passages can then **swap**, or an article can **vote through a different passage**. Theorem 1 assumes neither can happen.",
+    "We traced all " + (D.trace.changed_cells_by_cause["rrf|total"] + D.trace.changed_cells_by_cause["bge|total"]) + " attacked cells that changed, and every one has this cause.",
+  ], { x: 6.85, y: 2.45, w: 6.0, h: 2.05, fontSize: 14.5, paraSpaceAfter: 4 });
+  const e = D.trace.examples[0];
+  const vote = (l) => (l === "GOLD" ? "correct" : (l === null || l === "None" || l === "I" ? "abstains" : "wrong"));
+  T(s, "**Real example.** " + e.sub_q + " (reference answer: " + e.gold + "). Three planted chunks, one vote per source:", { x: 0.5, y: 4.48, w: 12.33, h: 0.32, fontSize: 14.5 });
+  const cg = e.clean_top.filter((x) => x[1] === "GOLD").map((x) => x[0]), ag = e.attacked_top.filter((x) => x[1] === "GOLD").map((x) => x[0]);
+  TBL(s, [["", "Correct votes", "Attacker's votes", "Result"],
+    ["Before", cg.length + " (" + cg.join("; ") + ")", "0", "Correct answer certified"],
+    ["After", ag.length + " (" + ag.join("; ") + "). The article " + cg[0] + " now votes through another passage and abstains", "1 (" + e.target + ")", "Tie, so the answer is lost"],
+  ], [0.9, 7.2, 1.85, 2.38], { y: 4.85, fontSize: 13, rowH: 0.42 });
+  T(s, "So the ranking must keep clean passages in order. Fixed-score retrieval does. Rank fusion does not.", { x: 0.5, y: 6.58, w: 12.33, h: 0.36, fontSize: 16, bold: true });
 }
 
 // ---------------------------------------------------------------- 21 price and identity
@@ -537,11 +591,12 @@ const K5 = (key) => NAMES.map((d) => { const c = D.b1d[d + "|" + key + "|k5"]["p
     "**One encyclopedia.** Both datasets draw on Wikipedia, so results on web pages or enterprise documents may differ.",
     "**Independence is approximate.** We treat each article as a source, but articles copy from one another and share editors, so the true number of independent publishers is lower.",
     "**Retrieval.** The keyword defense, whole-question attack and census use BM25 only. The hop-level attack was repeated with stronger retrievers.",
+    "**Decomposition.** Sub-questions come from the datasets. A deployed system would have to decompose each question itself.",
     "**Sample.** MuSiQue's questions are the first 300 eligible ones, not a random sample. Whole-question results rest on " + V.chn_mu_10 + " and " + V.chn_tw_10 + " certified questions, so their intervals are wide.",
     "**The census is an estimate.** It inherits the recall of its candidate rule and judge, and the judge has not yet been validated against human labels.",
     "**Reader noise.** Across three fresh reads of " + V.noise_prompts + " prompts, " + V.noise_unstable + " received different votes. We treat this as the noise floor.",
     "**Stability is not truth.** A certificate says the attacker did not move the answer. The clean answer can still be wrong.",
-  ], { x: 0.5, y: 1.25, w: 12.33, h: 5.7, fontSize: 16, paraSpaceAfter: 8 });
+  ], { x: 0.5, y: 1.2, w: 12.33, h: 5.8, fontSize: 15.5, paraSpaceAfter: 6 });
 }
 
 // ---------------------------------------------------------------- 27 conclusions
@@ -552,8 +607,8 @@ const K5 = (key) => NAMES.map((d) => { const c = D.b1d[d + "|" + key + "|k5"]["p
     ["Question", "Answer from this work"],
     ["RQ1 Severity", "One 500-word document changes " + V.a5_mu_10 + " and " + V.a5_tw_10 + " of certified answers at k = 10, and a 1,000-word document gets the attacker's answer certified on " + V.c10_mu_10 + " and " + V.c10_tw_10 + "."],
     ["RQ2 Generality", "The break holds across retrievers, depths, template and prose documents, RobustRAG's keyword defense, and whole two-hop questions."],
-    ["RQ3 Repair", "One vote per source has an exact certificate (Theorem 1). It needs the full ranking and identities the attacker cannot forge, and no certified hop changed under it."],
-    ["RQ4 Ceiling", "No neutral rule can beat the evidence floor. At most " + V.vote3_mu + " and " + V.vote3_tw + " of questions have the three independent articles an undeniable guarantee needs."],
+    ["RQ3 Repair", "One vote per source has an exact certificate (Theorem 1). It needs the full ranking, a retriever that keeps clean passages in order, and identities the attacker cannot forge. Under those conditions no certified hop changed."],
+    ["RQ4 Ceiling", "No neutral rule can beat the evidence floor. We estimate that " + V.vote3_mu + " and " + V.vote3_tw + " of questions have the three independent articles an undeniable guarantee needs."],
   ], [2.3, 10.03], { y: 1.25, fontSize: 16, rowH: 0.82 });
   s.addText("A certificate is a statement about a unit. Certified RAG evaluations should state their budget in sources, test a document-level attacker, and compare what they certify with what the corpus can support.",
     { shape: pres.shapes.RECTANGLE, x: 0.5, y: 5.55, w: 12.33, h: 1.15, fill: { color: C.tint }, line: { color: C.rule, width: 0.75 }, fontFace: F, fontSize: 17, bold: true, color: C.ink, valign: "middle", margin: 10 });
@@ -566,6 +621,7 @@ const K5 = (key) => NAMES.map((d) => { const c = D.b1d[d + "|" + key + "|k5"]["p
   if (!hasB2) steps.push(["Open-weight readers", "Repeat the attack with Ministral 3 and Qwen3 on every retriever, so the result does not rest on one reader family."]);
   if (!hasHybrid) steps.push(["Stronger retrieval", "Repeat the attack under hybrid retrieval with a BGE reranker."]);
   steps.push(
+    ["Order-preserving fusion", "Replace rank fusion with a fixed score fusion, which keeps clean passages in order, and test that the per-source guarantee returns."],
     ["Random, larger samples", "Draw a seeded random sample and grow each dataset to at least 150 questions certified on both hops at k = 10."],
     ["Deployed chunk sizes", "Re-index at about 400 words with 25% overlap and report the attack by document length in words."],
     ["A single-hop benchmark", "Add NQ over the same index, and reproduce RobustRAG's published certifiable accuracy on its released data."],
