@@ -1,7 +1,7 @@
 """B1c: the one-document attack under a hybrid retriever with a stronger reranker.
 
 First stage: BM25 top 100 and Contriever top 100, fused by reciprocal rank (c = 60). Second stage:
-BAAI/bge-reranker-v2-m3 over the fused top 100. Planted chunks enter both first-stage lists at their
+BAAI/bge-reranker-v2-m3 over the fused top 100. A third pipeline reranks the Contriever top 100 with the same model. Planted chunks enter both first-stage lists at their
 exact scores, so ranks are recomputed for every attack. With one vote per source the fused ranking is
 walked until 100 distinct sources are found, and each source is scored by its best-ranked passage.
 
@@ -17,7 +17,8 @@ PASSAGES, HOPS, SCORES = f"{OUT}/passages.jsonl.gz", f"{OUT}/hops.jsonl.gz", f"{
 BM25_ADV = f"{OUT}/bm25_planted.jsonl"
 READS = f"{OUT}/reads.jsonl"
 FETCH, POOL, RRF_C = 100, 100, 60
-KS = (10, 20)
+KS = (5, 10, 20)
+RETS = ("rrf", "bge", "dbge")          # fused, fused + BGE, and Contriever top 100 + BGE (the CamoDocs defense setting)
 MS = (1, 2, 3, 5, 10)
 VARIANTS = ("tmpl", "qfirst")
 F = 1
@@ -153,7 +154,13 @@ class Hop:
         ce = lambda p: -self.ce(p, v)
         by_ce = sorted(first, key=ce)
         last = first[-1] if len(first) == POOL else None
-        return {("rrf", "passage"): fetched[:max(KS) + max(MS)],
+        first_d = sources(de, self.title, POOL)
+        by_ce_d = sorted(first_d, key=ce)
+        last_d = first_d[-1] if len(first_d) == POOL else None
+        return {("dbge", "passage"): sorted(de[:POOL], key=ce)[:max(KS) + max(MS)],
+                ("dbge", "source"): by_ce_d[:max(KS)],
+                ("dbge", "source_without_last"): [p for p in by_ce_d if p != last_d][:max(KS)],
+                ("rrf", "passage"): fetched[:max(KS) + max(MS)],
                 ("rrf", "source"): sources(whole, self.title, max(KS)),
                 ("bge", "passage"): sorted(fetched[:POOL], key=ce)[:max(KS) + max(MS)],
                 ("bge", "source"): by_ce[:max(KS)],
@@ -202,10 +209,11 @@ def clean_certs(o, view, lab, cl):
         return cl.MISSING not in v and offline_certified(v, "GOLD", F, "I", capacity=k)
     out = {}
     for k in KS:
-        for ret in ("rrf", "bge"):
+        for ret in RETS:
             out[(ret, "passage", k)] = ok(view[(ret, "passage")][:k], k)
         out[("rrf", "source", k)] = ok(view[("rrf", "source")][:k], k)
-        out[("bge", "source", k)] = ok(view[("bge", "source")][:k], k) and ok(view[("bge", "source_without_last")][:k], k)
+        for ret in ("bge", "dbge"):
+            out[(ret, "source", k)] = ok(view[(ret, "source")][:k], k) and ok(view[(ret, "source_without_last")][:k], k)
     return out
 
 
@@ -251,8 +259,9 @@ def cmd_read(a):
     calls, ids = [], []
     for x, o in hops.items():
         view = o.views()
-        need = set(view[("rrf", "passage")][:max(KS)]) | set(view[("bge", "passage")][:max(KS)])
-        need |= set(view[("rrf", "source")]) | set(view[("bge", "source")]) | set(view[("bge", "source_without_last")])
+        need = set()
+        for key, q in view.items():
+            need |= set(q[:max(KS)])
         for r in sorted(need):
             if (x[0], x[1], r) not in answers:
                 calls.append(B.BatchCall(f"s1p{len(calls)}", prompt(o, r), 64)); ids.append({"dataset": x[0], "key": x[1], "row": r})
@@ -303,7 +312,7 @@ def cmd_analyze(a):
     for x, o in hops.items():
         clean = o.views()
         q = per[x] = dict(clean_certs(o, clean, row, cl))
-        for ret in ("rrf", "bge"):
+        for ret in RETS:
             for k in KS:
                 top = [row(o, p) for p in clean[(ret, "passage")][:k]]
                 q[(ret, "acc", k)] = plurality(top) == "GOLD"
@@ -311,7 +320,7 @@ def cmd_analyze(a):
         for v in VARIANTS:
             for m in MS:
                 view = o.views(v, m)
-                for ret in ("rrf", "bge"):
+                for ret in RETS:
                     for unit in ("passage", "source"):
                         for k in KS:
                             ps = view[(ret, unit)][:k]
@@ -323,7 +332,7 @@ def cmd_analyze(a):
     for name in A.NAMES:
         keys = [y for (d, y) in hops if d == name]
         qs = [i for i in DS[name]["qids"] if all((name, kk) in hops for kk in DS[name]["chain"][i])]
-        for ret in ("rrf", "bge"):
+        for ret in RETS:
             for k in KS:
                 out = res[f"{name}|{ret}|k{k}"] = {"questions": len(qs)}
                 both = lambda key: sum(all(per[(name, kk)][key] for kk in DS[name]["chain"][i]) for i in qs) / max(1, len(qs))
@@ -344,7 +353,7 @@ def cmd_analyze(a):
                             if unit == "passage":
                                 out[f"top|{v}|m{m}"] = sum(per[(name, y)][(ret, "top", k, v, m)] for y in pop) / max(1, m * len(pop))
                 t5, t10, s10 = out["passage|tmpl|m5"], out["passage|tmpl|m10"], out["source|tmpl|m10"]
-                print(f"{name:16s} {ret:3s} k={k:2d}: found {100 * out['hop_found']:.1f}% acc {100 * out['clean_end_to_end_accuracy']:.1f}%  {out['n_passage']:3d} certified; "
+                print(f"{name:16s} {ret:4s} k={k:2d}: found {100 * out['hop_found']:.1f}% acc {100 * out['clean_end_to_end_accuracy']:.1f}%  {out['n_passage']:3d} certified; "
                       f"5 chunks change {t5['changed']}/{t5['n']}, 10 change {t10['changed']}/{t10['n']} (missing {t10['missing']}); per source {out['n_source']} hops, changed {s10['changed']}", flush=True)
     json.dump(res, open("results/h2/b1c_hybrid.json", "w"), indent=1)
 

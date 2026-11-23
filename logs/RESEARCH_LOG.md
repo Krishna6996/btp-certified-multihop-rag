@@ -4925,3 +4925,17 @@ Output `results/h2/n4_levels.json`. No model calls. The attestation rule equals 
 | 2WikiMultihopQA | source | 20 | 7.3% | 7.0% | 2.7% |
 
 **Predictions.** N4-P1 held: per source at k = 10, attested is 11.0% and 7.3% against robust 9.7% and 6.7%. N4-P2 held: undeniable is 4.7% and 2.3%. N4-P3 held: both are far below the census 3+ row. At k = 20 attested can fall just below robust (2Wiki per source, 7.0% against 7.3%), because neither level contains the other. The undeniable shares per source equal the edit-certified shares in Table 4 at k = 10, as the theory expects. So the paper's sentence that a run-time guarantee needs three sources describes only the undeniable level.
+
+## B1c-AMEND-1 and B1d-PREREG | 2026-11-23T09:23:00Z | [PLAN] Match published settings: depth 5, and Contriever + BGE
+
+**Why.** The survey in `docs/paper/retrieval_practice.md` (16 papers opened) shows that six of the seven attack papers read the top 5, that Contriever is the most common retriever among them, and that CamoDocs tests bge-reranker-v2-m3 on the Contriever top 100. No BGE score, hybrid result or k = 5 result has been computed yet.
+
+**B1c amendment.** A third pipeline, Contriever top 100 reordered by bge-reranker-v2-m3 (`dbge`), and depth k = 5 for all three new pipelines. Everything else in B1c-PREREG is unchanged, including its predictions and the $12 cap.
+
+**B1d** (`experiments/b1d_depth5.py`). The attack at k = 5 for BM25, Contriever and Contriever + MiniLM, using saved reads only, because the top 5 lies inside the top 10 that was already read. Observation 1 at k = 5, f = 1 gives forced lengths of 3 chunks for the correct answer to lose, 3 for the attacker to win, and 4 for the run-time check to certify the attacker.
+
+**Predictions** for template documents, per cell with at least 30 certified hops.
+- B1d-P1: at k = 5, three chunks change at least 70% of certified hops, for each retriever and dataset.
+- B1d-P2: at k = 5, five chunks make the run-time check certify the attacker's answer on at least 70%, for each retriever and dataset.
+- B1d-P3: with one vote per source, no certified hop changes, for each retriever and dataset.
+- B1d-P4: under BM25 and Contriever, a one-chunk document changes no certified hop. The reranker may show first-stage displacement, as in B1.
