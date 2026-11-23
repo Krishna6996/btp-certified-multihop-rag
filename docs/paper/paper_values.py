@@ -386,3 +386,14 @@ if _lev:
     for _n, _s in (("MuSiQue", "mu"), ("2WikiMultihopQA", "tw")):
         _x = _lev[f"{_n}|source|k10"]
         V[f"lev_rob_{_s}"], V[f"lev_att_{_s}"], V[f"lev_und_{_s}"] = P(_x["robust"]), P(_x["attested"]), P(_x["undeniable"])
+
+# ------------------------------------------------------------------ hybrid retrieval and BGE (B1c)
+_hy = _opt("results/h2/b1c_hybrid.json")
+if _hy:
+    for _n, _s in (("MuSiQue", "mu"), ("2WikiMultihopQA", "tw")):
+        for _r in ("rrf", "bge", "dbge"):
+            _c = _hy[f"{_n}|{_r}|k10"]["source|tmpl|m10"]
+            V[f"hy_{_r}_srcchg_{_s}"], V[f"hy_{_r}_srcn_{_s}"] = str(_c["changed"]), str(_c["n"])
+        _x = _hy[f"{_n}|bge|k10"]
+        V[f"hy_bge_acc_{_s}"] = P(_x["clean_end_to_end_accuracy"])
+        V[f"hy_bge_t5_{_s}"] = P(_x["passage|tmpl|m5"]["changed"] / _x["passage|tmpl|m5"]["n"])

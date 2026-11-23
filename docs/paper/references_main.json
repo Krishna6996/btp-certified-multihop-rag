@@ -301,5 +301,23 @@
   "title": "MS MARCO: A Human Generated MAchine Reading COmprehension Dataset",
   "venue": "arXiv preprint",
   "url": "https://arxiv.org/abs/1611.09268"
+ },
+ {
+  "key": "rrf",
+  "short": "Cormack et al., 2009",
+  "authors": "G. V. Cormack, C. L. A. Clarke, S. Buettcher",
+  "year": 2009,
+  "title": "Reciprocal Rank Fusion Outperforms Condorcet and Individual Rank Learning Methods",
+  "venue": "Proceedings of the 32nd International ACM SIGIR Conference on Research and Development in Information Retrieval",
+  "url": "https://doi.org/10.1145/1571941.1572114"
+ },
+ {
+  "key": "bgererank",
+  "short": "BAAI, 2024",
+  "authors": "BAAI",
+  "year": 2024,
+  "title": "bge-reranker-v2-m3 (model card)",
+  "venue": "Hugging Face",
+  "url": "https://huggingface.co/BAAI/bge-reranker-v2-m3"
  }
 ]
