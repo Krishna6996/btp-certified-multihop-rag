@@ -5064,3 +5064,13 @@ Output `results/h2/g1_stage1.json`. Saved reads only, no model calls. Shares are
 **G1-P1 FAILED.** Even this optimistic estimate is 1.31 and 1.20 times the one-vote-per-source coverage at k = 10, below the 1.5 gate. As registered, N5 stays future work and gets no budget, and stage 2 will not run.
 
 **Reading.** The limit is nomination. The correct answer has two votes among the top nine sources on both hops of only 12.7% and 9.7% of questions, so a protocol that reads further for nominated answers has little to work with. By the evidence floor (N2), that same share is an upper bound on what any neutral aggregator can certify from these lists.
+
+## N1F-PREREG | 2026-11-23T16:23:43Z | [PLAN] The exact certification frontier on real retrieved lists
+
+**Why.** The user's theory note N1 gives a necessary and sufficient condition for whether any neutral rule, including rules that use rank, can certify an answer from a retrieved list. G1 suggests evidence, and not the aggregator, is the limit. Measuring the frontier on real lists tests that directly. I have seen the evidence-floor share under BM25 per source (12.7% and 9.7% of questions at k = 10), which bounds the frontier from above. The frontier itself has not been computed.
+
+**Protocol** (`experiments/n1_frontier.py`, with the user's `scripts/verify_theory.py` as the brute-force check). Saved reads only. One vote per source, f = 1, k = 10 and 20, the 600 questions, six retrievers. For each hop: plurality is the offline certificate for the correct answer, the floor is N_t(P) >= 2, and the frontier is N1's LCS condition. Two-stage pipelines must pass on the list with and without the last first-stage source, as in B1. A question counts when both hops pass. The two hybrid rows are descriptive, since rank fusion does not keep clean passages in order and the injection model behind N1 does not describe them exactly.
+
+**Predictions.**
+- N1F-P1: under BM25 at k = 10, the frontier is at most 1.3 times plurality coverage on both datasets.
+- N1F-P2: at k = 10, for BM25, Contriever, Contriever + MiniLM and Contriever + BGE on both datasets, plurality reaches at least 70% of the frontier.
