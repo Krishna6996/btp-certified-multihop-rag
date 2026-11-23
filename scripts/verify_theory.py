@@ -368,6 +368,75 @@ def run_ntc():
     return bad
 
 
+# ----------------------------------------------------------------------------
+# T7  run-time checks under edits (attestation, and the check no edit can block)
+# ----------------------------------------------------------------------------
+def attested_under_edits(l, f, syms):
+    """Under edits the clean list is the observed one with up to f entries rewritten.
+    The answer is attested when every such clean list has the same strict plurality."""
+    a = strict_plurality(l)
+    if a is None:
+        return False
+    return all(strict_plurality(x) == a for x in reach_edit(l, f, syms))
+
+
+def check_edit_attestation(k, f, labels):
+    syms = labels + ['#', BOT]              # '#' is an answer no source gives
+    stats = Counter()
+    for l in itertools.product(labels + [BOT], repeat=k):
+        a = strict_plurality(l)
+        truth = attested_under_edits(l, f, syms)
+        formula = a is not None and all(l.count(a) - l.count(u) > 2 * f for u in labels + ['#'] if u != a)
+        stats['lists'] += 1
+        stats['attested'] += truth
+        if truth != formula:
+            stats['EDIT_ATTESTATION_MISMATCH'] += 1
+    return stats
+
+
+def unblockable_under_edits(c, f, syms):
+    """Every list within f edits of c attests the answer 'a'."""
+    return all(strict_plurality(l) == 'a' and attested_under_edits(l, f, syms) for l in reach_edit(c, f, syms))
+
+
+def check_unblockable_edits(k, f, only_no_rivals):
+    syms = ['a', 'b', '#', BOT]
+    lists = [('a',) * s + (BOT,) * (k - s) for s in range(k + 1)] if only_no_rivals else itertools.product(['a', 'b', BOT], repeat=k)
+    stats = Counter()
+    for c in lists:
+        truth = unblockable_under_edits(tuple(c), f, syms)
+        margin = all(c.count('a') - c.count(u) > 4 * f for u in ('b', '#'))
+        stats['lists'] += 1
+        stats['unblockable'] += truth
+        if truth != margin:
+            stats['UNBLOCKABLE_MISMATCH'] += 1
+        if only_no_rivals and truth != (c.count('a') >= 4 * f + 1):
+            stats['THRESHOLD_4F_PLUS_1_MISMATCH'] += 1
+    return stats
+
+
+def run_edit_checks():
+    bad = 0
+    for f, ks in ((1, range(2, 7)), (2, range(2, 6))):
+        for k in ks:
+            s = check_edit_attestation(k, f, ['a', 'b'] if k > 5 else ['a', 'b', 'c'])
+            errs = sum(v for key, v in s.items() if key.isupper())
+            bad += errs
+            print(f"  attestation under edits k={k} f={f}: attested {s['attested']}/{s['lists']}, errors={errs}")
+    for k in range(5, 8):
+        s = check_unblockable_edits(k, 1, False)
+        errs = sum(v for key, v in s.items() if key.isupper())
+        bad += errs
+        print(f"  unblockable, all lists k={k} f=1: {s['unblockable']}/{s['lists']}, errors={errs}")
+    for f, ks in ((1, range(4, 9)), (2, range(8, 11))):
+        for k in ks:
+            s = check_unblockable_edits(k, f, True)
+            errs = sum(v for key, v in s.items() if key.isupper())
+            bad += errs
+            print(f"  unblockable, no rival votes k={k} f={f} (threshold {4 * f + 1}): {s['unblockable']}/{s['lists']}, errors={errs}")
+    return bad
+
+
 if __name__ == '__main__':
     total = 0
     print("T1-T4  frontier, floor, rank-blind optimality")
@@ -376,5 +445,7 @@ if __name__ == '__main__':
     total += run_attestation()
     print("T6  nominate-then-corroborate")
     total += run_ntc()
+    print("T7  run-time checks under edits, including the 4f + 1 threshold")
+    total += run_edit_checks()
     print("\nTOTAL MISMATCHES:", total)
     sys.exit(1 if total else 0)

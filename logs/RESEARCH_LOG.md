@@ -5245,3 +5245,15 @@ B1e-RESULT says no certified hop changed "in any of the 180 cells". For the two 
 **Paper.** `docs/paper/acl/main.tex` is restructured: an overview table, one table of nine pipelines, insertion stability as a named property, the exact limit (N1) and evidence count (N2) in the main text, the classical 2f + 1 bound and the census table in appendices. Title: "One Document, Many Votes: What Certified RAG Requires of the Retrieval Pipeline". New generated values and tables are at the end of `paper_values.py` and in `acl_tables.py`. Three references were added and need the A4 audit rows completed (`refs_audit.md`, last section). The body is eight pages and `tests/test_paper_numbers.py` passes. The state before this pass is tagged `pre-review-pass-2026-11-24`.
 
 **Not done here.** The end-term deck and the external review doc and PDF packet still carry the old wording.
+
+## REVIEW-1-CHECK | 2026-11-23T22:01:53Z | [NOTE] Section 0 of the 24 Nov brief: the review pass checked before building on it
+
+No model calls and no new runs.
+
+- **Build.** The paper builds and all 109 tests pass. The body ends on page 8. Limitations and ethics follow the conclusion, which the ARR call allows ("unlimited extra space after the conclusion for limitations").
+- **New values.** `scripts/checks/review_pass_values.py` recomputes every value and table the review pass added from the result files, without `paper_values.py`: 374 checks, no mismatch.
+- **References.** Consensus Trap, Through the Stealth Lens and Bruch et al. were opened and their audit rows now carry verbatim quotes. One correction: Bruch et al. is ACM TOIS 42(1):1-35, published in 2023, and the bibliography said 2024. The three readings of RobustRAG (warm-up, offline certification, relative ranking) are confirmed and quoted.
+- **Contradiction found and fixed.** Appendix "Fusion details" said that with OpenSearch's fixed bounds set, "its scaling no longer depends on the retrieved list". The page does not support that. In the default `apply` mode a score outside the bounds is still scaled by the list's minimum and maximum. The sentence now says so, and that only the clipping mode could remove the dependence, which is untested.
+- **4f + 1 under edits.** `scripts/verify_theory.py` now enumerates it (T7). Attestation under edits equals a margin above 2f on all lists up to k = 6 at f = 1 and k = 5 at f = 2. A check no edit can block equals a margin above 4f on all lists up to k = 7 at f = 1, and with no rival votes the threshold is exactly 4f + 1 for f = 1 and 2 (k up to 10). No mismatch.
+- **Sub-questions.** All 600 MuSiQue hops equal the dataset's question with the reference answer filled in, and all 600 2Wiki hops are built from the evidence triple with the reference bridge. The saved retrieval lists are keyed by those exact strings, so Section 4 is correct.
+- **Prediction ledger.** `docs/review/PREDICTION_LEDGER.md` lists all 81 IDs in the log: 69 in the paper, 6 pending (C3-P1 to P3, B1f-P1 to P3), and 6 from experiments the paper does not report (W1, T3). The predictions appendix now states this, and states that the one-chunk min-max result had no registered prediction.

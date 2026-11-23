@@ -370,9 +370,10 @@
   "key": "bruch",
   "short": "",
   "authors": "S. Bruch, S. Gai, A. Ingber",
-  "year": 2024,
+  "year": 2023,
   "title": "An Analysis of Fusion Functions for Hybrid Retrieval",
-  "venue": "ACM Transactions on Information Systems",
-  "url": "https://arxiv.org/abs/2210.11934"
+  "venue": "ACM Transactions on Information Systems 42(1)",
+  "url": "https://doi.org/10.1145/3596512",
+  "pages": "1-35"
  }
 ]

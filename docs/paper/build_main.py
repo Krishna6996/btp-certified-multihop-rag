@@ -101,6 +101,8 @@ if __name__ == "__main__":
     PV.V["pred_total"] = str(int(PV.V["pred_old"]) + _c["new"])
     PV.V["pred_held"] = str(int(PV.V["pred_old_held"]) + _c["new_held"])
     PV.V["pred_failed"] = str(int(PV.V["pred_total"]) - int(PV.V["pred_held"]))
+    _log_ids = set(re.findall(r"\b([A-Z][A-Za-z0-9]*-P\d+)\b", open(os.path.join(os.path.dirname(ACL), "..", "..", "logs", "RESEARCH_LOG.md")).read()))
+    PV.V["pred_log_total"], PV.V["pred_log_other"] = str(len(_log_ids)), str(len(_log_ids) - int(PV.V["pred_total"]))
     n = write_values()
     tabs = write_tables()
     bib = write_bib()
