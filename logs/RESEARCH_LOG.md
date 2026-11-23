@@ -4958,3 +4958,7 @@ Output `results/h2/b1d_k5.json`. Saved reads only, no new calls, template docume
 ## B2-AMEND-2 | 2026-11-23T10:07:08Z | [PLAN] Ministral's released weights are FP8
 
 The first smoke test (job 197019) stopped at load, which is the failure the B2 stopping rule names. The released Ministral-3-8B-Instruct-2512 weights at the pinned revision are FP8-quantized (`quantization_config.quant_method = fp8` in its config.json), and transformers needs `accelerate` to load them. I installed accelerate 1.16.0 and its dependency psutil 7.2.2 into the Pragya environment from wheels. On an A100 (compute capability 8.0) transformers dequantizes FP8 weights to bfloat16 at load, so inference still runs in bfloat16 as B2-PREREG says, from weights stored at 8-bit precision by the vendor. Nothing else changes: same prompt, encoding, decoding, inputs, predictions and stopping rules. No answer was generated before this fix.
+
+## B2-SMOKE | 2026-11-23T10:19:16Z | [EXP] Ministral passes the smoke test
+
+Job 197038, 200 prompts on one A100: all 200 answered, none empty (the stopping rule allows 5%), no control text in any answer, 102 abstain. About 16 prompts per second. Some answers are full sentences rather than short phrases. The frozen scorer matches by containment, so these still count as correct, but wrong sentence-style answers do not group into one rival answer, which can make rivals look weaker than they are. I will report this with the results. The full run goes out as four single-GPU jobs, one shard each.
