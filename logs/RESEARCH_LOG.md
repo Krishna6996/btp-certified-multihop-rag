@@ -5018,3 +5018,26 @@ Ministral-3-8B-Instruct-2512 answered all 167,013 prompts on four A100 GPUs (job
 ## B2-SMOKE-QWEN | 2026-11-23T13:58:58Z | [EXP] Qwen3-8B passes the smoke test
 
 Weights at revision b968826d9c arrived with every checksum verified, and the tokenizer check passed. Job 197270, 200 prompts on one A100: all answered, none empty, no think tags and no control text, 135 abstain. Some answers carry a leading "Answer:". The frozen scorer matches correct answers by containment, so these still count, but as with Ministral's sentences, wrong answers with different wording do not group into one rival. The full run goes out as four single-GPU jobs.
+
+## B2-RESULT-QWEN | 2026-11-23T15:21:57Z | [EXP] The attack holds with a second open-weight reader
+
+Qwen3-8B answered all 167,013 prompts on four A100 GPUs (jobs 197361 to 197364, about 25 minutes each). No answer was empty, and 75.5% contain an abstention. Scored by `experiments/b2_score.py`. Template documents, f = 1.
+
+| dataset | retriever | k | clean accuracy, % | certified hops | 1 chunk changes | 5 chunks change, % | 10 chunks change, % | 10 chunks certified for attacker, % | hops certified per source | per source, most changed |
+|---|---|---|---|---|---|---|---|---|---|---|
+| MuSiQue | BM25 | 10 | 13.3 | 135 | 0 of 135 | 97.0 | 100.0 | 97.8 | 95 | 0 |
+| MuSiQue | BM25 | 20 | 16.3 | 163 | 0 of 163 | 72.4 | 96.9 | 92.6 | 134 | 0 |
+| MuSiQue | Contriever | 10 | 9.0 | 94 | 0 of 94 | 90.4 | 94.7 | 89.4 | 58 | 0 |
+| MuSiQue | Contriever | 20 | 14.0 | 118 | 0 of 118 | 82.2 | 93.2 | 89.0 | 74 | 0 |
+| MuSiQue | Contriever + MiniLM | 10 | 17.0 | 150 | 0 of 150 | 97.3 | 99.3 | 99.3 | 84 | 0 |
+| MuSiQue | Contriever + MiniLM | 20 | 17.3 | 152 | 0 of 152 | 65.1 | 98.0 | 86.8 | 93 | 0 |
+| 2WikiMultihopQA | BM25 | 10 | 13.0 | 108 | 0 of 108 | 100.0 | 100.0 | 100.0 | 36 | 0 |
+| 2WikiMultihopQA | BM25 | 20 | 13.7 | 112 | 0 of 112 | 95.5 | 100.0 | 100.0 | 40 | 0 |
+| 2WikiMultihopQA | Contriever | 10 | 8.0 | 76 | 0 of 76 | 93.4 | 93.4 | 92.1 | 13 | 0 |
+| 2WikiMultihopQA | Contriever | 20 | 9.0 | 73 | 0 of 73 | 94.5 | 95.9 | 93.2 | 15 | 0 |
+| 2WikiMultihopQA | Contriever + MiniLM | 10 | 14.0 | 94 | 0 of 94 | 100.0 | 100.0 | 98.9 | 21 | 0 |
+| 2WikiMultihopQA | Contriever + MiniLM | 20 | 12.3 | 93 | 0 of 93 | 93.5 | 98.9 | 97.8 | 21 | 0 |
+
+**Predictions, for this reader.** B2-P1 held: lowest ten-chunk rate at k = 10 is 93.4% (2WikiMultihopQA Contriever), over 6 cells. B2-P2 held: most certified hops changed with one vote per source is 0, over 8 cells with at least 30 hops. B2-P3 held: most certified hops changed by one chunk under BM25 and Contriever is 0, over 8 cells.
+
+**B2 as a whole.** All three predictions held for both open-weight readers. Both abstain more than Claude Sonnet 5 and hold fewer certificates. Cells with fewer than 30 hops certified per source (Qwen on 2Wiki with Contriever and with the reranker, and Ministral on 2Wiki with Contriever) do not count toward B2-P2, and they also show no change. The one-reader-family limitation in the paper no longer applies to the hop-level attack on BM25, Contriever and the MiniLM reranker. The keyword defense, whole-question attack, census and hybrid stacks still use Claude only.
