@@ -5074,3 +5074,38 @@ Output `results/h2/g1_stage1.json`. Saved reads only, no model calls. Shares are
 **Predictions.**
 - N1F-P1: under BM25 at k = 10, the frontier is at most 1.3 times plurality coverage on both datasets.
 - N1F-P2: at k = 10, for BM25, Contriever, Contriever + MiniLM and Contriever + BGE on both datasets, plurality reaches at least 70% of the frontier.
+
+## N1F-RESULT | 2026-11-23T16:25:41Z | [EXP] Aggregation has little absolute room, and most evidence never reaches the list
+
+Output `results/h2/n1_frontier.json`. The alignment test equals the brute-force N1 condition on all 4,782 small lists. Shares are percent of 300 questions with both hops passing, one vote per source, f = 1. The hybrid rows are descriptive, because rank fusion does not keep clean passages in order.
+
+| dataset | retriever | k | plurality | exact frontier (N1) | evidence floor (N2) |
+|---|---|---|---|---|---|
+| MuSiQue | BM25 | 10 | 9.7 | 12.0 | 12.7 |
+| MuSiQue | BM25 | 20 | 13.7 | 19.3 | 19.7 |
+| MuSiQue | Contriever | 10 | 5.3 | 7.0 | 7.0 |
+| MuSiQue | Contriever | 20 | 6.7 | 9.0 | 9.0 |
+| MuSiQue | Contriever + MiniLM | 10 | 8.7 | 12.0 | 12.0 |
+| MuSiQue | Contriever + MiniLM | 20 | 11.0 | 15.0 | 15.3 |
+| MuSiQue | Contriever + BGE | 10 | 10.3 | 14.0 | 15.0 |
+| MuSiQue | Contriever + BGE | 20 | 11.3 | 15.7 | 16.3 |
+| MuSiQue | Hybrid (RRF) | 10 | 8.0 | 12.0 | 12.0 |
+| MuSiQue | Hybrid (RRF) | 20 | 13.0 | 19.3 | 19.3 |
+| MuSiQue | Hybrid + BGE | 10 | 16.0 | 21.7 | 22.3 |
+| MuSiQue | Hybrid + BGE | 20 | 18.3 | 26.7 | 27.3 |
+| 2WikiMultihopQA | BM25 | 10 | 6.7 | 9.7 | 9.7 |
+| 2WikiMultihopQA | BM25 | 20 | 7.3 | 13.7 | 13.7 |
+| 2WikiMultihopQA | Contriever | 10 | 1.3 | 1.3 | 1.7 |
+| 2WikiMultihopQA | Contriever | 20 | 2.7 | 3.3 | 3.7 |
+| 2WikiMultihopQA | Contriever + MiniLM | 10 | 4.0 | 6.3 | 6.7 |
+| 2WikiMultihopQA | Contriever + MiniLM | 20 | 3.7 | 8.3 | 8.7 |
+| 2WikiMultihopQA | Contriever + BGE | 10 | 4.0 | 7.0 | 7.3 |
+| 2WikiMultihopQA | Contriever + BGE | 20 | 4.3 | 10.3 | 10.3 |
+| 2WikiMultihopQA | Hybrid (RRF) | 10 | 4.0 | 6.3 | 6.3 |
+| 2WikiMultihopQA | Hybrid (RRF) | 20 | 7.0 | 9.7 | 9.7 |
+| 2WikiMultihopQA | Hybrid + BGE | 10 | 6.0 | 11.0 | 11.0 |
+| 2WikiMultihopQA | Hybrid + BGE | 20 | 8.0 | 15.3 | 15.7 |
+
+**Predictions.** N1F-P1 FAILED: under BM25 at k = 10 the frontier is 1.24 times plurality on MuSiQue and 1.45 times on 2Wiki, against a limit of 1.3. N1F-P2 FAILED: plurality reaches under 70% of the frontier in 3 of 8 cells (2Wiki bm25 69.0%; 2Wiki minilm 63.2%; 2Wiki dbge 57.1%). So in relative terms a rank-aware rule could certify noticeably more than plurality on some lists.
+
+**Reading.** In absolute terms the room is small. Across the four retrievers that keep clean passages in order at k = 10, the frontier is at most 3.7 points above plurality, and it reaches at most 14.0% of MuSiQue and 9.7% of 2Wiki questions. The census finds two articles giving the right answer on both hops for 59.7% and 41.7% of questions (44.7% and 25.0% if the articles must state the fact). The frontier is a per-list limit that no single rule need reach, and the census is a necessary condition, so the distance between them is an upper bound on what better retrieval could unlock.
