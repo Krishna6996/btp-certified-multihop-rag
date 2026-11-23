@@ -19,7 +19,7 @@ HOST = os.environ.get("HPC_HOST", "hpc.iitd.ac.in")       # HPC_HOST=pragya.iitd
 SCRATCH = os.environ.get("HPC_MODELS", f"/scratch/ee/btech/{USER}/btp/models")       # Pragya: ~/flash/btp/models, as an absolute path
 KEY = os.environ.get("HPC_KEY")                            # with a key, transfers run in parallel and reconnect by themselves
 PARALLEL = int(os.environ.get("HPC_PARALLEL", "1"))
-PIECE = 16 * 1024 * 1024
+PIECE = 8 * 1024 * 1024                                     # under the roughly 10 MB after which the CDN can cut a slow download
 STATE = "runs/b2_open/stream_state"
 if KEY:
     SSH = ["ssh", "-i", KEY, "-o", "IdentitiesOnly=yes", "-o", "BatchMode=yes", "-o", "ConnectTimeout=20", "-o", "ServerAliveInterval=30",
@@ -66,12 +66,22 @@ def put_parallel(url, qpath, size, name):
     sf = os.path.join(STATE, hashlib.sha256(qpath.encode()).hexdigest()[:16] + ".json")
     total = (size + PIECE - 1) // PIECE
     if os.path.exists(sf):
-        done = set(json.load(open(sf)))
+        st = json.load(open(sf))
+        st = {"piece": 16 * 1024 * 1024, "done": st} if isinstance(st, list) else st      # older runs saved a bare list of 16 MB pieces
+        k = st["piece"] // PIECE
+        done = {i * k + j for i in st["done"] for j in range(k) if i * k + j < total}
     else:
         have = int(remote(f"stat -c %s {qpath}.part 2>/dev/null || echo 0", check=False) or 0)
         done = set(range(min(have // PIECE, total))) if have <= size else set()      # an earlier sequential copy wrote these in order
     remote(f"touch {qpath}.part && truncate -s {size} {qpath}.part")
-    json.dump(sorted(done), open(sf, "w"))
+
+    def save():
+        with open(sf + ".tmp", "w") as fh:
+            json.dump({"piece": PIECE, "done": sorted(done)}, fh)
+        os.replace(sf + ".tmp", sf)
+
+    save()
+    retried = {}
     todo = queue.Queue()
     for i in range(total):
         if i not in done:
@@ -92,13 +102,16 @@ def put_parallel(url, qpath, size, name):
                 cur.wait()
                 if cur.returncode == 0 and put.returncode == 0:
                     break
-                time.sleep(20)
+                with lock:
+                    why = f"curl {cur.returncode}, ssh {put.returncode}"
+                    retried[why] = retried.get(why, 0) + 1
+                time.sleep(5)
             with lock:
                 done.add(i)
-                json.dump(sorted(done), open(sf, "w"))
-                if len(done) % 8 == 0 or len(done) == total:
+                save()
+                if len(done) % 16 == 0 or len(done) == total:
                     rate = (len(done) - n0) * PIECE / 1e6 / max(1, time.time() - t0)
-                    print(f"    {name}: {len(done)}/{total} pieces, {rate:.2f} MB/s", flush=True)
+                    print(f"    {name}: {len(done)}/{total} pieces, {rate:.2f} MB/s, retried {retried or 'none'}", flush=True)
 
     ts = [threading.Thread(target=work, daemon=True) for _ in range(PARALLEL)]
     [t.start() for t in ts]
