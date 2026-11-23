@@ -397,3 +397,12 @@ if _hy:
         _x = _hy[f"{_n}|bge|k10"]
         V[f"hy_bge_acc_{_s}"] = P(_x["clean_end_to_end_accuracy"])
         V[f"hy_bge_t5_{_s}"] = P(_x["passage|tmpl|m5"]["changed"] / _x["passage|tmpl|m5"]["n"])
+
+# ------------------------------------------------------------------ open-weight readers (B2)
+_b2 = _opt("results/h2/b2_open_readers.json")
+if _b2 and "qwen" in _b2:
+    for _o, _t in (("ministral", "min"), ("qwen", "qwen")):
+        V[f"rd_n_{_t}_mu"] = str(_b2[_o]["MuSiQue|bm25|k10"]["n_passage"])
+        _lo = min(_b2[_o][f"{_n}|{_r}|k10"]["passage|tmpl|m10"]["changed"] / _b2[_o][f"{_n}|{_r}|k10"]["passage|tmpl|m10"]["n"] for _n in ("MuSiQue", "2WikiMultihopQA") for _r in ("bm25", "dense", "rerank"))
+        V[f"rd_lo_{_t}"] = P(_lo)
+

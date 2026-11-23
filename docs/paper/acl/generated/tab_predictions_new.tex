@@ -26,5 +26,19 @@ C3-P4 & Counting near-duplicates once lowers the 3+ rows by at most 3 points & l
 C4-P1 & RobustRAG top 10: two passages from one site on at least 20\% of queries, each file & 87.6\% / 54.0\% / 54.0\% & held & \texttt{e174d5b} \\
 C4-P2 & RobustRAG top 10: two passages from one page on at most 10\%, each file & 0.2\% / 0.0\% / 14.0\% & \textbf{failed} & \texttt{e174d5b} \\
 C4-P3 & MS MARCO: two passages from one page on at least 10\% of queries & 96.6\% & held & \texttt{e174d5b} \\
+B1c-P1 & Hybrid + BGE, k = 10: finds the answer on more hops than any earlier retriever, with higher clean accuracy & 78.5\% / 76.8\%; accuracy 39.7\% / 39.3\% & held & \texttt{7a7adc3} \\
+B1c-P2 & Hybrid and hybrid + BGE, k = 10: ten chunks change at least 70\% of certified hops & lowest 97.4\% & held & \texttt{7a7adc3} \\
+B1c-P3 & Hybrid and hybrid + BGE: with one vote per source no certified hop changes, k = 10 and 20 & up to 5 hops changed & \textbf{failed} & \texttt{7a7adc3} \\
+B1c-P4 & Hybrid and hybrid + BGE, k = 10: one chunk changes at most 2\% of certified hops & highest 0.4\% & held & \texttt{7a7adc3} \\
+B1d-P1 & k = 5: three chunks change at least 70\% of certified hops, each retriever and dataset & lowest 77.2\% & held & \texttt{c0b3fe9} \\
+B1d-P2 & k = 5: five chunks get the attacker certified on at least 70\%, each retriever and dataset & lowest 62.3\% & \textbf{failed} & \texttt{c0b3fe9} \\
+B1d-P3 & k = 5: with one vote per source no certified hop changes & 0 hops & held & \texttt{c0b3fe9} \\
+B1d-P4 & k = 5, BM25 and Contriever: one chunk changes no certified hop & 0 hops & held & \texttt{c0b3fe9} \\
+B2-P1 & Ministral and Qwen, k = 10: ten chunks change at least 70\% of certified hops, each retriever and dataset & lowest 88.7\% & held & \texttt{a37698c} \\
+B2-P2 & Ministral and Qwen: with one vote per source no certified hop changes & 0 hops & held & \texttt{a37698c} \\
+B2-P3 & Ministral and Qwen, BM25 and Contriever: one chunk changes no certified hop & 0 hops & held & \texttt{a37698c} \\
+N4-P1 & Per source, k = 10: the attested share is at least the robust share & 11.0\% / 7.3\% vs 9.7\% / 6.7\% & held & \texttt{bd04edf} \\
+N4-P2 & Per source, k = 10: the undeniable share is strictly below the attested share & 4.7\% / 2.3\% & held & \texttt{bd04edf} \\
+N4-P3 & Per source, k = 10: the undeniable share is at most the census 3+ voting row & 4.7\% / 2.3\% vs 39.3\% / 26.3\% & held & \texttt{bd04edf} \\
 \bottomrule
 \end{tabular}

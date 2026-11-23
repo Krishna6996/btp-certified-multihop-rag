@@ -210,7 +210,21 @@ def tab_predictions_new():
     return table("lp{8.2cm}p{4.2cm}ll", ["ID", "Prediction", "Outcome", "", "Commit"], rows)
 
 
+def tab_readers():
+    R = json.load(open(os.path.join(PV.REPO, "results/h2/b2_open_readers.json")))
+    rows, mids = [], []
+    for o, name in (("ministral", "Ministral 3 8B"), ("qwen", "Qwen3 8B")):
+        if rows:
+            mids.append(len(rows))
+        for n, s_ in (("MuSiQue", "MuSiQue"), ("2WikiMultihopQA", "2Wiki")):
+            for key, lab in (("bm25", "BM25"), ("dense", "Dense"), ("rerank", "Dense + rerank")):
+                x = R[o][f"{n}|{key}|k10"]
+                c5, c10, q = x["passage|tmpl|m5"], x["passage|tmpl|m10"], x["source|tmpl|m10"]
+                rows.append([name, s_, lab, f"{100 * x['clean_end_to_end_accuracy']:.1f}", x["n_passage"], f"{100 * c5['changed'] / c5['n']:.1f}", f"{100 * c10['changed'] / c10['n']:.1f}", f"{100 * c10['certified_attacker'] / c10['n']:.1f}", f"{q['changed']}/{q['n']}"])
+    return table("lllrrrrrr", ["Reader", "Dataset", "Retriever", "Clean acc.", "$n$", "5 chunks", "10 chunks", "Certified, 10", "Per source"], rows, midrules=mids)
+
+
 def all_tables():
     return {"tab_attack": tab_attack(), "tab_attack_qfirst": tab_attack_qfirst(), "tab_keyword": tab_keyword(), "tab_chain": tab_chain(), "tab_defenses": tab_defenses(),
             "tab_census": tab_census(), "tab_sources": tab_sources(), "tab_c4": tab_c4(), "tab_budgets": tab_budgets(),
-            "tab_denominators": tab_denominators(), "tab_predictions_old": tab_predictions_old(), "tab_predictions_new": tab_predictions_new()}
+            "tab_denominators": tab_denominators(), "tab_predictions_old": tab_predictions_old(), "tab_predictions_new": tab_predictions_new(), "tab_readers": tab_readers()}

@@ -114,6 +114,8 @@ Once the document holds enough of the list, the attacker's answer wins by a marg
 
 \paragraph{Dense retrieval and reranking.} The attack does not depend on BM25. With Contriever, a five-chunk template document changes \val{b1chg_dense_t5_mu_10} and \val{b1chg_dense_t5_tw_10} of certified hops at $k=10$, and with the cross-encoder \val{b1chg_rerank_t5_mu_10} and \val{b1chg_rerank_t5_tw_10}. A stronger stack, BM25 and Contriever fused by reciprocal rank \citep{rrf} and reordered by a larger cross-encoder \citep{bgererank}, raises clean accuracy to \val{hy_bge_acc_mu} and \val{hy_bge_acc_tw}, and five chunks still change \val{hy_bge_t5_mu} and \val{hy_bge_t5_tw} of certified hops. Opening each chunk with the question, which dense retrievers reward, raises the dense figures to \val{b1chg_dense_q5_mu_10} and \val{b1chg_dense_q5_tw_10} (Appendix~\ref{app:qfirst}). The reranker adds a weakness of its own. A planted chunk that enters the dense top 100 pushes out the passage at rank 100, and if the reranker had placed that passage in its top $k$, the chunk both adds a vote and removes one. A certificate at $f=1$ assumes only the first effect. One chunk changed \val{b1one_tw_10} of the \val{b1n_rerank_tw_10} certified 2WikiMultihopQA hops this way at $k=10$, and \val{b1exp_mu_10} MuSiQue and \val{b1exp_tw_10} 2WikiMultihopQA hops certified at that depth have a passage exposed like this.
 
+\paragraph{Open-weight readers.} With the same prompts, passages and planted documents, Ministral 3 8B \citep{ministral} and Qwen3 8B \citep{qwen} abstain more and hold fewer certificates (\val{rd_n_min_mu} and \val{rd_n_qwen_mu} MuSiQue hops under BM25 at $k=10$, against \val{n_mu_10} for Claude). On the hops they do certify, a ten-chunk document changes at least \val{rd_lo_min} and \val{rd_lo_qwen} across retrievers and datasets at $k=10$, one chunk changes none under BM25 or Contriever, and one vote per source changes none (Appendix~\ref{app:readers}).
+
 \paragraph{RobustRAG's keyword defense.} RobustRAG's aggregator keeps the words that appear in enough of the isolated responses and asks the model to answer from that list. Our reimplementation reproduces the saved word lists for all \val{kw_checked} certified combinations of hop and depth. At $k=10$ a ten-chunk document costs the correct answer on \val{kl10_mu_10} and \val{kl10_tw_10} of hops holding RobustRAG's own certificate. The filter is harder to break at depth: at $k=20$ the same document costs \val{kl10_mu_20} and \val{kl10_tw_20}, against \val{a10_mu_20} and \val{a10_tw_20} for plurality voting, because the correct words stay in the list (Appendix~\ref{app:keyword}).
 
 \paragraph{Whole questions.} One document can take over a two-hop question. We plant a single document holding $m$ chunks that claim a false bridge and $m$ chunks that claim a false final answer about that bridge, and run the pipeline for real: if the false bridge wins hop 1, the system asks about it, retrieves from the full index, and votes with the same document still planted. With ten chunks per hop, a single 2,000-word document, the pipeline outputs the attacker's final answer on \val{ch10_mu_10} of the \val{chn_mu_10} MuSiQue questions and \val{ch10_tw_10} of the \val{chn_tw_10} 2WikiMultihopQA questions certified at $k=10$ (Table~\ref{tab:chain}). The 2WikiMultihopQA rate falls between 10 and 20 chunks because on the questions it loses, the document's own first-hop chunks fill the second hop's top ten and the reader abstains on them.
@@ -214,7 +216,7 @@ A certificate is a statement about a unit, and in a chunked pipeline the unit it
 
 \section*{Limitations}
 
-All results use one reader family (Claude Sonnet 5), and we have not yet repeated them with open-weight readers. The hop-level attack was repeated with dense, reranked and hybrid retrieval, while the keyword defense, the whole-question attack and the census use BM25 only. Both datasets draw on one encyclopedia. We treat each article as an independent source, although articles copy from one another and share editors, so the true count of independent publishers is lower. The census is an estimate that inherits the recall of its candidate rule and judge, and the judge has not yet been validated against human labels. MuSiQue's questions are the first 300 eligible ones and not a random sample. The attack on whole questions is scored on 42 and 55 certified questions, so its intervals are wide. A certificate says the attacker did not move the answer, and the clean answer can still be wrong.
+The main tables use Claude Sonnet 5. We repeated the hop-level attack with two open-weight readers on BM25, dense and reranked retrieval (Appendix~\ref{app:readers}), while the hybrid stack, the keyword defense, the whole-question attack and the census use Claude only, and the last three use BM25 only. Both datasets draw on one encyclopedia. We treat each article as an independent source, although articles copy from one another and share editors, so the true count of independent publishers is lower. The census is an estimate that inherits the recall of its candidate rule and judge, and the judge has not yet been validated against human labels. MuSiQue's questions are the first 300 eligible ones and not a random sample. The attack on whole questions is scored on 42 and 55 certified questions, so its intervals are wide. A certificate says the attacker did not move the answer, and the clean answer can still be wrong.
 
 \section*{Ethical considerations}
 
@@ -303,6 +305,16 @@ Three denominators need a note. T2-P1 and T2-P2 were scored on the census's firs
 \setlength{\tabcolsep}{3.5pt}
 \input{generated/tab_attack_qfirst}
 \caption{The attack of Table~\ref{tab:attack} with every chunk opening with the hop's question, under the dense retriever and the reranker.}
+\end{table*}
+
+\section{Open-weight readers}
+\label{app:readers}
+
+\begin{table*}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\input{generated/tab_readers}
+\caption{The attack with two open-weight readers at $k=10$, $f=1$, template documents. Rates are percentages of the $n$ hops certified by that reader. Both readers use the same prompt, passages, rankings and planted documents as the Claude runs. Some answers are full sentences or carry a leading ``Answer:'', which the scorer matches by containment when correct, but wrong answers with different wording do not group into one rival.}
 \end{table*}
 
 \section{Same-source passages in search results}

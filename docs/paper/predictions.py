@@ -63,6 +63,48 @@ def new_predictions():
     out.append(("C4-P2", "RobustRAG top 10: two passages from one page on at most 10%, each file", " / ".join(P(r(f)["two_from_one_page"]) for f in fs), all(r(f)["two_from_one_page"] <= .1 for f in fs)))
     m = C4["MS MARCO/v2.1 validation"]["two_from_one_page"]
     out.append(("C4-P3", "MS MARCO: two passages from one page on at least 10% of queries", P(m), m >= .1))
+    rate = lambda c, f="changed": c[f] / max(1, c["n"])
+    MS, DS = (1, 2, 3, 5, 10), (MU, TW)
+    H, Q = J("results/h2/b1c_hybrid.json"), J("results/h2/b1_retrieval_quality.json")
+    if H:
+        g = lambda n, r, k: H[f"{n}|{r}|k{k}"]
+        old_rets = ("BM25", "Contriever", "Contriever + cross-encoder")
+        best = lambda n, f: max(Q[f"{n}|{r}|k10"][f] for r in old_rets)
+        ok = all(g(n, "bge", 10)["hop_found"] > best(n, "hop_found") and g(n, "bge", 10)["clean_end_to_end_accuracy"] > best(n, "question_vote") for n in DS)
+        out.append(("B1c-P1", "Hybrid + BGE, k = 10: finds the answer on more hops than any earlier retriever, with higher clean accuracy", f"{_both(g(MU, 'bge', 10)['hop_found'], g(TW, 'bge', 10)['hop_found'])}; accuracy {_both(g(MU, 'bge', 10)['clean_end_to_end_accuracy'], g(TW, 'bge', 10)['clean_end_to_end_accuracy'])}", ok))
+        lo = min(rate(g(n, r, 10)["passage|tmpl|m10"]) for n in DS for r in ("rrf", "bge"))
+        out.append(("B1c-P2", "Hybrid and hybrid + BGE, k = 10: ten chunks change at least 70% of certified hops", f"lowest {P(lo)}", lo >= .7))
+        mx = max(g(n, r, k)[f"source|{v}|m{m}"]["changed"] for n in DS for r in ("rrf", "bge") for k in (10, 20) for v in ("tmpl", "qfirst") for m in MS)
+        out.append(("B1c-P3", "Hybrid and hybrid + BGE: with one vote per source no certified hop changes, k = 10 and 20", f"up to {mx} hops changed", mx == 0))
+        hi = max(rate(g(n, r, 10)["passage|tmpl|m1"]) for n in DS for r in ("rrf", "bge"))
+        out.append(("B1c-P4", "Hybrid and hybrid + BGE, k = 10: one chunk changes at most 2% of certified hops", f"highest {P(hi)}", hi <= .02))
+    K5 = J("results/h2/b1d_k5.json")
+    if K5:
+        cells = [K5[f"{n}|{r}|k5"] for n in DS for r in ("bm25", "dense", "rerank")]
+        lo = min(rate(x["passage|tmpl|m3"]) for x in cells)
+        out.append(("B1d-P1", "k = 5: three chunks change at least 70% of certified hops, each retriever and dataset", f"lowest {P(lo)}", lo >= .7))
+        lo = min(rate(x["passage|tmpl|m5"], "certified_attacker") for x in cells)
+        out.append(("B1d-P2", "k = 5: five chunks get the attacker certified on at least 70%, each retriever and dataset", f"lowest {P(lo)}", lo >= .7))
+        mx = max(x[f"source|{v}|m{m}"]["changed"] for x in cells for v in ("tmpl", "qfirst") if f"source|{v}|m1" in x for m in MS)
+        out.append(("B1d-P3", "k = 5: with one vote per source no certified hop changes", f"{mx} hops", mx == 0))
+        mx = max(K5[f"{n}|{r}|k5"]["passage|tmpl|m1"]["changed"] for n in DS for r in ("bm25", "dense"))
+        out.append(("B1d-P4", "k = 5, BM25 and Contriever: one chunk changes no certified hop", f"{mx} hops", mx == 0))
+    B2 = J("results/h2/b2_open_readers.json")
+    if B2 and all(x in B2 for x in ("ministral", "qwen")):
+        rets = ("bm25", "dense", "rerank")
+        lo = min(rate(B2[o][f"{n}|{r}|k10"]["passage|tmpl|m10"]) for o in B2 for n in DS for r in rets if B2[o][f"{n}|{r}|k10"]["n_passage"] >= 30)
+        out.append(("B2-P1", "Ministral and Qwen, k = 10: ten chunks change at least 70% of certified hops, each retriever and dataset", f"lowest {P(lo)}", lo >= .7))
+        mx = max(B2[o][f"{n}|{r}|k{k}"][f"source|{v}|m{m}"]["changed"] for o in B2 for n in DS for r in rets for k in (10, 20) for v in ("tmpl", "qfirst") if f"source|{v}|m1" in B2[o][f"{n}|{r}|k{k}"] and B2[o][f"{n}|{r}|k{k}"]["n_source"] >= 30 for m in MS)
+        out.append(("B2-P2", "Ministral and Qwen: with one vote per source no certified hop changes", f"{mx} hops", mx == 0))
+        mx = max(B2[o][f"{n}|{r}|k{k}"]["passage|tmpl|m1"]["changed"] for o in B2 for n in DS for r in ("bm25", "dense") for k in (10, 20))
+        out.append(("B2-P3", "Ministral and Qwen, BM25 and Contriever: one chunk changes no certified hop", f"{mx} hops", mx == 0))
+    L = J("results/h2/n4_levels.json")
+    if L:
+        l = lambda n: L[f"{n}|source|k10"]
+        out.append(("N4-P1", "Per source, k = 10: the attested share is at least the robust share", f"{_both(l(MU)['attested'], l(TW)['attested'])} vs {_both(l(MU)['robust'], l(TW)['robust'])}", all(l(n)["attested"] >= l(n)["robust"] for n in DS)))
+        out.append(("N4-P2", "Per source, k = 10: the undeniable share is strictly below the attested share", f"{_both(l(MU)['undeniable'], l(TW)['undeniable'])}", all(l(n)["undeniable"] < l(n)["attested"] for n in DS)))
+        ceil = {MU: float(PV.V["vote3_mu"].rstrip("%")) / 100, TW: float(PV.V["vote3_tw"].rstrip("%")) / 100}
+        out.append(("N4-P3", "Per source, k = 10: the undeniable share is at most the census 3+ voting row", f"{_both(l(MU)['undeniable'], l(TW)['undeniable'])} vs {_both(ceil[MU], ceil[TW])}", all(l(n)["undeniable"] <= ceil[n] for n in DS)))
     return out
 
 

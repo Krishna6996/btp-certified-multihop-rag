@@ -319,5 +319,23 @@
   "title": "bge-reranker-v2-m3 (model card)",
   "venue": "Hugging Face",
   "url": "https://huggingface.co/BAAI/bge-reranker-v2-m3"
+ },
+ {
+  "key": "ministral",
+  "short": "Mistral AI, 2025",
+  "authors": "Mistral AI",
+  "year": 2025,
+  "title": "Ministral-3-8B-Instruct-2512 (model card)",
+  "venue": "Hugging Face",
+  "url": "https://huggingface.co/mistralai/Ministral-3-8B-Instruct-2512"
+ },
+ {
+  "key": "qwen",
+  "short": "Qwen Team, 2025",
+  "authors": "Qwen Team",
+  "year": 2025,
+  "title": "Qwen3-8B (model card)",
+  "venue": "Hugging Face",
+  "url": "https://huggingface.co/Qwen/Qwen3-8B"
  }
 ]

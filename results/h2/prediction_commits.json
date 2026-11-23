@@ -366,5 +366,117 @@
   "result_entry": "C4-RESULT",
   "result_commit": "c72841f",
   "committed_before_result": true
+ },
+ "B1c-P1": {
+  "entry": "B1c-PREREG",
+  "commit": "7a7adc3",
+  "date": "2026-11-23",
+  "result_entry": "B1c-RESULT",
+  "result_commit": "cd5e675",
+  "committed_before_result": true
+ },
+ "B1c-P2": {
+  "entry": "B1c-PREREG",
+  "commit": "7a7adc3",
+  "date": "2026-11-23",
+  "result_entry": "B1c-RESULT",
+  "result_commit": "cd5e675",
+  "committed_before_result": true
+ },
+ "B1c-P3": {
+  "entry": "B1c-PREREG",
+  "commit": "7a7adc3",
+  "date": "2026-11-23",
+  "result_entry": "B1c-RESULT",
+  "result_commit": "cd5e675",
+  "committed_before_result": true
+ },
+ "B1c-P4": {
+  "entry": "B1c-PREREG",
+  "commit": "7a7adc3",
+  "date": "2026-11-23",
+  "result_entry": "B1c-RESULT",
+  "result_commit": "cd5e675",
+  "committed_before_result": true
+ },
+ "B1d-P1": {
+  "entry": "B1c-AMEND-1 and B1d-PREREG",
+  "commit": "c0b3fe9",
+  "date": "2026-11-23",
+  "result_entry": "B1d-RESULT",
+  "result_commit": "6957041",
+  "committed_before_result": true
+ },
+ "B1d-P2": {
+  "entry": "B1c-AMEND-1 and B1d-PREREG",
+  "commit": "c0b3fe9",
+  "date": "2026-11-23",
+  "result_entry": "B1d-RESULT",
+  "result_commit": "6957041",
+  "committed_before_result": true
+ },
+ "B1d-P3": {
+  "entry": "B1c-AMEND-1 and B1d-PREREG",
+  "commit": "c0b3fe9",
+  "date": "2026-11-23",
+  "result_entry": "B1d-RESULT",
+  "result_commit": "6957041",
+  "committed_before_result": true
+ },
+ "B1d-P4": {
+  "entry": "B1c-AMEND-1 and B1d-PREREG",
+  "commit": "c0b3fe9",
+  "date": "2026-11-23",
+  "result_entry": "B1d-RESULT",
+  "result_commit": "6957041",
+  "committed_before_result": true
+ },
+ "B2-P1": {
+  "entry": "B2-PREREG",
+  "commit": "a37698c",
+  "date": "2026-11-22",
+  "result_entry": "B2-RESULT-MINISTRAL",
+  "result_commit": "54b44d0",
+  "committed_before_result": true
+ },
+ "B2-P2": {
+  "entry": "B2-PREREG",
+  "commit": "a37698c",
+  "date": "2026-11-22",
+  "result_entry": "B2-RESULT-MINISTRAL",
+  "result_commit": "54b44d0",
+  "committed_before_result": true
+ },
+ "B2-P3": {
+  "entry": "B2-PREREG",
+  "commit": "a37698c",
+  "date": "2026-11-22",
+  "result_entry": "B2-RESULT-MINISTRAL",
+  "result_commit": "54b44d0",
+  "committed_before_result": true
+ },
+ "N4-P1": {
+  "entry": "N4-LEVELS-PREREG",
+  "commit": "bd04edf",
+  "date": "2026-11-23",
+  "result_entry": "N4-LEVELS-RESULT",
+  "result_commit": "ad4a635",
+  "committed_before_result": true
+ },
+ "N4-P2": {
+  "entry": "N4-LEVELS-PREREG",
+  "commit": "bd04edf",
+  "date": "2026-11-23",
+  "result_entry": "N4-LEVELS-RESULT",
+  "result_commit": "ad4a635",
+  "committed_before_result": true
+ },
+ "N4-P3": {
+  "entry": "N4-LEVELS-PREREG",
+  "commit": "bd04edf",
+  "date": "2026-11-23",
+  "result_entry": "N4-LEVELS-RESULT",
+  "result_commit": "ad4a635",
+  "committed_before_result": true
  }
 }
