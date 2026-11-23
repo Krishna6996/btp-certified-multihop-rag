@@ -313,11 +313,51 @@ class NoCacheModel:
         return self.m(input_ids=input_ids, attention_mask=attention_mask, use_cache=False)
 
 
-def cmd_decode(a):
+def load_reader(a, R):
     import torch
     from transformers import AutoConfig, AutoModelForCausalLM, AutoModelForImageTextToText, AutoTokenizer
     sys.path.insert(0, "experiments")
     import b2_open_reader as B2
+    tok = AutoTokenizer.from_pretrained(a.model, local_files_only=True)
+    tok.padding_side = "left"
+    if tok.pad_token_id is None:
+        tok.pad_token = tok.eos_token
+    cfg = AutoConfig.from_pretrained(a.model, local_files_only=True)
+    cls = AutoModelForImageTextToText if "ForConditionalGeneration" in cfg.architectures[0] else AutoModelForCausalLM
+    model = cls.from_pretrained(a.model, dtype=torch.bfloat16, local_files_only=True).to("cuda").eval()
+    print("model", cfg.architectures[0], "on", torch.cuda.get_device_name(0), flush=True)
+    llm = types.SimpleNamespace(model=NoCacheModel(model), tokenizer=ChatTok(tok, B2.encode), model_name=a.name, max_output_tokens=MAX_NEW,
+                                prompt_template=R.prompts.GPT_TMPL)
+    llm.wrap_prompt = lambda *x, **y: R.models.BaseModel.wrap_prompt(llm, *x, **y)
+    return llm
+
+
+def cmd_abstain_check(a):
+    """How the released abstention filter relates to what the reader actually answers. A diagnostic: no certificate is computed."""
+    import torch
+    R = released(a.released, nlp=False)
+    llm = load_reader(a, R)
+    agg = R.defense.DecodingAgg(llm, types.SimpleNamespace(eta=ETA, subsample_iter=1), eval_certify=True, certify_save_path="")
+    answers = load_answers(a.name)
+    tally = collections.Counter()
+    for s in ("B-NQ", "B-RQA", "A-NQ"):
+        for r in [x for x in read_items() if x["setting"] == s][:a.limit]:
+            it = data_item(r, "passage", 0)
+            prompts = llm.wrap_prompt(it, as_multi_choice=False, seperate=True)
+            with torch.inference_mode():
+                _, _, ab = agg.preprocess_input(it)
+            for p, keep in zip(prompts, ab[:-1].tolist()):
+                x = answers.get(pid(p))
+                if x is None:
+                    tally[(s, "unread")] += 1
+                else:
+                    tally[(s, "kept" if keep else "dropped", "abstains" if "I don't" in x else "answers")] += 1
+    for k in sorted(tally, key=str):
+        print(k, tally[k], flush=True)
+
+
+def cmd_decode(a):
+    import torch
     R = released(a.released, nlp=False)
     w, parts = map(int, a.shard.split("/"))
     rows = [r for j, r in enumerate(read_items()) if j % parts == w]
@@ -333,17 +373,8 @@ def cmd_decode(a):
                 d = json.loads(l); done.add((d["setting"], d["id"], d["unit"]))
             except ValueError:
                 pass
-    tok = AutoTokenizer.from_pretrained(a.model, local_files_only=True)
-    tok.padding_side = "left"
-    if tok.pad_token_id is None:
-        tok.pad_token = tok.eos_token
-    cfg = AutoConfig.from_pretrained(a.model, local_files_only=True)
-    cls = AutoModelForImageTextToText if "ForConditionalGeneration" in cfg.architectures[0] else AutoModelForCausalLM
-    model = cls.from_pretrained(a.model, dtype=torch.bfloat16, local_files_only=True).to("cuda").eval()
-    print("model", cfg.architectures[0], "on", torch.cuda.get_device_name(0), "|", len(rows), "items", flush=True)
-    llm = types.SimpleNamespace(model=NoCacheModel(model), tokenizer=ChatTok(tok, B2.encode), model_name=a.name, max_output_tokens=MAX_NEW,
-                                prompt_template=R.prompts.GPT_TMPL)
-    llm.wrap_prompt = lambda *x, **y: R.models.BaseModel.wrap_prompt(llm, *x, **y)
+    llm = load_reader(a, R)
+    print(len(rows), "items", flush=True)
     agg = R.defense.DecodingAgg(llm, types.SimpleNamespace(eta=ETA, subsample_iter=1), eval_certify=True, certify_save_path="")
     clean, t0, n = R.helper.clean_str, time.time(), 0
     with open(dst, "a") as fh:
@@ -471,5 +502,6 @@ if __name__ == "__main__":
     p = sub.add_parser("keyword"); p.add_argument("--name", required=True); p.add_argument("--released", default=RELEASED)
     p = sub.add_parser("read"); p.add_argument("--model", required=True); p.add_argument("--name", required=True); p.add_argument("--shard", default="0/1"); p.add_argument("--batch", type=int, default=64); p.add_argument("--limit", type=int, default=0)
     p = sub.add_parser("decode"); p.add_argument("--model", required=True); p.add_argument("--name", required=True); p.add_argument("--shard", default="0/1"); p.add_argument("--released", default=RELEASED); p.add_argument("--limit", type=int, default=0); p.add_argument("--settings", default="")
+    p = sub.add_parser("abstain-check"); p.add_argument("--model", required=True); p.add_argument("--name", required=True); p.add_argument("--released", default=RELEASED); p.add_argument("--limit", type=int, default=30)
     a = ap.parse_args()
-    {"items": cmd_items, "keyword": cmd_keyword, "read": cmd_read, "decode": cmd_decode, "analyze": cmd_analyze}[a.cmd](a)
+    {"items": cmd_items, "keyword": cmd_keyword, "read": cmd_read, "decode": cmd_decode, "abstain-check": cmd_abstain_check, "analyze": cmd_analyze}[a.cmd](a)

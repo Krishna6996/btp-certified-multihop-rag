@@ -22,5 +22,6 @@ nvidia-smi --query-gpu=name,memory.total --format=csv,noheader
 case "${STEP:?set STEP}" in
   read)   "$PY" "$F" read --model "$M" --name "${NAME:?set NAME}" --shard "${SHARD:-0/1}" --batch "${BATCH:-64}" > "$L/read_${NAME}.${SHARD%%/*}.log" 2>&1 ;;
   decode) "$PY" "$F" decode --model "$M" --name "${NAME:?set NAME}" --shard "${SHARD:-0/1}" ${LIMIT:+--limit "$LIMIT"} ${SETTINGS:+--settings "$SETTINGS"} > "$L/decode_${NAME}.${SHARD%%/*}.log" 2>&1 ;;
+  abstain) "$PY" "$F" abstain-check --model "$M" --name "${NAME:?set NAME}" --limit "${LIMIT:-30}" > "$L/abstain_${NAME}.log" 2>&1 ;;
   *) echo "unknown STEP $STEP"; exit 2 ;;
 esac
