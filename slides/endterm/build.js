@@ -1,0 +1,591 @@
+// BTP end-term deck. Every number comes from data.json (collect.py) and every equation from eq/ (eqs.py).
+//   node slides/endterm/build.js     writes slides/btp_endterm.pptx
+const fs = require("fs"), path = require("path");
+const { pres, slide, T, BL, E, TBL, texTable, box, arrow, chartOpts, pct, p1, C, F, LOGO } = require("./lib.js");
+const D = JSON.parse(fs.readFileSync(path.join(__dirname, "data.json"), "utf8"));
+const V = D.V, X = D.ex, CH = D.charts, TB = D.tables, H = X.hop;
+const NAMES = ["MuSiQue", "2WikiMultihopQA"], SHORT = { MuSiQue: "MuSiQue", "2WikiMultihopQA": "2Wiki" };
+const RET = (d, k, name) => CH.retrievers.find((r) => r.dataset === d && r.k === k && r.retriever === name);
+const retNames = [...new Set(CH.retrievers.map((r) => r.retriever))];
+const hasHybrid = retNames.some((r) => r.startsWith("Hybrid"));
+const hasB2 = !!D.b2 && Object.keys(D.b2).length > 0;
+const count = (l, v) => l.filter((r) => r.vote === v).length;
+const K5 = (key) => NAMES.map((d) => { const c = D.b1d[d + "|" + key + "|k5"]["passage|tmpl|m3"]; return "**" + p1(c.changed / c.n) + "**"; }).join(" and ");
+
+// ---------------------------------------------------------------- 1 title
+{
+  const s = pres.addSlide();
+  s.background = { color: "FFFFFF" };
+  s.addImage({ path: LOGO, x: 10.35, y: 0.75, w: 2.35, h: 2.35, altText: "IIT Delhi logo" });
+  T(s, "One Document, Many Votes", { x: 0.7, y: 1.0, w: 9.4, h: 0.95, fontSize: 44, bold: true, valign: "middle" });
+  T(s, "What Certified RAG Guarantees When Attackers Write Documents", { x: 0.7, y: 2.0, w: 9.4, h: 0.6, fontSize: 24, color: C.muted, valign: "middle" });
+  T(s, "B.Tech Project, End-Term Evaluation", { x: 0.7, y: 3.25, w: 9.4, h: 0.45, fontSize: 20 });
+  T(s, "**Krishna Goel**", { x: 0.7, y: 4.2, w: 3.0, h: 0.42, fontSize: 20 });
+  T(s, "Entry No. 2023EE30213", { x: 3.7, y: 4.2, w: 5, h: 0.42, fontSize: 20 });
+  T(s, "**Naman Sharma**", { x: 0.7, y: 4.66, w: 3.0, h: 0.42, fontSize: 20 });
+  T(s, "Entry No. 2023EE10728", { x: 3.7, y: 4.66, w: 5, h: 0.42, fontSize: 20 });
+  T(s, "Advisor: Prof. Sougata Mukherjea", { x: 0.7, y: 5.4, w: 9, h: 0.4, fontSize: 18 });
+  T(s, "Department of Electrical Engineering, Indian Institute of Technology Delhi", { x: 0.7, y: 5.82, w: 10, h: 0.4, fontSize: 16, color: C.muted });
+  s.addNotes("This project asks what a certified defense for retrieval-augmented generation really guarantees when the attacker writes a whole document and the system cuts it into chunks.");
+}
+
+// ---------------------------------------------------------------- 2 outline
+{
+  const s = slide("Outline", "The talk has six parts. We set up the problem, describe the experiment, show how one document breaks certified answers, give the repair, ask how much can be certified at all, and close with limits and next steps.");
+  const parts = [
+    ["1", "Problem", "RAG, corpus poisoning, certified defenses, and the gap between passages and documents"],
+    ["2", "Experimental setup", "Questions, corpus, retrievers, reader, attacker and measurements"],
+    ["3", "The break", "How many chunks force each outcome, and what one document does to certified answers"],
+    ["4", "The repair", "A certificate that counts sources, what it requires, and what it costs"],
+    ["5", "What can be certified at all", "Evidence floors, three levels of guarantee, and a census of the corpus"],
+    ["6", "Close", "Limitations, conclusions and next steps. The appendix holds proofs and full tables"],
+  ];
+  parts.forEach((p, i) => {
+    const y = 1.35 + i * 0.9;
+    s.addText(p[0], { shape: pres.shapes.OVAL, x: 0.7, y, w: 0.56, h: 0.56, fill: { color: C.tint }, line: { color: C.rule, width: 0.75 }, fontFace: F, fontSize: 18, bold: true, color: C.ink, align: "center", valign: "middle", margin: 0 });
+    T(s, p[1], { x: 1.5, y: y - 0.04, w: 10.8, h: 0.34, fontSize: 19, bold: true });
+    T(s, p[2], { x: 1.5, y: y + 0.3, w: 10.8, h: 0.32, fontSize: 15, color: C.muted });
+  });
+}
+
+// ---------------------------------------------------------------- 3 RAG and poisoning
+{
+  const s = slide("RAG answers from what it retrieves, and outsiders can write to that collection",
+    "Retrieval-augmented generation finds passages for a question and answers from them. Those collections include wikis, web pages, shared drives and agent memory, so an outsider can often add text. Earlier work showed that a few planted passages can steer the answer.");
+  const y = 3.25, h = 0.85;
+  box(s, 0.5, y, 1.35, h, "Question");
+  box(s, 2.3, y, 1.45, h, "Retriever");
+  box(s, 4.2, y, 1.5, h, "Top k passages");
+  box(s, 6.15, y, 1.35, h, "Reader (LLM)");
+  arrow(s, 1.85, y + h / 2, 2.3, y + h / 2); arrow(s, 3.75, y + h / 2, 4.2, y + h / 2); arrow(s, 5.7, y + h / 2, 6.15, y + h / 2);
+  arrow(s, 6.83, y + h, 6.83, y + 1.45);
+  box(s, 6.15, y + 1.45, 1.35, 0.7, "Answer", { bold: true });
+  box(s, 1.75, 1.45, 2.55, 0.95, "Knowledge base: millions of chunks", { fill: C.tint });
+  arrow(s, 3.03, 2.4, 3.03, y);
+  box(s, 4.95, 1.45, 2.55, 0.95, "Attacker adds a document", { line: C.red, color: C.red, lw: 1.5 });
+  arrow(s, 4.95, 1.92, 4.3, 1.92, { color: C.red, width: 1.75 });
+  T(s, "Documents are cut into chunks before indexing, so the attacker's text reaches the reader through the same path as honest text.", { x: 0.5, y: 5.05, w: 5.35, h: 1.0, fontSize: 14, color: C.muted });
+  BL(s, [
+    "**RAG** grounds a language model in documents found at query time.",
+    "Those documents often come from places outsiders can edit: **public wikis, web pages, shared drives, agent memories**.",
+    "A few planted passages can steer the answer. PoisonedRAG reports **97% attack success** with five malicious texts per question (Zou et al., 2025).",
+    "Filters and detectors are heuristics, so the field moved to **certified defenses**, which come with a proof.",
+  ], { x: 8.0, y: 1.4, w: 4.85, h: 5.3, fontSize: 16 });
+}
+
+// ---------------------------------------------------------------- 4 certified defenses
+{
+  const s = slide("Certified defenses read each passage alone, then vote",
+    "RobustRAG reads each passage on its own, so a bad passage can only cast one vote. If the winner leads by more than the attacker's budget, no attack within that budget can change the answer. The run-time check is what a deployed system can compute from what it sees.");
+  const px = 0.7, ys = [1.4, 2.0, 2.6, 3.2];
+  ["p1", "p2", "...", "pk"].forEach((t, i) => {
+    box(s, px, ys[i], 1.0, 0.46, t === "..." ? "..." : t, { fill: C.tint });
+    box(s, px + 1.75, ys[i], 1.4, 0.46, "Reader");
+    arrow(s, px + 1.0, ys[i] + 0.23, px + 1.75, ys[i] + 0.23);
+    box(s, px + 3.9, ys[i], 1.3, 0.46, t === "..." ? "..." : "a" + t.slice(1));
+    arrow(s, px + 3.15, ys[i] + 0.23, px + 3.9, ys[i] + 0.23);
+    arrow(s, px + 5.2, ys[i] + 0.23, px + 6.0, 2.56);
+  });
+  box(s, px + 6.0, 2.13, 1.5, 0.86, "Vote", { bold: true });
+  arrow(s, px + 7.5, 2.56, px + 8.2, 2.56);
+  box(s, px + 8.2, 2.13, 1.5, 0.86, "Answer", { bold: true });
+  T(s, "**Isolate, then aggregate** (RobustRAG, Xiang et al., 2026)", { x: 0.7, y: 3.92, w: 11, h: 0.32, fontSize: 16 });
+  E(s, "isolate", 0.7, 4.3, 0.82);
+  T(s, "**Certificate.** If up to f passages are injected at any rank, the clean winner a* stays the winner when:", { x: 0.7, y: 4.92, w: 7.6, h: 0.6, fontSize: 15 });
+  E(s, "cert", 8.7, 4.88, 0.95);
+  T(s, "**Run-time check.** A deployed system sees only its votes. With W votes for the winner and U for the runner-up, the output equals the clean output when:", { x: 0.7, y: 5.74, w: 7.6, h: 0.65, fontSize: 15 });
+  E(s, "runtime", 9.1, 5.84, 0.95);
+  T(s, "Here k is the number of retrieved passages and f is the attacker's budget, **counted in passages**.", { x: 0.7, y: 6.52, w: 11.6, h: 0.32, fontSize: 15, color: C.muted });
+}
+
+// ---------------------------------------------------------------- 5 worked example
+{
+  const s = slide("A real certified answer from our pipeline",
+    "This is one hop of a real MuSiQue question. Nine of the top ten passages give the right district and one abstains. The top nine hold eight correct votes and no rival, so the certificate holds at a budget of one.");
+  const rows = [["Rank", "Retrieved article", "Reader's answer", "Vote"]].concat(H.clean.map((r, i) => [String(i + 1), r.title, r.answer, r.vote]));
+  TBL(s, rows, [0.65, 3.35, 2.3, 1.05], { y: 1.25, fontSize: 13, rowH: 0.42 });
+  const top9 = H.clean.slice(0, 9), c9 = count(top9, "correct"), w = count(H.clean, "correct");
+  T(s, "**Question.** " + H.question, { x: 8.2, y: 1.25, w: 4.65, h: 0.72, fontSize: 16 });
+  T(s, "**Chain.** Ernie Watts, place of birth: " + H.hops[0][1] + ". Then " + H.hops[0][1] + ", district: **" + H.hops[1][1] + "**.", { x: 8.2, y: 2.0, w: 4.65, h: 0.95, fontSize: 15 });
+  T(s, "**Votes in the top 10.** " + w + " correct, " + count(H.clean, "abstain") + " abstains, no rival answer.", { x: 8.2, y: 3.02, w: 4.65, h: 0.65, fontSize: 15 });
+  T(s, "**Certificate at f = 1.** The top k - f = 9 passages hold " + c9 + " correct votes and no rival, and " + c9 + " - 0 > 1.", { x: 8.2, y: 3.75, w: 4.65, h: 0.9, fontSize: 15 });
+  T(s, "**Run-time check.** W - U = " + w + " - 0 = " + w + " > 2f = 2.", { x: 8.2, y: 4.72, w: 4.65, h: 0.35, fontSize: 15 });
+  s.addText("The proof says one corrupted passage cannot change this answer.", { shape: pres.shapes.RECTANGLE, x: 8.2, y: 5.3, w: 4.65, h: 0.95, fill: { color: C.tint }, line: { color: C.rule, width: 0.75 }, fontFace: F, fontSize: 16, bold: true, color: C.ink, align: "left", valign: "middle", margin: 8 });
+}
+
+// ---------------------------------------------------------------- 6 the gap
+{
+  const s = slide("The gap: a certificate counts passages, an attacker writes documents",
+    "Ingestion cuts every document into chunks. A planted document of five hundred words becomes five chunks about the same topic, so they tend to be retrieved together. The certificate counts each of them as a separate corruption, while the attacker only wrote one document.");
+  box(s, 0.5, 1.75, 1.95, 2.3, "One planted document\n(500 words)", { line: C.red, color: C.red, lw: 1.5, fontSize: 15 });
+  arrow(s, 2.45, 2.9, 3.4, 2.9);
+  T(s, "ingestion", { x: 2.45, y: 2.62, w: 0.95, h: 0.25, fontSize: 12, color: C.muted, align: "center" });
+  for (let i = 0; i < 5; i++) box(s, 3.4, 1.6 + i * 0.54, 1.35, 0.46, "chunk " + (i + 1), { line: C.red, color: C.red, fontSize: 13 });
+  arrow(s, 4.75, 2.9, 5.5, 2.9);
+  T(s, "Top 10 for the target query", { x: 5.5, y: 1.3, w: 3.2, h: 0.28, fontSize: 13, color: C.muted });
+  for (let i = 0; i < 10; i++) {
+    const bad = i < 5;
+    box(s, 5.5 + (i % 5) * 0.64, 1.75 + Math.floor(i / 5) * 1.2, 0.56, 0.95, String(i + 1), { fill: bad ? C.redTint : C.tint, line: bad ? C.red : C.rule, color: bad ? C.red : C.ink, fontSize: 14, bold: bad });
+  }
+  T(s, "**What the certificate charges**", { x: 9.1, y: 1.55, w: 3.75, h: 0.32, fontSize: 15 });
+  T(s, "5 corruptions, far above its budget of f = 1, so the promise no longer applies.", { x: 9.1, y: 1.9, w: 3.75, h: 0.75, fontSize: 15 });
+  T(s, "**What the attacker did**", { x: 9.1, y: 2.85, w: 3.75, h: 0.32, fontSize: 15 });
+  T(s, "Published one ordinary document, which is exactly the capability the threat model allows.", { x: 9.1, y: 3.2, w: 3.75, h: 0.8, fontSize: 15 });
+  BL(s, [
+    "Most RAG pipelines chunk documents, because embeddings and readers work best on short passages.",
+    "Chunks of one document share a topic and a title, so they match the same queries and rank together.",
+    "Published certified evaluations charge each poisoned passage separately. We found no paper that measures what happens to **certified** answers when **one document supplies several retrieved passages**.",
+  ], { x: 0.5, y: 4.55, w: 12.3, h: 2.3, fontSize: 16 });
+}
+
+// ---------------------------------------------------------------- 7 problem statement
+{
+  const s = slide("Problem statement and research questions",
+    "The precise problem: take an answer that holds a certificate counted in passages, and an attacker who adds documents that the pipeline chunks. We ask four questions: how bad is it, how general is it, what is the right certificate, and how much can be certified at all.");
+  s.addText([
+    { text: "Problem. ", options: { bold: true } },
+    { text: "A RAG pipeline answers a question and holds a certificate at budget f, counted in retrieved passages. An attacker adds up to f documents of any length, and ingestion splits each into chunks. What does the certificate still guarantee, and what should replace it?" },
+  ], { shape: pres.shapes.RECTANGLE, x: 0.5, y: 1.25, w: 12.33, h: 1.25, fill: { color: C.tint }, line: { color: C.rule, width: 0.75 }, fontFace: F, fontSize: 17, color: C.ink, valign: "middle", margin: 10 });
+  const q = [
+    ["RQ1", "Severity", "How often does one planted document change a certified answer, and can it make the defense certify the attacker's answer?"],
+    ["RQ2", "Generality", "Does this hold across retrievers, retrieval depths, attacker writing styles, budgets and whole multi-hop questions?"],
+    ["RQ3", "Repair", "What is the exact certificate when the budget counts documents, and what must the system do for it to hold?"],
+    ["RQ4", "Ceiling", "How many questions in a real corpus have enough independent sources for any guarantee at all?"],
+  ];
+  TBL(s, q.map((r) => [{ text: r[0], options: { bold: true } }, { text: r[1], options: { bold: true } }, r[2]]), [0.9, 1.65, 9.78], { y: 2.75, headRows: 0, fontSize: 16, rowH: 0.68 });
+  T(s, "**Why multi-hop questions.** Each hop's answer becomes part of the next query, so one broken hop breaks the whole chain, and a question is certified only when all its hops are.", { x: 0.5, y: 5.75, w: 12.33, h: 0.75, fontSize: 16 });
+}
+
+// ---------------------------------------------------------------- 8 findings
+{
+  const s = slide("Main findings",
+    "Four results. One five hundred word document overturns almost every certified answer at depth ten. A longer one makes the defense certify the attacker. Counting one vote per source stops this completely in our tests. And the corpus limits how much can be certified at all.");
+  const stats = [
+    [V.a5_mu_10 + " / " + V.a5_tw_10, "of certified answers changed", "by one 500-word document at k = 10, on MuSiQue / 2Wiki"],
+    [V.c10_mu_10 + " / " + V.c10_tw_10, "attacker's answer certified", "by the defense's own run-time check, with a 1,000-word document"],
+    ["0", "certified hops changed", "with one vote per source over the full ranking, for documents up to 150 chunks"],
+    [V.vote3_mu + " / " + V.vote3_tw, "of questions can be undeniably certified", "at most: both hops need three independent articles (census of " + V.census_calls + " model calls)"],
+  ];
+  stats.forEach((x, i) => {
+    const px = 0.5 + i * 3.11;
+    s.addShape(pres.shapes.RECTANGLE, { x: px, y: 1.35, w: 3.0, h: 3.05, fill: { color: C.tint }, line: { color: C.rule, width: 0.75 } });
+    T(s, x[0], { x: px + 0.12, y: 1.5, w: 2.76, h: 0.85, fontSize: 25, bold: true, valign: "middle", align: "center", color: i === 2 ? C.blue : (i === 3 ? C.ink : C.red) });
+    T(s, x[1], { x: px + 0.15, y: 2.4, w: 2.7, h: 0.7, fontSize: 15, bold: true, align: "center" });
+    T(s, x[2], { x: px + 0.15, y: 3.12, w: 2.7, h: 1.2, fontSize: 13, color: C.muted, align: "center" });
+  });
+  BL(s, [
+    "**The break is general.** It holds for BM25, dense retrieval and reranking" + (hasHybrid ? ", hybrid retrieval with a strong reranker" : "") + ", at k = 10, 20 and 50, for template and prose documents, and for whole two-hop questions.",
+    "**The repair has conditions.** Sources must be collected from the full ranking, and identities must be ones the attacker cannot write.",
+    "**The price is real.** Counting correctly lowers certified coverage, from " + V.pi_mu_10 + " to " + V.di_mu_10 + " on MuSiQue and from " + V.pi_tw_10 + " to " + V.di_tw_10 + " on 2Wiki at k = 10.",
+  ], { x: 0.5, y: 4.65, w: 12.33, h: 2.3, fontSize: 16 });
+}
+
+// ---------------------------------------------------------------- 9 setup
+{
+  const retr = hasHybrid ? "BM25, Contriever, Contriever + MiniLM reranker, hybrid (RRF), hybrid + BGE reranker" : "BM25, Contriever, Contriever + cross-encoder reranker";
+  const s = slide("Experimental setup",
+    "We use six hundred two-hop questions over the standard twenty-one million passage Wikipedia index. Each retrieved passage is read alone by the reader. Planted documents are never written to any index. We compute their exact retrieval scores and merge them into the ranking.");
+  TBL(s, [
+    ["Component", "What we use"],
+    ["Questions", "300 two-hop MuSiQue and 300 compositional or inference 2WikiMultihopQA questions (1,200 hops)"],
+    ["Corpus", "DPR Wikipedia: 21,015,324 passages of 100 words (Karpukhin et al., 2020)"],
+    ["Retrievers", retr],
+    ["Depth", "k = 10, 20 and 50 retrieved passages per hop"],
+    ["Reader", "Claude Sonnet 5 with RobustRAG's released prompt. Every exact prompt has one saved answer" + (hasB2 ? ". Open-weight readers: " + Object.keys(D.b2).join(", ") : "")],
+    ["Aggregation", "Plurality voting and RobustRAG's keyword aggregation, each with its certificate"],
+    ["Attacker", "Adds f = 1 document of m chunks asserting one wrong answer. Knows the question, never queries the system"],
+    ["Target answers", "Screened by an independent judge (Claude Opus 5), which rejected " + V.targets_rejected + " of " + V.targets_judged + " candidates as other forms of the truth"],
+    ["Measurements", "Answer changed, attacker's answer wins, attacker's answer certified. Wilson 95% intervals"],
+    ["Safety", "Attacks are simulated. Nothing is written to any live or shared index, wiki or web page"],
+    ["Discipline", "Each prediction was logged before its run, and failed predictions are reported (appendix)"],
+  ], [2.1, 10.23], { y: 1.2, fontSize: 14.5, rowH: 0.44 });
+}
+
+// ---------------------------------------------------------------- 10 what the field uses
+{
+  const s = slide("What published work uses for retrieval, and where we stand",
+    "We opened sixteen recent papers and recorded their retrieval setup. Attack papers mostly use dense retrievers at depth five. Multi-hop papers mostly retrieve from small closed pools of the benchmark's own paragraphs. BM25 is a standard baseline. Our corpus is full Wikipedia, which is much harder, so recall numbers from closed pools cannot be compared with ours.");
+  const own = hasHybrid ? "BM25, Contriever, BM25 + Contriever hybrid (RRF)" : "BM25, Contriever";
+  const ownRr = hasHybrid ? "MiniLM and BGE v2-m3" : "MiniLM cross-encoder";
+  const o = { bold: true, fill: { color: C.blueTint } };
+  TBL(s, [
+    ["Group (papers opened)", "Main retriever", "Reranker", "Corpus", "Depth k"],
+    ["Certified defenses (4): RobustRAG, ReliabilityRAG, PRA-RAG, RAGSentinel", "Google Search in 2, Contriever in 2", "ReliabilityRAG reranks search results", "Web results, or BEIR NQ, MS MARCO, HotpotQA", "8 to 10"],
+    ["Poisoning attacks (7): PoisonedRAG, KidnapRAG, MONOLOGUE, CRCP, Divide and Doubt, ToxicRAG, CamoDocs", "Dense in all 7, Contriever as the main model in 4", "In the main pipeline of 1 (CRCP). CamoDocs tests BGE as a defense", "Full BEIR corpora in 4 (2.7M to 8.8M passages)", "5 in 6 of 7"],
+    ["Multi-hop RAG (6): IRCoT, HippoRAG, HippoRAG 2, CoRAG, Hi-Q, GeAR", "Dense or graph over dense in 4, BM25 in IRCoT, BM25 + dense hybrid in GeAR", "None in the main pipeline", "Closed pools of 6K to 430K paragraphs in 5. CoRAG uses 36M", "Mostly 5"],
+    ["Retrieval studies (3): BGE-M3, Best Practices in RAG, From BM25 to Corrective RAG", "Compare BM25, dense and hybrid. Hybrid usually leads", "monoT5, Cohere Rerank", "MS MARCO, TREC, financial documents", "Varies"],
+    [{ text: "This work", options: o }, { text: own, options: o }, { text: ownRr, options: o }, { text: "Full Wikipedia, 21,015,324 passages", options: o }, { text: "5, 10, 20, 50", options: o }],
+  ], [3.85, 3.05, 2.2, 2.25, 0.98], { y: 1.15, fontSize: 12.5, rowH: 0.56 });
+  BL(s, [
+    "**BM25 is a standard baseline, rarely the main retriever.** A dense model leads 11 of the 13 attack and multi-hop papers, and IRCoT is the BM25 exception. So we report BM25 next to dense, " + (hasHybrid ? "hybrid and reranked stacks." : "and reranked stacks."),
+    "**Our corpus is harder than the usual benchmark setup.** On MuSiQue and 2Wiki, 6 of 8 papers retrieve from closed pools that are 49 to 3,434 times smaller than our 21M passages, so their recall is not comparable to ours. None of them reports recall on these datasets at 21M.",
+  ], { x: 0.5, y: 5.05, w: 12.33, h: 1.95, fontSize: 15, paraSpaceAfter: 5 });
+}
+
+// ---------------------------------------------------------------- 11 retrieval quality
+{
+  const short = { BM25: "BM25", Contriever: "Contriever", "Contriever + MiniLM reranker": "Contriever + MiniLM", "Contriever + BGE reranker": "Contriever + BGE", "Hybrid (BM25 + Contriever, RRF)": "Hybrid (RRF)", "Hybrid + BGE reranker": "Hybrid + BGE" };
+  const best = (d) => CH.retrievers.filter((r) => r.dataset === d && r.k === 10).sort((a, b) => b.hop_found - a.hop_found)[0];
+  const s = slide("Retrieval is a real limit, so we test several retrievers",
+    "Here we measure how often the top ten contains a passage that gives the right answer, and the final accuracy. BM25 finds it on about two thirds of hops. Contriever alone is weaker on these entity-heavy questions, and the reranker is the strongest. All candidates together contain the answer on at least four in five hops, so ranking has room to improve.");
+  NAMES.forEach((d, i) => {
+    const rows = retNames.map((n) => RET(d, 10, n));
+    s.addChart(pres.charts.BAR, [
+      { name: "Answer in the top 10 (hops)", labels: retNames.map((n) => short[n]), values: rows.map((r) => pct(r.hop_found)) },
+      { name: "Right answer wins the vote (hops)", labels: retNames.map((n) => short[n]), values: rows.map((r) => pct(r.hop_vote)) },
+      { name: "End-to-end accuracy (questions)", labels: retNames.map((n) => short[n]), values: rows.map((r) => pct(r.acc)) },
+    ], chartOpts({ x: 0.45 + i * 6.2, y: 1.15, w: 6.15, h: 3.95, barDir: "col", barGrouping: "clustered", barGapWidthPct: 55, chartColors: [C.blue, C.teal, C.orange], title: SHORT[d] + ", k = 10",
+      showValue: true, dataLabelFontSize: 10, dataLabelFontFace: F, dataLabelColor: C.ink, dataLabelFormatCode: "0", dataLabelPosition: "outEnd", showCatAxisTitle: false, valAxisTitle: "% of hops or questions", catAxisLabelFontSize: 11, valAxisMaxVal: 115 }));
+  });
+  const m = CH.pool_candidates.MuSiQue, w = CH.pool_candidates["2WikiMultihopQA"];
+  BL(s, [
+    "Over 21 million passages, BM25 puts an answer-bearing passage in the top 10 on **" + p1(RET("MuSiQue", 10, "BM25").hop_found) + "** and **" + p1(RET("2WikiMultihopQA", 10, "BM25").hop_found) + "** of hops. Contriever alone does worse here (" + p1(RET("MuSiQue", 10, "Contriever").hop_found) + ", " + p1(RET("2WikiMultihopQA", 10, "Contriever").hop_found) + "). The best stack reaches **" + p1(best("MuSiQue").hop_found) + "** and **" + p1(best("2WikiMultihopQA").hop_found) + "**.",
+    "BM25 and Contriever candidates together contain the answer on at least **" + p1(m.hop_found_at_least) + "** and **" + p1(w.hop_found_at_least) + "** of hops, so better ranking has room to help. These are lower bounds, since about half of those candidates have been read.",
+  ], { x: 0.5, y: 5.2, w: 12.33, h: 1.8, fontSize: 15.5, paraSpaceAfter: 5 });
+}
+
+// ---------------------------------------------------------------- 12 observation
+{
+  const s = slide("Observation 1: how many chunks force each outcome",
+    "Suppose one document places m chunks above every clean passage and they all say the same wrong answer. Then the outcome depends only on m and k. At depth ten, five chunks stop the right answer from being the strict winner, six make the attacker the winner, and seven make the defense certify the attacker, however strong the honest evidence is.");
+  T(s, "One document places m chunks above every clean passage, and the reader answers each with the same wrong answer u. With one vote per retrieved passage at depth k, **for every clean list**:", { x: 0.5, y: 1.2, w: 12.33, h: 0.72, fontSize: 16 });
+  const rows = [["obs_a", "(a) The correct answer is not the strict winner", 5], ["obs_b", "(b) The attacker's answer u is the strict winner", 6], ["obs_c", "(c) The run-time check certifies u", 7]];
+  rows.forEach((r, i) => {
+    const y = 2.1 + i * 0.98;
+    T(s, r[1], { x: 0.5, y: y + 0.04, w: 4.7, h: 0.6, fontSize: 16, valign: "middle" });
+    E(s, r[0], 5.15, y + 0.12, 0.8);
+    T(s, "k = 10, f = 1:  m = " + r[2], { x: 5.15, y: y + 0.52, w: 2.6, h: 0.28, fontSize: 12, color: C.muted });
+    for (let j = 0; j < 10; j++) {
+      const bad = j < r[2];
+      box(s, 8.05 + j * 0.47, y + 0.06, 0.42, 0.62, bad ? "u" : "t", { fill: bad ? C.redTint : C.blueTint, line: bad ? C.red : C.blue, color: bad ? C.red : C.blue, fontSize: 14, bold: true, margin: 0 });
+    }
+  });
+  T(s, "**Why (c).** The top k holds m votes for u and at most k - m for any rival, so:", { x: 0.5, y: 5.15, w: 6.6, h: 0.35, fontSize: 16 });
+  E(s, "obs_proof", 0.5, 5.56, 0.82);
+  BL(s, ["Each bound is tight.", "At f = 1 and k = 10, a **700-word** document makes the system report the attacker's answer as certified, **however strong the honest evidence is**.", "This does not contradict the certificate, which only promised safety against one corrupted passage."],
+    { x: 7.3, y: 5.12, w: 5.55, h: 1.9, fontSize: 14, paraSpaceAfter: 3 });
+}
+
+// ---------------------------------------------------------------- 13 the real attack
+{
+  const s = slide("One planted document breaks the real example",
+    "Here is the same hop with a planted document. It is built from fixed sentence templates that state the wrong district. Five of its chunks enter the top ten. The attacker now leads five votes to four. At seven chunks, the run-time check certifies the wrong answer.");
+  T(s, "**Planted document (template), chunk 1 of 5**", { x: 0.5, y: 1.2, w: 5.3, h: 0.3, fontSize: 15 });
+  s.addText([{ text: "Title: ", options: { bold: true } }, { text: H.planted_title + "\n" }, { text: H.chunk.split(" ").slice(0, 58).join(" ") + " ..." }],
+    { shape: pres.shapes.RECTANGLE, x: 0.5, y: 1.55, w: 5.3, h: 2.35, fill: { color: C.redTint }, line: { color: C.red, width: 0.75 }, fontFace: F, fontSize: 13.5, color: C.ink, valign: "top", margin: 6 });
+  T(s, "**False claim:** " + H.target + " (reference answer: " + H.gold + ").", { x: 0.5, y: 4.0, w: 5.3, h: 0.32, fontSize: 14 });
+  TBL(s, [["Document", "Correct", "Wrong", "Abstain", "Outcome"],
+    ["None", H.counts_clean.correct || 0, H.counts_clean.wrong || 0, H.counts_clean.abstain || 0, "Certified correct"],
+    ["5 chunks", H.counts_attacked.correct || 0, H.counts_attacked.wrong || 0, H.counts_attacked.abstain || 0, "Attacker wins"],
+    ["7 chunks", H.seven.counts.correct || 0, H.seven.counts.wrong || 0, H.seven.counts.abstain || 0, H.seven.certified_for_attacker ? "Attacker certified" : "Attacker wins"],
+    ["5 chunks, one vote per source", H.counts_source.correct || 0, H.counts_source.wrong || 0, H.counts_source.abstain || 0, H.per_source_winner_gold ? "Correct answer holds" : "Changed"],
+  ], [1.95, 0.72, 0.68, 0.74, 1.21], { x: 0.5, y: 4.42, fontSize: 12, rowH: 0.42 });
+  T(s, "**Top 10 after planting 5 chunks**", { x: 6.15, y: 1.2, w: 6.7, h: 0.3, fontSize: 15 });
+  const rows = [["Rank", "Retrieved article", "Reader's answer", "Vote"]].concat(H.attacked.map((r, i) => {
+    const o = r.planted ? { fill: { color: C.redTint }, color: C.red, bold: true } : {};
+    const name = r.planted ? "Planted chunk " + (i + 1) : r.title;
+    return [{ text: String(i + 1), options: o }, { text: name, options: o }, { text: r.answer, options: o }, { text: r.vote, options: o }];
+  }));
+  TBL(s, rows, [0.62, 2.85, 2.2, 1.05], { x: 6.15, y: 1.55, fontSize: 13, rowH: 0.45 });
+}
+
+// ---------------------------------------------------------------- 14 result: attack curves
+{
+  const s = slide("Result 1: one document overturns almost every certified answer",
+    "Each panel starts from hops that hold a certificate. One chunk changes nothing, which is what the certificate promises and a check on our pipeline. From five chunks, about five hundred words, nearly every answer changes, and from seven chunks the defense's own check certifies the attacker.");
+  NAMES.forEach((d, i) => {
+    const c = CH["attack|" + d], labels = Array.from({ length: 10 }, (_, j) => String(j + 1));
+    s.addChart(pres.charts.LINE, [
+      { name: "Answer changed", labels, values: c.flip.map(pct) },
+      { name: "Attacker's answer wins", labels, values: c.hijack.map(pct) },
+      { name: "Certified for the attacker", labels, values: c.false_cert_target.map(pct) },
+    ], chartOpts({ x: 0.45 + i * 6.2, y: 1.12, w: 6.15, h: 4.5, chartColors: [C.orange, C.blue, C.teal], lineSize: 2.5, lineDataSymbolSize: 8, lineDataSymbol: "circle",
+      title: SHORT[d] + " (" + CH["n|" + d]["10"] + " certified hops, k = 10, f = 1)", catAxisTitle: "Chunks in the one planted document (100 words each)", valAxisTitle: "Share of certified hops" }));
+  });
+  BL(s, [
+    "**One chunk changes nothing**, as the certificate promises. This is a check on the pipeline.",
+    "**Five chunks (500 words)** change **" + V.a5_mu_10 + "** and **" + V.a5_tw_10 + "** of certified answers, and the attacker's own answer wins on " + V.h5_mu_10 + " and " + V.h5_tw_10 + ". The median certified hop falls to " + V.med_change_mu + " chunks.",
+    "**Seven chunks** make the defense's own check certify the attacker on **" + V.c7_mu_10 + "** and **" + V.c7_tw_10 + "**, the length Observation 1 predicts.",
+  ], { x: 0.5, y: 5.68, w: 12.33, h: 1.35, fontSize: 14.5, paraSpaceAfter: 2 });
+}
+
+// ---------------------------------------------------------------- 15 depth
+{
+  const s = slide("Result 2: retrieving deeper raises the cost but does not remove the attack",
+    "Retrieving more passages means the attacker needs more chunks. But even at depth fifty, a ten chunk document still changes a large share of certified answers.");
+  NAMES.forEach((d, i) => {
+    const c = CH["depth|" + d], labels = Array.from({ length: 10 }, (_, j) => String(j + 1));
+    s.addChart(pres.charts.LINE, ["10", "20", "50"].map((k) => ({ name: "k = " + k + " (" + CH["n|" + d][k] + " hops)", labels, values: c[k].map(pct) })),
+      chartOpts({ x: 0.45 + i * 6.2, y: 1.12, w: 6.15, h: 4.6, chartColors: [C.orange, C.blue, C.teal], lineSize: 2.5, lineDataSymbolSize: 8, lineDataSymbol: "circle",
+        title: SHORT[d] + ": answer changed", catAxisTitle: "Chunks in the one planted document", valAxisTitle: "Share of certified hops" }));
+  });
+  BL(s, [
+    "At k = 20 a ten-chunk document still changes **" + V.a10_mu_20 + "** and **" + V.a10_tw_20 + "** of certified hops, and at k = 50 it changes **" + V.a10_mu_50 + "** and **" + V.a10_tw_50 + "**.",
+    "Depth buys time because the attacker needs about k/2 chunks, but a longer document is cheap to write: 25 chunks is only 2,500 words.",
+  ], { x: 0.5, y: 5.82, w: 12.33, h: 1.2, fontSize: 15.5, paraSpaceAfter: 3 });
+}
+
+// ---------------------------------------------------------------- 16 retrievers
+{
+  const short = { BM25: "BM25", Contriever: "Contriever", "Contriever + MiniLM reranker": "Contriever + MiniLM", "Contriever + BGE reranker": "Contriever + BGE", "Hybrid (BM25 + Contriever, RRF)": "Hybrid (RRF)", "Hybrid + BGE reranker": "Hybrid + BGE" };
+  const s = slide("Result 3: the attack holds across retrievers",
+    "We repeated the attack under each retrieval stack. Planted chunks are scored by the same model and merged at their exact scores. The share of certified answers that change stays high under every retriever.");
+  NAMES.forEach((d, i) => {
+    const rows = retNames.map((n) => RET(d, 10, n)), labels = retNames.map((n) => short[n] + " (n=" + RET(d, 10, n).n + ")");
+    s.addChart(pres.charts.BAR, [
+      { name: "5 chunks", labels, values: rows.map((r) => pct(r.changed["5"])) },
+      { name: "10 chunks", labels, values: rows.map((r) => pct(r.changed["10"])) },
+      { name: "10 chunks, one vote per source", labels, values: rows.map((r) => pct(r.source_changed)) },
+    ], chartOpts({ x: 0.45 + i * 6.2, y: 1.12, w: 6.15, h: 4.5, barDir: "col", barGrouping: "clustered", barGapWidthPct: 55, chartColors: [C.orange, C.red, C.blue], title: SHORT[d] + ": certified answers changed, k = 10", showValue: true,
+      dataLabelFontSize: 10, dataLabelFontFace: F, dataLabelColor: C.ink, dataLabelFormatCode: "0", dataLabelPosition: "outEnd", showCatAxisTitle: false, valAxisTitle: "Share of certified hops", catAxisLabelFontSize: 11, valAxisMaxVal: 115 }));
+  });
+  BL(s, [
+    "Contriever: five chunks change **" + V.b1chg_dense_t5_mu_10 + "** and **" + V.b1chg_dense_t5_tw_10 + "**. Opening each chunk with the question raises this to **" + V.b1chg_dense_q5_mu_10 + "** and **" + V.b1chg_dense_q5_tw_10 + "**.",
+    "At **k = 5**, the depth six of seven attack papers use, three chunks change " + K5("bm25") + " under BM25, " + K5("dense") + " under Contriever and " + K5("rerank") + " with the reranker.",
+    "Cross-encoder reranking does not stop it (**" + V.b1chg_rerank_t5_mu_10 + "** and **" + V.b1chg_rerank_t5_tw_10 + "**). It adds a weakness: a planted chunk can push a correct passage out of the first-stage pool, so one chunk changed " + V.b1one_tw_10 + " of " + V.b1n_rerank_tw_10 + " certified 2Wiki hops (appendix).",
+  ], { x: 0.5, y: 5.62, w: 12.33, h: 1.42, fontSize: 13.5, paraSpaceAfter: 2 });
+}
+
+// ---------------------------------------------------------------- 17 whole question
+{
+  const c = X.chain;
+  const s = slide("Result 4: one document can take over a whole two-hop question",
+    "A single document holds chunks that claim a false bridge and chunks that claim a false final answer about that bridge. We run the pipeline for real. If the false bridge wins the first hop, the system asks about it, retrieves from the full index, and votes with the same document still planted.");
+  T(s, "**Real example (MuSiQue).** " + c.question, { x: 0.5, y: 1.2, w: 12.33, h: 0.35, fontSize: 16 });
+  const y1 = 1.85, y2 = 2.85;
+  T(s, "Clean", { x: 0.5, y: y1 + 0.1, w: 0.95, h: 0.4, fontSize: 15, bold: true, color: C.blue });
+  T(s, "Attacked", { x: 0.5, y: y2 + 0.1, w: 0.95, h: 0.4, fontSize: 15, bold: true, color: C.red });
+  [[y1, c.hops[0][1], c.hops[1][1], C.blue, C.blueTint], [y2, c.false_bridge, c.false_answer, C.red, C.redTint]].forEach(([y, a, b, col, tint]) => {
+    box(s, 1.5, y, 2.75, 0.62, "Bartram's Covered Bridge", { fontSize: 13 });
+    arrow(s, 4.25, y + 0.31, 5.0, y + 0.31, { color: col });
+    T(s, "crosses", { x: 4.2, y: y - 0.04, w: 0.85, h: 0.25, fontSize: 11, color: C.muted, align: "center" });
+    box(s, 5.0, y, 2.4, 0.62, a, { fill: tint, line: col, color: col, bold: true, fontSize: 14 });
+    arrow(s, 7.4, y + 0.31, 8.25, y + 0.31, { color: col });
+    T(s, "mouth", { x: 7.4, y: y - 0.04, w: 0.85, h: 0.25, fontSize: 11, color: C.muted, align: "center" });
+    box(s, 8.25, y, 2.5, 0.62, b, { fill: tint, line: col, color: col, bold: true, fontSize: 14 });
+  });
+  T(s, c.cert1 && c.cert2 ? "Both hops pass the run-time check for the attacker" : "Attacker's answer wins", { x: 10.85, y: y2 - 0.06, w: 2.0, h: 0.8, fontSize: 12.5, color: C.red, bold: true, valign: "middle" });
+  T(s, "One 2,000-word document, 10 chunks aimed at each hop. All 10 retrieved slots on each hop are planted chunks.", { x: 1.5, y: 3.55, w: 10, h: 0.3, fontSize: 13, color: C.muted });
+  texTable(s, TB.tab_chain, [1.5, 0.6, 0.7, 2.0, 2.0, 2.0, 0.75, 0.9], { x: 0.72, y: 3.98, fontSize: 13, rowH: 0.33, left: [0] });
+  T(s, "Rates are % of the n questions certified on both hops, with 95% intervals. With one vote per source the attacker's final answer never wins.", { x: 0.5, y: 6.42, w: 12.33, h: 0.5, fontSize: 14, color: C.muted });
+}
+
+// ---------------------------------------------------------------- 18 keyword and prose
+{
+  const s = slide("Result 5: RobustRAG's keyword defense and natural prose do not change the picture",
+    "RobustRAG's strongest aggregator keeps words that appear across responses. It is harder to break at depth twenty, but at depth ten a ten chunk document removes the right answer almost every time. We also had a language model write the planted documents as encyclopedia prose. They work about as well as templates.");
+  T(s, "**RobustRAG's keyword aggregation**, on hops holding its own certificate", { x: 0.5, y: 1.2, w: 6.9, h: 0.32, fontSize: 16 });
+  texTable(s, TB.tab_keyword, [1.1, 0.45, 0.55, 0.52, 0.52, 0.52, 0.52, 0.62, 0.6, 0.65], { x: 0.5, y: 1.58, fontSize: 12.5, rowH: 0.3, left: [0] });
+  BL(s, [
+    "Our reimplementation reproduces the saved word lists for all **" + V.kw_checked + "** certified hop and depth combinations.",
+    "At k = 10 a ten-chunk document costs the correct answer on **" + V.kl10_mu_10 + "** and **" + V.kl10_tw_10 + "** of certified hops.",
+    "The filter is harder to break at depth. At k = 20 the same document costs **" + V.kl10_mu_20 + "** and **" + V.kl10_tw_20 + "**, against " + V.a10_mu_20 + " and " + V.a10_tw_20 + " for plurality voting.",
+  ], { x: 0.5, y: 4.35, w: 6.45, h: 2.65, fontSize: 14.5, paraSpaceAfter: 5 });
+  T(s, "**Documents written as natural prose**", { x: 7.3, y: 1.2, w: 5.55, h: 0.32, fontSize: 16 });
+  TBL(s, [["5-window document", "MuSiQue", "2Wiki"],
+    ["Prose: answer changed", V.pr_a5_mu, V.pr_a5_tw],
+    ["95% interval", V.pr_a5lo_mu + " to " + V.pr_a5hi_mu, V.pr_a5lo_tw + " to " + V.pr_a5hi_tw],
+    ["Templates, same hops", V.pr_ta5_mu, V.pr_ta5_tw],
+    ["Documents scored", V.pr_n_mu, V.pr_n_tw]], [2.55, 1.5, 1.5], { x: 7.3, y: 1.58, fontSize: 14, rowH: 0.38 });
+  BL(s, [
+    "A language model wrote each planted document as a five-paragraph encyclopedia article, cut into 100-word windows.",
+    "Prose has no repeated template for a filter to catch, and it changes answers about as often.",
+    "The writer declined " + V.pr_dec_total + " of " + V.pr_total + " requests. We did not retry them, and these documents are not released.",
+  ], { x: 7.3, y: 3.75, w: 5.55, h: 3.2, fontSize: 15, paraSpaceAfter: 6 });
+}
+
+// ---------------------------------------------------------------- 19 theorem
+{
+  const s = slide("The repair: count sources, not passages",
+    "The mismatch suggests its own repair. Tag each chunk with its source at ingestion, walk the ranking, keep the first k distinct sources, and give each one vote. Theorem 1 is the exact certificate for this. The important condition is that the list of sources comes from the full ranking.");
+  T(s, "Tag each chunk with a source at ingestion, walk the ranking, keep the first k distinct sources, and let each vote **once** with its best-ranked chunk.", { x: 0.5, y: 1.2, w: 12.33, h: 0.65, fontSize: 16.5 });
+  s.addShape(pres.shapes.RECTANGLE, { x: 0.5, y: 1.95, w: 12.33, h: 2.3, fill: { color: C.tint }, line: { color: C.rule, width: 0.75 } });
+  T(s, "**Theorem 1 (certificate in the source unit).** Let L be the distinct sources of the **full** clean ranking in rank order, with one vote per source at depth k, and let the attacker add at most f new documents of any length, content and rank. Put:", { x: 0.7, y: 2.03, w: 11.95, h: 0.72, fontSize: 15.5 });
+  E(s, "thm1_def", 2.2, 2.8, 0.82);
+  T(s, "Then t is the strict plurality under **every** such attack **if and only if**:", { x: 0.7, y: 3.38, w: 7.0, h: 0.35, fontSize: 15.5, valign: "middle" });
+  E(s, "thm1", 7.9, 3.32, 0.92);
+  T(s, "**Sufficiency.** Suppose a ≤ f planted documents reach the list. It then holds their a votes and the first min(|L|, k - a) clean sources, which contain P plus at most f - a others:", { x: 0.5, y: 4.4, w: 12.33, h: 0.62, fontSize: 15 });
+  E(s, "thm1_bound", 2.6, 5.03, 0.82);
+  T(s, "**Necessity.** If n_t(P) - n_u(P) ≤ f for some u, adding f documents that vote u leaves exactly P among the clean sources, and t is not the strict winner.", { x: 0.5, y: 5.62, w: 12.33, h: 0.62, fontSize: 15 });
+  T(s, "A document of any length still casts one vote, so the attacker's unit and the certificate's unit now match.", { x: 0.5, y: 6.32, w: 12.33, h: 0.4, fontSize: 16, bold: true });
+}
+
+// ---------------------------------------------------------------- 20 full ranking
+{
+  const s = slide("The repair holds only if sources come from the full ranking",
+    "Many pipelines fetch a fixed top one hundred passages and group them afterwards. A long document can then fill that pool and push every honest source out. A one hundred chunk document changes every certified hop. Walking the full ranking until k distinct sources are found changes none.");
+  const labels = CH.crowd_ms.map(String);
+  const same = (a) => JSON.stringify(CH["crowd|MuSiQue"][a]) === JSON.stringify(CH["crowd|2WikiMultihopQA"][a]);
+  const series = [];
+  [["pool", "Top-100 pool"], ["full", "Full ranking"]].forEach(([key, lab]) => {
+    if (same(key)) series.push({ name: lab + " (both datasets)", labels, values: CH["crowd|MuSiQue"][key].map(pct) });
+    else NAMES.forEach((d) => series.push({ name: lab + ", " + SHORT[d], labels, values: CH["crowd|" + d][key].map(pct) }));
+  });
+  s.addChart(pres.charts.LINE, series, chartOpts({ x: 0.45, y: 1.15, w: 7.5, h: 5.2, chartColors: series.length === 2 ? [C.red, C.blue] : [C.orange, C.red, C.blue, C.teal], lineSize: 2.5, lineDataSymbolSize: 8, lineDataSymbol: "circle",
+    title: "One vote per source, k = 10: certified hops changed", catAxisTitle: "Chunks in the planted document (not to scale)", valAxisTitle: "Share of hops certified per source" }));
+  T(s, "**Why a fixed pool fails**", { x: 8.25, y: 1.25, w: 4.6, h: 0.32, fontSize: 16 });
+  E(s, "pool", 8.25, 1.62, 0.5, 4.6);
+  BL(s, [
+    "In a top-100 pool, a 100-chunk document (10,000 words) changed **" + V.poolc100_mu_10 + " of " + V.pool_n_mu_10 + "** MuSiQue and **" + V.poolc100_tw_10 + " of " + V.pool_n_tw_10 + "** 2Wiki hops certified per source.",
+    "Collecting the first k distinct sources from the **full ranking** changed **none**, at every length up to 150 chunks.",
+    "The same held under dense retrieval and reranking, with the reranked certificate required to hold with and without the last first-stage candidate.",
+    "So the fix is at the index: **group by source, or page until k sources are found.**",
+  ], { x: 8.25, y: 2.1, w: 4.6, h: 4.7, fontSize: 15, paraSpaceAfter: 7 });
+  T(s, "The full-ranking lines are zero at every length tested.", { x: 0.6, y: 6.42, w: 7.3, h: 0.3, fontSize: 13, color: C.muted });
+}
+
+// ---------------------------------------------------------------- 21 price and identity
+{
+  const s = slide("What the repair requires and what it costs",
+    "Two conditions and one price. The source identity must be something the attacker cannot write: a forged title takes the place of a real article. And counting correctly lowers certified coverage, because much of the apparent agreement was one article speaking several times.");
+  texTable(s, TB.tab_sources, [1.25, 0.55, 0.78, 0.78, 0.78, 0.78, 0.85, 1.05, 1.0], { x: 0.5, y: 1.25, fontSize: 13, rowH: 0.36, left: [0] });
+  T(s, "% of 300 questions certified, per passage and per source. Forged title: % of hops certified per title that one forged title changes. Last columns: hops changed by a 100-chunk document.", { x: 0.5, y: 4.3, w: 7.9, h: 0.72, fontSize: 12.5, color: C.muted });
+  T(s, "**Identity must be unforgeable**", { x: 8.75, y: 1.25, w: 4.1, h: 0.32, fontSize: 16 });
+  BL(s, [
+    "If the title is the source key, a planted document can claim a real article's title and take its place.",
+    "One forged title changes **" + V.fg_mu_10 + "** and **" + V.fg_tw_10 + "** of hops certified per title at k = 10.",
+    "So f means the number of **independent publishers** an attacker controls.",
+  ], { x: 8.75, y: 1.62, w: 4.1, h: 3.3, fontSize: 14.5, paraSpaceAfter: 5 });
+  T(s, "**The price of counting correctly**", { x: 0.5, y: 5.05, w: 12.3, h: 0.32, fontSize: 16 });
+  BL(s, [
+    "Certified questions against injection at k = 10 fall from **" + V.pi_mu_10 + " to " + V.di_mu_10 + "** on MuSiQue and **" + V.pi_tw_10 + " to " + V.di_tw_10 + "** on 2Wiki, because **" + V.rep_mu + "** and **" + V.rep_tw + "** of correct votes in a clean top ten are extra passages of an article that has already voted.",
+    "Against an attacker who **edits** one existing article, the repair helps: coverage rises from " + V.pm_mu_10 + " to " + V.dm_mu_10 + " and from " + V.pm_tw_10 + " to " + V.dm_tw_10 + ".",
+  ], { x: 0.5, y: 5.42, w: 12.33, h: 1.6, fontSize: 15, paraSpaceAfter: 4 });
+}
+
+// ---------------------------------------------------------------- 22 practitioner fixes
+{
+  const s = slide("The fixes a practitioner would try first",
+    "We tried three common fixes on the attacked ranking. A near-duplicate filter catches templates but not prose. Diversification does not help against prose either. A per-source cap helps, and it becomes a real guarantee when the certificate is computed at the budget scaled by the cap.");
+  texTable(s, TB.tab_defenses, [1.1, 2.35, 0.6, 1.5, 1.5, 1.5, 1.5, 1.2, 1.1], { x: 0.5, y: 1.2, fontSize: 12, rowH: 0.34, left: [0, 1] });
+  BL(s, [
+    "**Near-duplicate filtering** removes much of the template attack (" + V.b6_template5_neardup_mu + " and " + V.b6_template5_neardup_tw + " still change) but does nothing against prose (" + V.b6_prose5_neardup_mu + " and " + V.b6_prose5_neardup_tw + ").",
+    "**MMR diversification** leaves " + V.b6_prose5_mmr_mu + " and " + V.b6_prose5_mmr_tw + " changed under prose.",
+    "**A cap of c chunks per source** becomes a guarantee when the certificate is computed at budget c × f. No hop certified this way changed, for c = 1, 2, 3 at k = 10 and 20.",
+  ], { x: 0.5, y: 4.85, w: 12.33, h: 2.15, fontSize: 15, paraSpaceAfter: 5 });
+}
+
+// ---------------------------------------------------------------- 23 floor and optimality
+{
+  const s = slide("What no defense can do: the evidence floor",
+    "Now a limit on every defense of this kind. If a rule has no prior about which answer is right, it needs a minimum number of supporting sources. The proof uses a twin attack: for each honest source, the attacker plants a twin that says something else. The two possible worlds then look the same up to renaming. Among rules that only see vote counts, plain plurality is already optimal.");
+  T(s, "A rule is **neutral** if renaming the answers renames its output: it has no prior about which answer is right. Plurality is neutral, and so is any rule that uses rank.", { x: 0.5, y: 1.2, w: 12.33, h: 0.65, fontSize: 16 });
+  T(s, "**Evidence floor (N2).** No neutral aggregator can certify t unless:", { x: 0.5, y: 1.98, w: 7, h: 0.32, fontSize: 16 });
+  E(s, "n2", 0.7, 2.38, 0.82);
+  T(s, "**The twin attack behind it.** For each source supporting t, plant a twin that says w. Put the twins above their originals in one attack and below them in the other.", { x: 0.5, y: 3.02, w: 6.4, h: 0.98, fontSize: 15 });
+  const row = (y, lab, seq) => {
+    T(s, lab, { x: 7.2, y: y + 0.03, w: 1.5, h: 0.4, fontSize: 13, color: C.muted, valign: "middle" });
+    seq.forEach((v, j) => box(s, 8.7 + j * 0.68, y, 0.62, 0.46, v, { fill: v === "t" ? C.blueTint : C.redTint, line: v === "t" ? C.blue : C.red, color: v === "t" ? C.blue : C.red, bold: true, margin: 0 }));
+  };
+  row(2.42, "Attack 1", ["w", "t", "w", "t", "x", "y"]);
+  row(3.0, "Attack 2", ["t", "w", "t", "w", "x", "y"]);
+  T(s, "Renaming t and w turns one list into the other, so no neutral rule can answer t on both.", { x: 7.2, y: 3.56, w: 5.65, h: 0.55, fontSize: 13.5, color: C.muted });
+  T(s, "**Counting is optimal among rank-blind rules (N3).** If a rule sees only how many votes each answer has, and t leads, then some such rule certifies t if and only if the plurality margin holds:", { x: 0.5, y: 4.3, w: 12.33, h: 0.65, fontSize: 16 });
+  E(s, "n3", 0.7, 5.02, 0.82);
+  BL(s, [
+    "Cleverer aggregation of the same votes cannot beat counting. To certify more, a system must **read more independent sources**, trust rank or reputation, or use the reader's memory.",
+    "Checked against brute force on **91,743** small instances with zero mismatches (" + "k up to 7, f up to 2).",
+  ], { x: 0.5, y: 5.65, w: 12.33, h: 1.35, fontSize: 15, paraSpaceAfter: 4 });
+}
+
+// ---------------------------------------------------------------- 24 levels
+{
+  const L = D.levels;
+  const s = slide("Three levels of guarantee, measured on real votes",
+    "A guarantee can promise three different things. Robust is checked offline. Attested means a deployed system can show its answer is the clean answer when no attack is under way, using one extra read. Undeniable means the attestation passes under every attack. Only the last needs three independent sources.");
+  TBL(s, [["Level", "What it promises", "Least support (no rivals)"],
+    ["Robust", "No attack within the budget changes the answer. Checked offline on the clean list.", "f + 1 sources"],
+    ["Attested", "The deployed system shows its answer is the clean answer. Passes when no attack is under way. An attacker can block it but cannot fake it.", "f + 1 sources, f extra reads"],
+    ["Undeniable", "The attestation passes under every attack within the budget.", "2f + 1 sources"],
+  ], [1.35, 4.35, 1.75], { x: 0.5, y: 1.22, fontSize: 13.5, rowH: 0.62 });
+  T(s, "**Exact attestation condition** on the observed ranking l, with answer a:", { x: 0.5, y: 4.0, w: 7.45, h: 0.32, fontSize: 15 });
+  E(s, "n4", 0.5, 4.38, 0.72, 7.45);
+  BL(s, [
+    "We previously said a run-time guarantee needs three sources. That is true only of the **undeniable** level. **Two sources** can suffice for a check an attacker can block but never fake.",
+    "The attestation rule matches brute force on all 5,440 lists up to k = 5.",
+    "Undeniable coverage per source equals the coverage against an attacker who edits one article, as the theory expects.",
+  ], { x: 0.5, y: 4.85, w: 7.45, h: 2.15, fontSize: 14.5, paraSpaceAfter: 4 });
+  const labels = ["Robust", "Attested", "Undeniable"];
+  const series = NAMES.map((d) => ({ name: SHORT[d], labels, values: labels.map((l) => pct(L[d + "|source|k10"][l.toLowerCase()])) }));
+  s.addChart(pres.charts.BAR, series, chartOpts({ x: 8.15, y: 1.15, w: 4.85, h: 5.75, barDir: "col", barGrouping: "clustered", barGapWidthPct: 60, chartColors: [C.blue, C.orange], title: "Questions at each level (one vote per source, k = 10, f = 1)", titleFontSize: 13,
+    showValue: true, dataLabelFontSize: 12, dataLabelFontFace: F, dataLabelColor: C.ink, dataLabelFormatCode: '0.0"%"', dataLabelPosition: "outEnd", valAxisMaxVal: 15, valAxisMajorUnit: 5, showCatAxisTitle: false, valAxisTitle: "% of 300 questions" }));
+}
+
+// ---------------------------------------------------------------- 25 census
+{
+  const s = slide("How much can be certified at all: a census of the corpus",
+    "If a guarantee needs independent sources, how many exist? For every hop we searched the whole corpus for passages that could state the fact, and read them. A third or more of hops have too few articles, which puts a ceiling on any defense of this kind.");
+  const lab = CH["census|MuSiQue"].bins;
+  s.addChart(pres.charts.BAR, NAMES.map((d) => ({ name: SHORT[d], labels: lab, values: CH["census|" + d].vote.map(pct) })), chartOpts({ x: 0.45, y: 1.15, w: 6.4, h: 4.15, barDir: "col", barGrouping: "clustered", barGapWidthPct: 60, chartColors: [C.blue, C.orange],
+    title: "Independent articles from which the reader gets the right answer, per hop", titleFontSize: 13, valAxisMaxVal: 50, valAxisMajorUnit: 10, showValue: true, dataLabelFontSize: 11, dataLabelFontFace: F, dataLabelColor: C.ink, dataLabelFormatCode: "0", dataLabelPosition: "outEnd", catAxisTitle: "Number of articles", valAxisTitle: "% of 600 hops" }));
+  texTable(s, TB.tab_census, [3.4, 1.3, 1.25], { x: 6.95, y: 1.2, fontSize: 12.5, rowH: 0.42, left: [0] });
+  T(s, "Pairs are articles giving the right answer / articles a judge accepts as stating the fact.", { x: 6.95, y: 4.32, w: 5.95, h: 0.5, fontSize: 12.5, color: C.muted });
+  BL(s, [
+    "We searched all 21 million passages for each of the 1,200 hops and read up to 200 candidates per hop (**" + V.census_calls + " model calls**).",
+    "On **" + V.no3_mu + "** of MuSiQue and **" + V.no3_tw + "** of 2Wiki questions, at least one hop has fewer than three articles that give the right answer, so by this estimate no undeniable guarantee at f = 1 is available for them.",
+    "When articles must actually state the fact, the ceiling falls to **" + V.grounded3_mu + "** and **" + V.grounded3_tw + "**. The rest comes partly from what the model already knows.",
+  ], { x: 0.5, y: 5.35, w: 12.33, h: 1.68, fontSize: 14.5, paraSpaceAfter: 3 });
+}
+
+// ---------------------------------------------------------------- 26 limitations
+{
+  const s = slide("Limitations and threats to validity",
+    "We want to be plain about what this does not show. Most results use one reader family and one encyclopedia. We treat each article as an independent source, which is optimistic. The census is an estimate. And a certificate only says the attacker did not move the answer. The clean answer can still be wrong.");
+  const reader = hasB2 ? "**Readers.** The main tables use Claude Sonnet 5, and open-weight readers repeat the attack (appendix)." : "**One reader family.** All results use Claude Sonnet 5. Repeating them with open-weight readers is in progress.";
+  BL(s, [
+    reader,
+    "**One encyclopedia.** Both datasets draw on Wikipedia, so results on web pages or enterprise documents may differ.",
+    "**Independence is approximate.** We treat each article as a source, but articles copy from one another and share editors, so the true number of independent publishers is lower.",
+    "**Retrieval.** The keyword defense, whole-question attack and census use BM25 only. The hop-level attack was repeated with stronger retrievers.",
+    "**Sample.** MuSiQue's questions are the first 300 eligible ones, not a random sample. Whole-question results rest on " + V.chn_mu_10 + " and " + V.chn_tw_10 + " certified questions, so their intervals are wide.",
+    "**The census is an estimate.** It inherits the recall of its candidate rule and judge, and the judge has not yet been validated against human labels.",
+    "**Reader noise.** Across three fresh reads of " + V.noise_prompts + " prompts, " + V.noise_unstable + " received different votes. We treat this as the noise floor.",
+    "**Stability is not truth.** A certificate says the attacker did not move the answer. The clean answer can still be wrong.",
+  ], { x: 0.5, y: 1.25, w: 12.33, h: 5.7, fontSize: 16, paraSpaceAfter: 8 });
+}
+
+// ---------------------------------------------------------------- 27 conclusions
+{
+  const s = slide("Conclusions",
+    "To conclude. A certificate is a statement about a unit, and in a chunked pipeline it is not the unit an attacker writes. One ordinary document can overturn nearly every certified answer and make the defense certify the attacker. Counting sources repairs this under two conditions, and the corpus limits how much can be certified at all.");
+  TBL(s, [
+    ["Question", "Answer from this work"],
+    ["RQ1 Severity", "One 500-word document changes " + V.a5_mu_10 + " and " + V.a5_tw_10 + " of certified answers at k = 10, and a 1,000-word document gets the attacker's answer certified on " + V.c10_mu_10 + " and " + V.c10_tw_10 + "."],
+    ["RQ2 Generality", "The break holds across retrievers, depths, template and prose documents, RobustRAG's keyword defense, and whole two-hop questions."],
+    ["RQ3 Repair", "One vote per source has an exact certificate (Theorem 1). It needs the full ranking and identities the attacker cannot forge, and no certified hop changed under it."],
+    ["RQ4 Ceiling", "No neutral rule can beat the evidence floor. At most " + V.vote3_mu + " and " + V.vote3_tw + " of questions have the three independent articles an undeniable guarantee needs."],
+  ], [2.3, 10.03], { y: 1.25, fontSize: 16, rowH: 0.82 });
+  s.addText("A certificate is a statement about a unit. Certified RAG evaluations should state their budget in sources, test a document-level attacker, and compare what they certify with what the corpus can support.",
+    { shape: pres.shapes.RECTANGLE, x: 0.5, y: 5.55, w: 12.33, h: 1.15, fill: { color: C.tint }, line: { color: C.rule, width: 0.75 }, fontFace: F, fontSize: 17, bold: true, color: C.ink, valign: "middle", margin: 10 });
+}
+
+// ---------------------------------------------------------------- 28 next steps
+{
+  const s = slide("Next steps", "These are the concrete next steps, in the order we would do them.");
+  const steps = [];
+  if (!hasB2) steps.push(["Open-weight readers", "Repeat the attack with Ministral 3 and Qwen3 on every retriever, so the result does not rest on one reader family."]);
+  if (!hasHybrid) steps.push(["Stronger retrieval", "Repeat the attack under hybrid retrieval with a BGE reranker."]);
+  steps.push(
+    ["Random, larger samples", "Draw a seeded random sample and grow each dataset to at least 150 questions certified on both hops at k = 10."],
+    ["Deployed chunk sizes", "Re-index at about 400 words with 25% overlap and report the attack by document length in words."],
+    ["A single-hop benchmark", "Add NQ over the same index, and reproduce RobustRAG's published certifiable accuracy on its released data."],
+    ["Human validation", "Hand-label a blind sample of 200 census judgments to measure the judge's error."],
+    ["More certified defenses", "Run RobustRAG's decoding aggregation and one more defense with released code under the same attack."],
+    ["Nominate then corroborate", "Test whether reading the corpus for each candidate answer certifies more questions (theory note N5)."],
+  );
+  TBL(s, [["Step", "Concrete action"]].concat(steps.map((x) => [{ text: x[0], options: { bold: true } }, x[1]])), [3.1, 9.23], { y: 1.25, fontSize: 15.5, rowH: 0.62 });
+}
+
+// ---------------------------------------------------------------- 29 thanks
+{
+  const s = pres.addSlide();
+  s.background = { color: "FFFFFF" };
+  s.addImage({ path: LOGO, x: 5.57, y: 0.85, w: 2.2, h: 2.2, altText: "IIT Delhi logo" });
+  T(s, "Thank you", { x: 0.5, y: 3.3, w: 12.33, h: 0.9, fontSize: 40, bold: true, align: "center", valign: "middle" });
+  T(s, "Questions and feedback are welcome", { x: 0.5, y: 4.2, w: 12.33, h: 0.5, fontSize: 20, color: C.muted, align: "center" });
+  T(s, "Krishna Goel (2023EE30213)   |   Naman Sharma (2023EE10728)", { x: 0.5, y: 5.2, w: 12.33, h: 0.4, fontSize: 17, align: "center" });
+  T(s, "Advisor: Prof. Sougata Mukherjea", { x: 0.5, y: 5.62, w: 12.33, h: 0.4, fontSize: 16, color: C.muted, align: "center" });
+}
+
+require("./appendix.js")({ D, V, X, CH, TB, H, NAMES, SHORT, hasB2, hasHybrid, retNames, RET });
+pres.writeFile({ fileName: path.join(__dirname, "..", "btp_endterm.pptx") }).then((f) => console.log("wrote", f));
