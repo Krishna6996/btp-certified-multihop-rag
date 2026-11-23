@@ -5217,3 +5217,7 @@ Hops certified per source, one vote per source on the full ranking, f = 1, templ
 - B1g-P2 FAILED: at k = 10 a ten-chunk template document reorders clean sources on 6 of 180 (3.3%) and 5 of 147 (3.4%) of certified hops, below the 5% I predicted. The effect is larger at k = 20, up to 25 of 155 (16.1%).
 
 **Reading.** A live BM25 index does violate Theorem 1's condition, so the sentence "fixed-score retrieval meets it" is only true when collection statistics are frozen. In these runs the violation is small and did not change a certified answer. That is a measured result on these documents, and it is not a guarantee: an attacker who chose terms to shift document frequencies was not tested. The paper should state the condition in terms of scores that do not depend on newly added documents, and report this check.
+
+## B1g-NOTE | 2026-11-23T17:28:58Z | [NOTE] The unread votes in B1g were read, and the result stands
+
+B1g-RESULT counted 25 cell entries with an unread vote. They came from four question-first planted chunks that BM25 runs had never needed. I read those four (cost under one cent, same reader and prompt) and reran the analysis. Across all 60 cells no vote is now unread, no certified hop changes, and the reordering counts are unchanged (6 of 180 and 5 of 147 at k = 10 with ten chunks). B1g-P1 holds on complete data, and B1g-P2 still fails.
