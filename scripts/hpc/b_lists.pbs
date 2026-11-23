@@ -1,0 +1,35 @@
+#!/bin/bash
+# Build the BM25 index in node memory, check it against lists saved on the Mac, then compute the BM25 lists for the
+# larger samples (B3, B5). The index and the lists are kept on flash. No model calls. Submit from ~/btp.
+#PBS -N bm25_lists
+#PBS -P vizanalytics.spons
+#PBS -q standard
+#PBS -l select=1:ncpus=16:ngpus=1:mem=128G
+#PBS -l walltime=03:00:00
+#PBS -j oe
+set -euo pipefail
+cd "${PBS_O_WORKDIR:-$HOME/btp}"
+source /etc/profile.d/modules.sh 2>/dev/null || true
+module load conda-2025/pytorch-gpu-2.9.1/py3.14
+PY="$HOME/btp/.venv/bin/python"; FLASH="$HOME/flash/btp/data"; W="/dev/shm/$USER.bm25.$$"; WORKERS=16
+OUT="runs/b_sample/bm25_top100.jsonl"
+mkdir -p "$W"; trap 'rm -rf "$W"' EXIT
+export SQLITE_TMPDIR="$W" PYTHONPATH=src OMP_NUM_THREADS=1
+
+if [ -s "$FLASH/psgs_fts5.db" ]; then
+  cp "$FLASH/psgs_fts5.db" "$W/psgs_fts5.db"
+else
+  "$PY" scripts/build_fts5_wiki.py --gz "$FLASH/psgs_w100.tsv.gz" --db "$W/psgs_fts5.db"
+  cp "$W/psgs_fts5.db" "$FLASH/psgs_fts5.db.part"
+  cp "$W/psgs_fts5.db.manifest.json" "$FLASH/psgs_fts5.db.manifest.json"
+  mv "$FLASH/psgs_fts5.db.part" "$FLASH/psgs_fts5.db"
+fi
+
+"$PY" experiments/b_bm25_lists.py --db "$W/psgs_fts5.db" --check "$OUT"
+for i in $(seq 0 $((WORKERS - 1))); do
+  "$PY" experiments/b_bm25_lists.py --db "$W/psgs_fts5.db" --shard "$i/$WORKERS" > "runs/b_sample/lists.$i.log" 2>&1 &
+done
+wait
+tail -qn 1 runs/b_sample/lists.*.log | sort | uniq -c
+cat "$OUT".[0-9]* >> "$OUT" && rm -f "$OUT".[0-9]*
+wc -l "$OUT"
