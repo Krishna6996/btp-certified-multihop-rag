@@ -241,6 +241,13 @@ def _re_predictions():
                   f"Ministral {surv('ministral')}, Qwen {surv('qwen')}"),
                  ("RR-P2", "A reader given the top 10 together is right more often than plurality over the isolated answers, each reader and dataset",
                   f"{min(gain):.1f} to {max(gain):.1f} points higher")]
+    DVJ = J("results/h2/domain_votes.json")
+    if DVJ:
+        c = lambda r, f, u: DVJ[f"{r}|{f}"][u]["certified"]
+        rows += [("DV-P1", "RobustRAG's search results: fewer questions certified per registrable domain than per page, each reader and file",
+                  "; ".join(f"{r.capitalize()} {c(r, 'B-NQ', 'page')} vs {c(r, 'B-NQ', 'domain')} (NQ), {c(r, 'B-RQA', 'page')} vs {c(r, 'B-RQA', 'domain')} (RQA)" for r in rd)),
+                 ("DV-P2", "On NQ, one vote per domain at least halves the questions certified per page, each reader",
+                  "; ".join(f"{r.capitalize()} {c(r, 'B-NQ', 'page')} vs {c(r, 'B-NQ', 'domain')}" for r in rd))]
     out = []
     for i, text, outcome in rows:
         assert S[i]["status"] in ("held", "failed"), f"{i} is not scored"

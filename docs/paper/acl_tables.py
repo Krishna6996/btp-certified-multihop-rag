@@ -264,6 +264,18 @@ def tab_fixedpools():
                            ["Chunks", "Moved", f"Changed of {nm}", "Moved", f"Changed of {nt}"]], rows)
 
 
+def tab_domains():
+    """DV: questions certified per passage, page, domain and domain with Wikipedia pages separate."""
+    R = PV.DVR
+    if not R:
+        return "% DV has not run\n"
+    rows = []
+    for r, name in (("ministral", "Ministral"), ("qwen", "Qwen")):
+        for f, lab in (("B-NQ", "NQ"), ("B-RQA", "RealTime QA")):
+            rows.append([name, lab] + [R[f"{r}|{f}"][u]["certified"] for u in ("passage", "page", "domain", "domain_wp")])
+    return table("llrrrr", ["Reader", "File", "Passage", "Page", "Domain", "Domain, wiki pages"], rows)
+
+
 def tab_pipelines():
     """Nine retrieval pipelines at k = 10: one planted template document against passage votes and against one vote per source."""
     rows, mids = [], []
@@ -469,7 +481,7 @@ def all_tables():
     return {"tab_attack": tab_attack(), "tab_attack_qfirst": tab_attack_qfirst(), "tab_keyword": tab_keyword(), "tab_chain": tab_chain(), "tab_defenses": tab_defenses(),
             "tab_census": tab_census(), "tab_sources": tab_sources(), "tab_c4": tab_c4(), "tab_budgets": tab_budgets(),
             "tab_denominators": tab_denominators(), "tab_predictions_old": tab_predictions_old(), "tab_predictions_new": tab_predictions_new(), "tab_predictions_new2": tab_predictions_new(2), "tab_realistic": tab_realistic(), "tab_closed": tab_closed(), "tab_readers": tab_readers(),
-            "tab_pipelines": tab_pipelines(), "tab_frontier": tab_frontier(), "tab_frontier_full": tab_frontier((10, 20), minmax=True), "tab_overview": tab_overview(), "tab_symmetric": tab_symmetric(), "tab_fixedpools": tab_fixedpools(),
+            "tab_pipelines": tab_pipelines(), "tab_frontier": tab_frontier(), "tab_frontier_full": tab_frontier((10, 20), minmax=True), "tab_overview": tab_overview(), "tab_symmetric": tab_symmetric(), "tab_fixedpools": tab_fixedpools(), "tab_domains": tab_domains(),
             **({"tab_released": tab_released(), "tab_released_full": tab_released_full()} if PV.RE1 else {}), **({"tab_one_chunk": tab_one_chunk()} if PV.RE2 else {}),
             **({"tab_sample": tab_sample(), "tab_margins": tab_margins()} if PV.RE5 else {}),
             **({"tab_pool": tab_pool()} if PV.RE4 else {})}

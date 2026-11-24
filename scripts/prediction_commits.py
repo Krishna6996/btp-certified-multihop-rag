@@ -45,6 +45,7 @@ GROUPS = [
     ([f"RE3-P{i}" for i in range(1, 6)], "RE3-PREREG", "RE3-RESULT"),
     (["B1f-P1", "B1f-P2", "B1f-P3"], "B1f-PREREG", "B1f-RESULT"),
     (["RR-P1", "RR-P2"], "RR-PREREG", "RR-RESULT"),
+    (["DV-P1", "DV-P2"], "DV-PREREG", "DV-RESULT"),
 ]
 
 

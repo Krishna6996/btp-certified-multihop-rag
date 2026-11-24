@@ -890,3 +890,15 @@ if XF:
         V[f"xf_moved_{SHORT[n]}"] = str(XF["datasets"][n]["top10_changed"])
         assert abs(XF["datasets"][n]["found_pooled_constants"] - _fx[f"{n}|sf|k10"]["hop_found"]) < 1e-9, "XF: Found with the pooled constants differs from B1e"
     V["xf_found_dev"] = f"{100 * max(abs(d['found_other_dataset_constants'] - d['found_pooled_constants']) for d in XF['datasets'].values()):.1f}"
+
+# DV: one vote per web domain on RobustRAG's search results (scripts/checks/domain_votes.py)
+DVR = _opt("results/h2/domain_votes.json")
+if DVR:
+    _rd, _fl = ("ministral", "qwen"), ("B-NQ", "B-RQA")
+    _c = lambda r, f, u: DVR[f"{r}|{f}"][u]["certified"]
+    assert all(DVR[f"{r}|{f}"][u]["unread"] == 0 and DVR[f"{r}|{f}"][u]["n"] == 100 for r in _rd for f in _fl for u in ("page", "domain", "domain_wp")), "DV: an unread view"
+    V["dv_page_lo"], V["dv_page_hi"] = str(min(_c(r, f, "page") for r in _rd for f in _fl)), str(max(_c(r, f, "page") for r in _rd for f in _fl))
+    V["dv_dom_lo"], V["dv_dom_hi"] = str(min(_c(r, f, "domain") for r in _rd for f in _fl)), str(max(_c(r, f, "domain") for r in _rd for f in _fl))
+    V["dv_maxchg"] = str(max(abs(_c(r, f, u) - _c(r, f, "page")) for r in _rd for f in _fl for u in ("domain", "domain_wp")))
+    V["dv_q_nq"], V["dv_rep_nq"] = str(DVR["views|B-NQ"]["questions_differ"]), str(DVR["views|B-NQ"]["passages_replaced"])
+    V["dv_q_rqa"], V["dv_rep_rqa"] = str(DVR["views|B-RQA"]["questions_differ"]), str(DVR["views|B-RQA"]["passages_replaced"])

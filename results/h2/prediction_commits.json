@@ -886,5 +886,21 @@
   "result_entry": "RR-RESULT",
   "result_commit": "5e9e441",
   "committed_before_result": true
+ },
+ "DV-P1": {
+  "entry": "DV-PREREG",
+  "commit": "69ea952",
+  "date": "2026-11-24",
+  "result_entry": "DV-RESULT",
+  "result_commit": "eee8fba",
+  "committed_before_result": true
+ },
+ "DV-P2": {
+  "entry": "DV-PREREG",
+  "commit": "69ea952",
+  "date": "2026-11-24",
+  "result_entry": "DV-RESULT",
+  "result_commit": "eee8fba",
+  "committed_before_result": true
  }
 }

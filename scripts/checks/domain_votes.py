@@ -135,6 +135,11 @@ def cmd_count(a):
                     t["correct"] += plurality(v) == "GOLD"
                     t["certified"] += bool(offline_certified(v, "GOLD", 1, "I", capacity=K))
             res[f"{reader}|{tag}"] = tally
+            if reader == E.READERS[0]:          # how much the domain view differs from the page view, the same for both readers
+                xs = json.load(open(f"data/robustrag/{name}.json"))[:N]
+                vs = [views_for(x, dom) for x in xs]
+                res[f"views|{tag}"] = {"questions_differ": sum(v["domain"] != v["page"] for v in vs),
+                                       "passages_replaced": sum(len(set(v["domain"]) - set(v["page"])) for v in vs)}
             print(reader, tag, {u: f"{t['certified']}/{t['n']} certified, {t['unread']} unread" for u, t in tally.items()}, flush=True)
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     json.dump(res, open(OUT, "w"), indent=1)
