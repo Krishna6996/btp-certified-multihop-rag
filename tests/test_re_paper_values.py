@@ -83,3 +83,26 @@ def test_re3_ranges_recomputed_from_cells():
     assert v["re3_h2_lo"] == f"{100 * min(second):.1f}%"
     assert all(R[r][k].get("missing", 0) == 0 for r in readers for k in R[r] if k != "info")
     assert all(R[r][f"{d}|hop{h}|k{k}|{var}|m1"]["changed"] == 0 for r in readers for d in sets for h in (0, 1) for k in (10, 20) for var in ("oracle", "own", "para"))
+
+
+def test_lsa_live_statistics_attack():
+    R, v = load("lsa_live_stats_attack.json"), V()
+    for d, s in (("MuSiQue", "mu"), ("2WikiMultihopQA", "tw")):
+        for m in (10, 100, 1000, 10000):
+            c = R["cells"][f"{d}|k10|m{m}"]
+            assert v[f"lsa_c{m}_{s}"] == str(c["changed"]) and v[f"lsa_rp{m}_{s}"] == pct(c["moved"], c["certified"])
+            assert c["unresolved"] == 0 and c["changed"] <= c["changed_upper"] == c["changed"]
+        assert all(R["cells"][f"{d}|k{k}|frozen"]["changed"] == 0 for k in (5, 10, 20))
+    assert all(c["certified_attacker"] == 0 for k_, c in R["cells"].items() if "frozen" not in k_)
+
+
+def test_nd_near_copies_against_the_filter():
+    R, v = load("nd_near_copy.json"), V()
+    for d, s in (("MuSiQue", "mu"), ("2WikiMultihopQA", "tw")):
+        c = R["source"][f"{d}|k10|m10"]
+        assert v[f"nd_sp10_{s}"] == pct(c["changed"], c["certified"]) and c["changed"] == c["changed_upper"]
+        p = R["passage"][f"{d}|m3"]
+        assert v[f"nd_pp3_{s}"] == pct(p["neardup_changed"], p["certified"])
+        fm = R["passage"][f"{d}|filtered_margin"]
+        assert fm["changed_m1_below"] == R["passage"][f"{d}|m1"]["neardup_changed"] and v[f"nd_below_{s}"] == str(fm["below_threshold"])
+    assert sum(c.get("control_changed_upper", 0) for k_, c in R["source"].items() if "|m" in k_) == 0
