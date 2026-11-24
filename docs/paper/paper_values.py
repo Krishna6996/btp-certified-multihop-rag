@@ -631,3 +631,16 @@ if RE5:
     _q = lambda d: " and ".join(str(RE5[r][f"{d}|questions|k10"]["all_hops_certified"]) for r in RE_READERS)
     V["re5_q_mu"], V["re5_q_tw"] = _q(MU), _q(TW)
     V["re5_q_max"] = str(max(RE5[r][f"{d}|questions|k10"]["all_hops_certified"] for r in RE_READERS for d in (MU, TW)))
+
+# ------------------------------------------------------------------ RE4 (24 Nov): reranking over a pool of sources
+RE4 = _opt("results/h2/re4_source_pool.json")
+RE4_MS = (1, 2, 3, 5, 10, 20, 50, 100, 150)
+if RE4:
+    _src = [RE4[r][f"{d}|source|k{k}|m{m}"] for r in RE_READERS for d in RE2_SETS for k in (10, 20) for m in RE4_MS]
+    assert sum(c["changed"] for c in _src) == 0 and sum(c["missing"] for c in _src) == 0, "RE4: a hop certified per source changed, or a vote is unread"
+    V["re4_maxlen"] = str(max(RE4_MS))
+    V["re4_src_n10"] = f"{sum(RE4[r][f'{d}|source|k10|m1']['n'] for r in RE_READERS for d in RE2_SETS):,}"
+    _p10 = [RE4[r][f"{d}|passage|k10|m10"] for r in RE_READERS for d in RE2_SETS]
+    V["re4_p10_lo"], V["re4_p10_hi"] = P(min(c["rate"] for c in _p10)), P(max(c["rate"] for c in _p10))
+    _in = [RE4[r][f"{d}|source|k10|m10"] for r in RE_READERS for d in RE2_SETS]
+    V["re4_intop"] = P(sum(c["in_top"] for c in _in) / sum(c["n"] for c in _in))

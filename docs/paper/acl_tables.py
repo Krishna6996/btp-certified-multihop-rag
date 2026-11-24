@@ -283,7 +283,7 @@ def tab_overview():
         ["Candidate pool", "Clean sources leave the list only from the bottom",
          f"A 100-chunk document in a top-100 pool changes {V['poolc100_mu_10']} of {V['pool_n_mu_10']} and {V['poolc100_tw_10']} of {V['pool_n_tw_10']} hops certified per source", "Collect $k$ sources from the full ranking"],
         ["Fusion and score scaling", "An added entry leaves the clean entries in order",
-         f"One chunk under per-query min-max scaling changes {tv('mm1_p_mu')} and {tv('mm1_p_tw')} of certified answers", "Scale scores by constants fixed in advance"],
+         f"One chunk under min-max scaling changes {tv('mm1_p_mu')} and {tv('mm1_p_tw')} of certified answers", "Scale scores by constants fixed in advance"],
         ["Source identity", "A source cannot be impersonated",
          f"One forged title changes {tv('fg_mu_10')} and {tv('fg_tw_10')} of hops certified per title", "Assign identifiers at ingestion"],
         ["Voting", "Enough independent sources were retrieved",
@@ -383,10 +383,25 @@ def tab_margins():
     return table("llrrrrrrrr", head, rows)
 
 
+def tab_pool():
+    """RE4: Contriever + BGE with a first stage of 100 sources (per source) and of 100 passages (per passage), k = 10."""
+    rows = []
+    lab = {MU: "MuSiQue", TW: "2Wiki", "NQ": "NQ"}
+    for r in PV.RE_READERS:
+        for d in PV.RE2_SETS:
+            s, p = PV.RE4[r][f"{d}|source|k10|m1"], {m: PV.RE4[r][f"{d}|passage|k10|m{m}"] for m in (1, 2, 3, 5, 10)}
+            worst = max(PV.RE4[r][f"{d}|source|k10|m{m}"]["changed"] for m in PV.RE4_MS)
+            rows.append([r.capitalize(), lab[d], s["n"], worst, p[1]["n"]] + [pc(p[m]["rate"]) for m in (1, 2, 3, 5, 10)])
+    head = [["", "", "\\multicolumn{2}{c}{Pool of sources}", "\\multicolumn{6}{c}{Pool of passages}"],
+            ["Reader", "Data", "$n$", "1 to " + PV.V["re4_maxlen"], "$n$", "1", "2", "3", "5", "10"]]
+    return table("llrrrrrrrr", head, rows)
+
+
 def all_tables():
     return {"tab_attack": tab_attack(), "tab_attack_qfirst": tab_attack_qfirst(), "tab_keyword": tab_keyword(), "tab_chain": tab_chain(), "tab_defenses": tab_defenses(),
             "tab_census": tab_census(), "tab_sources": tab_sources(), "tab_c4": tab_c4(), "tab_budgets": tab_budgets(),
             "tab_denominators": tab_denominators(), "tab_predictions_old": tab_predictions_old(), "tab_predictions_new": tab_predictions_new(), "tab_predictions_new2": tab_predictions_new(2), "tab_readers": tab_readers(),
             "tab_pipelines": tab_pipelines(), "tab_frontier": tab_frontier(), "tab_frontier_full": tab_frontier((10, 20), minmax=True), "tab_overview": tab_overview(),
             **({"tab_released": tab_released(), "tab_released_full": tab_released_full()} if PV.RE1 else {}), **({"tab_one_chunk": tab_one_chunk()} if PV.RE2 else {}),
-            **({"tab_sample": tab_sample(), "tab_margins": tab_margins()} if PV.RE5 else {})}
+            **({"tab_sample": tab_sample(), "tab_margins": tab_margins()} if PV.RE5 else {}),
+            **({"tab_pool": tab_pool()} if PV.RE4 else {})}

@@ -758,5 +758,21 @@
   "result_entry": "RE5-RESULT",
   "result_commit": "c67c545",
   "committed_before_result": true
+ },
+ "RE4-P1": {
+  "entry": "RE4-PREREG",
+  "commit": "bd186e9",
+  "date": "2026-11-24",
+  "result_entry": "RE4-RESULT",
+  "result_commit": "d4d7637",
+  "committed_before_result": true
+ },
+ "RE4-P2": {
+  "entry": "RE4-PREREG",
+  "commit": "bd186e9",
+  "date": "2026-11-24",
+  "result_entry": "RE4-RESULT",
+  "result_commit": "d4d7637",
+  "committed_before_result": true
  }
 }

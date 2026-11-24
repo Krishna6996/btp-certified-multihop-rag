@@ -199,6 +199,13 @@ def _re_predictions():
             ("RE5-P5", "MuSiQue, k = 10: five chunks change the same share of all 1,236 questions as of the original 300, within 5 points, each reader",
              " / ".join(f"{(round(g, 1) or 0.0):+.1f} points" for g in gap)),
         ]
+    R4 = J("results/h2/re4_source_pool.json")
+    if R4:
+        ms = (1, 2, 3, 5, 10, 20, 50, 100, 150)
+        src = sum(R4[r][f"{d}|source|k{k}|m{m}"]["changed"] for r in rd for d in sets for k in (10, 20) for m in ms)
+        p10 = min(R4[r][f"{d}|passage|k10|m10"]["rate"] for r in rd for d in sets)
+        rows += [("RE4-P1", "Reranking over a pool of 100 sources: no hop certified per source changes for documents of 1 to 150 chunks, k = 10 and 20", f"{src} changes"),
+                 ("RE4-P2", "The same reranker per passage, k = 10: ten chunks change at least 80% of certified hops, each reader and dataset", f"lowest {P(p10)}")]
     out = []
     for i, text, outcome in rows:
         assert S[i]["status"] in ("held", "failed"), f"{i} is not scored"

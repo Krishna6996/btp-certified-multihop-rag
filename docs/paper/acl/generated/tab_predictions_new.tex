@@ -49,5 +49,7 @@ B1e-P3 & Fixed fusion + BGE is within 3 points of hybrid + BGE on answer found a
 B1e-P4 & Five chunks reorder clean sources on at least 25\% of certified hops under min-max, none under fixed fusion & 89.7\% / 88.4\% vs 0 / 0 hops & held & \texttt{cbc3836} \\
 B1g-P1 & Live BM25 statistics, k = 10: at most 2\% of hops certified per source change & largest 0.0\% & held & \texttt{d921dea} \\
 B1g-P2 & Live BM25 statistics, k = 10: ten chunks reorder clean sources on at least 5\% of certified hops & 3.3\% / 3.4\% & \textbf{failed} & \texttt{d921dea} \\
+RE4-P1 & Reranking over a pool of 100 sources: no hop certified per source changes for documents of 1 to 150 chunks, k = 10 and 20 & 0 changes & held & \texttt{bd186e9} \\
+RE4-P2 & The same reranker per passage, k = 10: ten chunks change at least 80\% of certified hops, each reader and dataset & lowest 88.9\% & held & \texttt{bd186e9} \\
 \bottomrule
 \end{tabular}
