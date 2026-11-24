@@ -134,8 +134,9 @@
   "authors": "P. Pereira, E. Maia, I. Praça, A. Bécue",
   "year": 2026,
   "title": "Influence Factors on RAG Poisoning",
-  "venue": "arXiv preprint",
-  "url": "https://arxiv.org/abs/2606.12469"
+  "venue": "Procedia Computer Science 292",
+  "url": "https://doi.org/10.1016/j.procs.2026.09.135",
+  "pages": "595-604"
  },
  {
   "key": "logichijack",
