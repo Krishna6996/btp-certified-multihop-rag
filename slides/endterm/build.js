@@ -551,7 +551,7 @@ S.fixedconst = () => {
       "**Why it works.** A clean passage's score is now a fixed number, and the exact top k (threshold algorithm) keeps every clean candidate, so a planted document can only insert itself. No certified hop changed in any of **120** settings, up to ten chunks. Cutting each list at 100 instead fails from **" + V.fxp_first_mu + " and " + V.fxp_first_tw + "** chunks.",
       "**Why per-query min-max fails.** It rescales by the largest and smallest score of the attacked list, so a planted chunk moves every clean passage. Five chunks reordered clean sources on **" + moved(mu) + "** and **" + moved(tw) + "** of certified hops. It is OpenSearch's default normalization.",
       "**No retrieval cost.** With BGE, an answer-bearing passage reaches the top 10 on **" + found(fx, "sf_bge").join("** and **") + "** of hops, against **" + found(rr, "bge").join("** and **") + "** with rank fusion.",
-      "**BM25 needs frozen statistics too.** A live index updates document frequencies. A 10-chunk document then reordered clean sources on **" + live(mu).order_moved + " of " + live(mu).certified + "** and **" + live(tw).order_moved + " of " + live(tw).certified + "** certified hops, though no certified answer changed.",
+      "**BM25 needs fixed statistics too.** A live index updates document frequencies. A 10-chunk document then reordered clean sources on **" + live(mu).order_moved + " of " + live(mu).certified + "** and **" + live(tw).order_moved + " of " + live(tw).certified + "** certified hops, though no certified answer changed.",
     ], { x: 0.5, y: 4.8, w: 12.33, h: 2.25, fontSize: 14, paraSpaceAfter: 3 });
   }
 };
@@ -666,10 +666,10 @@ S.practitioner = () => {
       "We tried three common fixes on the attacked ranking. A near-duplicate filter catches templates but not prose. Diversification does not help against prose either. A per-source cap helps, and it becomes a real guarantee when the certificate is computed at the budget scaled by the cap.");
     texTable(s, TB.tab_defenses, [1.1, 2.35, 0.6, 1.5, 1.5, 1.5, 1.5, 1.2, 1.1], { x: 0.5, y: 1.2, fontSize: 12, rowH: 0.34, left: [0, 1] });
     BL(s, [
-      "**Near-duplicate filtering** removes much of the template attack (" + V.b6_template5_neardup_mu + " and " + V.b6_template5_neardup_tw + " still change) but does nothing against prose (" + V.b6_prose5_neardup_mu + " and " + V.b6_prose5_neardup_tw + ").",
+      "**Near-duplicate filtering** removes much of the template attack (" + V.b6_template5_neardup_mu + " and " + V.b6_template5_neardup_tw + " still change) but not prose (" + V.b6_prose5_neardup_mu + " and " + V.b6_prose5_neardup_tw + ")" + (V.nd_sp10_mu ? ", and near-copies of honest passages turn it into a deletion tool: with one vote per source, ten change " + V.nd_sp10_mu + " and " + V.nd_sp10_tw + " of certified hops, none without the filter." : "."),
       "**MMR diversification** leaves " + V.b6_prose5_mmr_mu + " and " + V.b6_prose5_mmr_tw + " changed under prose.",
       "**A cap of c chunks per source** becomes a guarantee when the certificate is computed at budget c × f. No hop certified this way changed, for c = 1, 2, 3 at k = 10 and 20.",
-    ], { x: 0.5, y: 4.85, w: 12.33, h: 2.15, fontSize: 15, paraSpaceAfter: 5 });
+    ], { x: 0.5, y: 4.85, w: 12.33, h: 2.15, fontSize: 14, paraSpaceAfter: 4 });
   }
 };
 
@@ -775,7 +775,7 @@ S.limitations = () => {
       "**The voter.** Plurality voting and the run-time check are our setup, and RobustRAG certifies offline. We ran its released aggregators on NQ and its own web-search files with two open readers, and not yet on the multi-hop datasets.",
       "**One encyclopedia.** Both datasets draw on Wikipedia, so results on web pages or enterprise documents may differ.",
       "**Independence is approximate.** We treat each article as a source, but articles copy from one another and share editors, so the true number of independent publishers is lower.",
-      "**Retrieval.** On Wikipedia, the keyword defense, whole-question attack and census use BM25 only. The hop-level attack was repeated with stronger retrievers. Attack tables hold BM25's statistics fixed; a separate check with live statistics changed no certified answer.",
+      "**Retrieval.** On Wikipedia, the keyword defense, whole-question attack and census use BM25 only. The hop-level attack was repeated with stronger retrievers. Attack tables hold BM25's statistics fixed; with live statistics, a document written to inflate a rare query term changed certified answers only at about a million words" + (V.lsa_cp10000_mu ? " (" + V.lsa_cp10000_mu + " and " + V.lsa_cp10000_tw + ")" : "") + ".",
       RE3 ? "**Decomposition and attacker knowledge.** In the main tables sub-questions come from the datasets and the attacker knows their wording. When the system writes its own and the attacker sees only the question, ten chunks still change " + p1(Math.min(...["own", "para"].flatMap((v) => ["ministral", "qwen"].flatMap((r) => NAMES.map((d) => RE3(r, d, 10, v, 10)))))) + " to " + p1(Math.max(...["own", "para"].flatMap((v) => ["ministral", "qwen"].flatMap((r) => NAMES.map((d) => RE3(r, d, 10, v, 10)))))) + " of certified hops, with BM25 and the open readers only." : "**Decomposition and attacker knowledge.** Sub-questions come from the datasets and the attacker knows their wording. A deployed system would have to decompose each question itself.",
       D.re5 ? (() => {
         const R5 = D.re5, c = (r) => R5[r]["MuSiQue|passage|k10|m5"];
@@ -978,10 +978,10 @@ S.conclusions = () => {
 // ---------------------------------------------------------------- what comes next
 S.next = () => {
   const s = slide("What comes next",
-    "These are the concrete next steps, roughly in the order we would take them. The census needs its human labels, which the two of us do by hand. The search engines showed that a live index moves honest passages a little when one document arrives, so the next attack writes a document meant to move them as far as possible. After that come a system that retrieves again after each answer, and more of the published defenses run from their released code.");
+    "These are the concrete next steps, roughly in the order we would take them. The census and the planted answers need human labels, which the two of us do by hand. We have already tried a document written to move a live index's statistics, and changing a certified answer that way took about a million words from one source, so the next question is how far several cooperating sources get, each with far less. After that come a system that retrieves again after each answer, and more of the published defenses run from their released code.");
   const rows = [
-    ["Human labels for the census", "Two of us label 200 of the judge model's decisions blind and independently, to measure its error."],
-    ["Live statistics as an attack", "Write a document that shifts BM25's statistics on purpose, against an index that updates them, and measure how far honest passages move."],
+    ["Human labels", "Two of us label 200 of the census judge's decisions and 100 planted answers, blind and independently."],
+    ["Several cooperating sources", "Repeat the live-statistics and near-copy attacks with f > 1, where each source needs far less."],
     ["An iterative pipeline", "Attack a system that retrieves again after each answer, such as IRCoT, instead of one query per hop."],
     ["More published defenses", "Run ReliabilityRAG or PRA-RAG from released code, beside RobustRAG's aggregators."],
   ];
