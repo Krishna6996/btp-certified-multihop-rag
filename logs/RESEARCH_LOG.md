@@ -6103,3 +6103,7 @@ KW2's registered analysis finished (KW2-RESULT follows) and KW2-P3 failed: per s
 ## RE3C-NOTE | 2026-11-24T12:04:02Z | [NOTE] RE3's three attackers on their common hops (no model calls)
 
 `scripts/checks/re3_common.py` on Pragya (job 199449, no model calls) → `results/h2/re3_common.json`. On the hops certified at k = 10 where all three attackers have a document and every vote is read (406 and 453 for Ministral, 315 and 551 for Qwen, MuSiQue first), ten chunks change 100.0% for the attacker that knows the sub-question, 92.4%, 95.8%, 94.9% and 94.7% for the one using its own sub-question, and 89.7%, 95.4%, 81.9% and 88.7% for the one writing in its own words. Knowing the sub-question is worth 4.2 to 18.1 points at ten chunks, the same range as on each attacker's own hops (4.1 to 18.1).
+
+## KW2-NOTE | 2026-11-24T12:04:11Z | [NOTE] Correction to KW2-RESULT
+
+KW2-RESULT gives the spend as $0.04; the ledger (`runs/kw2/spend.jsonl`, 146 calls) totals $0.0246.
