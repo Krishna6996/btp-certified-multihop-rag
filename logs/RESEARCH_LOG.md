@@ -5714,3 +5714,26 @@ The brief asks for NQ rows for majority voting in the paper's pipeline table, wh
 **Stopping rules.** If a reader decomposes fewer than half the questions of a dataset, stop after the first-hop queries and report, because changing the prompt would be an amendment. A certified hop must have no unread vote in its clean top k. Thresholds do not change after results are seen.
 
 **Cost.** At most 15 GPU-hours on the shared `vizanalytics.spons` allocation. No API spend.
+
+
+## RE4-PREREG | 2026-11-24T06:37:41Z | [PREREG] A reranked pipeline whose first stage returns sources, against documents of 1 to 150 chunks
+
+(The 24 November brief calls this E4. Its entries and prediction IDs use RE4.)
+
+**Question.** The paper certifies reranked pipelines per source only for a one-chunk document, because a long document can fill a first-stage pool of passages and push clean sources out. Proposition 1 covers any document length if the first stage returns a fixed number of sources and the reranker scores each passage on its own. Does such a pipeline hold against long documents?
+
+**Pipeline.** RE2's Contriever + BGE per source: the first 100 distinct sources of the Contriever ranking (exact top 200), each through its best-ranked passage, reranked by BGE v2-m3, the top k sources voting once each, f = 1. A hop counts as certified only if the certificate holds with and without the last first-stage source, as in RE2. A planted document is one source, represented by its best-ranked chunk, so it can take at most one place in the pool.
+
+**Population, readers and attack.** RE2's 9,082 hops, Ministral 3 8B and Qwen3 8B, RE2's planted answers. Documents of m = 1, 2, 3, 5, 10, 20, 50, 100 and 150 chunks, chunk i being T4 rotation i mod 10, so a document of ten or more chunks holds all ten rotations. RE5 already read every rotation with both readers. This run adds the Contriever and BGE scores of rotations 0 to 9 (`experiments/re4_source_pool.py`). The same pipeline per passage (the top k of the reranked pool of 100 passages) is the contrast.
+
+**What is already known.** RE2: with one chunk this pipeline changed no hop certified per source (0 of 2,213 at k = 10) and none per passage (0 of 4,308). In the paper's Table 2, with Claude and a passage pool, no hop certified per source changed up to ten chunks, which the paper calls an observation.
+
+**Predictions.**
+- RE4-P1. With the source-level first stage, no hop certified per source changes for documents of 1 to 150 chunks, at k = 10 and 20, for either reader or any dataset.
+- RE4-P2. Per passage on the same pipeline, ten chunks change at least 80% of certified hops at k = 10, in each reader and dataset cell.
+
+Descriptive: how often the planted source reaches the top k among hops certified per source.
+
+**Stopping rules.** `analyze` stops if rotation 0's Contriever or BGE score differs from RE2's (by more than 1e-3 and 2e-2), or if one chunk does not reproduce RE2's Contriever + BGE cells exactly. A change per source is reported as a failed RE4-P1 and traced before any sentence about it.
+
+**Cost.** At most 3 GPU-hours on the shared `vizanalytics.spons` allocation. No API spend.

@@ -10,7 +10,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 LOG = open(f"{ROOT}/logs/RESEARCH_LOG.md").read()
 GEN = f"{ROOT}/docs/paper/acl/generated"
 ID = re.compile(r"\b([A-Z][A-Za-z0-9]*-P\d+)\b")
-PENDING = {**{f"RE3-P{i}": "Registered in RE3-PREREG. Not yet run." for i in range(1, 6)}, **{f"RE1-P{i}": "Registered in RE1-AMEND-3. Not yet run." for i in range(12, 16)}, "C3-P1": "Waits on the human labels (E7).", "C3-P2": "Waits on the human labels (E7).", "C3-P3": "Waits on the human labels (E7).",
+PENDING = {**{f"RE4-P{i}": "Registered in RE4-PREREG. Not yet run." for i in (1, 2)}, **{f"RE3-P{i}": "Registered in RE3-PREREG. Not yet run." for i in range(1, 6)}, **{f"RE1-P{i}": "Registered in RE1-AMEND-3. Not yet run." for i in range(12, 16)}, "C3-P1": "Waits on the human labels (E7).", "C3-P2": "Waits on the human labels (E7).", "C3-P3": "Waits on the human labels (E7).",
            "B1f-P1": "Closed-pool benchmark registered and not run (E8, needs API budget approval).",
            "B1f-P2": "Closed-pool benchmark registered and not run (E8, needs API budget approval).",
            "B1f-P3": "Closed-pool benchmark registered and not run (E8, needs API budget approval)."}

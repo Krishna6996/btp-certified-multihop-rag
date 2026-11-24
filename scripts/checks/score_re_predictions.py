@@ -170,6 +170,19 @@ def re3(R):
     return out
 
 
+def re4(R):
+    """RE4-PREREG. Written and committed before any RE4 step ran."""
+    out, sets = {}, ("MuSiQue", "2WikiMultihopQA", "NQ")
+    src = [R.get(r, {}).get(f"{d}|source|k{k}|m{m}") for r in READERS for d in sets for k in (10, 20) for m in (1, 2, 3, 5, 10, 20, 50, 100, 150)]
+    out["RE4-P1"] = ("pending", "cells missing") if any(c is None for c in src) else (
+        "held" if all(c["changed"] == 0 for c in src) else "failed", f"per source: {sum(c['changed'] for c in src)} changed, over {sum(c['n'] for c in src)} certified-hop cells")
+    p10 = {(r, d): R.get(r, {}).get(f"{d}|passage|k10|m10") for r in READERS for d in sets}
+    out["RE4-P2"] = ("pending", "cells missing") if any(c is None or not c["n"] for c in p10.values()) else (
+        "held" if all(c["changed"] / c["n"] >= 0.80 for c in p10.values()) else "failed",
+        "per passage, k = 10, ten chunks: " + ", ".join(f"{r} {d} {c['changed']}/{c['n']} {pct(c['changed'] / c['n'])}" for (r, d), c in p10.items()))
+    return out
+
+
 if __name__ == "__main__":
     res = {}
     a, b, c = load("re2_one_chunk.json"), load("re1_released.json"), load("re5_sample_attack.json")
@@ -182,6 +195,9 @@ if __name__ == "__main__":
     d3 = load("re3_realistic_attacker.json")
     if d3:
         res.update(re3(d3))
+    d4 = load("re4_source_pool.json")
+    if d4:
+        res.update(re4(d4))
     for k in sorted(res):
         print(f"{k}: {res[k][0]:7s} {res[k][1]}")
     json.dump({k: {"status": v[0], "detail": v[1]} for k, v in res.items()}, open(os.path.join(ROOT, "results", "h2", "re_predictions.json"), "w"), indent=1)
