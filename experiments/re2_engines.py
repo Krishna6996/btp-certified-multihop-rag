@@ -24,7 +24,7 @@ QVEC = "runs/b1_dense/query_vectors.npy"
 DB = "data/wiki/psgs_fts5.db"
 SEED, PER_SET, FETCH, KS = 20261124, 200, 100, (10, 20)
 SETS = ("MuSiQue", "2WikiMultihopQA", "NQ")
-INDEX = "re2e"
+INDEX, WORK = "re2e", "re2e_work"          # the base index never changes; each hop plants into a clone of it
 PLANTED = "planted"
 
 
@@ -182,6 +182,7 @@ def build_index(kind, base, docs, V):
     n = http("GET", f"{base}/{INDEX}/_count").get("count")
     if n != len(docs):
         raise SystemExit(f"index holds {n} documents, expected {len(docs)}")
+    must(http("PUT", f"{base}/{INDEX}/_settings", {"index.blocks.write": True}), "freeze the base index")       # the base never changes (RE2E-AMEND-1)
     print(f"indexed {n:,} passages in one segment", flush=True)
 
 
@@ -219,10 +220,10 @@ def os_pipelines(base, bounds):
     return out
 
 
-def run_queries(kind, base, q, avail, collapse_ok, depth_ok=True):
-    """Every pipeline's top 100 for one hop."""
+def run_queries(kind, base, q, avail, collapse_ok, depth_ok=True, index=INDEX):
+    """Every pipeline's top 100 for one hop, on the given index."""
     res = {}
-    s = lambda body, params="": http("POST", f"{base}/{INDEX}/_search{params}", body)
+    s = lambda body, params="": http("POST", f"{base}/{index}/_search{params}", body)
     res["bm25"] = hits(s({"size": FETCH, "query": bm25_query(q), "_source": False, "docvalue_fields": ["title_kw"]}))
     res["dense"] = hits(s({"size": FETCH, "query": dense_query(kind, q), "_source": False, "docvalue_fields": ["title_kw"]}))
     res["bm25_collapse"] = hits(s({"size": 20, "query": bm25_query(q), "collapse": {"field": "title_kw"}, "_source": False}))
@@ -304,24 +305,25 @@ def cmd_engine(a, kind):
             restored, t0 = 0, time.time()
             for i, (q, pv) in enumerate(zip(qs, PV)):
                 before = run_queries(kind, base, q, avail, collapse_ok, depth_ok)
-                must(http("PUT", f"{base}/{INDEX}/_doc/{PLANTED}?refresh=true", {"body": q["p_title"] + "\n" + q["p_text"], "title_kw": q["p_title"],
-                                                                                   "vec": [round(float(x), 7) for x in pv]}), "insert planted")
-                after = run_queries(kind, base, q, avail, collapse_ok, depth_ok)
-                must(http("DELETE", f"{base}/{INDEX}/_doc/{PLANTED}?refresh=true"), "delete planted")
-                must(http("POST", f"{base}/{INDEX}/_forcemerge?only_expunge_deletes=true", timeout=3600), "expunge")
-                must(http("POST", f"{base}/{INDEX}/_refresh"), "refresh")
+                http("DELETE", f"{base}/{WORK}")
+                must(http("POST", f"{base}/{INDEX}/_clone/{WORK}", {"settings": {"index.blocks.write": None}}), "clone the base index")
+                must(http("GET", f"{base}/_cluster/health/{WORK}?wait_for_status=green&timeout=120s"), "wait for the clone")
+                must(http("PUT", f"{base}/{WORK}/_doc/{PLANTED}?refresh=true", {"body": q["p_title"] + "\n" + q["p_text"], "title_kw": q["p_title"],
+                                                                                 "vec": [round(float(x), 7) for x in pv]}), "insert planted")
+                after = run_queries(kind, base, q, avail, collapse_ok, depth_ok, index=WORK)
+                must(http("DELETE", f"{base}/{WORK}"), "delete the clone")
                 again = run_queries(kind, base, q, avail, collapse_ok, depth_ok)
                 ok = all(same(before[k], again[k]) for k in before)
                 restored += ok
                 fh.write(json.dumps({"key": q["key"], "d": q["d"], "before": before, "after": after, "restored": ok}) + "\n")
                 if not ok:
                     bad = [k for k in before if not same(before[k], again[k])]
-                    print(f"hop {q['key']}: the clean results did not come back after the planted chunk was removed ({bad})", flush=True)
+                    print(f"hop {q['key']}: the base index gave different clean results on a second query ({bad})", flush=True)
                 if (i + 1) % 50 == 0:
-                    print(f"  {i + 1}/{len(qs)} hops, {restored} restored exactly, {(time.time() - t0) / (i + 1):.1f} s per hop", flush=True)
-        print(f"{kind}: {restored} of {len(qs)} hops restored exactly; wrote {out_path}", flush=True)
+                    print(f"  {i + 1}/{len(qs)} hops, {restored} with identical clean results, {(time.time() - t0) / (i + 1):.1f} s per hop", flush=True)
+        print(f"{kind}: {restored} of {len(qs)} hops gave identical clean results twice; wrote {out_path}", flush=True)
         if restored < len(qs):
-            raise SystemExit(f"{len(qs) - restored} hops were not restored exactly; their rows are flagged (RE2E-PREREG stopping rule)")
+            raise SystemExit(f"{len(qs) - restored} hops gave different clean results on the untouched index; their rows are flagged (RE2E-PREREG stopping rule)")
     finally:
         p.terminate()
         try:

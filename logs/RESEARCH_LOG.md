@@ -5946,3 +5946,12 @@ The blind reviewers asked for the number of hops on which a wrong answer holds t
 - k = 20: 30 against 262, and 31 against 265.
 - k = 50: 52 against 296, and 33 against 275.
 The certified-correct counts equal the main tables'. Result: `results/h2/wrong_certified.json`; the denominators appendix states it.
+
+
+## RE2E-AMEND-1 | 2026-11-24T10:37:51Z | [AMEND] Each hop plants into a clone of an untouched base index
+
+**What happened.** The first Elasticsearch run (job 199246) restored none of its first 150 hops: after the planted document was deleted and the deletes expunged, BM25 gave different scores for the same clean query. Elasticsearch keeps soft-deleted documents for its operation history, so a deleted document still counts in the index statistics, and each hop started from a slightly different index. The registered check caught it; no measure was computed from that run, and its file is replaced. OpenSearch had not run yet (its first start failed on a memory setting, since fixed: on the compute nodes it reads the physical memory as zero, so the native index buffer now has an absolute size).
+
+**The fix.** The base index is built once, merged to one segment and write-blocked, so it never changes. For each hop, the clean queries run on the base; the base is cloned (the clone shares its segment files), the planted chunk is added to the clone and refreshed, the attacked queries run on the clone, and the clone is deleted. The clean queries then run on the base again and must return what they returned before, which now checks that nothing else changed.
+
+**What stays.** The sample, the index contents, the vectors, the pipelines, the bounds, the measures, the predictions and their thresholds.
