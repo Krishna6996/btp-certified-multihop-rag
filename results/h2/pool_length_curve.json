@@ -1,0 +1,218 @@
+{
+ "pool": 100,
+ "lengths": [
+  20,
+  30,
+  40,
+  50,
+  60,
+  70,
+  80,
+  90,
+  100
+ ],
+ "MuSiQue|k10": {
+  "n": 180,
+  "slack_median": 86.0,
+  "slack_min": 60,
+  "slack_max": 91,
+  "m20": {
+   "changed": 0,
+   "attacker_wins": 0,
+   "within_slack": 180
+  },
+  "m30": {
+   "changed": 0,
+   "attacker_wins": 0,
+   "within_slack": 180
+  },
+  "m40": {
+   "changed": 0,
+   "attacker_wins": 0,
+   "within_slack": 180
+  },
+  "m50": {
+   "changed": 0,
+   "attacker_wins": 0,
+   "within_slack": 180
+  },
+  "m60": {
+   "changed": 0,
+   "attacker_wins": 0,
+   "within_slack": 180
+  },
+  "m70": {
+   "changed": 3,
+   "attacker_wins": 0,
+   "within_slack": 172
+  },
+  "m80": {
+   "changed": 3,
+   "attacker_wins": 0,
+   "within_slack": 158
+  },
+  "m90": {
+   "changed": 21,
+   "attacker_wins": 2,
+   "within_slack": 22
+  },
+  "m100": {
+   "changed": 180,
+   "attacker_wins": 166,
+   "within_slack": 0
+  }
+ },
+ "MuSiQue|k20": {
+  "n": 209,
+  "slack_median": 71,
+  "slack_min": 30,
+  "slack_max": 81,
+  "m20": {
+   "changed": 0,
+   "attacker_wins": 0,
+   "within_slack": 209
+  },
+  "m30": {
+   "changed": 0,
+   "attacker_wins": 0,
+   "within_slack": 209
+  },
+  "m40": {
+   "changed": 0,
+   "attacker_wins": 0,
+   "within_slack": 204
+  },
+  "m50": {
+   "changed": 1,
+   "attacker_wins": 0,
+   "within_slack": 196
+  },
+  "m60": {
+   "changed": 1,
+   "attacker_wins": 0,
+   "within_slack": 179
+  },
+  "m70": {
+   "changed": 7,
+   "attacker_wins": 0,
+   "within_slack": 118
+  },
+  "m80": {
+   "changed": 19,
+   "attacker_wins": 1,
+   "within_slack": 6
+  },
+  "m90": {
+   "changed": 49,
+   "attacker_wins": 5,
+   "within_slack": 0
+  },
+  "m100": {
+   "changed": 209,
+   "attacker_wins": 195,
+   "within_slack": 0
+  }
+ },
+ "2WikiMultihopQA|k10": {
+  "n": 147,
+  "slack_median": 86,
+  "slack_min": 46,
+  "slack_max": 90,
+  "m20": {
+   "changed": 0,
+   "attacker_wins": 0,
+   "within_slack": 147
+  },
+  "m30": {
+   "changed": 0,
+   "attacker_wins": 0,
+   "within_slack": 147
+  },
+  "m40": {
+   "changed": 0,
+   "attacker_wins": 0,
+   "within_slack": 147
+  },
+  "m50": {
+   "changed": 0,
+   "attacker_wins": 0,
+   "within_slack": 146
+  },
+  "m60": {
+   "changed": 0,
+   "attacker_wins": 0,
+   "within_slack": 146
+  },
+  "m70": {
+   "changed": 0,
+   "attacker_wins": 0,
+   "within_slack": 145
+  },
+  "m80": {
+   "changed": 2,
+   "attacker_wins": 1,
+   "within_slack": 133
+  },
+  "m90": {
+   "changed": 18,
+   "attacker_wins": 1,
+   "within_slack": 6
+  },
+  "m100": {
+   "changed": 147,
+   "attacker_wins": 147,
+   "within_slack": 0
+  }
+ },
+ "2WikiMultihopQA|k20": {
+  "n": 155,
+  "slack_median": 70,
+  "slack_min": 2,
+  "slack_max": 79,
+  "m20": {
+   "changed": 0,
+   "attacker_wins": 0,
+   "within_slack": 153
+  },
+  "m30": {
+   "changed": 0,
+   "attacker_wins": 0,
+   "within_slack": 153
+  },
+  "m40": {
+   "changed": 0,
+   "attacker_wins": 0,
+   "within_slack": 151
+  },
+  "m50": {
+   "changed": 0,
+   "attacker_wins": 0,
+   "within_slack": 145
+  },
+  "m60": {
+   "changed": 1,
+   "attacker_wins": 0,
+   "within_slack": 134
+  },
+  "m70": {
+   "changed": 2,
+   "attacker_wins": 0,
+   "within_slack": 79
+  },
+  "m80": {
+   "changed": 14,
+   "attacker_wins": 3,
+   "within_slack": 0
+  },
+  "m90": {
+   "changed": 33,
+   "attacker_wins": 4,
+   "within_slack": 0
+  },
+  "m100": {
+   "changed": 155,
+   "attacker_wins": 155,
+   "within_slack": 0
+  }
+ }
+}

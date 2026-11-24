@@ -5982,3 +5982,35 @@ The certified-correct counts equal the main tables'. Result: `results/h2/wrong_c
 - RR-P2 held in all six cells: the reader that sees the top 10 together is right 6.8 to 12.4 points more often than plurality over the isolated answers on the same lists.
 
 **Reading.** Proposition 1 treats each vote as fixed. With greedy open readers this holds up to batch arithmetic, which moves about one certificate in two hundred. Isolation costs accuracy, as RobustRAG reports for its own defenses: on these lists the usual reader is more often right. EM is low for both readers because they often answer in a sentence; the alias-aware match is the one the paper uses throughout. Of the hops whose plurality winner holds the certificate, a wrong answer holds it on 13% to 15% for Ministral and 10% to 13% for Qwen (for example 84 of 647 MuSiQue hops), which is the paper's point that a certificate is stability, not truth.
+
+## FX-NOTE | 2026-11-24T11:12:56Z | [NOTE] Fixed-constant fusion: exact top k, and what fixed candidate pools cost (no model calls)
+
+**Why.** Both blind reviewers of 24 November (`scratchpad/blind2/review_*.md`, copied to `docs/review/`) pointed out that the paper says the hybrid pipelines draw candidates from the BM25 and Contriever top 100, so by the paper's own pool argument a long document can push clean passages out of the candidate set, and fixed-constant fusion would not be insertion-stable as described. This is a descriptive check on saved data, run after the reviews and not registered in advance (`scripts/checks/fusion_exact_topk.py` → `results/h2/fusion_exact_topk.json`).
+
+**What the code did.** B1e's passage views fuse the two lists cut at 100. Its source views rank every saved candidate (BM25 top 100, Contriever top 200) with the planted chunks merged in and nothing cut, so a clean candidate never leaves; that is a pipeline reading as deep as the planted chunks require, which is what the threshold algorithm does. The text described only the passage views.
+
+**Threshold algorithm on the clean lists.** The saved lists certify the fused top 10 sources as exact over the whole corpus on 544 of 600 MuSiQue hops and 542 of 600 2WikiMultihopQA hops (median depth 53 and 49.5), the top 20 sources on 398 and 379, and the 100-source pool that the BGE variant reranks on 1 and 0, which needs deeper lists than were saved. On attacked lists (template chunks, 10, 50 and 100 of them) every hop certified clean is certified again within m more entries per list, and its top 10 is the planted source followed by the clean first nine.
+
+**Fixed pools of 100 per list (per source, k = 10).** Definition 1 fails on 3 and 0 of 600 hops with one chunk (no certified hop), 17 and 9 with ten, 113 and 116 with fifty, and nearly all with a hundred. Certified outputs change on 0 and 0 hops up to 30 chunks, 0 and 1 at 50, 2 and 8 at 75, 148 of 177 and 94 of 127 at 100, and 159 and 99 at 150. Putting every planted chunk above every clean passage in both lists gives nearly the same counts.
+
+**Consequence for the paper.** Fixed constants keep clean scores; insertion stability also needs the candidate set to be the exact top k under the fused score (or pools of sources). The claim is restated that way, with the measurements above.
+
+## PLC-NOTE | 2026-11-24T11:12:56Z | [NOTE] The BM25 top-100 pool between 20 and 100 chunks (no model calls)
+
+`scripts/checks/pool_length_curve.py` → `results/h2/pool_length_curve.json`, A1's data and chunk rotation. For each hop certified per source at k = 10, the slack is 100 minus the rank of the first passage of its ninth distinct clean source: the number of top-ranked planted chunks the pool absorbs before a needed clean source leaves. Median slack 86 on both datasets (lowest 60 and 46). Certified hops changed: none up to 60 chunks, 3 and 0 at 70, 3 and 2 at 80, 21 and 18 at 90, all 180 and 147 at 100; every changed hop is past its slack. At k = 20 the median slack is 71 and 70, the first changes come at 50 and 60 chunks, and all hops change at 100.
+
+## SYM-NOTE | 2026-11-24T11:12:56Z | [NOTE] Certified counts under symmetric answer matching (no model calls)
+
+`scripts/checks/symmetric_matching.py` → `results/h2/symmetric_matching.json`. BM25, Claude, f = 1. "Rivals": wrong answers merged by the same containment rule as the reference. "Strict": rivals merged and the reference matched only in its first listed form. The as-run scheme reproduces the paper (234 and 243 certified hops at k = 10, five chunks change 218 and 243).
+
+| Scheme | Certified per passage, k = 10 | Per source | Five chunks change | Questions: plurality, limit, count (k = 10) | k = 20 |
+|---|---|---|---|---|---|
+| as run | 234 / 243 | 180 / 147 | 93.2% / 100.0% | 29, 36, 38 / 20, 29, 29 | 41, 58, 59 / 22, 41, 41 |
+| rivals | 233 / 241 | 177 / 144 | 93.1% / 100.0% | 27, 36, 38 / 20, 29, 29 | 40, 58, 59 / 21, 41, 41 |
+| strict | 224 / 240 | 172 / 144 | 94.2% / 100.0% | 23, 32, 34 / 20, 29, 29 | 34, 48, 49 / 21, 41, 41 |
+
+The asymmetry moves certified counts by at most 10 hops (4%) and the attack rate not at all, and the limit stays within two questions of the count under every scheme, so split rivals do not explain the limit's closeness to the count.
+
+## POS-NOTE | 2026-11-24T11:12:56Z | [NOTE] One fixed rank-weighted rule against the per-list limit (no model calls)
+
+`scripts/checks/positional_rules.py` → `results/h2/positional_rules.json`, N1F's lists and labels, f = 1, one inserted source anywhere. Rules: plurality, harmonic and linear rank weights, and geometric decay exp(-lambda (i - 1)), with lambda chosen on the other dataset. Harmonic and linear weights certify far less than plurality, because an inserted source at rank 1 carries the largest weight. The best geometric rate is the smallest tried; every lambda up to 0.01 gives the same counts, so the rule counts votes and breaks ties toward the answer whose votes rank higher. Summed over the 18 pipeline and depth cells it certifies 647 and 326 questions, against 612 and 281 for plurality and 870 and 489 for the per-list limit, closing 14% and 22% of the gap; under BM25 at k = 10, 30 against 29 and 36 on MuSiQue and 22 against 20 and 29 on 2WikiMultihopQA. A brute-force check confirmed that plain plurality equals the certificate on every list and that no fixed rule certified outside the limit.

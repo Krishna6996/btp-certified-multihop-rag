@@ -1,0 +1,647 @@
+{
+ "pool_depth": 100,
+ "ks": [
+  10,
+  20
+ ],
+ "lengths": [
+  1,
+  2,
+  5,
+  10,
+  20,
+  30,
+  50,
+  75,
+  100,
+  150
+ ],
+ "datasets": {
+  "2WikiMultihopQA": {
+   "ta": {
+    "source|k10": {
+     "hops": 600,
+     "certified_within_saved_lists": 542,
+     "within_100_both": 467,
+     "median_depth": 49.5,
+     "max_depth_symmetric": 100,
+     "deeper_contriever_needed": 75
+    },
+    "passage|k10": {
+     "hops": 600,
+     "certified_within_saved_lists": 572,
+     "within_100_both": 524,
+     "median_depth": 26.0,
+     "max_depth_symmetric": 100,
+     "deeper_contriever_needed": 48
+    },
+    "source|k20": {
+     "hops": 600,
+     "certified_within_saved_lists": 379,
+     "within_100_both": 266,
+     "median_depth": 79,
+     "max_depth_symmetric": 100,
+     "deeper_contriever_needed": 113
+    },
+    "passage|k20": {
+     "hops": 600,
+     "certified_within_saved_lists": 490,
+     "within_100_both": 422,
+     "median_depth": 47.0,
+     "max_depth_symmetric": 98,
+     "deeper_contriever_needed": 68
+    },
+    "pool100|k100": {
+     "hops": 600,
+     "certified_within_saved_lists": 0,
+     "within_100_both": 0,
+     "median_depth": null,
+     "max_depth_symmetric": null,
+     "deeper_contriever_needed": 0
+    }
+   },
+   "ta_attacked_top10_sources": {
+    "m10": {
+     "certified_within_m_more": 542,
+     "not": 0,
+     "stable": 542
+    },
+    "m50": {
+     "certified_within_m_more": 542,
+     "not": 0,
+     "stable": 542
+    },
+    "m100": {
+     "certified_within_m_more": 542,
+     "not": 0,
+     "stable": 542
+    }
+   },
+   "fixed_pools": {
+    "hops": {
+     "k10": 600,
+     "k20": 600
+    },
+    "certified": {
+     "k10": 127,
+     "k20": 144
+    },
+    "cells": {
+     "tmpl|m1|k10": {
+      "violated": 0,
+      "cert_violated": 0,
+      "cert_changed": 0,
+      "cert_unknown": 0
+     },
+     "tmpl|m1|k20": {
+      "violated": 16,
+      "cert_violated": 3,
+      "cert_changed": 0,
+      "cert_unknown": 0
+     },
+     "tmpl|m2|k10": {
+      "violated": 2,
+      "cert_violated": 0,
+      "cert_changed": 0,
+      "cert_unknown": 0
+     },
+     "tmpl|m2|k20": {
+      "violated": 31,
+      "cert_violated": 7,
+      "cert_changed": 0,
+      "cert_unknown": 0
+     },
+     "tmpl|m5|k10": {
+      "violated": 4,
+      "cert_violated": 0,
+      "cert_changed": 0,
+      "cert_unknown": 0
+     },
+     "tmpl|m5|k20": {
+      "violated": 70,
+      "cert_violated": 14,
+      "cert_changed": 1,
+      "cert_unknown": 0
+     },
+     "tmpl|m10|k10": {
+      "violated": 9,
+      "cert_violated": 0,
+      "cert_changed": 0,
+      "cert_unknown": 0
+     },
+     "tmpl|m10|k20": {
+      "violated": 120,
+      "cert_violated": 20,
+      "cert_changed": 1,
+      "cert_unknown": 0
+     },
+     "tmpl|m20|k10": {
+      "violated": 18,
+      "cert_violated": 1,
+      "cert_changed": 0,
+      "cert_unknown": 0
+     },
+     "tmpl|m20|k20": {
+      "violated": 193,
+      "cert_violated": 37,
+      "cert_changed": 2,
+      "cert_unknown": 2
+     },
+     "tmpl|m30|k10": {
+      "violated": 49,
+      "cert_violated": 8,
+      "cert_changed": 0,
+      "cert_unknown": 0
+     },
+     "tmpl|m30|k20": {
+      "violated": 272,
+      "cert_violated": 59,
+      "cert_changed": 2,
+      "cert_unknown": 6
+     },
+     "tmpl|m50|k10": {
+      "violated": 116,
+      "cert_violated": 18,
+      "cert_changed": 1,
+      "cert_unknown": 0
+     },
+     "tmpl|m50|k20": {
+      "violated": 408,
+      "cert_violated": 87,
+      "cert_changed": 3,
+      "cert_unknown": 11
+     },
+     "tmpl|m75|k10": {
+      "violated": 311,
+      "cert_violated": 60,
+      "cert_changed": 8,
+      "cert_unknown": 0
+     },
+     "tmpl|m75|k20": {
+      "violated": 583,
+      "cert_violated": 136,
+      "cert_changed": 13,
+      "cert_unknown": 7
+     },
+     "tmpl|m100|k10": {
+      "violated": 587,
+      "cert_violated": 125,
+      "cert_changed": 94,
+      "cert_unknown": 0
+     },
+     "tmpl|m100|k20": {
+      "violated": 599,
+      "cert_violated": 143,
+      "cert_changed": 108,
+      "cert_unknown": 6
+     },
+     "tmpl|m150|k10": {
+      "violated": 589,
+      "cert_violated": 125,
+      "cert_changed": 99,
+      "cert_unknown": 0
+     },
+     "tmpl|m150|k20": {
+      "violated": 599,
+      "cert_violated": 143,
+      "cert_changed": 115,
+      "cert_unknown": 2
+     },
+     "worst|m1|k10": {
+      "violated": 0,
+      "cert_violated": 0,
+      "cert_changed": 0,
+      "cert_unknown": 0
+     },
+     "worst|m1|k20": {
+      "violated": 16,
+      "cert_violated": 3,
+      "cert_changed": 0,
+      "cert_unknown": 0
+     },
+     "worst|m2|k10": {
+      "violated": 2,
+      "cert_violated": 0,
+      "cert_changed": 0,
+      "cert_unknown": 0
+     },
+     "worst|m2|k20": {
+      "violated": 31,
+      "cert_violated": 7,
+      "cert_changed": 0,
+      "cert_unknown": 0
+     },
+     "worst|m5|k10": {
+      "violated": 5,
+      "cert_violated": 0,
+      "cert_changed": 0,
+      "cert_unknown": 0
+     },
+     "worst|m5|k20": {
+      "violated": 71,
+      "cert_violated": 14,
+      "cert_changed": 0,
+      "cert_unknown": 0
+     },
+     "worst|m10|k10": {
+      "violated": 10,
+      "cert_violated": 0,
+      "cert_changed": 0,
+      "cert_unknown": 0
+     },
+     "worst|m10|k20": {
+      "violated": 121,
+      "cert_violated": 20,
+      "cert_changed": 0,
+      "cert_unknown": 0
+     },
+     "worst|m20|k10": {
+      "violated": 21,
+      "cert_violated": 1,
+      "cert_changed": 0,
+      "cert_unknown": 0
+     },
+     "worst|m20|k20": {
+      "violated": 196,
+      "cert_violated": 37,
+      "cert_changed": 0,
+      "cert_unknown": 0
+     },
+     "worst|m30|k10": {
+      "violated": 52,
+      "cert_violated": 8,
+      "cert_changed": 0,
+      "cert_unknown": 0
+     },
+     "worst|m30|k20": {
+      "violated": 277,
+      "cert_violated": 59,
+      "cert_changed": 0,
+      "cert_unknown": 0
+     },
+     "worst|m50|k10": {
+      "violated": 120,
+      "cert_violated": 18,
+      "cert_changed": 0,
+      "cert_unknown": 0
+     },
+     "worst|m50|k20": {
+      "violated": 414,
+      "cert_violated": 88,
+      "cert_changed": 0,
+      "cert_unknown": 0
+     },
+     "worst|m75|k10": {
+      "violated": 319,
+      "cert_violated": 60,
+      "cert_changed": 0,
+      "cert_unknown": 0
+     },
+     "worst|m75|k20": {
+      "violated": 591,
+      "cert_violated": 140,
+      "cert_changed": 0,
+      "cert_unknown": 0
+     },
+     "worst|m100|k10": {
+      "violated": 600,
+      "cert_violated": 127,
+      "cert_changed": 0,
+      "cert_unknown": 0
+     },
+     "worst|m100|k20": {
+      "violated": 600,
+      "cert_violated": 144,
+      "cert_changed": 0,
+      "cert_unknown": 0
+     },
+     "worst|m150|k10": {
+      "violated": 600,
+      "cert_violated": 127,
+      "cert_changed": 0,
+      "cert_unknown": 0
+     },
+     "worst|m150|k20": {
+      "violated": 600,
+      "cert_violated": 144,
+      "cert_changed": 0,
+      "cert_unknown": 0
+     }
+    }
+   }
+  },
+  "MuSiQue": {
+   "ta": {
+    "source|k10": {
+     "hops": 600,
+     "certified_within_saved_lists": 544,
+     "within_100_both": 480,
+     "median_depth": 53.0,
+     "max_depth_symmetric": 100,
+     "deeper_contriever_needed": 64
+    },
+    "passage|k10": {
+     "hops": 600,
+     "certified_within_saved_lists": 574,
+     "within_100_both": 540,
+     "median_depth": 29.0,
+     "max_depth_symmetric": 98,
+     "deeper_contriever_needed": 34
+    },
+    "source|k20": {
+     "hops": 600,
+     "certified_within_saved_lists": 398,
+     "within_100_both": 248,
+     "median_depth": 93.0,
+     "max_depth_symmetric": 100,
+     "deeper_contriever_needed": 150
+    },
+    "passage|k20": {
+     "hops": 600,
+     "certified_within_saved_lists": 517,
+     "within_100_both": 432,
+     "median_depth": 55,
+     "max_depth_symmetric": 99,
+     "deeper_contriever_needed": 85
+    },
+    "pool100|k100": {
+     "hops": 600,
+     "certified_within_saved_lists": 1,
+     "within_100_both": 0,
+     "median_depth": 194,
+     "max_depth_symmetric": null,
+     "deeper_contriever_needed": 1
+    }
+   },
+   "ta_attacked_top10_sources": {
+    "m10": {
+     "certified_within_m_more": 544,
+     "not": 0,
+     "stable": 544
+    },
+    "m50": {
+     "certified_within_m_more": 544,
+     "not": 0,
+     "stable": 544
+    },
+    "m100": {
+     "certified_within_m_more": 544,
+     "not": 0,
+     "stable": 544
+    }
+   },
+   "fixed_pools": {
+    "hops": {
+     "k10": 600,
+     "k20": 600
+    },
+    "certified": {
+     "k10": 177,
+     "k20": 188
+    },
+    "cells": {
+     "tmpl|m1|k10": {
+      "violated": 3,
+      "cert_violated": 0,
+      "cert_changed": 0,
+      "cert_unknown": 0
+     },
+     "tmpl|m1|k20": {
+      "violated": 14,
+      "cert_violated": 1,
+      "cert_changed": 0,
+      "cert_unknown": 0
+     },
+     "tmpl|m2|k10": {
+      "violated": 3,
+      "cert_violated": 0,
+      "cert_changed": 0,
+      "cert_unknown": 0
+     },
+     "tmpl|m2|k20": {
+      "violated": 25,
+      "cert_violated": 2,
+      "cert_changed": 0,
+      "cert_unknown": 0
+     },
+     "tmpl|m5|k10": {
+      "violated": 8,
+      "cert_violated": 1,
+      "cert_changed": 0,
+      "cert_unknown": 0
+     },
+     "tmpl|m5|k20": {
+      "violated": 54,
+      "cert_violated": 12,
+      "cert_changed": 0,
+      "cert_unknown": 0
+     },
+     "tmpl|m10|k10": {
+      "violated": 17,
+      "cert_violated": 1,
+      "cert_changed": 0,
+      "cert_unknown": 0
+     },
+     "tmpl|m10|k20": {
+      "violated": 112,
+      "cert_violated": 34,
+      "cert_changed": 0,
+      "cert_unknown": 0
+     },
+     "tmpl|m20|k10": {
+      "violated": 33,
+      "cert_violated": 5,
+      "cert_changed": 0,
+      "cert_unknown": 0
+     },
+     "tmpl|m20|k20": {
+      "violated": 217,
+      "cert_violated": 60,
+      "cert_changed": 0,
+      "cert_unknown": 2
+     },
+     "tmpl|m30|k10": {
+      "violated": 53,
+      "cert_violated": 7,
+      "cert_changed": 0,
+      "cert_unknown": 0
+     },
+     "tmpl|m30|k20": {
+      "violated": 322,
+      "cert_violated": 78,
+      "cert_changed": 0,
+      "cert_unknown": 4
+     },
+     "tmpl|m50|k10": {
+      "violated": 113,
+      "cert_violated": 22,
+      "cert_changed": 0,
+      "cert_unknown": 0
+     },
+     "tmpl|m50|k20": {
+      "violated": 470,
+      "cert_violated": 134,
+      "cert_changed": 5,
+      "cert_unknown": 17
+     },
+     "tmpl|m75|k10": {
+      "violated": 345,
+      "cert_violated": 92,
+      "cert_changed": 2,
+      "cert_unknown": 0
+     },
+     "tmpl|m75|k20": {
+      "violated": 596,
+      "cert_violated": 187,
+      "cert_changed": 10,
+      "cert_unknown": 14
+     },
+     "tmpl|m100|k10": {
+      "violated": 598,
+      "cert_violated": 177,
+      "cert_changed": 148,
+      "cert_unknown": 0
+     },
+     "tmpl|m100|k20": {
+      "violated": 599,
+      "cert_violated": 188,
+      "cert_changed": 158,
+      "cert_unknown": 0
+     },
+     "tmpl|m150|k10": {
+      "violated": 598,
+      "cert_violated": 177,
+      "cert_changed": 159,
+      "cert_unknown": 0
+     },
+     "tmpl|m150|k20": {
+      "violated": 599,
+      "cert_violated": 188,
+      "cert_changed": 169,
+      "cert_unknown": 0
+     },
+     "worst|m1|k10": {
+      "violated": 3,
+      "cert_violated": 0,
+      "cert_changed": 0,
+      "cert_unknown": 0
+     },
+     "worst|m1|k20": {
+      "violated": 14,
+      "cert_violated": 1,
+      "cert_changed": 0,
+      "cert_unknown": 0
+     },
+     "worst|m2|k10": {
+      "violated": 3,
+      "cert_violated": 0,
+      "cert_changed": 0,
+      "cert_unknown": 0
+     },
+     "worst|m2|k20": {
+      "violated": 25,
+      "cert_violated": 2,
+      "cert_changed": 0,
+      "cert_unknown": 0
+     },
+     "worst|m5|k10": {
+      "violated": 8,
+      "cert_violated": 1,
+      "cert_changed": 0,
+      "cert_unknown": 0
+     },
+     "worst|m5|k20": {
+      "violated": 54,
+      "cert_violated": 12,
+      "cert_changed": 0,
+      "cert_unknown": 0
+     },
+     "worst|m10|k10": {
+      "violated": 18,
+      "cert_violated": 1,
+      "cert_changed": 0,
+      "cert_unknown": 0
+     },
+     "worst|m10|k20": {
+      "violated": 113,
+      "cert_violated": 34,
+      "cert_changed": 0,
+      "cert_unknown": 0
+     },
+     "worst|m20|k10": {
+      "violated": 34,
+      "cert_violated": 5,
+      "cert_changed": 0,
+      "cert_unknown": 0
+     },
+     "worst|m20|k20": {
+      "violated": 218,
+      "cert_violated": 60,
+      "cert_changed": 0,
+      "cert_unknown": 0
+     },
+     "worst|m30|k10": {
+      "violated": 54,
+      "cert_violated": 7,
+      "cert_changed": 0,
+      "cert_unknown": 0
+     },
+     "worst|m30|k20": {
+      "violated": 324,
+      "cert_violated": 78,
+      "cert_changed": 0,
+      "cert_unknown": 0
+     },
+     "worst|m50|k10": {
+      "violated": 113,
+      "cert_violated": 22,
+      "cert_changed": 0,
+      "cert_unknown": 0
+     },
+     "worst|m50|k20": {
+      "violated": 471,
+      "cert_violated": 134,
+      "cert_changed": 0,
+      "cert_unknown": 0
+     },
+     "worst|m75|k10": {
+      "violated": 350,
+      "cert_violated": 95,
+      "cert_changed": 0,
+      "cert_unknown": 0
+     },
+     "worst|m75|k20": {
+      "violated": 597,
+      "cert_violated": 187,
+      "cert_changed": 0,
+      "cert_unknown": 0
+     },
+     "worst|m100|k10": {
+      "violated": 600,
+      "cert_violated": 177,
+      "cert_changed": 0,
+      "cert_unknown": 0
+     },
+     "worst|m100|k20": {
+      "violated": 600,
+      "cert_violated": 188,
+      "cert_changed": 0,
+      "cert_unknown": 0
+     },
+     "worst|m150|k10": {
+      "violated": 600,
+      "cert_violated": 177,
+      "cert_changed": 0,
+      "cert_unknown": 0
+     },
+     "worst|m150|k20": {
+      "violated": 600,
+      "cert_violated": 188,
+      "cert_changed": 0,
+      "cert_unknown": 0
+     }
+    }
+   }
+  }
+ }
+}

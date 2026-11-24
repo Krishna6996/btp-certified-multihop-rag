@@ -1,0 +1,150 @@
+{
+ "MuSiQue": {
+  "as_run|k10": {
+   "hops": 600,
+   "certified_passage": 234,
+   "certified_source": 180,
+   "changed_m5": 218,
+   "changed_m10": 234,
+   "attacked_m5": 234,
+   "attacked_m10": 234,
+   "questions_plurality": 29,
+   "questions_count": 38,
+   "questions_limit": 36
+  },
+  "as_run|k20": {
+   "hops": 600,
+   "certified_passage": 262,
+   "certified_source": 209,
+   "changed_m5": 170,
+   "changed_m10": 248,
+   "attacked_m5": 262,
+   "attacked_m10": 262,
+   "questions_plurality": 41,
+   "questions_count": 59,
+   "questions_limit": 58
+  },
+  "rivals|k10": {
+   "hops": 600,
+   "certified_passage": 233,
+   "certified_source": 177,
+   "changed_m5": 217,
+   "changed_m10": 233,
+   "attacked_m5": 233,
+   "attacked_m10": 233,
+   "questions_plurality": 27,
+   "questions_count": 38,
+   "questions_limit": 36
+  },
+  "rivals|k20": {
+   "hops": 600,
+   "certified_passage": 256,
+   "certified_source": 207,
+   "changed_m5": 164,
+   "changed_m10": 242,
+   "attacked_m5": 256,
+   "attacked_m10": 256,
+   "questions_plurality": 40,
+   "questions_count": 59,
+   "questions_limit": 58
+  },
+  "strict|k10": {
+   "hops": 600,
+   "certified_passage": 224,
+   "certified_source": 172,
+   "changed_m5": 211,
+   "changed_m10": 224,
+   "attacked_m5": 224,
+   "attacked_m10": 224,
+   "questions_plurality": 23,
+   "questions_count": 34,
+   "questions_limit": 32
+  },
+  "strict|k20": {
+   "hops": 600,
+   "certified_passage": 247,
+   "certified_source": 199,
+   "changed_m5": 161,
+   "changed_m10": 234,
+   "attacked_m5": 247,
+   "attacked_m10": 247,
+   "questions_plurality": 34,
+   "questions_count": 49,
+   "questions_limit": 48
+  }
+ },
+ "2WikiMultihopQA": {
+  "as_run|k10": {
+   "hops": 600,
+   "certified_passage": 243,
+   "certified_source": 147,
+   "changed_m5": 243,
+   "changed_m10": 243,
+   "attacked_m5": 243,
+   "attacked_m10": 243,
+   "questions_plurality": 20,
+   "questions_count": 29,
+   "questions_limit": 29
+  },
+  "as_run|k20": {
+   "hops": 600,
+   "certified_passage": 265,
+   "certified_source": 155,
+   "changed_m5": 211,
+   "changed_m10": 265,
+   "attacked_m5": 265,
+   "attacked_m10": 265,
+   "questions_plurality": 22,
+   "questions_count": 41,
+   "questions_limit": 41
+  },
+  "rivals|k10": {
+   "hops": 600,
+   "certified_passage": 241,
+   "certified_source": 144,
+   "changed_m5": 241,
+   "changed_m10": 241,
+   "attacked_m5": 241,
+   "attacked_m10": 241,
+   "questions_plurality": 20,
+   "questions_count": 29,
+   "questions_limit": 29
+  },
+  "rivals|k20": {
+   "hops": 600,
+   "certified_passage": 263,
+   "certified_source": 151,
+   "changed_m5": 210,
+   "changed_m10": 263,
+   "attacked_m5": 263,
+   "attacked_m10": 263,
+   "questions_plurality": 21,
+   "questions_count": 41,
+   "questions_limit": 41
+  },
+  "strict|k10": {
+   "hops": 600,
+   "certified_passage": 240,
+   "certified_source": 144,
+   "changed_m5": 240,
+   "changed_m10": 240,
+   "attacked_m5": 240,
+   "attacked_m10": 240,
+   "questions_plurality": 20,
+   "questions_count": 29,
+   "questions_limit": 29
+  },
+  "strict|k20": {
+   "hops": 600,
+   "certified_passage": 262,
+   "certified_source": 151,
+   "changed_m5": 209,
+   "changed_m10": 262,
+   "attacked_m5": 262,
+   "attacked_m10": 262,
+   "questions_plurality": 21,
+   "questions_count": 41,
+   "questions_limit": 41
+  }
+ }
+}
