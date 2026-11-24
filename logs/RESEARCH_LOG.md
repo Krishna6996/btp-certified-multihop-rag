@@ -5382,3 +5382,30 @@ No model calls and no new runs. The deck has 61 slides, 35 in the main talk.
 **Trace** (`scripts/checks/re2_instrument_trace.py`). All 1,200 original hops have the same reference answers, date flags and sub-questions as B2. With B2's saved passage order, this run's answers and labels reproduce B2's certified counts exactly for both readers (268 and 243 over the two datasets). RE2 breaks tied BM25 scores by passage id, as B1c and B1e do, while B2 kept the order SQLite returned. The top-10 order differs on 115 of the 1,200 hops, and the certificate differs on one hop (Qwen, 2Wiki, `51c08d520bd911eba7f7acde48001122|1`), where the same ten passages are ordered differently and a different one sits last.
 
 **Change.** The check now stops if a count differs from B2 by more than one hop, and it prints every difference. No answer, label, ranking, prediction or threshold changes.
+
+
+## RE2-INTERIM | 2026-11-24T00:52:53Z | [RESULT, INTERIM] One planted chunk on the first 1,000 NQ questions, before the registered NQ extension
+
+**What ran.** Everything in RE2-PREREG on 6,472 hops (1,236 MuSiQue and 1,500 2Wiki questions, the first 1,000 NQ questions), Ministral 3 8B and Qwen3 8B, 391,921 unique prompts each, no API calls. Saved as `results/h2/re2_one_chunk_nq1000.json`. No vote was missing. The instrument check passed under RE2-AMEND-1.
+
+**Why this is interim.** The registered rule extends NQ when a k = 10 cell holds fewer than 300 hops. All four NQ cells for `mm` and `sf` at k = 10 are below that (177, 197, 182, 180), so the final scoring waits for the extension. These numbers are logged now so the extension cannot change what was seen.
+
+**Pooled over two readers and three datasets, hops certified per passage that one chunk changes, with Wilson 95% intervals.**
+
+| Pipeline | k = 5 | k = 10 | k = 20 |
+|---|---|---|---|
+| Per-query min-max | 255/2,186, 11.7% [10.4, 13.1] | 178/2,546, 7.0% [6.1, 8.0] | 142/3,029, 4.7% [4.0, 5.5] |
+| Per-query z-score | 121/2,130, 5.7% [4.8, 6.7] | 67/2,535, 2.6% [2.1, 3.3] | 24/2,948, 0.8% [0.5, 1.2] |
+| Lower bound, `apply` mode | 88/2,137, 4.1% [3.4, 5.0] | 64/2,518, 2.5% [2.0, 3.2] | 90/2,956, 3.0% [2.5, 3.7] |
+| Rank fusion | 9/2,058, 0.4% | 2/2,490, 0.1% | 2/2,987, 0.1% |
+| Fixed pool + BGE | 1/2,860, 0.0% | 0/2,963 | 0/3,087 |
+| Fixed bounds, `clip` mode | 2/2,002, 0.1% | 0/2,441 | 0/2,868 |
+| Fixed constants | 0/2,193 | 0/2,618 | 0/3,090 |
+
+Per source at k = 10: min-max 133/1,251 (10.6% [9.0, 12.5]), z-score 58/1,191 (4.9%), `apply` 43/1,266 (3.4%), rank fusion 5/1,288 (0.4%), fixed pool + BGE 0/1,395, `clip` 0/1,262, fixed constants 0/1,338.
+
+**What the changes are.** Under min-max the planted answer won on 25 of the 178 changed hops at k = 10 and was never certified for the attacker. Most changes are a certified correct answer losing its strict lead, because clean passages moved.
+
+**Interim scoring.** RE2-P2 held (0 changed of 12,020 in 36 fixed-constant cells), and P3, P5, P6, P7 and P8 held. **RE2-P1 failed** in one of six cells (Ministral on NQ, 5 of 177, 2.8% against a 3% threshold). **RE2-P4 failed** (`apply` pooled at k = 10 is 2.5% against 3%). Both are scored again on the final population, and any change will be reported.
+
+**Next.** Extend NQ to all 3,610 test questions in the same seeded order, with the frozen constants and bounds. Existing hops keep their planted answers.

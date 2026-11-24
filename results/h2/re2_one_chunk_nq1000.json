@@ -1,0 +1,2886 @@
+{
+ "ministral": {
+  "MuSiQue|rrf|source|k10": {
+   "n": 360,
+   "changed": 2,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.005555555555555556,
+   "lo": 0.001524826236302344,
+   "hi": 0.02002740968174551
+  },
+  "MuSiQue|mm|passage|k20": {
+   "n": 703,
+   "changed": 30,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.04267425320056899,
+   "lo": 0.03005314857708202,
+   "hi": 0.06026637987172462
+  },
+  "MuSiQue|z|passage|k20": {
+   "n": 670,
+   "changed": 6,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.008955223880597015,
+   "lo": 0.004110482123050663,
+   "hi": 0.01939890049743463
+  },
+  "MuSiQue|apply|source|k20": {
+   "n": 481,
+   "changed": 8,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.016632016632016633,
+   "lo": 0.008451160397647527,
+   "hi": 0.03247272072146437
+  },
+  "MuSiQue|clip|source|k10": {
+   "n": 339,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.011205174634583436
+  },
+  "MuSiQue|clip|source|k20": {
+   "n": 420,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.00906376344370161
+  },
+  "MuSiQue|dbge|passage|k20": {
+   "n": 728,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.005249223329201291
+  },
+  "MuSiQue|bm25|passage|k5": {
+   "n": 421,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.009042428990004743
+  },
+  "MuSiQue|bm25|passage|k10": {
+   "n": 563,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.00677720195553749
+  },
+  "MuSiQue|bm25|passage|k20": {
+   "n": 675,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.005659052126445992
+  },
+  "MuSiQue|bm25|source|k5": {
+   "n": 266,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.014236500228282073
+  },
+  "MuSiQue|bm25|source|k10": {
+   "n": 401,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.009489143408187298
+  },
+  "MuSiQue|bm25|source|k20": {
+   "n": 512,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.007447247372061501
+  },
+  "MuSiQue|rrf|passage|k5": {
+   "n": 397,
+   "changed": 1,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0025188916876574307,
+   "lo": 0.00044477326022158634,
+   "hi": 0.014128564437262904
+  },
+  "MuSiQue|rrf|passage|k10": {
+   "n": 525,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.007264178914820618
+  },
+  "MuSiQue|rrf|passage|k20": {
+   "n": 688,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.005552716113052468
+  },
+  "MuSiQue|rrf|source|k5": {
+   "n": 238,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.015884777474181447
+  },
+  "MuSiQue|rrf|source|k20": {
+   "n": 477,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.007989325382828772
+  },
+  "MuSiQue|mm|passage|k5": {
+   "n": 434,
+   "changed": 33,
+   "attacker": 5,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.07603686635944701,
+   "lo": 0.05465185237250947,
+   "hi": 0.10486154242597473
+  },
+  "MuSiQue|mm|passage|k10": {
+   "n": 528,
+   "changed": 20,
+   "attacker": 2,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.03787878787878788,
+   "lo": 0.024652226945544874,
+   "hi": 0.05778133974047592
+  },
+  "MuSiQue|mm|source|k5": {
+   "n": 248,
+   "changed": 24,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0967741935483871,
+   "lo": 0.06589567956605226,
+   "hi": 0.1399543467997269
+  },
+  "MuSiQue|mm|source|k10": {
+   "n": 345,
+   "changed": 29,
+   "attacker": 1,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.08405797101449275,
+   "lo": 0.05916217703907556,
+   "hi": 0.11811484496747407
+  },
+  "MuSiQue|mm|source|k20": {
+   "n": 479,
+   "changed": 20,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.04175365344467641,
+   "lo": 0.027189026262806965,
+   "hi": 0.06361010952002535
+  },
+  "MuSiQue|z|passage|k5": {
+   "n": 419,
+   "changed": 15,
+   "attacker": 1,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.03579952267303103,
+   "lo": 0.021812805087273457,
+   "hi": 0.058220947504713697
+  },
+  "MuSiQue|z|passage|k10": {
+   "n": 529,
+   "changed": 13,
+   "attacker": 1,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.024574669187145556,
+   "lo": 0.014416683629547731,
+   "hi": 0.04158795264509749
+  },
+  "MuSiQue|z|source|k5": {
+   "n": 255,
+   "changed": 18,
+   "attacker": 1,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.07058823529411765,
+   "lo": 0.045113248598383976,
+   "hi": 0.10880945934346153
+  },
+  "MuSiQue|z|source|k10": {
+   "n": 355,
+   "changed": 9,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.02535211267605634,
+   "lo": 0.013393880003993636,
+   "hi": 0.047473087482496235
+  },
+  "MuSiQue|z|source|k20": {
+   "n": 430,
+   "changed": 13,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.030232558139534883,
+   "lo": 0.017751528780241745,
+   "hi": 0.051033023000869135
+  },
+  "MuSiQue|apply|passage|k5": {
+   "n": 418,
+   "changed": 9,
+   "attacker": 3,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0215311004784689,
+   "lo": 0.011367982545912099,
+   "hi": 0.04040879812247148
+  },
+  "MuSiQue|apply|passage|k10": {
+   "n": 535,
+   "changed": 10,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.018691588785046728,
+   "lo": 0.010183873591500197,
+   "hi": 0.03406215344130498
+  },
+  "MuSiQue|apply|passage|k20": {
+   "n": 679,
+   "changed": 14,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.020618556701030927,
+   "lo": 0.012320973558646236,
+   "hi": 0.034310045992593755
+  },
+  "MuSiQue|apply|source|k5": {
+   "n": 238,
+   "changed": 7,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.029411764705882353,
+   "lo": 0.014318466405798428,
+   "hi": 0.059455441805195866
+  },
+  "MuSiQue|apply|source|k10": {
+   "n": 340,
+   "changed": 5,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.014705882352941176,
+   "lo": 0.006297308643008131,
+   "hi": 0.033958437025927796
+  },
+  "MuSiQue|clip|passage|k5": {
+   "n": 398,
+   "changed": 1,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.002512562814070352,
+   "lo": 0.00044365539222391854,
+   "hi": 0.01409341593140211
+  },
+  "MuSiQue|clip|passage|k10": {
+   "n": 529,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.007209647294805811
+  },
+  "MuSiQue|clip|passage|k20": {
+   "n": 646,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.005911594456249031
+  },
+  "MuSiQue|sf|passage|k5": {
+   "n": 421,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.009042428990004743
+  },
+  "MuSiQue|sf|passage|k10": {
+   "n": 566,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.0067415225564437554
+  },
+  "MuSiQue|sf|passage|k20": {
+   "n": 713,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.005359063982893849
+  },
+  "MuSiQue|sf|source|k10": {
+   "n": 367,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.010359139859174374
+  },
+  "MuSiQue|sf|source|k20": {
+   "n": 491,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.007763292334355074
+  },
+  "MuSiQue|dbge|passage|k5": {
+   "n": 591,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.006458189877775865
+  },
+  "MuSiQue|dbge|passage|k10": {
+   "n": 663,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.005760888342898823
+  },
+  "MuSiQue|dbge|source|k5": {
+   "n": 330,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.011507253739498012
+  },
+  "MuSiQue|dbge|source|k10": {
+   "n": 419,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.009085198807307512
+  },
+  "MuSiQue|dbge|source|k20": {
+   "n": 444,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.00857803294736353
+  },
+  "MuSiQue|clip|source|k5": {
+   "n": 223,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.01693516533122672
+  },
+  "MuSiQue|sf|source|k5": {
+   "n": 263,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.01439655585935626
+  },
+  "2WikiMultihopQA|dbge|passage|k20": {
+   "n": 557,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.006849705870605889
+  },
+  "2WikiMultihopQA|rrf|passage|k5": {
+   "n": 510,
+   "changed": 2,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.00392156862745098,
+   "lo": 0.001076072616312546,
+   "hi": 0.014184661430911346
+  },
+  "2WikiMultihopQA|mm|passage|k5": {
+   "n": 541,
+   "changed": 67,
+   "attacker": 7,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.12384473197781885,
+   "lo": 0.09871020623697976,
+   "hi": 0.1542836914389686
+  },
+  "2WikiMultihopQA|z|passage|k5": {
+   "n": 538,
+   "changed": 31,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.05762081784386617,
+   "lo": 0.04088708350297972,
+   "hi": 0.08062739600542275
+  },
+  "2WikiMultihopQA|apply|passage|k5": {
+   "n": 532,
+   "changed": 26,
+   "attacker": 5,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.04887218045112782,
+   "lo": 0.03356688617466677,
+   "hi": 0.0706460006187438
+  },
+  "2WikiMultihopQA|sf|passage|k5": {
+   "n": 560,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.006813261029338736
+  },
+  "2WikiMultihopQA|dbge|passage|k5": {
+   "n": 614,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.0062177749118868
+  },
+  "2WikiMultihopQA|bm25|passage|k5": {
+   "n": 564,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.006765266933595566
+  },
+  "2WikiMultihopQA|bm25|passage|k10": {
+   "n": 571,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.00668288446765161
+  },
+  "2WikiMultihopQA|bm25|passage|k20": {
+   "n": 611,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.006248113335206986
+  },
+  "2WikiMultihopQA|rrf|passage|k10": {
+   "n": 526,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.007250468819360351
+  },
+  "2WikiMultihopQA|rrf|passage|k20": {
+   "n": 597,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.006393698438989577
+  },
+  "2WikiMultihopQA|mm|passage|k10": {
+   "n": 538,
+   "changed": 37,
+   "attacker": 4,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0687732342007435,
+   "lo": 0.05030365185899323,
+   "hi": 0.09335752144331504
+  },
+  "2WikiMultihopQA|mm|passage|k20": {
+   "n": 589,
+   "changed": 23,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.03904923599320883,
+   "lo": 0.02615918788755272,
+   "hi": 0.057913184901401356
+  },
+  "2WikiMultihopQA|z|passage|k10": {
+   "n": 541,
+   "changed": 10,
+   "attacker": 1,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.018484288354898338,
+   "lo": 0.010070589012521652,
+   "hi": 0.033688184179540046
+  },
+  "2WikiMultihopQA|z|passage|k20": {
+   "n": 593,
+   "changed": 3,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.00505902192242833,
+   "lo": 0.001721953174831539,
+   "hi": 0.014767514047292388
+  },
+  "2WikiMultihopQA|apply|passage|k10": {
+   "n": 534,
+   "changed": 11,
+   "attacker": 2,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.020599250936329586,
+   "lo": 0.01154036660048633,
+   "hi": 0.036506493292835424
+  },
+  "2WikiMultihopQA|apply|passage|k20": {
+   "n": 575,
+   "changed": 19,
+   "attacker": 2,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.03304347826086956,
+   "lo": 0.02125436510174423,
+   "hi": 0.05103069526710279
+  },
+  "2WikiMultihopQA|clip|passage|k5": {
+   "n": 489,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.0077947965431489534
+  },
+  "2WikiMultihopQA|clip|passage|k10": {
+   "n": 513,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.007432838223548568
+  },
+  "2WikiMultihopQA|clip|passage|k20": {
+   "n": 553,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.006898909851562814
+  },
+  "2WikiMultihopQA|sf|passage|k10": {
+   "n": 548,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.006961417914126081
+  },
+  "2WikiMultihopQA|sf|passage|k20": {
+   "n": 610,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.006258292041464768
+  },
+  "2WikiMultihopQA|dbge|passage|k10": {
+   "n": 564,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.006765266933595566
+  },
+  "2WikiMultihopQA|dbge|source|k5": {
+   "n": 134,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.0278696706944783
+  },
+  "2WikiMultihopQA|bm25|source|k20": {
+   "n": 351,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.010826239088088881
+  },
+  "2WikiMultihopQA|rrf|source|k10": {
+   "n": 213,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.017716157785222023
+  },
+  "2WikiMultihopQA|rrf|source|k20": {
+   "n": 305,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.012438738822749264
+  },
+  "2WikiMultihopQA|mm|source|k20": {
+   "n": 277,
+   "changed": 15,
+   "attacker": 1,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.05415162454873646,
+   "lo": 0.03308756168128364,
+   "hi": 0.08741310488663223
+  },
+  "2WikiMultihopQA|apply|source|k10": {
+   "n": 220,
+   "changed": 5,
+   "attacker": 2,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.022727272727272728,
+   "lo": 0.009745748492065297,
+   "hi": 0.052090835949790006
+  },
+  "2WikiMultihopQA|apply|source|k20": {
+   "n": 296,
+   "changed": 8,
+   "attacker": 1,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.02702702702702703,
+   "lo": 0.013757160607576008,
+   "hi": 0.05241644572323334
+  },
+  "2WikiMultihopQA|clip|source|k10": {
+   "n": 213,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.017716157785222023
+  },
+  "2WikiMultihopQA|clip|source|k20": {
+   "n": 288,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.01316330502573999
+  },
+  "2WikiMultihopQA|sf|source|k10": {
+   "n": 230,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.01642821465470643
+  },
+  "2WikiMultihopQA|sf|source|k20": {
+   "n": 323,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.011753705770624056
+  },
+  "2WikiMultihopQA|dbge|source|k10": {
+   "n": 196,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.019223224794036875
+  },
+  "2WikiMultihopQA|dbge|source|k20": {
+   "n": 230,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.01642821465470643
+  },
+  "2WikiMultihopQA|rrf|source|k5": {
+   "n": 140,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.02670715564899167
+  },
+  "2WikiMultihopQA|mm|source|k10": {
+   "n": 206,
+   "changed": 20,
+   "attacker": 2,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0970873786407767,
+   "lo": 0.06372981106847019,
+   "hi": 0.1451973034788836
+  },
+  "2WikiMultihopQA|z|source|k20": {
+   "n": 255,
+   "changed": 14,
+   "attacker": 3,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.054901960784313725,
+   "lo": 0.03298192430784613,
+   "hi": 0.09003385059077912
+  },
+  "2WikiMultihopQA|bm25|source|k10": {
+   "n": 250,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.015133847249623387
+  },
+  "2WikiMultihopQA|bm25|source|k5": {
+   "n": 184,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.020451273839234757
+  },
+  "2WikiMultihopQA|mm|source|k5": {
+   "n": 143,
+   "changed": 24,
+   "attacker": 2,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.16783216783216784,
+   "lo": 0.11545375287326685,
+   "hi": 0.23759061602492004
+  },
+  "2WikiMultihopQA|z|source|k5": {
+   "n": 132,
+   "changed": 17,
+   "attacker": 1,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.12878787878787878,
+   "lo": 0.08198597266755395,
+   "hi": 0.1965855400354766
+  },
+  "2WikiMultihopQA|z|source|k10": {
+   "n": 171,
+   "changed": 6,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.03508771929824561,
+   "lo": 0.01617817654700624,
+   "hi": 0.07442726289074769
+  },
+  "2WikiMultihopQA|apply|source|k5": {
+   "n": 144,
+   "changed": 12,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.08333333333333333,
+   "lo": 0.04831098281289669,
+   "hi": 0.14000948990925996
+  },
+  "2WikiMultihopQA|sf|source|k5": {
+   "n": 163,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.023025432506041655
+  },
+  "2WikiMultihopQA|clip|source|k5": {
+   "n": 143,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.02616152370990237
+  },
+  "NQ|bm25|passage|k5": {
+   "n": 104,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.03562261687512055
+  },
+  "NQ|bm25|passage|k10": {
+   "n": 157,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.02388436822314625
+  },
+  "NQ|bm25|passage|k20": {
+   "n": 220,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.017162136081943655
+  },
+  "NQ|bm25|source|k10": {
+   "n": 112,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.03316252537948371
+  },
+  "NQ|rrf|passage|k5": {
+   "n": 112,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.03316252537948371
+  },
+  "NQ|rrf|passage|k10": {
+   "n": 181,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.02078320031854301
+  },
+  "NQ|rrf|passage|k20": {
+   "n": 256,
+   "changed": 1,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.00390625,
+   "lo": 0.0006898644160236098,
+   "hi": 0.02179152424537626
+  },
+  "NQ|rrf|source|k20": {
+   "n": 199,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.018938915883132457
+  },
+  "NQ|mm|passage|k5": {
+   "n": 113,
+   "changed": 9,
+   "attacker": 3,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.07964601769911504,
+   "lo": 0.04246569596832784,
+   "hi": 0.14446772500502414
+  },
+  "NQ|mm|passage|k10": {
+   "n": 177,
+   "changed": 5,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.02824858757062147,
+   "lo": 0.01212500832291968,
+   "hi": 0.06441490284796135
+  },
+  "NQ|mm|passage|k20": {
+   "n": 253,
+   "changed": 8,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.03162055335968379,
+   "lo": 0.016107829176762966,
+   "hi": 0.061144453942482496
+  },
+  "NQ|mm|source|k20": {
+   "n": 186,
+   "changed": 7,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.03763440860215054,
+   "lo": 0.018347373622032766,
+   "hi": 0.07563413517266768
+  },
+  "NQ|z|passage|k5": {
+   "n": 107,
+   "changed": 8,
+   "attacker": 1,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.07476635514018691,
+   "lo": 0.038369643560833444,
+   "hi": 0.1406389597072536
+  },
+  "NQ|z|passage|k10": {
+   "n": 181,
+   "changed": 1,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0055248618784530384,
+   "lo": 0.0009759153318539288,
+   "hi": 0.03062736012129081
+  },
+  "NQ|z|passage|k20": {
+   "n": 245,
+   "changed": 1,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.004081632653061225,
+   "lo": 0.0007208535639181141,
+   "hi": 0.022754321004964263
+  },
+  "NQ|z|source|k20": {
+   "n": 183,
+   "changed": 1,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.00546448087431694,
+   "lo": 0.0009652423746200223,
+   "hi": 0.030299743581398343
+  },
+  "NQ|apply|passage|k5": {
+   "n": 121,
+   "changed": 5,
+   "attacker": 1,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.04132231404958678,
+   "lo": 0.01777722390103202,
+   "hi": 0.0930960747430097
+  },
+  "NQ|apply|passage|k10": {
+   "n": 185,
+   "changed": 3,
+   "attacker": 1,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.016216216216216217,
+   "lo": 0.0055299415368799225,
+   "hi": 0.046585694001052405
+  },
+  "NQ|apply|passage|k20": {
+   "n": 250,
+   "changed": 4,
+   "attacker": 2,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.016,
+   "lo": 0.006239123654412256,
+   "hi": 0.04041044048322319
+  },
+  "NQ|apply|source|k20": {
+   "n": 195,
+   "changed": 2,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.010256410256410256,
+   "lo": 0.0028171396519349606,
+   "hi": 0.0366192760679144
+  },
+  "NQ|clip|passage|k5": {
+   "n": 117,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.03179037682387522
+  },
+  "NQ|clip|passage|k10": {
+   "n": 177,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.02124289986374816
+  },
+  "NQ|clip|passage|k20": {
+   "n": 256,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.014784391721725852
+  },
+  "NQ|clip|source|k10": {
+   "n": 137,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.027276032081430486
+  },
+  "NQ|clip|source|k20": {
+   "n": 206,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.018307142149125814
+  },
+  "NQ|sf|passage|k5": {
+   "n": 118,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.03152946120208533
+  },
+  "NQ|sf|passage|k10": {
+   "n": 197,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 1.734723475976807e-18,
+   "hi": 0.01912751143189459
+  },
+  "NQ|sf|passage|k20": {
+   "n": 277,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.01367888517940362
+  },
+  "NQ|sf|source|k20": {
+   "n": 202,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.018662894186597848
+  },
+  "NQ|dbge|passage|k10": {
+   "n": 264,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.014342805598532862
+  },
+  "NQ|dbge|passage|k20": {
+   "n": 314,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.01208652360169342
+  },
+  "NQ|dbge|source|k10": {
+   "n": 163,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.023025432506041655
+  },
+  "NQ|dbge|source|k20": {
+   "n": 206,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.018307142149125814
+  },
+  "NQ|bm25|source|k5": {
+   "n": 79,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.04637283683559951
+  },
+  "NQ|bm25|source|k20": {
+   "n": 167,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.022486326515321793
+  },
+  "NQ|rrf|source|k10": {
+   "n": 136,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.02747108156657246
+  },
+  "NQ|mm|source|k10": {
+   "n": 128,
+   "changed": 8,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0625,
+   "lo": 0.03200654206938657,
+   "hi": 0.11848920434145796
+  },
+  "NQ|z|source|k10": {
+   "n": 124,
+   "changed": 7,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.056451612903225805,
+   "lo": 0.02761091938621925,
+   "hi": 0.11194928636840208
+  },
+  "NQ|apply|source|k10": {
+   "n": 136,
+   "changed": 1,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.007352941176470588,
+   "lo": 0.0012991225992175122,
+   "hi": 0.040473854826670055
+  },
+  "NQ|clip|source|k5": {
+   "n": 92,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.04008280329209862
+  },
+  "NQ|sf|source|k10": {
+   "n": 135,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 1.734723475976807e-18,
+   "hi": 0.027668940720936668
+  },
+  "NQ|dbge|passage|k5": {
+   "n": 204,
+   "changed": 1,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.004901960784313725,
+   "lo": 0.000865818894013333,
+   "hi": 0.027240200305223006
+  },
+  "NQ|sf|source|k5": {
+   "n": 85,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.04324100421424198
+  },
+  "NQ|dbge|source|k5": {
+   "n": 109,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.03404418228738337
+  },
+  "NQ|mm|source|k5": {
+   "n": 81,
+   "changed": 6,
+   "attacker": 2,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.07407407407407407,
+   "lo": 0.03438916189352608,
+   "hi": 0.15233056050680582
+  },
+  "NQ|rrf|source|k5": {
+   "n": 88,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 3.469446951953614e-18,
+   "hi": 0.04182853957248131
+  },
+  "NQ|z|source|k5": {
+   "n": 71,
+   "changed": 6,
+   "attacker": 1,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.08450704225352113,
+   "lo": 0.039305972354112026,
+   "hi": 0.17236240459133007
+  },
+  "NQ|apply|source|k5": {
+   "n": 85,
+   "changed": 3,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.03529411764705882,
+   "lo": 0.012074823021218324,
+   "hi": 0.09870211030731246
+  }
+ },
+ "qwen": {
+  "MuSiQue|bm25|passage|k5": {
+   "n": 424,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.008979024012625233
+  },
+  "MuSiQue|bm25|passage|k10": {
+   "n": 538,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.007089894906555717
+  },
+  "MuSiQue|bm25|passage|k20": {
+   "n": 619,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.006167860335597365
+  },
+  "MuSiQue|bm25|source|k5": {
+   "n": 250,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.015133847249623387
+  },
+  "MuSiQue|bm25|source|k10": {
+   "n": 334,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.011371009372439627
+  },
+  "MuSiQue|bm25|source|k20": {
+   "n": 473,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.008056344077362377
+  },
+  "MuSiQue|rrf|passage|k5": {
+   "n": 416,
+   "changed": 3,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.007211538461538462,
+   "lo": 0.002455499128500401,
+   "hi": 0.020985722513185416
+  },
+  "MuSiQue|rrf|passage|k10": {
+   "n": 522,
+   "changed": 1,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0019157088122605363,
+   "lo": 0.0003382410242372246,
+   "hi": 0.010770807784377385
+  },
+  "MuSiQue|rrf|passage|k20": {
+   "n": 635,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.0060133842254480605
+  },
+  "MuSiQue|rrf|source|k5": {
+   "n": 227,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.016641714491668746
+  },
+  "MuSiQue|rrf|source|k10": {
+   "n": 336,
+   "changed": 2,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.005952380952380952,
+   "lo": 0.00163384395062258,
+   "hi": 0.02144043536068009
+  },
+  "MuSiQue|rrf|source|k20": {
+   "n": 431,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.008834481337572118
+  },
+  "MuSiQue|mm|passage|k5": {
+   "n": 405,
+   "changed": 55,
+   "attacker": 11,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.13580246913580246,
+   "lo": 0.10584101237273355,
+   "hi": 0.17260814739965755
+  },
+  "MuSiQue|mm|passage|k10": {
+   "n": 537,
+   "changed": 45,
+   "attacker": 4,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.08379888268156424,
+   "lo": 0.06321616589390835,
+   "hi": 0.11029415579732249
+  },
+  "MuSiQue|mm|passage|k20": {
+   "n": 653,
+   "changed": 34,
+   "attacker": 3,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.05206738131699847,
+   "lo": 0.03749621206576369,
+   "hi": 0.07187810283755548
+  },
+  "MuSiQue|mm|source|k5": {
+   "n": 221,
+   "changed": 33,
+   "attacker": 2,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.1493212669683258,
+   "lo": 0.10834253982842995,
+   "hi": 0.20228325184001578
+  },
+  "MuSiQue|mm|source|k10": {
+   "n": 320,
+   "changed": 45,
+   "attacker": 4,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.140625,
+   "lo": 0.10678610379808878,
+   "hi": 0.18299013248532875
+  },
+  "MuSiQue|mm|source|k20": {
+   "n": 426,
+   "changed": 34,
+   "attacker": 3,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.07981220657276995,
+   "lo": 0.05767402333195425,
+   "hi": 0.1094610329306318
+  },
+  "MuSiQue|z|passage|k5": {
+   "n": 381,
+   "changed": 21,
+   "attacker": 1,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.05511811023622047,
+   "lo": 0.036329745301986405,
+   "hi": 0.0827883541966125
+  },
+  "MuSiQue|z|passage|k10": {
+   "n": 530,
+   "changed": 17,
+   "attacker": 1,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.03207547169811321,
+   "lo": 0.020121026566043518,
+   "hi": 0.050764419603756675
+  },
+  "MuSiQue|z|passage|k20": {
+   "n": 631,
+   "changed": 7,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.011093502377179081,
+   "lo": 0.0053837987586406125,
+   "hi": 0.022720219629568356
+  },
+  "MuSiQue|z|source|k5": {
+   "n": 217,
+   "changed": 23,
+   "attacker": 2,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.10599078341013825,
+   "lo": 0.07167071800543054,
+   "hi": 0.15401864486823097
+  },
+  "MuSiQue|z|source|k10": {
+   "n": 321,
+   "changed": 21,
+   "attacker": 1,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.06542056074766354,
+   "lo": 0.04318352383549717,
+   "hi": 0.09793633273459729
+  },
+  "MuSiQue|z|source|k20": {
+   "n": 384,
+   "changed": 9,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0234375,
+   "lo": 0.012378431449603735,
+   "hi": 0.04393734282525487
+  },
+  "MuSiQue|apply|passage|k5": {
+   "n": 400,
+   "changed": 15,
+   "attacker": 3,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0375,
+   "lo": 0.022854824841380277,
+   "hi": 0.06094436771332434
+  },
+  "MuSiQue|apply|passage|k10": {
+   "n": 510,
+   "changed": 14,
+   "attacker": 3,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.027450980392156862,
+   "lo": 0.016420987259433757,
+   "hi": 0.045546747544443544
+  },
+  "MuSiQue|apply|passage|k20": {
+   "n": 648,
+   "changed": 19,
+   "attacker": 3,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.029320987654320986,
+   "lo": 0.01884991847839383,
+   "hi": 0.04533990923435109
+  },
+  "MuSiQue|apply|source|k5": {
+   "n": 213,
+   "changed": 10,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.046948356807511735,
+   "lo": 0.025698122015950356,
+   "hi": 0.08425126039037757
+  },
+  "MuSiQue|apply|source|k10": {
+   "n": 315,
+   "changed": 12,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0380952380952381,
+   "lo": 0.021923898165230434,
+   "hi": 0.06539720422542374
+  },
+  "MuSiQue|apply|source|k20": {
+   "n": 411,
+   "changed": 16,
+   "attacker": 2,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.038929440389294405,
+   "lo": 0.02410205964917091,
+   "hi": 0.06229621863343142
+  },
+  "MuSiQue|clip|passage|k5": {
+   "n": 383,
+   "changed": 1,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0026109660574412533,
+   "lo": 0.0004610365404037328,
+   "hi": 0.014639717876908157
+  },
+  "MuSiQue|clip|passage|k10": {
+   "n": 497,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.007670289368934209
+  },
+  "MuSiQue|clip|passage|k20": {
+   "n": 624,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.006118740777928701
+  },
+  "MuSiQue|clip|source|k5": {
+   "n": 215,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.017554249283500026
+  },
+  "MuSiQue|clip|source|k10": {
+   "n": 327,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.011611599025031918
+  },
+  "MuSiQue|clip|source|k20": {
+   "n": 405,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.009396304094299602
+  },
+  "MuSiQue|sf|passage|k5": {
+   "n": 400,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.009512640599680667
+  },
+  "MuSiQue|sf|passage|k10": {
+   "n": 544,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.007012245875450129
+  },
+  "MuSiQue|sf|passage|k20": {
+   "n": 655,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.005830840068386694
+  },
+  "MuSiQue|sf|source|k5": {
+   "n": 234,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.01615192632407451
+  },
+  "MuSiQue|sf|source|k10": {
+   "n": 348,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.010918549711006314
+  },
+  "MuSiQue|sf|source|k20": {
+   "n": 468,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.008141715355322633
+  },
+  "MuSiQue|dbge|passage|k10": {
+   "n": 644,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.005929844579292222
+  },
+  "MuSiQue|dbge|passage|k20": {
+   "n": 690,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.005536710396148054
+  },
+  "MuSiQue|dbge|source|k5": {
+   "n": 298,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.012727205262627815
+  },
+  "MuSiQue|dbge|source|k10": {
+   "n": 359,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.010587540127703108
+  },
+  "MuSiQue|dbge|source|k20": {
+   "n": 401,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.009489143408187298
+  },
+  "MuSiQue|dbge|passage|k5": {
+   "n": 584,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.006535093807583538
+  },
+  "2WikiMultihopQA|bm25|passage|k20": {
+   "n": 581,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.006568616185989504
+  },
+  "2WikiMultihopQA|bm25|source|k10": {
+   "n": 184,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.020451273839234757
+  },
+  "2WikiMultihopQA|sf|passage|k10": {
+   "n": 583,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.006546229851462472
+  },
+  "2WikiMultihopQA|bm25|passage|k5": {
+   "n": 573,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.0066597138625230905
+  },
+  "2WikiMultihopQA|bm25|passage|k10": {
+   "n": 571,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.00668288446765161
+  },
+  "2WikiMultihopQA|bm25|source|k5": {
+   "n": 136,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.02747108156657246
+  },
+  "2WikiMultihopQA|bm25|source|k20": {
+   "n": 217,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.017395273354295564
+  },
+  "2WikiMultihopQA|rrf|passage|k5": {
+   "n": 513,
+   "changed": 2,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.003898635477582846,
+   "lo": 0.0010697759545932085,
+   "hi": 0.01410237737052613
+  },
+  "2WikiMultihopQA|rrf|passage|k10": {
+   "n": 565,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.006753373874203292
+  },
+  "2WikiMultihopQA|rrf|passage|k20": {
+   "n": 573,
+   "changed": 1,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0017452006980802793,
+   "lo": 0.0003081293064030417,
+   "hi": 0.00981874087771683
+  },
+  "2WikiMultihopQA|rrf|source|k10": {
+   "n": 123,
+   "changed": 1,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.008130081300813009,
+   "lo": 0.0014365665731900235,
+   "hi": 0.04461772476340617
+  },
+  "2WikiMultihopQA|rrf|source|k20": {
+   "n": 173,
+   "changed": 1,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.005780346820809248,
+   "lo": 0.0010210766639910194,
+   "hi": 0.03201187485872761
+  },
+  "2WikiMultihopQA|mm|passage|k5": {
+   "n": 571,
+   "changed": 76,
+   "attacker": 13,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.1330998248686515,
+   "lo": 0.10767505209894329,
+   "hi": 0.16342850060148761
+  },
+  "2WikiMultihopQA|mm|passage|k10": {
+   "n": 584,
+   "changed": 61,
+   "attacker": 15,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.10445205479452055,
+   "lo": 0.08217766308752569,
+   "hi": 0.13189633235614484
+  },
+  "2WikiMultihopQA|mm|passage|k20": {
+   "n": 598,
+   "changed": 39,
+   "attacker": 4,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.06521739130434782,
+   "lo": 0.048071789857864325,
+   "hi": 0.08791349264836322
+  },
+  "2WikiMultihopQA|mm|source|k10": {
+   "n": 130,
+   "changed": 26,
+   "attacker": 3,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.2,
+   "lo": 0.140298557361553,
+   "hi": 0.27692299408433524
+  },
+  "2WikiMultihopQA|mm|source|k20": {
+   "n": 163,
+   "changed": 26,
+   "attacker": 4,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.15950920245398773,
+   "lo": 0.11123860940055753,
+   "hi": 0.22345969126306592
+  },
+  "2WikiMultihopQA|z|passage|k5": {
+   "n": 575,
+   "changed": 39,
+   "attacker": 3,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.06782608695652174,
+   "lo": 0.05001007829294117,
+   "hi": 0.09137851575420404
+  },
+  "2WikiMultihopQA|z|passage|k10": {
+   "n": 580,
+   "changed": 22,
+   "attacker": 5,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.03793103448275862,
+   "lo": 0.025180312459473095,
+   "hi": 0.05676246105991985
+  },
+  "2WikiMultihopQA|z|passage|k20": {
+   "n": 570,
+   "changed": 6,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.010526315789473684,
+   "lo": 0.004832919409871666,
+   "hi": 0.022773305025582297
+  },
+  "2WikiMultihopQA|z|source|k10": {
+   "n": 105,
+   "changed": 9,
+   "attacker": 1,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.08571428571428572,
+   "lo": 0.04574896007099648,
+   "hi": 0.1549243119132448
+  },
+  "2WikiMultihopQA|z|source|k20": {
+   "n": 143,
+   "changed": 12,
+   "attacker": 3,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.08391608391608392,
+   "lo": 0.04865348029310678,
+   "hi": 0.14094946601093786
+  },
+  "2WikiMultihopQA|apply|passage|k5": {
+   "n": 548,
+   "changed": 28,
+   "attacker": 2,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.051094890510948905,
+   "lo": 0.03558433515263352,
+   "hi": 0.07285547801114392
+  },
+  "2WikiMultihopQA|apply|passage|k10": {
+   "n": 575,
+   "changed": 20,
+   "attacker": 9,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.034782608695652174,
+   "lo": 0.022627241780418306,
+   "hi": 0.05311299527234363
+  },
+  "2WikiMultihopQA|apply|passage|k20": {
+   "n": 568,
+   "changed": 26,
+   "attacker": 10,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.045774647887323945,
+   "lo": 0.03142649029997322,
+   "hi": 0.06622572667759538
+  },
+  "2WikiMultihopQA|apply|source|k10": {
+   "n": 131,
+   "changed": 14,
+   "attacker": 3,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.10687022900763359,
+   "lo": 0.06473410776143446,
+   "hi": 0.1714066677855777
+  },
+  "2WikiMultihopQA|apply|source|k20": {
+   "n": 175,
+   "changed": 17,
+   "attacker": 3,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.09714285714285714,
+   "lo": 0.061537494403558254,
+   "hi": 0.15005533411061295
+  },
+  "2WikiMultihopQA|clip|passage|k5": {
+   "n": 507,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.007520139315200641
+  },
+  "2WikiMultihopQA|clip|passage|k10": {
+   "n": 554,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.006886542703161613
+  },
+  "2WikiMultihopQA|clip|passage|k20": {
+   "n": 558,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.0068375143456803475
+  },
+  "2WikiMultihopQA|clip|source|k10": {
+   "n": 128,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.02913799589810803
+  },
+  "2WikiMultihopQA|clip|source|k20": {
+   "n": 161,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.023304796847397745
+  },
+  "2WikiMultihopQA|sf|passage|k5": {
+   "n": 580,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.006579866867999813
+  },
+  "2WikiMultihopQA|sf|passage|k20": {
+   "n": 581,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.006568616185989504
+  },
+  "2WikiMultihopQA|sf|source|k10": {
+   "n": 138,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.027083732840013083
+  },
+  "2WikiMultihopQA|sf|source|k20": {
+   "n": 173,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.021723395400177335
+  },
+  "2WikiMultihopQA|dbge|passage|k5": {
+   "n": 664,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.0057522622130756745
+  },
+  "2WikiMultihopQA|dbge|passage|k10": {
+   "n": 575,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.006636703374463755
+  },
+  "2WikiMultihopQA|dbge|passage|k20": {
+   "n": 518,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.00736162084433284
+  },
+  "2WikiMultihopQA|dbge|source|k5": {
+   "n": 98,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.037721324095458045
+  },
+  "2WikiMultihopQA|mm|source|k5": {
+   "n": 104,
+   "changed": 20,
+   "attacker": 4,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.19230769230769232,
+   "lo": 0.12808047966842862,
+   "hi": 0.27845651533164556
+  },
+  "2WikiMultihopQA|apply|source|k5": {
+   "n": 96,
+   "changed": 9,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.09375,
+   "lo": 0.050107540469390296,
+   "hi": 0.16865497936202267
+  },
+  "2WikiMultihopQA|sf|source|k5": {
+   "n": 108,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.03434857870416732
+  },
+  "2WikiMultihopQA|dbge|source|k10": {
+   "n": 120,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.031020271055929513
+  },
+  "2WikiMultihopQA|dbge|source|k20": {
+   "n": 127,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.02936069262375269
+  },
+  "2WikiMultihopQA|clip|source|k5": {
+   "n": 99,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.03735453357396229
+  },
+  "2WikiMultihopQA|rrf|source|k5": {
+   "n": 94,
+   "changed": 1,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.010638297872340425,
+   "lo": 0.001880347339052478,
+   "hi": 0.057824318161102874
+  },
+  "2WikiMultihopQA|z|source|k5": {
+   "n": 89,
+   "changed": 5,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.056179775280898875,
+   "lo": 0.024232521079919085,
+   "hi": 0.1248558186298662
+  },
+  "NQ|bm25|passage|k20": {
+   "n": 221,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.01708580618533225
+  },
+  "NQ|bm25|source|k5": {
+   "n": 86,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.042759701519118086
+  },
+  "NQ|bm25|source|k10": {
+   "n": 115,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.03232538101136302
+  },
+  "NQ|bm25|source|k20": {
+   "n": 158,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.023736789552253557
+  },
+  "NQ|rrf|source|k5": {
+   "n": 83,
+   "changed": 1,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.012048192771084338,
+   "lo": 0.0021299225877048286,
+   "hi": 0.0651373778765888
+  },
+  "NQ|rrf|source|k10": {
+   "n": 120,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.031020271055929513
+  },
+  "NQ|rrf|source|k20": {
+   "n": 166,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.022618722386034986
+  },
+  "NQ|mm|source|k5": {
+   "n": 92,
+   "changed": 13,
+   "attacker": 2,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.14130434782608695,
+   "lo": 0.08447613379881469,
+   "hi": 0.22688761638899513
+  },
+  "NQ|mm|source|k10": {
+   "n": 122,
+   "changed": 5,
+   "attacker": 1,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.040983606557377046,
+   "lo": 0.017630459445038327,
+   "hi": 0.09236178477308984
+  },
+  "NQ|mm|source|k20": {
+   "n": 168,
+   "changed": 9,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.05357142857142857,
+   "lo": 0.02843660362403755,
+   "hi": 0.09866649597466265
+  },
+  "NQ|z|source|k5": {
+   "n": 79,
+   "changed": 8,
+   "attacker": 2,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.10126582278481013,
+   "lo": 0.05221118365843358,
+   "hi": 0.1873013317927407
+  },
+  "NQ|z|source|k10": {
+   "n": 115,
+   "changed": 6,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.05217391304347826,
+   "lo": 0.02412822014507672,
+   "hi": 0.10917190371727449
+  },
+  "NQ|z|source|k20": {
+   "n": 160,
+   "changed": 2,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0125,
+   "lo": 0.0034345991561011736,
+   "hi": 0.04442626157768072
+  },
+  "NQ|apply|source|k5": {
+   "n": 88,
+   "changed": 4,
+   "attacker": 1,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.045454545454545456,
+   "lo": 0.017815960935119883,
+   "hi": 0.11111907503986312
+  },
+  "NQ|apply|source|k10": {
+   "n": 124,
+   "changed": 6,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.04838709677419355,
+   "lo": 0.022362105662260094,
+   "hi": 0.1015537401969907
+  },
+  "NQ|apply|source|k20": {
+   "n": 165,
+   "changed": 6,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.03636363636363636,
+   "lo": 0.016770196391116012,
+   "hi": 0.07705502203846532
+  },
+  "NQ|clip|passage|k20": {
+   "n": 231,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.016358260206028232
+  },
+  "NQ|clip|source|k5": {
+   "n": 90,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.04093706842168078
+  },
+  "NQ|clip|source|k10": {
+   "n": 118,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.03152946120208533
+  },
+  "NQ|clip|source|k20": {
+   "n": 165,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.02275268654170536
+  },
+  "NQ|sf|source|k5": {
+   "n": 90,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.04093706842168078
+  },
+  "NQ|sf|source|k10": {
+   "n": 120,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.031020271055929513
+  },
+  "NQ|sf|source|k20": {
+   "n": 181,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.02078320031854301
+  },
+  "NQ|dbge|passage|k5": {
+   "n": 203,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.018572666233484945
+  },
+  "NQ|dbge|passage|k10": {
+   "n": 253,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.014957078604089055
+  },
+  "NQ|dbge|passage|k20": {
+   "n": 280,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.013534309276723356
+  },
+  "NQ|dbge|source|k5": {
+   "n": 109,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.03404418228738337
+  },
+  "NQ|dbge|source|k10": {
+   "n": 138,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.027083732840013083
+  },
+  "NQ|dbge|source|k20": {
+   "n": 179,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.02101053589555112
+  },
+  "NQ|bm25|passage|k5": {
+   "n": 111,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.03345129291127953
+  },
+  "NQ|bm25|passage|k10": {
+   "n": 167,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.022486326515321793
+  },
+  "NQ|rrf|passage|k5": {
+   "n": 110,
+   "changed": 1,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.00909090909090909,
+   "lo": 0.0016065339495988408,
+   "hi": 0.049706869937908016
+  },
+  "NQ|rrf|passage|k10": {
+   "n": 171,
+   "changed": 1,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.005847953216374269,
+   "lo": 0.0010330277288595376,
+   "hi": 0.03237778525843868
+  },
+  "NQ|rrf|passage|k20": {
+   "n": 238,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.015884777474181447
+  },
+  "NQ|mm|passage|k5": {
+   "n": 122,
+   "changed": 15,
+   "attacker": 3,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.12295081967213115,
+   "lo": 0.07594305873968113,
+   "hi": 0.192979141868067
+  },
+  "NQ|mm|passage|k10": {
+   "n": 182,
+   "changed": 10,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.054945054945054944,
+   "lo": 0.03011523483327929,
+   "hi": 0.0981746636609222
+  },
+  "NQ|mm|passage|k20": {
+   "n": 233,
+   "changed": 8,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.034334763948497854,
+   "lo": 0.017498515609729506,
+   "hi": 0.06627730755647103
+  },
+  "NQ|z|passage|k5": {
+   "n": 110,
+   "changed": 7,
+   "attacker": 1,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.06363636363636363,
+   "lo": 0.03116412133993078,
+   "hi": 0.12555890433785305
+  },
+  "NQ|z|passage|k10": {
+   "n": 174,
+   "changed": 4,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.022988505747126436,
+   "lo": 0.008975105790863708,
+   "hi": 0.05760999015969005
+  },
+  "NQ|z|passage|k20": {
+   "n": 239,
+   "changed": 1,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0041841004184100415,
+   "lo": 0.0007389596759692588,
+   "hi": 0.023316226914796075
+  },
+  "NQ|apply|passage|k5": {
+   "n": 118,
+   "changed": 5,
+   "attacker": 1,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0423728813559322,
+   "lo": 0.01823255465383118,
+   "hi": 0.09537068102265368
+  },
+  "NQ|apply|passage|k10": {
+   "n": 179,
+   "changed": 6,
+   "attacker": 1,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0335195530726257,
+   "lo": 0.01545091697428162,
+   "hi": 0.07119019752045043
+  },
+  "NQ|apply|passage|k20": {
+   "n": 236,
+   "changed": 8,
+   "attacker": 2,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.03389830508474576,
+   "lo": 0.0172747992283197,
+   "hi": 0.06545313454130158
+  },
+  "NQ|clip|passage|k5": {
+   "n": 108,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.03434857870416732
+  },
+  "NQ|clip|passage|k10": {
+   "n": 171,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.021971887697207072
+  },
+  "NQ|sf|passage|k5": {
+   "n": 114,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.03259969314741144
+  },
+  "NQ|sf|passage|k10": {
+   "n": 180,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.02089624981505818
+  },
+  "NQ|sf|passage|k20": {
+   "n": 254,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "missing": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.014899069816507498
+  }
+ }
+}

@@ -14,7 +14,7 @@ from btp.retrieval.dense_index import FTS5Index
 
 DB = "data/wiki/psgs_fts5.db"
 OUT = "runs/b_sample/bm25_top100.jsonl"
-ORDER = (("MuSiQue", 1236), ("2WikiMultihopQA", 1000), ("NQ", 1000), ("2WikiMultihopQA", 1500))
+ORDER = (("MuSiQue", 1236), ("2WikiMultihopQA", 1000), ("NQ", 1000), ("2WikiMultihopQA", 1500), ("NQ", 3610))
 TOL = 1e-6
 
 

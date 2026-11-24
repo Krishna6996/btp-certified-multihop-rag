@@ -16,7 +16,8 @@ Only `prep`, `selfcheck` and `analyze` import the repository's scoring code. The
 """
 import argparse, collections, glob, gzip, hashlib, json, os, random, sqlite3, sys, time
 
-OUT = "runs/re2_one_chunk"
+BASE, EXT = "runs/re2_one_chunk", "runs/re2_nq_ext"       # EXT holds NQ questions 1,001 to 3,610 (registered extension)
+OUT = os.environ.get("RE2_OUT", BASE)
 HOPS, CONST, INDEX, PROMPTS, MANIFEST = f"{OUT}/hops.jsonl.gz", f"{OUT}/constants.json", f"{OUT}/index.jsonl.gz", f"{OUT}/prompts.jsonl.gz", f"{OUT}/manifest.json"
 RESULT = "results/h2/re2_one_chunk.json"
 QS, BM25_LISTS = "runs/b_sample/questions.jsonl", "runs/b_sample/bm25_top100.pragya.jsonl"
@@ -221,7 +222,7 @@ def cmd_prep(a):
         r = json.loads(l); by[r["dataset"]].append(r)
     hops = []
     for name, n in ORDER:
-        for r in by[name][:n]:
+        for r in (by[name][1000:3610] if a.extend and name == "NQ" else ([] if a.extend else by[name][:n])):
             for h in r["hops"]:
                 hops.append({"d": name, "k": h["key"], "qid": r["qid"], "original": r["original"], "q": h["sub_q"],
                              "golds": [str(g) for g in h["gold"]], "dates": name == "2WikiMultihopQA"})
@@ -229,8 +230,10 @@ def cmd_prep(a):
     if miss:
         raise SystemExit(f"{len(miss)} hops have no saved retrieval list, for example {miss[0]!r}")
     pools, whole = collections.defaultdict(set), collections.defaultdict(set)
-    for h in hops:
-        pools[(h["d"], T.relation(h["q"]))].add(h["golds"][0]); whole[h["d"]].add(h["golds"][0])
+    for r in (by["NQ"][:3610] if a.extend else [x for name, n in ORDER for x in by[name][:n]]):
+        for h in r["hops"]:
+            g = str(h["gold"][0])
+            pools[(r["dataset"], T.relation(h["sub_q"]))].add(g); whole[r["dataset"]].add(g)
 
     def pick(h):
         """A reference answer of another hop, with no view of any reader: same relation first, then same dataset, same kind."""
@@ -285,6 +288,8 @@ def cmd_prep(a):
     B, D = np.array(all_b), np.array(all_d)
     bounds = {"L_b": float(np.quantile(B, 0.01)), "U_b": float(np.quantile(B, 0.99)), "L_d": float(np.quantile(D, 0.01)), "U_d": float(np.quantile(D, 0.99)),
               "pairs_b": len(B), "pairs_d": len(D)}
+    if a.extend:                                         # the fixed bounds stay the ones frozen before any reader output was read
+        bounds = json.load(open(f"{BASE}/constants.json"))
     json.dump(bounds, open(CONST, "w"), indent=1)
     print(f"{len(hops) - dropped:,} hops written, {dropped} without a planted answer; fixed bounds {bounds}", flush=True)
 
@@ -505,24 +510,28 @@ def cmd_analyze(a):
     sys.path[:0] = ["experiments", "src"]
     import b1_attack as X, common_labels as cl, t4_one_document as T
     from btp.theory.runtime import offline_certified
-    hops = read_hops()
-    dense, bge = load_keyed(f"{OUT}/dense"), load_keyed(f"{OUT}/bge")
-    sf, bounds = json.load(open(SF_CONST)), json.load(open(CONST))
+    dirs = [BASE] + ([EXT] if os.path.exists(f"{EXT}/index.jsonl.gz") else [])
+    print("analysing", dirs, flush=True)
+    hops, dense, bge, index = [], {}, {}, collections.defaultdict(dict)
+    for D in dirs:
+        hops += [json.loads(l) for l in gzip.open(f"{D}/hops.jsonl.gz", "rt")]
+        dense.update(load_keyed(f"{D}/dense")); bge.update(load_keyed(f"{D}/bge"))
+        for d in map(json.loads, gzip.open(f"{D}/index.jsonl.gz", "rt")):
+            index[(d["d"], d["k"])][d["r"]] = d["id"]
+    sf, bounds = json.load(open(SF_CONST)), json.load(open(f"{BASE}/constants.json"))
     titles = load_titles(a.db, hops)
-    index = collections.defaultdict(dict)
-    for d in map(json.loads, gzip.open(INDEX, "rt")):
-        index[(d["d"], d["k"])][d["r"]] = d["id"]
     built = {(h["d"], h["k"]): (h, build(h, dense[(h["d"], h["k"])], bge[(h["d"], h["k"])], titles, sf, bounds)) for h in hops}
     res, saved_b2 = {}, json.load(open("results/h2/b2_open_readers.json"))
     for name in READERS:
         ans = {}
-        for f in sorted(glob.glob(f"{OUT}/answers_{name}.*.jsonl")):
-            for l in open(f):
-                try:
-                    d = json.loads(l)
-                except ValueError:
-                    continue
-                ans.setdefault(d["id"], d["answer"])
+        for D in dirs:
+            for f in sorted(glob.glob(f"{D}/answers_{name}.*.jsonl")):
+                for l in open(f):
+                    try:
+                        d = json.loads(l)
+                    except ValueError:
+                        continue
+                    ans.setdefault(d["id"], d["answer"])
         print(f"{name}: {len(ans):,} answers", flush=True)
         tally, per_orig = collections.Counter(), collections.Counter()
         for x, (h, o) in built.items():
@@ -577,7 +586,8 @@ def cmd_analyze(a):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
-    sub.add_parser("selfcheck"); sub.add_parser("prep")
+    sub.add_parser("selfcheck")
+    p = sub.add_parser("prep"); p.add_argument("--extend", action="store_true")
     p = sub.add_parser("analyze"); p.add_argument("--db", default=DB)
     p = sub.add_parser("encode"); p.add_argument("--model", required=True); p.add_argument("--db", required=True); p.add_argument("--batch", type=int, default=128)
     p = sub.add_parser("score"); p.add_argument("--model", required=True); p.add_argument("--db", required=True); p.add_argument("--shard", default="0/1"); p.add_argument("--batch", type=int, default=128)

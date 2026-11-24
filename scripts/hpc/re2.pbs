@@ -1,5 +1,5 @@
 #!/bin/bash
-# RE2 (E2 of the 24 Nov brief) on PARAM Pragya. Submit from ~/btp, one GPU per job:
+# RE2 (E2 of the 24 Nov brief) on PARAM Pragya. Submit from ~/btp, one GPU per job. Add RE2_OUT=runs/re2_nq_ext for the NQ extension:
 #   qsub -v STEP=encode scripts/hpc/re2.pbs
 #   qsub -v STEP=score,SHARD=0/4 scripts/hpc/re2.pbs
 #   qsub -v STEP=plan scripts/hpc/re2.pbs
@@ -18,7 +18,8 @@ export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false
 PY="$HOME/btp/.venv/bin/python"
 F=experiments/re2_one_chunk.py
 DB="$HOME/flash/btp/data/psgs_fts5.db"
-L=runs/re2_one_chunk
+export RE2_OUT="${RE2_OUT:-runs/re2_one_chunk}"
+L="$RE2_OUT"
 TEMPLATE="$HOME/flash/btp/third_party/robustrag_9bc35b2/src/prompt_template.py"
 nvidia-smi --query-gpu=name,memory.total --format=csv,noheader
 case "${STEP:?set STEP}" in
