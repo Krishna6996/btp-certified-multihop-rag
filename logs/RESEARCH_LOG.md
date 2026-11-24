@@ -5963,3 +5963,22 @@ The certified-correct counts equal the main tables'. Result: `results/h2/wrong_c
 **The fix.** OpenSearch runs with JVM container support turned off, so the JVM reads the host's memory instead of the job's cgroup. Each clone sets zero replicas, as the base index already does. Nothing was measured in either job, and no output from them is kept.
 
 **What stays.** The sample, the index contents, the vectors, the pipelines, the bounds, the measures, the predictions and their thresholds.
+
+## RR-RESULT | 2026-11-24T10:58:48Z | [RESULT] Fresh greedy reads, and a reader that sees the whole list
+
+**Result** (`results/h2/rr_reader_checks.json`; jobs 199215 to 199222, 199247, 199248 and 199333; 3.0 GPU-hours from the scheduler's records, including two concat jobs that stopped on the input limit before RR's 8,192-token setting). All 6,472 hops had every saved and fresh vote.
+
+| Reader | Dataset | Certified per passage, k = 10 | Survive the fresh read | Votes changed | Wrong answer certified | Plurality accuracy | Concatenated, alias-aware | EM | F1 |
+|---|---|---|---|---|---|---|---|---|---|
+| Ministral | MuSiQue | 563 | 561 | 403 of 24,720 | 84 | 38.9% | 49.3% | 10.4% | 27.0% |
+| Ministral | 2WikiMultihopQA | 571 | 568 | 216 of 30,000 | 103 | 38.0% | 50.4% | 22.4% | 36.5% |
+| Ministral | NQ | 157 | 157 | 209 of 10,000 | 28 | 27.3% | 37.4% | 5.0% | 17.5% |
+| Qwen | MuSiQue | 538 | 534 | 155 of 24,720 | 58 | 38.8% | 45.6% | 2.0% | 29.5% |
+| Qwen | 2WikiMultihopQA | 571 | 569 | 102 of 30,000 | 82 | 38.6% | 46.1% | 4.8% | 34.0% |
+| Qwen | NQ | 167 | 166 | 81 of 10,000 | 18 | 29.2% | 36.0% | 0.1% | 19.1% |
+
+**Predictions.**
+- RR-P1 held: 1,286 of 1,291 certificates survive the fresh read for Ministral (99.6%) and 1,269 of 1,276 for Qwen (99.5%). A batch size of 24 instead of 64 changed 1.3% and 0.5% of isolated answers, and only 12 certificates of 2,567.
+- RR-P2 held in all six cells: the reader that sees the top 10 together is right 6.8 to 12.4 points more often than plurality over the isolated answers on the same lists.
+
+**Reading.** Proposition 1 treats each vote as fixed. With greedy open readers this holds up to batch arithmetic, which moves about one certificate in two hundred. Isolation costs accuracy, as RobustRAG reports for its own defenses: on these lists the usual reader is more often right. EM is low for both readers because they often answer in a sentence; the alias-aware match is the one the paper uses throughout. Of the hops whose plurality winner holds the certificate, a wrong answer holds it on 13% to 15% for Ministral and 10% to 13% for Qwen (for example 84 of 647 MuSiQue hops), which is the paper's point that a certificate is stability, not truth.
