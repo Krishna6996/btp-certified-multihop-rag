@@ -65,6 +65,8 @@ def cmd_plan(a):
 def cmd_run(a):
     import b2_open_reader as B2
     B2.OUT, B2.PROMPTS = f"{OUT}/{a.part}", f"{OUT}/prompts_{a.part}.jsonl.gz"
+    if a.part == "concat":
+        B2.MAX_INPUT_TOKENS = 8192            # ten passages together: 2 of 5,531 prompts pass the 3,072 limit set for single passages
     os.makedirs(B2.OUT, exist_ok=True)
     B2.cmd_run(a)
 
