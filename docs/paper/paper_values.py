@@ -881,3 +881,12 @@ if RST and RE2:
     _p = _tr[0]["pushed_out"][0]
     V["re2_clip_rb"], V["re2_clip_rd"] = str(_p["bm25_rank"]), str(_p["dense_rank"])
     assert all(t["pushed_out"][0]["row"] == _p["row"] for t in _tr), "the clip changes are not one passage"
+
+XF = _opt("results/h2/fusion_crossfit.json")
+if XF:
+    V["xf_ratio_pool"] = f"{XF['pooled_ratio']:.1f}"
+    for n in (MU, TW):
+        V[f"xf_ratio_{SHORT[n]}"] = f"{XF['fit'][n]['ratio']:.1f}"
+        V[f"xf_moved_{SHORT[n]}"] = str(XF["datasets"][n]["top10_changed"])
+        assert abs(XF["datasets"][n]["found_pooled_constants"] - _fx[f"{n}|sf|k10"]["hop_found"]) < 1e-9, "XF: Found with the pooled constants differs from B1e"
+    V["xf_found_dev"] = f"{100 * max(abs(d['found_other_dataset_constants'] - d['found_pooled_constants']) for d in XF['datasets'].values()):.1f}"

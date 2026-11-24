@@ -1,0 +1,37 @@
+{
+ "fit": {
+  "2WikiMultihopQA": {
+   "mu_b": 12.315206551241568,
+   "sd_b": 10.531447895247615,
+   "mu_d": 0.9820883590386504,
+   "sd_d": 0.1618304566307173,
+   "ratio": 65.07704491793805,
+   "pairs": 165955
+  },
+  "MuSiQue": {
+   "mu_b": 12.552679780843114,
+   "sd_b": 8.985383697864146,
+   "mu_d": 0.9454656072486596,
+   "sd_d": 0.14717663941171882,
+   "ratio": 61.05169769998629,
+   "pairs": 167786
+  }
+ },
+ "pooled_ratio": 62.84126827256724,
+ "datasets": {
+  "2WikiMultihopQA": {
+   "hops": 600,
+   "top10_changed": 232,
+   "labelled": 600,
+   "found_pooled_constants": 0.705,
+   "found_other_dataset_constants": 0.7066666666666667
+  },
+  "MuSiQue": {
+   "hops": 600,
+   "top10_changed": 309,
+   "labelled": 600,
+   "found_pooled_constants": 0.7166666666666667,
+   "found_other_dataset_constants": 0.715
+  }
+ }
+}
