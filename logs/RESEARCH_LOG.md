@@ -6032,3 +6032,15 @@ The asymmetry moves certified counts by at most 10 hops (4%) and the attack rate
 ## XF-NOTE | 2026-11-24T11:43:57Z | [NOTE] Fixed-constant fusion with constants fitted on the other dataset (no model calls)
 
 `scripts/checks/fusion_crossfit.py` → `results/h2/fusion_crossfit.json`. B1e fitted its four constants, with no labels, on every clean candidate of the 1,200 evaluation hops; the second blind reviewer asked for held-out constants. The fused ranking depends on the constants only through sigma_b/sigma_d: 61.05 fitted on MuSiQue, 65.08 on 2WikiMultihopQA, 62.84 pooled. Ranking each dataset with the other's constants reorders its top 10 on 309 (MuSiQue) and 232 (2WikiMultihopQA) of 600 hops, and Found goes from 71.7% to 71.5% and from 70.5% to 70.7%, with every top-10 passage read. The pooled constants reproduce Table 2's Found exactly.
+
+## DV-PREREG | 2026-11-24T11:46:14Z | [PREREG] What one vote per web domain costs on RobustRAG's search results
+
+**Why.** Both blind reviewers of 24 November noted that the per-source certificate assumes an identity layer the studied corpora lack (Wikipedia articles, or RobustRAG's pages), and asked for its coverage when the unit is one an attacker would have to own. RobustRAG's released NQ and RealTime QA files carry each result's link.
+
+**Setup** (`scripts/checks/domain_votes.py`, `scripts/hpc/dv.pbs`). The first 100 questions of each file, as in RE1; k = 10, f = 1; RE1's two open readers, RobustRAG's prompt, RE1's reader settings and answer matching; plurality with the offline certificate. Four views of each result list: per passage (the released top 10), per page (RE1's source unit: the first passage of each of the first 10 distinct links), per domain (the first passage of each of the first 10 distinct registrable domains, from the bundled public suffix list), and per domain with each Wikipedia page as its own site. Every passage these views need that RE1 did not read (261 prompts, `runs/dv/prompts.jsonl.gz`) is read by both readers into `runs/dv`, never into RE1's files. Measure: questions certified for the correct answer per view, with any question whose view still holds an unread passage reported apart.
+
+**Predictions.**
+- DV-P1: For each reader and file, fewer questions are certified per domain than per page.
+- DV-P2: On NQ, counting one vote per domain at least halves the questions certified per page, for each reader.
+
+**Cost.** Under 0.5 GPU-hours on `vizanalytics.spons`; no API spend.
