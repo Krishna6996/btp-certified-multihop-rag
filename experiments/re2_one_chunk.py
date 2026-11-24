@@ -508,7 +508,7 @@ def cmd_analyze(a):
     hops = read_hops()
     dense, bge = load_keyed(f"{OUT}/dense"), load_keyed(f"{OUT}/bge")
     sf, bounds = json.load(open(SF_CONST)), json.load(open(CONST))
-    titles = load_titles(DB, hops)
+    titles = load_titles(a.db, hops)
     index = collections.defaultdict(dict)
     for d in map(json.loads, gzip.open(INDEX, "rt")):
         index[(d["d"], d["k"])][d["r"]] = d["id"]
@@ -577,7 +577,8 @@ def cmd_analyze(a):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
-    sub.add_parser("selfcheck"); sub.add_parser("prep"); sub.add_parser("analyze")
+    sub.add_parser("selfcheck"); sub.add_parser("prep")
+    p = sub.add_parser("analyze"); p.add_argument("--db", default=DB)
     p = sub.add_parser("encode"); p.add_argument("--model", required=True); p.add_argument("--db", required=True); p.add_argument("--batch", type=int, default=128)
     p = sub.add_parser("score"); p.add_argument("--model", required=True); p.add_argument("--db", required=True); p.add_argument("--shard", default="0/1"); p.add_argument("--batch", type=int, default=128)
     p = sub.add_parser("plan"); p.add_argument("--db", required=True); p.add_argument("--template", required=True); p.add_argument("--sf-const", default=None)

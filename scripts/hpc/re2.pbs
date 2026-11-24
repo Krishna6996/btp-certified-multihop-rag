@@ -26,5 +26,6 @@ case "${STEP:?set STEP}" in
   score)  "$PY" "$F" score --model "$HOME/flash/btp/models/bge-reranker-v2-m3" --db "$DB" --shard "${SHARD:?set SHARD}" --batch "${BATCH:-128}" > "$L/score.${SHARD%%/*}.log" 2>&1 ;;
   plan)   "$PY" "$F" plan --db "$DB" --template "$TEMPLATE" > "$L/plan.log" 2>&1 ;;
   run)    "$PY" "$F" run --model "$HOME/flash/btp/models/${MODEL:?set MODEL}" --name "${NAME:?set NAME}" --shard "${SHARD:?set SHARD}" --batch "${BATCH:-64}" > "$L/run_${NAME}.${SHARD%%/*}.log" 2>&1 ;;
+  analyze) PYTHONPATH=src "$PY" "$F" analyze --db "$DB" > "$L/analyze.log" 2>&1 ;;
   *) echo "unknown STEP $STEP"; exit 2 ;;
 esac
