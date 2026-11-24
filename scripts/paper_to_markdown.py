@@ -13,7 +13,7 @@ OUT = os.path.join(ROOT, "docs", "review", "paper_for_doc.md")
 UNRESOLVED = r"(?:Tables?|Figures?|Sections?|Appendix|Appendices|Proposition|Theorem|Corollary|Observation|Definition) \?|\(\?\)|\?\?"
 
 MATH = [(r"\\leq", "≤"), (r"\\geq", "≥"), (r"\\neq", "≠"), (r"\\times", "×"), (r"\\cdot", "·"), (r"\\lceil", "⌈"), (r"\\rceil", "⌉"), (r"\\lfloor", "⌊"),
-        (r"\\rfloor", "⌋"), (r"\\alpha", "α"), (r"\\beta", "β"), (r"\\eta", "η"), (r"\\gamma", "γ"), (r"\\mu", "μ"), (r"\\sigma", "σ"), (r"\\infty", "∞"), (r"\\lambda", "λ"), (r"\\dagger", "†"),
+        (r"\\rfloor", "⌋"), (r"\\alpha", "α"), (r"\\beta", "β"), (r"\\eta", "η"), (r"\\gamma", "γ"), (r"\\mu", "μ"), (r"\\sigma", "σ"), (r"\\infty", "∞"), (r"\\lambda", "λ"), (r"\\dagger", "†"), (r"\\pm", "±"),
         (r"\\ldots", "..."), (r"\\dots", "..."), (r"\\in\b", "∈"), (r"\\subseteq", "⊆"), (r"\\cup", "∪"), (r"\\setminus", "∖"), (r"\\to\b", "→"),
         (r"\\max", "max"), (r"\\min", "min"), (r"\\sum", "Σ"), (r"\\mathrm\{([^}]*)\}", r"\1"), (r"\\text\{([^}]*)\}", r"\1"), (r"\\mathcal\{([^}]*)\}", r"\1"),
         (r"\\operatorname\{([^}]*)\}", r"\1"), (r"\\left|\\right", ""), (r"\\,|\\;|\\!|\\quad", " "), (r"\\{", "{"), (r"\\}", "}")]
@@ -113,6 +113,7 @@ def main():
         t = t.replace("``", "“").replace("''", "”").replace("~", " ").replace("\\%", "%").replace("\\&", "&").replace("\\_", "_").replace("\\#", "#")
         t = t.replace("\\.Z", "Ż").replace("\\l{}", "ł").replace("\\'e", "é").replace("--", "-").replace("\\dagger", "†").replace("\\\\", " ")
         t = re.sub(r"\\(centering|small|footnotesize|scriptsize|noindent)(?![a-zA-Z])", "", t)
+        t = t.replace("\\ ", " ").replace("$\\pm$", "±").replace("\\pm", "±")
         t = re.sub(r"\\quad(?![a-zA-Z])", "↳ ", t)
         t = re.sub(r"\{\s*\[", "[", t)
         t = re.sub(r"\]\s*\}", "]", t)
