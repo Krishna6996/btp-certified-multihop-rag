@@ -467,7 +467,7 @@ if (D.re1) {
   const lo = Math.min(kw("B-NQ"), kq("B-NQ"), kw("B-RQA"), kq("B-RQA")), hi = Math.max(kw("B-NQ"), kq("B-NQ"), kw("B-RQA"), kq("B-RQA"));
   const A = (m, k) => RD.map((r) => p1(R1[m + "|" + r + "|A-NQ|passage"][k].rate));
   const s = slide("Result 7: RobustRAG's own aggregators fall to the same document",
-    "So far the keyword results came from our reimplementation. Here we run RobustRAG's released code with the keyword threshold of its release and its 2024 paper, alpha 0.3, with two open readers, on Natural Questions over our index and on the web-search files RobustRAG published. Certified accuracy lands near the range its 2026 paper reports, which uses alpha 0.2. One chunk changes nothing, which is what the certificate promises. A document of five or ten chunks overturns certified answers, more slowly than under plurality voting, and one vote per source stops it. Decoding here uses the released class with its abstention filter and certificate as the paper states them, because the released versions differ from the paper in places. We have not raised that with the authors yet.");
+    "So far the keyword results came from our reimplementation. Here we run RobustRAG's released code with two open readers, with keyword aggregation at both thresholds its paper has used: alpha 0.3 in the release and the 2024 version, and alpha 0.2 in the 2026 version, on Natural Questions over our index and on the web-search files RobustRAG published. At alpha 0.2 our certified accuracy overlaps the range the 2026 paper reports at that setting, and the table shows alpha 0.3. One chunk changes nothing, which is what the certificate promises. A document of five or ten chunks overturns certified answers, more slowly than under plurality voting, and one vote per source stops it. Decoding here uses the released class with its abstention filter and certificate as the paper states them, because the released versions differ from the paper in places. We have not raised that with the authors yet.");
   TBL(s, [["Aggregator", "Data", "Questions", "Certified", "1 chunk", "5 chunks", "10 chunks", "Per source"],
     row("Keyword", "keyword", "A-NQ", "NQ over our index", "1,000"),
     row("Keyword", "keyword", "B-NQ", "RobustRAG's NQ file", "100"),
@@ -476,10 +476,16 @@ if (D.re1) {
     row("Decoding", "decoding-paper", "B-NQ", "RobustRAG's NQ file", "100"),
     row("Decoding", "decoding-paper", "B-RQA", "RobustRAG's RealtimeQA file", "100"),
   ], [1.15, 2.75, 1.0, 1.65, 0.85, 1.75, 1.75, 1.43], { y: 1.2, fontSize: 13.5, rowH: 0.42 });
-  T(s, "Pairs are Ministral 3 8B / Qwen3 8B, k = 10, f = 1. Chunk columns give the certified answers lost (1 chunk as a count). Per source is the most changed at any length up to 10 chunks.", { x: 0.5, y: 4.2, w: 12.33, h: 0.32, fontSize: 12.5, color: C.muted });
+  T(s, "Pairs are Ministral 3 8B / Qwen3 8B, k = 10, f = 1, keyword at α = 0.3. Chunk columns give the certified answers lost (1 chunk as a count). Per source is the most changed at any length up to 10 chunks.", { x: 0.5, y: 4.2, w: 12.33, h: 0.32, fontSize: 12.5, color: C.muted });
   BL(s, [
-    "**Released keyword aggregation, α = 0.3.** Certified accuracy on RobustRAG's own files is " + p1(lo) + " to " + p1(hi) + ". Its 2026 paper reports 26.0% to 38.0% at α = 0.2, with other readers.",
-    "**A chunked document still overturns certified answers.** On NQ over our index, five chunks cost keyword aggregation " + A("keyword", "m5").join(" and ") + " of its certified answers and ten cost " + A("keyword", "m10").join(" and ") + ". Plurality on the same answers loses " + A("plurality", "m5").join(" and ") + " at five.",
+    (() => {
+      const k2 = (s) => RD.map((r) => R1["keyword-a0.2|" + r + "|" + s + "|passage"].certified_accuracy);
+      const c2 = k2("B-NQ").concat(k2("B-RQA"));
+      return "**Released keyword aggregation at both thresholds.** On RobustRAG's own files it certifies " + p1(lo) + " to " + p1(hi) + " at α = 0.3, the release's setting, and " +
+        p1(Math.min(...c2)) + " to " + p1(Math.max(...c2)) + " at α = 0.2, where its 2026 paper reports 26.0% to 38.0% with other readers.";
+    })(),
+    "**A chunked document still overturns certified answers.** On NQ over our index, ten chunks cost keyword aggregation " + A("keyword", "m10").join(" and ") + " of its certified answers at α = 0.3 and " +
+      A("keyword-a0.2", "m10").join(" and ") + " at α = 0.2. Five chunks cost " + A("keyword", "m5").join(" and ") + ", and " + A("keyword-a0.2", "m5").join(" and ") + ".",
     "**One chunk and one vote per source hold.** No certified answer changed in either case, for keyword aggregation or for decoding as the paper states it.",
   ], { x: 0.5, y: 4.62, w: 12.33, h: 2.4, fontSize: 15.5, paraSpaceAfter: 5 });
 }
