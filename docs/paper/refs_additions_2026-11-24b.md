@@ -326,3 +326,9 @@ Note on the existing entry: Crossref gives ACM TOIS 42(1), pp. 1-35, published o
  {"key": "pan", "short": "Pan et al., 2023", "authors": "Y. Pan, L. Pan, W. Chen, P. Nakov, M.-Y. Kan, W. Y. Wang", "year": 2023, "title": "On the Risk of Misinformation Pollution with Large Language Models", "venue": "Findings of EMNLP", "url": "https://aclanthology.org/2023.findings-emnlp.97/", "pages": "1389-1403"}
 ]
 ```
+
+## Added 24 November, night (with HN)
+
+| Key | Reference | Checked against | Used for |
+|---|---|---|---|
+| faiss | M. Douze, A. Guzhva, C. Deng, J. Johnson, G. Szilvasy, P.-E. Mazaré, M. Lomeli, L. Hosseini, H. Jégou. The Faiss library. arXiv:2401.08281, 2024 (v4, 23 Oct 2025). | arXiv abstract page, opened 24 Nov 2026: title, nine authors in this order, v1 16 Jan 2024; no journal reference listed | The library whose HNSW index HN tests (production-engines appendix) |

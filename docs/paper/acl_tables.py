@@ -204,7 +204,7 @@ def tab_predictions_old():
 
 
 LATE = ("N1F-P3", "N1F-P4", "RE1-", "RE2-", "RE3-", "RE5-")     # registered on 24 November, after the review pass
-LATER = ("RR-", "DV-", "KW2-", "RE6-", "RE2E-")                  # the last ones registered on 24 November
+LATER = ("RR-", "DV-", "KW2-", "RE6-", "RE2E-", "HN-")           # the last ones registered on 24 November
 
 
 def tab_predictions_new(part=1):

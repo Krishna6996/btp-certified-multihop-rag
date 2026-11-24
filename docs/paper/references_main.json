@@ -735,5 +735,14 @@
   "venue": "Findings of EMNLP",
   "url": "https://aclanthology.org/2023.findings-emnlp.97/",
   "pages": "1389-1403"
+ },
+ {
+  "key": "faiss",
+  "short": "Douze et al., 2024",
+  "authors": "M. Douze, A. Guzhva, C. Deng, J. Johnson, G. Szilvasy, P.-E. Mazaré, M. Lomeli, L. Hosseini, H. Jégou",
+  "year": 2024,
+  "title": "The Faiss library",
+  "venue": "arXiv:2401.08281",
+  "url": "https://arxiv.org/abs/2401.08281"
  }
 ]

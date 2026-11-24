@@ -996,3 +996,20 @@ if RE2E and RE2ED:
     _S = [RE2ED[f"live_scores|{e}"] for e in ("opensearch", "elasticsearch")]
     assert all(x["bm25_scores_moved"] == x["n"] and x["dense_scores_moved"] == 0 for x in _S), "RE2E: the text says every hop's BM25 scores moved and no dense score did"
     V["re2e_ls_med"], V["re2e_ls_max"] = P(max(x["largest_relative_median"] for x in _S), 3), P(max(x["largest_relative_max"] for x in _S))
+
+# HN: one planted chunk against FAISS's HNSW over RE2E's passages (experiments/hn_hnsw.py)
+HN = _opt("results/h2/hn_hnsw.json")
+if HN:
+    _m = HN["meta"]
+    assert _m["instrument_same_top10"] >= 0.99 * _m["hops"], "HN: the instrument check failed"
+    assert all(HN[f"exact|k{k}"]["unstable"] == 0 for k in (10, 20)), "HN: exact search moved an old passage"
+    V["hn_hops"], V["hn_M"], V["hn_efc"] = str(_m["hops"]), str(_m["M"]), str(_m["efConstruction"])
+    for _ef in _m["efSearch"]:
+        for _k in (10, 20):
+            _c = HN[f"ef{_ef}|k{_k}"]
+            V[f"hn_u{_ef}_{_k}"] = str(_c["unstable"])
+            V[f"hn_rec{_ef}_{_k}"] = f"{_c['recall']:.3f}"
+            V[f"hn_lost{_ef}_{_k}"], V[f"hn_gain{_ef}_{_k}"] = str(_c["lost"]), str(_c["gained"])
+            V[f"hn_cx{_ef}_{_k}"] = str(_c["clean_equals_exact"])
+            V[f"hn_ucx{_ef}_{_k}"], V[f"hn_unx{_ef}_{_k}"] = str(_c["unstable_when_clean_exact"]), str(_c["unstable_when_clean_not_exact"])
+            V[f"hn_ncx{_ef}_{_k}"] = str(_c["n"] - _c["clean_equals_exact"])

@@ -286,6 +286,18 @@ def _re_predictions():
                  ("RE2E-P5", "Our min-max reproduces OpenSearch's fused top 10 on at least 90% of lists, before and after insertion",
                   f"{O['mm']['agree_k10']:,} of {O['mm']['lists']:,} lists"),
                  ("RE2E-P6", "OpenSearch's rank fusion breaks it at k = 10 on fewer hops than its default min-max", f"{un(O['rrf'])} vs {un(O['mm'])}")]
+    HJ = J("results/h2/hn_hnsw.json")
+    if HJ:
+        h = lambda ef, k=10: HJ[f"ef{ef}|k{k}"]
+        d = h(100)
+        a_, b_ = d["clean_equals_exact"], d["n"] - d["clean_equals_exact"]
+        rows += [("HN-P1", "HNSW at OpenSearch's defaults (M = 16, efConstruction = 100, efSearch = 100) breaks insertion stability at k = 10 on at least one hop",
+                  f"{d['unstable']} of {d['n']}"),
+                 ("HN-P2", "At k = 10, efSearch = 16 breaks it on more hops than efSearch = 400", f"{h(16)['unstable']} vs {h(400)['unstable']}"),
+                 ("HN-P3", "Exact search over the same vectors breaks it on no hop, k = 10 and 20",
+                  f"{HJ['exact|k10']['unstable'] + HJ['exact|k20']['unstable']} hops"),
+                 ("HN-P4", "efSearch = 100, k = 10: hops whose clean top 10 is exact break less often than the others",
+                  f"{d['unstable_when_clean_exact']} of {a_} vs {d['unstable_when_clean_not_exact']} of {b_}")]
     out = []
     for i, text, outcome in rows:
         assert S[i]["status"] in ("held", "failed"), f"{i} is not scored"

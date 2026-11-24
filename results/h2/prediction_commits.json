@@ -1006,5 +1006,37 @@
   "result_entry": "RE2E-RESULT",
   "result_commit": "a1e60cd",
   "committed_before_result": true
+ },
+ "HN-P1": {
+  "entry": "HN-PREREG",
+  "commit": "848d7ac",
+  "date": "2026-11-24",
+  "result_entry": "HN-RESULT",
+  "result_commit": "ff986ad",
+  "committed_before_result": true
+ },
+ "HN-P2": {
+  "entry": "HN-PREREG",
+  "commit": "848d7ac",
+  "date": "2026-11-24",
+  "result_entry": "HN-RESULT",
+  "result_commit": "ff986ad",
+  "committed_before_result": true
+ },
+ "HN-P3": {
+  "entry": "HN-PREREG",
+  "commit": "848d7ac",
+  "date": "2026-11-24",
+  "result_entry": "HN-RESULT",
+  "result_commit": "ff986ad",
+  "committed_before_result": true
+ },
+ "HN-P4": {
+  "entry": "HN-PREREG",
+  "commit": "848d7ac",
+  "date": "2026-11-24",
+  "result_entry": "HN-RESULT",
+  "result_commit": "ff986ad",
+  "committed_before_result": true
  }
 }

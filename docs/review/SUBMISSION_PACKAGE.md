@@ -33,7 +33,7 @@ All tables and figures are rebuilt by `slides/.venv-qa/bin/python docs/paper/bui
 ## 3. Cost
 
 - **API** (Claude, all experiments since September): the per-experiment ledgers under `runs/*/spend.jsonl` sum to $448.02 on 24 November, and the log's running total is $451.56; the Console's billing page is the authoritative figure. The largest items, by ledger: W1 on 2WikiMultihopQA ($74.98), N8 deeper chains ($45.75), the H2 judge runs ($43.20 and $2.88), H3 ($38.92 and $33.26), E5 ($29.45), the T2 census ($29.01), N5 whole questions ($24.87), H4 depth ($23.09), the B1 dense reads ($18.44) and the B1f closed pools ($10.90).
-- **GPU** on the shared allocation, from the scheduler's records as logged: RE1 18.5, RE2 17.4, RE3 3.95, RE1 at alpha 0.2 2.05, RE5 1.7, RE4 0.21 GPU-hours; RE2E, RE6 and RR are running on 24 November.
+- **GPU** on the shared allocation, from the scheduler's records as logged: RE1 18.5, RE2 17.4, RE3 3.95, RE1 at alpha 0.2 2.05, RE5 1.7, RE4 0.21, RE6 7.5, RR 3.0, RE2E 2.27, DV 0.06 GPU-hours. HN ran on a laptop CPU.
 
 ## 4. Responsible NLP checklist: draft answers
 

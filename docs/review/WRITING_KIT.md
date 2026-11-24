@@ -36,7 +36,7 @@ Columns: what you can say; the number and its key; the table or figure; the resu
 
 ### 3. One document, many votes
 - Observation 1 and its proof are counting. At f = 1 and k = 10, 700 words force a certified wrong answer under passage voting; with c-word chunks overlapping by o, a document of w words gives about (w - o)/(c - o) chunks.
-- RE6 (400-word windows, 100-word overlap) measures the same by length in words: see Appendix "Chunk size" once it is in (running on 24 Nov).
+- RE6 (400-word windows, 100-word overlap) measures the same by length in words (Appendix "Chunk size", `re6_*`; RE6-RESULT): about 1,600 words change most certified hops and 2,200 get the planted answer certified, against 500 and 700 with 100-word chunks.
 - **Do not say:** that this contradicts the certificate.
 
 ### 4. Experimental setup
@@ -53,7 +53,8 @@ Columns: what you can say; the number and its key; the table or figure; the resu
 - Proposition 1 (exact certificate in the source unit) under Definition 1 (insertion stability) and unforgeable identities.
 - Pools: a top-100 pool lets a long document crowd out every source (`poolc100_*`); the full ranking changed none up to 150 chunks (A1); a first stage of sources makes rerankers safe up to 150 chunks (RE4, `re4_*`).
 - Fusion: rank fusion and per-query normalization reorder clean passages; one chunk under min-max changes `mm1_p_mu`, `mm1_p_tw` (Claude, B1e) and `re2_mm10` pooled in RE2's registered test with the open readers (RE2-RESULT); fixed constants change none (`sf`); OpenSearch's lower bound in apply mode still changes `re2_apply10` (RE2-P4 failed).
-- Live BM25 statistics reorder some clean sources (B1g) though no certified answer changed; the real-engine check (RE2E, running) tests this in OpenSearch and Elasticsearch.
+- Live BM25 statistics reorder some clean sources (B1g) though no certified answer changed. In OpenSearch and Elasticsearch themselves (RE2E, Appendix "Production search engines", `re2e_*`), one chunk moves old passages of BM25's top 10 on `re2e_os_bm2510` of `re2e_hops` hops and changes which are in it on `re2e_ls_set10`; OpenSearch's default min-max breaks stability on `re2e_os_mm10`, exact dense search on none, and our min-max reproduces the engine's lists (`re2e_agree_mm10` of `re2e_lists`).
+- **Do not say:** that our z-score row is OpenSearch's z_score (the engine floors below-mean scores; RE2E's diagnostic note), or that the engines were tested at full corpus scale (the index holds `re2e_docs` passages).
 - Identity: one forged title changes `fg_mu_10`, `fg_tw_10`.
 - Cost: certified coverage falls from `pi_mu_10` to `di_mu_10` and `pi_tw_10` to `di_tw_10` (Table "sources").
 - **Do not say:** that one vote per source is guaranteed under a reranker over a pool of passages for documents longer than one chunk (it is an observation there); that Wikipedia articles are independent publishers.

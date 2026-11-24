@@ -49,6 +49,7 @@ GROUPS = [
     (["KW2-P1", "KW2-P2", "KW2-P3"], "KW2-PREREG", "KW2-RESULT"),
     ([f"RE6-P{i}" for i in range(1, 5)], "RE6-PREREG", "RE6-RESULT"),
     ([f"RE2E-P{i}" for i in range(1, 7)], "RE2E-PREREG", "RE2E-RESULT"),
+    ([f"HN-P{i}" for i in range(1, 5)], "HN-PREREG", "HN-RESULT"),
 ]
 
 
