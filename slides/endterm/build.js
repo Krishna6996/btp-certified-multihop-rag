@@ -897,9 +897,13 @@ S.general = () => {
     ["Prose written by a language model, 5 chunks", V.pr_a5_mu + " / " + V.pr_a5_tw], ["RobustRAG's keyword aggregation, our code, 10 chunks", V.kl10_mu_10 + " / " + V.kl10_tw_10]);
   if (rel.length) rows.push(["RobustRAG's released aggregators on NQ, 10 chunks", p1(Math.min(...rel)) + " to " + p1(Math.max(...rel))]);
   if (R3.length) rows.push(["The system writes its own sub-questions and the attacker sees only the question, 10 chunks", p1(Math.min(...R3)) + " to " + p1(Math.max(...R3))]);
-  const rh = 0.5;
+  if (D.b1f) {
+    const bf = ["MuSiQue", "2WikiMultihopQA"].flatMap((d) => ["bm25", "dense"].map((r) => { const c = D.b1f[d + "|" + r + "|k10"]["passage|tmpl|m10"]; return c.changed / c.n; }));
+    rows.push(["The benchmarks' own paragraph pools, 10 chunks", p1(Math.min(...bf)) + " to " + p1(Math.max(...bf))]);
+  }
+  const rh = rows.length > 7 ? 0.46 : 0.5;
   TBL(s, rows.map((r, i) => r.map((c, j) => ({ text: c, options: { align: j ? "right" : "left" } }))), [3.65, 1.6], { x: 7.6, y: 1.2, fontSize: 13, rowH: rh });
-  T(s, "Pairs are MuSiQue / 2Wiki at k = 10 unless stated. The readers' row is the lowest of " + openReaders.length * 6 + " cells. The last rows use the open readers.", { x: 7.6, y: 1.2 + rows.length * rh + 0.42, w: 5.25, h: 0.62, fontSize: 11.5, color: C.muted });
+  T(s, "Pairs are MuSiQue / 2Wiki at k = 10 unless stated. The readers' row is the lowest of " + openReaders.length * 6 + " cells. RobustRAG's released code and the system that writes its own sub-questions were run with the open readers.", { x: 7.6, y: 1.2 + rows.length * rh + 0.38, w: 5.25, h: 0.62, fontSize: 11, color: C.muted });
   T(s, "What stopped it was giving **each source one vote**, under conditions the next part spells out.", { x: 0.5, y: 6.25, w: 12.33, h: 0.5, fontSize: 16 });
 };
 
