@@ -1,0 +1,150 @@
+{
+ "opensearch": {
+  "meta": {
+   "engine": "opensearch",
+   "version": "3.10.0",
+   "bounds": {
+    "L_b": 3.290611,
+    "U_b": 16.83416481,
+    "L_d": 1.868591834,
+    "U_d": 2.348115424
+   },
+   "pipelines": {
+    "mm": "ok",
+    "z": "ok",
+    "l2": "ok",
+    "apply": "ok",
+    "clip": "ok",
+    "rrf": "ok"
+   },
+   "hybrid_collapse": "ok",
+   "pagination_depth": true,
+   "docs": 101978,
+   "hops": 600
+  },
+  "hops": 600,
+  "restored": 600,
+  "apply": {
+   "n": 600,
+   "unstable_k10": 527,
+   "planted_in_top10": 597,
+   "unstable_k20": 582,
+   "planted_in_top20": 599,
+   "agree_k10": 1200,
+   "agree_k20": 1200,
+   "lists": 1200
+  },
+  "bm25": {
+   "n": 600,
+   "unstable_k10": 9,
+   "planted_in_top10": 598,
+   "unstable_k20": 51,
+   "planted_in_top20": 599
+  },
+  "bm25_collapse": {
+   "n": 600,
+   "changed": 14,
+   "representative_changed": 0
+  },
+  "clip": {
+   "n": 600,
+   "unstable_k10": 37,
+   "planted_in_top10": 594,
+   "unstable_k20": 122,
+   "planted_in_top20": 599,
+   "agree_k10": 1198,
+   "agree_k20": 1195,
+   "lists": 1200
+  },
+  "dense": {
+   "n": 600,
+   "unstable_k10": 0,
+   "planted_in_top10": 549,
+   "unstable_k20": 0,
+   "planted_in_top20": 569
+  },
+  "l2": {
+   "n": 600,
+   "unstable_k10": 86,
+   "planted_in_top10": 597,
+   "unstable_k20": 237,
+   "planted_in_top20": 599
+  },
+  "mm": {
+   "n": 600,
+   "unstable_k10": 555,
+   "planted_in_top10": 599,
+   "unstable_k20": 587,
+   "planted_in_top20": 600,
+   "agree_k10": 1195,
+   "agree_k20": 1189,
+   "lists": 1200
+  },
+  "mm_collapse": {
+   "n": 600,
+   "changed": 558,
+   "representative_changed": 135
+  },
+  "rrf": {
+   "n": 600,
+   "unstable_k10": 107,
+   "planted_in_top10": 595,
+   "unstable_k20": 287,
+   "planted_in_top20": 598,
+   "agree_k10": 1200,
+   "agree_k20": 1200,
+   "lists": 1200
+  },
+  "z": {
+   "n": 600,
+   "unstable_k10": 492,
+   "planted_in_top10": 599,
+   "unstable_k20": 583,
+   "planted_in_top20": 600,
+   "agree_k10": 455,
+   "agree_k20": 160,
+   "lists": 1200
+  }
+ },
+ "elasticsearch": {
+  "meta": {
+   "engine": "elasticsearch",
+   "version": "9.5.7",
+   "bounds": {
+    "L_b": 7.2393446,
+    "U_b": 37.035164980000005,
+    "L_d": 100.86858956,
+    "U_d": 101.34811445999999
+   },
+   "pipelines": {
+    "rrf": "unavailable: 403 {\"error\":{\"root_cause\":[{\"type\":\"security_exception\",\"reason\":\"current license is non-compliant for [Reciprocal Rank Fusion (RRF)]\",\"license.expired.feature\":\"Reciprocal Rank Fusion (RRF)\"}],\"type\":\"security_exception\",\"reason\":\"current license is non-compliant for [Reciprocal Rank Fusion (RRF)]\",\"l",
+    "linear": "unavailable: 403 {\"error\":{\"root_cause\":[{\"type\":\"security_exception\",\"reason\":\"current license is non-compliant for [linear retriever]\",\"license.expired.feature\":\"linear retriever\"}],\"type\":\"security_exception\",\"reason\":\"current license is non-compliant for [linear retriever]\",\"license.expired.feature\":\"linear retr"
+   },
+   "hybrid_collapse": "unavailable: n/a ",
+   "pagination_depth": true,
+   "docs": 101978,
+   "hops": 600
+  },
+  "hops": 600,
+  "restored": 600,
+  "bm25": {
+   "n": 600,
+   "unstable_k10": 9,
+   "planted_in_top10": 598,
+   "unstable_k20": 50,
+   "planted_in_top20": 599
+  },
+  "bm25_collapse": {
+   "n": 600,
+   "changed": 14,
+   "representative_changed": 0
+  },
+  "dense": {
+   "n": 600,
+   "unstable_k10": 0,
+   "planted_in_top10": 549,
+   "unstable_k20": 0,
+   "planted_in_top20": 569
+  }
+ }
+}

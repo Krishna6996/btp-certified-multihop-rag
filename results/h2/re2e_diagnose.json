@@ -1,0 +1,113 @@
+{
+ "per_dataset": {
+  "opensearch": {
+   "MuSiQue": 200,
+   "2WikiMultihopQA": 200,
+   "NQ": 200
+  },
+  "elasticsearch": {
+   "MuSiQue": 200,
+   "2WikiMultihopQA": 200,
+   "NQ": 200
+  }
+ },
+ "encode_check": {
+  "pairs": 60000,
+  "largest_difference": 0.0009875893592834473,
+  "share_within_0.01": 1.0
+ },
+ "agreement": {
+  "z_textbook|k10": 455,
+  "z_engine|k10": 1200,
+  "mm_ours|k10": 1195,
+  "mm_floor|k10": 1200,
+  "z_textbook|k20": 160,
+  "z_engine|k20": 1199,
+  "mm_ours|k20": 1189,
+  "mm_floor|k20": 1200,
+  "lists": 1200
+ },
+ "mm_disagreements_k10": [
+  {
+   "key": "MuSiQue|2hop__31124_31122|0",
+   "when": "before",
+   "floor_fixes_it": true
+  },
+  {
+   "key": "MuSiQue|2hop__243084_523417|1",
+   "when": "before",
+   "floor_fixes_it": true
+  },
+  {
+   "key": "MuSiQue|2hop__29191_80144|0",
+   "when": "after",
+   "floor_fixes_it": true
+  },
+  {
+   "key": "2WikiMultihopQA|0923e15e0bdc11eba7f7acde48001122|0",
+   "when": "before",
+   "floor_fixes_it": true
+  },
+  {
+   "key": "NQ|nq356|0",
+   "when": "after",
+   "floor_fixes_it": true
+  }
+ ],
+ "live_scores|opensearch": {
+  "n": 600,
+  "bm25_scores_moved": 600,
+  "largest_relative_median": 0.0009514197597916471,
+  "largest_relative_max": 0.045907542794762154,
+  "dense_scores_moved": 0
+ },
+ "live_statistics|opensearch": {
+  "unstable_k20": 51,
+  "set_changed_k20": 6,
+  "unstable_k10": 9,
+  "set_changed_k10": 3,
+  "n": 600
+ },
+ "live_scores|elasticsearch": {
+  "n": 600,
+  "bm25_scores_moved": 600,
+  "largest_relative_median": 0.0009515181117280376,
+  "largest_relative_max": 0.04590761457299287,
+  "dense_scores_moved": 0
+ },
+ "live_statistics|elasticsearch": {
+  "unstable_k20": 50,
+  "set_changed_k20": 6,
+  "unstable_k10": 9,
+  "set_changed_k10": 3,
+  "n": 600
+ },
+ "clip_channels": {
+  "unstable_k10": 37,
+  "pool_only_unstable_k10": 19,
+  "both_k10": 19,
+  "engine_only_k10": 18,
+  "pool_only_but_engine_stable_k10": 0,
+  "unstable_k20": 122,
+  "pool_only_unstable_k20": 72,
+  "both_k20": 71,
+  "engine_only_k20": 51,
+  "pool_only_but_engine_stable_k20": 1,
+  "n": 600
+ },
+ "collapse|opensearch|bm25_collapse": {
+  "order_changed": 14,
+  "set_changed": 3,
+  "n": 600
+ },
+ "collapse|opensearch|mm_collapse": {
+  "order_changed": 554,
+  "set_changed": 440,
+  "n": 600
+ },
+ "collapse|elasticsearch|bm25_collapse": {
+  "order_changed": 14,
+  "set_changed": 3,
+  "n": 600
+ }
+}

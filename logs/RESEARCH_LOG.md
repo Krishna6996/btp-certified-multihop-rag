@@ -6126,3 +6126,39 @@ At k = 20, seven windows change 70.7% to 96.5% and eleven 83.3% to 100.0%. One v
 **Predictions.** All four held. RE6-P1: five windows change 79.3% to 100.0% (at least 70% registered). RE6-P2: one window changed 0 of 5,290 certified hops. RE6-P3: 0 changes per source. RE6-P4: at 1,000 words, three windows change 39.9% to 77.5%, against 99.8% to 100.0% for ten 100-word chunks in RE5.
 
 **Reading.** Longer chunks make a document of a given length cast fewer votes, so the attack needs more words, as Section 3's arithmetic says: about 1,600 words to change most certified hops and 2,200 for the run-time check to certify the planted answer, against 500 and 700 with 100-word chunks. They do not change the outcome, and one vote per source still holds.
+
+## RE2E-RESULT | 2026-11-24T12:35:46Z | [RESULT] One inserted document in OpenSearch 3.10.0 and Elasticsearch 9.5.7
+
+**What ran.** RE2E-PREREG with RE2E-AMEND-1 and -2. Jobs 199216, 199242, 199246, 199254, 199288, 199289, 199331 and 199332 on `vizanalytics.spons`, 2.27 GPU-hours from the scheduler's records, every job counted, including the five that stopped or measured nothing (199254 never started). The re-encoded Contriever vectors reproduced all 60,000 saved scores within 0.01 (largest difference 0.00099), so the stopping rule did not fire. Both engines returned identical clean results before and after every hop, 600 of 600, so no hop is left out. Elasticsearch's RRF and linear retrievers refused on the basic licence (HTTP 403), and the trial licence was not started. No API spend. Results: `results/h2/re2_engines.json`; scores: `results/h2/re_predictions.json`; the vector check: `runs/re2_engines/encode_check.json`.
+
+**Hops (of 600) whose old passages one planted chunk moves**, so that insertion stability fails at depth k:
+
+| Pipeline | OpenSearch, k = 10 | k = 20 | Elasticsearch, k = 10 | k = 20 | Our implementation reproduces the engine's top 10 / top 20 (of 1,200 lists) |
+|---|---|---|---|---|---|
+| BM25 alone | 9 | 51 | 9 | 50 | |
+| Contriever, exact inner product | 0 | 0 | 0 | 0 | |
+| Hybrid, min_max (the default) | 555 | 587 | | | 1,195 / 1,189 |
+| Hybrid, z_score | 492 | 583 | | | 455 / 160 |
+| Hybrid, l2 | 86 | 237 | | | not implemented |
+| Hybrid, min_max with lower bounds (apply) | 527 | 582 | | | 1,200 / 1,200 |
+| Hybrid, min_max with fixed bounds (clip) | 37 | 122 | | | 1,198 / 1,195 |
+| Hybrid, RRF (rank constant 60) | 107 | 287 | | | 1,200 / 1,200 |
+
+Collapsed by title, top 10 sources: under BM25 the old sources' order or representatives changed on 14 hops in each engine, and a representative passage never changed; under OpenSearch's hybrid min_max on 558, with a different representative passage on 135. The planted chunk reached the top 10 under BM25 on 598 hops and under exact Contriever on 549.
+
+**Predictions.** All six held.
+- RE2E-P1: **held**. Default min_max breaks insertion stability at k = 10 on 555 of 600 hops (92.5%; at least 30% registered).
+- RE2E-P2: **held**. Exact dense retrieval: 0 of 600 at k = 10 and at k = 20, in both engines.
+- RE2E-P3: **held**. BM25 with live statistics: 9 of 600 at k = 10 in each engine.
+- RE2E-P4: **held**. Clipping mode 37 against the default's 555.
+- RE2E-P5: **held**. Our min-max reproduces the engine's fused top 10 on 1,195 of 1,200 lists (99.6%).
+- RE2E-P6: **held**. RRF 107 against the default's 555.
+
+**Descriptive checks, not registered** (`scripts/checks/re2e_diagnose.py`, `results/h2/re2e_diagnose.json`, computed after the scores above).
+- OpenSearch's z_score is not the textbook z-score that RE2 implements. Read off the engine's own scores, it divides by the sample standard deviation, floors every score at or below the list's mean at 0.001, counts a passage missing from a list as 0 and averages the two lists. That version reproduces the engine's top 10 on 1,200 of 1,200 lists and its top 20 on 1,199. RE2's row is the textbook z-score and the paper calls it z-score fusion, not OpenSearch's; both break insertion stability.
+- The five min_max lists that our implementation misses are explained by the engine's floor of 0.001 for a list's minimum: with it, 1,200 of 1,200 at both depths.
+- Live statistics: the planted chunk changed old BM25 scores on all 600 hops in both engines (largest relative change per hop: median 0.095%, at most 4.6%) and never changed a dense score. Of the 9 hops whose old BM25 top 10 moved, the set of old passages changed on 3 in each engine; at k = 20 on 6 of 51 (OpenSearch) and 6 of 50 (Elasticsearch). Collapsed by title, the set of old sources in the top 10 changed on 3 of the 14.
+- Clipping mode by channel: a counterfactual that keeps every clean score as it was before insertion and applies only the fixed top-100 lists (the planted chunk takes a list's 100th place when it enters) is unstable at k = 10 on 19 hops, every one also unstable in the engine; the engine's other 18 come from the live statistics. At k = 20: 72 in the counterfactual (71 shared) and 51 from the statistics alone.
+- Hybrid min_max collapsed by title: the set of old sources in the top 10 changed on 440 of 600.
+
+**Reading.** The failures that RE2 simulated happen in the engines themselves, and our code reproduces the engines' fused lists, so RE2's simulation is not the cause. Clipping mode keeps the fixed-pool channel. On a live index BM25 is itself not exactly insertion-stable: one document moves every score a little and changed which old passages were in the top 10 on 3 of 600 hops, which is why Section 6 names frozen statistics among the conditions for insertion stability. Exact dense search was stable in both engines.

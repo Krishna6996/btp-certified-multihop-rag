@@ -175,6 +175,30 @@
   "status": "held",
   "detail": "concatenated vs plurality accuracy: ministral MuSiQue 49.3% vs 38.9%, ministral 2WikiMultihopQA 50.4% vs 38.0%, ministral NQ 37.4% vs 27.3%, qwen MuSiQue 45.6% vs 38.8%, qwen 2WikiMultihopQA 46.1% vs 38.6%, qwen NQ 36.0% vs 29.2%"
  },
+ "RE2E-P1": {
+  "status": "held",
+  "detail": "OpenSearch min_max, k = 10: 555/600 92.5%"
+ },
+ "RE2E-P2": {
+  "status": "held",
+  "detail": "dense alone, k = 10 and 20: 0 and 0 of 600, 0 and 0 of 600"
+ },
+ "RE2E-P3": {
+  "status": "held",
+  "detail": "BM25 alone, k = 10: 9/600, 9/600"
+ },
+ "RE2E-P4": {
+  "status": "held",
+  "detail": "clip 37 vs min_max 555 of 600"
+ },
+ "RE2E-P5": {
+  "status": "held",
+  "detail": "our min-max reproduces the engine's top 10 on 1195/1200 lists 99.6%"
+ },
+ "RE2E-P6": {
+  "status": "held",
+  "detail": "rrf 107 vs min_max 555 of 600"
+ },
  "DV-P1": {
   "status": "failed",
   "detail": "certified per page vs per domain: ministral B-NQ 55 vs 55, ministral B-RQA 55 vs 56, qwen B-NQ 55 vs 53, qwen B-RQA 56 vs 56"
