@@ -285,6 +285,30 @@ def re2e(R):
     return out
 
 
+def hn(R):
+    """HN-PREREG. Written before the result was read."""
+    out = {}
+    c = lambda ef, k: R.get(f"ef{ef}|k{k}")
+    d = c(100, 10)
+    out["HN-P1"] = ("pending", "cells missing") if not d else (
+        "held" if d["unstable"] >= 1 else "failed", f"efSearch 100, k = 10: {d['unstable']}/{d['n']}")
+    lo, hi = c(16, 10), c(400, 10)
+    out["HN-P2"] = ("pending", "cells missing") if not (lo and hi) else (
+        "held" if lo["unstable"] > hi["unstable"] else "failed", f"k = 10: efSearch 16 {lo['unstable']}, efSearch 400 {hi['unstable']} of {lo['n']}")
+    ex = [R.get(f"exact|k{k}") for k in (10, 20)]
+    out["HN-P3"] = ("pending", "cells missing") if not all(ex) else (
+        "held" if all(e["unstable"] == 0 for e in ex) else "failed", "exact, k = 10 and 20: " + " and ".join(str(e["unstable"]) for e in ex) + f" of {ex[0]['n']}")
+    if d:
+        a, b = d["clean_equals_exact"], d["n"] - d["clean_equals_exact"]
+        if a == 0 or b == 0:
+            out["HN-P4"] = ("not scorable", f"a group is empty: {a} and {b} hops")
+        else:
+            ra, rb = d["unstable_when_clean_exact"] / a, d["unstable_when_clean_not_exact"] / b
+            out["HN-P4"] = ("held" if ra < rb else "failed",
+                            f"clean top 10 exact: {d['unstable_when_clean_exact']}/{a} ({pct(ra)}); otherwise {d['unstable_when_clean_not_exact']}/{b} ({pct(rb)})")
+    return out
+
+
 if __name__ == "__main__":
     res = {}
     a, b, c = load("re2_one_chunk.json"), load("re1_released.json"), load("re5_sample_attack.json")
@@ -303,7 +327,7 @@ if __name__ == "__main__":
     df = load("b1f_closed_pool.json")
     if df:
         res.update(b1f(df))
-    for name, fn in (("re6_chunk_size.json", re6), ("rr_reader_checks.json", rr), ("re2_engines.json", re2e), ("domain_votes.json", dv), ("kw2_long_keyword.json", kw2)):
+    for name, fn in (("re6_chunk_size.json", re6), ("rr_reader_checks.json", rr), ("re2_engines.json", re2e), ("domain_votes.json", dv), ("kw2_long_keyword.json", kw2), ("hn_hnsw.json", hn)):
         x = load(name)
         if x:
             res.update(fn(x))

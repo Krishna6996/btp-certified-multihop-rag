@@ -218,5 +218,21 @@
  "KW2-P3": {
   "status": "failed",
   "detail": "per source, highest share losing the correct answer at any length 13.6%"
+ },
+ "HN-P1": {
+  "status": "held",
+  "detail": "efSearch 100, k = 10: 2/600"
+ },
+ "HN-P2": {
+  "status": "held",
+  "detail": "k = 10: efSearch 16 99, efSearch 400 0 of 600"
+ },
+ "HN-P3": {
+  "status": "held",
+  "detail": "exact, k = 10 and 20: 0 and 0 of 600"
+ },
+ "HN-P4": {
+  "status": "held",
+  "detail": "clean top 10 exact: 1/557 (0.2%); otherwise 1/43 (2.3%)"
  }
 }

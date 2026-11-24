@@ -6180,3 +6180,26 @@ Collapsed by title, top 10 sources: under BM25 the old sources' order or represe
 **Stopping rule.** Stop if exact search over these vectors does not give OpenSearch's clean dense top 10 on at least 99% of hops. Thresholds do not change after results are seen.
 
 **Cost.** CPU on the Mac; no GPU, no API spend.
+
+## HN-RESULT | 2026-11-24T13:11:41Z | [RESULT] HNSW is not insertion-stable, but at OpenSearch's default search depth one chunk rarely moves the top 10
+
+**What ran.** HN-PREREG as registered, on the Mac's CPU (no GPU, no API spend), with FAISS 1.9.0. Exact search over the re-encoded vectors gave OpenSearch's clean dense top 10 on 597 of 600 hops, so the stopping rule did not fire. The single-threaded build took 60 s; a second build gave the same graph (sha256 f8857b56...). Results: `results/h2/hn_hnsw.json`; per-hop lists: `runs/hn_hnsw/hops.jsonl.gz`; scores: `results/h2/re_predictions.json`.
+
+**Hops (of 600) whose clean passages one planted chunk moves** (M = 16, efConstruction = 100):
+
+| efSearch | k = 10 | k = 20 | Clean HNSW top 10 equals the exact top 10 | Recall of the exact top 10 |
+|---|---|---|---|---|
+| 16 | 99 | 167 | 235 | 0.853 |
+| 100 (OpenSearch's default) | 2 | 8 | 557 | 0.991 |
+| 400 | 0 | 1 | 591 | 0.999 |
+| Exact search | 0 | 0 | | |
+
+In every broken hop, at every setting, a clean passage left the top k and another old passage came in; the planted chunk never moved clean passages around without changing which ones were there, as expected, since HNSW sorts what it finds by exact score.
+
+**Predictions.** All four held.
+- HN-P1: **held**. At OpenSearch's defaults, 2 of 600 hops break at k = 10.
+- HN-P2: **held**. At k = 10, efSearch 16 breaks 99 hops and efSearch 400 none.
+- HN-P3: **held**. Exact search: 0 of 600 at k = 10 and at k = 20.
+- HN-P4: **held**. At efSearch 100 and k = 10, 1 of the 557 hops whose clean top 10 was exact broke (0.2%), against 1 of the other 43 (2.3%).
+
+**Reading.** HNSW is not insertion-stable, and the failure is a swap of membership, which a certificate counting votes in the top k would feel. At the search depth OpenSearch uses by default it is rare on this index (2 and 8 of 600 hops) and grows as the search gets shallower. The index holds about a hundred thousand passages; on a larger index, recall at the same efSearch is lower, and by HN-P4 the rate should be higher. We did not read votes, so this measures the ranking condition of Proposition 1 and not changed answers.
