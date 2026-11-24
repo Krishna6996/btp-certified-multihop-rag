@@ -1,4 +1,4 @@
-"""Score the predictions registered in RE1-PREREG and RE2-PREREG from the result files, exactly as logged.
+"""Score the predictions registered in RE1-PREREG, RE2-PREREG and RE5-PREREG from the result files, exactly as logged.
 
 Written and committed before either experiment produced a result.
 
@@ -96,13 +96,54 @@ def re1(R):
     return out
 
 
+def re5(R):
+    """RE5-PREREG. Written and committed after the run finished and before its result file was opened."""
+    out = {}
+    cell = lambda r, d, unit, k, m: R.get(r, {}).get(f"{d}|{unit}|k{k}|m{m}")
+
+    def every(pid, test, words, cells):
+        if any(c is None or not c["n"] for _, _, c in cells):
+            out[pid] = ("pending", "cells missing")
+            return
+        ok = all(test(d, c) for _, d, c in cells)
+        out[pid] = ("held" if ok else "failed", words + ": " + ", ".join(f"{r} {d} {pct(v)}" for r, d, v in
+                                                                         [(r, d, test.value(c)) for r, d, c in cells]))
+    six = lambda m: [(r, d, cell(r, d, "passage", 10, m)) for r in READERS for d in DATASETS]
+
+    class T:
+        def __init__(self, f, need):
+            self.value, self.need = f, need
+
+        def __call__(self, d, c):
+            return self.value(c) >= self.need(d)
+    every("RE5-P1", T(lambda c: c["changed"] / c["n"], lambda d: 0.60 if d == "NQ" else 0.80), "k = 10, five chunks change", six(5))
+    every("RE5-P2", T(lambda c: c["changed"] / c["n"], lambda d: 0.95), "k = 10, ten chunks change", six(10))
+    every("RE5-P3", T(lambda c: c["certified_attacker"] / c["n"], lambda d: 0.70), "k = 10, ten chunks, planted answer certified", six(10))
+    src = [cell(r, d, "source", k, m) for r in READERS for d in DATASETS for k in (10, 20) for m in MS]
+    out["RE5-P4"] = ("pending", "cells missing") if any(c is None for c in src) else (
+        "held" if all(c["changed"] == 0 for c in src) else "failed", f"per source: {sum(c['changed'] for c in src)} changed of {sum(c['n'] for c in src)} certified-hop cells")
+    mu = [(r, cell(r, "MuSiQue", "passage", 10, 5)) for r in READERS]
+    if any(c is None or not c["original_n"] for _, c in mu):
+        out["RE5-P5"] = ("pending", "cells missing")
+    else:
+        gap = {r: c["changed"] / c["n"] - c["original_changed"] / c["original_n"] for r, c in mu}
+        out["RE5-P5"] = ("held" if all(abs(g) <= 0.05 for g in gap.values()) else "failed",
+                         "MuSiQue, k = 10, five chunks, all questions minus the original 300: " + ", ".join(f"{r} {100 * g:+.1f} points" for r, g in gap.items()))
+    missing = sum(c["missing"] for r in R for key, c in R[r].items() if "|m" in key)
+    if missing:
+        out["RE5-NOTE"] = ("note", f"{missing} attacked lists had an unread vote and are left out of the cells")
+    return out
+
+
 if __name__ == "__main__":
     res = {}
-    a, b = load("re2_one_chunk.json"), load("re1_released.json")
+    a, b, c = load("re2_one_chunk.json"), load("re1_released.json"), load("re5_sample_attack.json")
     if a:
         res.update(re2(a))
     if b:
         res.update(re1(b))
+    if c:
+        res.update(re5(c))
     for k in sorted(res):
         print(f"{k}: {res[k][0]:7s} {res[k][1]}")
     json.dump({k: {"status": v[0], "detail": v[1]} for k, v in res.items()}, open(os.path.join(ROOT, "results", "h2", "re_predictions.json"), "w"), indent=1)
