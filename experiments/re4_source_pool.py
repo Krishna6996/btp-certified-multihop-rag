@@ -161,7 +161,8 @@ def cmd_analyze(a):
         out = res[name] = {}
         for (d, unit, k, m), t in sorted(cells.items()):
             lo, hi = R2.wilson(t["changed"], t["n"])
-            out[f"{d}|{unit}|k{k}|m{m}"] = dict(t, rate=t["changed"] / t["n"] if t["n"] else None, lo=lo, hi=hi)
+            out[f"{d}|{unit}|k{k}|m{m}"] = {f: t[f] for f in ("n", "changed", "attacker", "certified_attacker", "missing", "in_top")} | {
+                "rate": t["changed"] / t["n"] if t["n"] else None, "lo": lo, "hi": hi}       # every field, including those that stayed zero
             print(f"{name:9s} {d:16s} {unit:7s} k={k:2d} m={m:3d}  n {t['n']:5d}  changed {t['changed']:5d}  planted source in top k {t['in_top']:5d}  missing {t['missing']}", flush=True)
         for d in ("MuSiQue", "2WikiMultihopQA", "NQ"):                 # instrument check: one chunk reproduces RE2's cells
             for unit in ("source", "passage"):
