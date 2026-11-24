@@ -54,5 +54,7 @@ RE4-P2 & The same reranker per passage, k = 10: ten chunks change at least 80\% 
 B1f-P1 & Closed paragraph pools, k = 10: fewer hops certified per passage than on the Wikipedia index, for each retriever and dataset & BM25 100 / 158, Contriever 89 / 151 & held & \texttt{bae36fb} \\
 B1f-P2 & Closed pools, k = 10: five template chunks change at least 70\% of certified hops in every cell & lowest 93.3\% & held & \texttt{bae36fb} \\
 B1f-P3 & Closed pools, one vote per source: no certified hop changes, either retriever, k = 5 and 10, either document type & 0 changes & held & \texttt{bae36fb} \\
+RR-P1 & A fresh greedy read with another batch size keeps at least 95\% of the hops certified per passage at k = 10, each open reader & Ministral 99.6\%, Qwen 99.5\% & held & \texttt{8881fa3} \\
+RR-P2 & A reader given the top 10 together is right more often than plurality over the isolated answers, each reader and dataset & 6.8 to 12.5 points higher & held & \texttt{8881fa3} \\
 \bottomrule
 \end{tabular}

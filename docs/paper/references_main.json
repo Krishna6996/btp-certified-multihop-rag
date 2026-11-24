@@ -417,7 +417,7 @@
  },
  {
   "key": "lethaldose",
-  "short": "Wang et al., 2022",
+  "short": "Wang et al., 2022a",
   "authors": "W. Wang, A. Levine, S. Feizi",
   "year": 2022,
   "title": "Lethal Dose Conjecture on Data Poisoning",
@@ -509,5 +509,231 @@
   "title": "ms-marco-MiniLM-L6-v2 (model card)",
   "venue": "Hugging Face",
   "url": "https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2"
+ },
+ {
+  "key": "levine2020",
+  "short": "Levine and Feizi, 2020",
+  "authors": "A. Levine, S. Feizi",
+  "year": 2020,
+  "title": "(De)Randomized Smoothing for Certifiable Defense against Patch Attacks",
+  "venue": "Advances in Neural Information Processing Systems 33 (NeurIPS)",
+  "url": "https://proceedings.neurips.cc/paper_files/paper/2020/hash/47ce0875420b2dbacfc5535f94e68433-Abstract.html",
+  "pages": "6465-6475"
+ },
+ {
+  "key": "dpa",
+  "short": "Levine and Feizi, 2021",
+  "authors": "A. Levine, S. Feizi",
+  "year": 2021,
+  "title": "Deep Partition Aggregation: Provable Defenses against General Poisoning Attacks",
+  "venue": "International Conference on Learning Representations (ICLR)",
+  "url": "https://openreview.net/forum?id=YUGG2tFuPM"
+ },
+ {
+  "key": "bagging",
+  "short": "Jia et al., 2021",
+  "authors": "J. Jia, X. Cao, N. Z. Gong",
+  "year": 2021,
+  "title": "Intrinsic Certified Robustness of Bagging against Data Poisoning Attacks",
+  "venue": "Proceedings of the AAAI Conference on Artificial Intelligence 35(9)",
+  "url": "https://doi.org/10.1609/aaai.v35i9.16971",
+  "pages": "7961-7969"
+ },
+ {
+  "key": "zhong",
+  "short": "Zhong et al., 2023",
+  "authors": "Z. Zhong, Z. Huang, A. Wettig, D. Chen",
+  "year": 2023,
+  "title": "Poisoning Retrieval Corpora by Injecting Adversarial Passages",
+  "venue": "EMNLP",
+  "url": "https://aclanthology.org/2023.emnlp-main.849/",
+  "pages": "13764-13775"
+ },
+ {
+  "key": "jamming",
+  "short": "Shafran et al., 2025",
+  "authors": "A. Shafran, R. Schuster, V. Shmatikov",
+  "year": 2025,
+  "title": "Machine Against the RAG: Jamming Retrieval-Augmented Generation with Blocker Documents",
+  "venue": "34th USENIX Security Symposium (USENIX Security 25)",
+  "url": "https://www.usenix.org/conference/usenixsecurity25/presentation/shafran",
+  "pages": "3787-3806"
+ },
+ {
+  "key": "webspam",
+  "short": "Gyöngyi and Garcia-Molina, 2005",
+  "authors": "Z. Gyöngyi, H. Garcia-Molina",
+  "year": 2005,
+  "title": "Web Spam Taxonomy",
+  "venue": "First International Workshop on Adversarial Information Retrieval on the Web (AIRWeb), at WWW 2005, Chiba, Japan",
+  "url": "https://airweb.cse.lehigh.edu/2005/gyongyi.pdf"
+ },
+ {
+  "key": "trustrag",
+  "short": "Zhou et al., 2025",
+  "authors": "H. Zhou, K.-H. Lee, Z. Zhan, Z. Li, Y. Chen, Z. Wang, H. Haddadi, E. Yilmaz",
+  "year": 2025,
+  "title": "TrustRAG: Enhancing Robustness and Trustworthiness in Retrieval-Augmented Generation",
+  "venue": "arXiv preprint",
+  "url": "https://arxiv.org/abs/2501.00879"
+ },
+ {
+  "key": "foxshaw",
+  "short": "Fox and Shaw, 1994",
+  "authors": "E. A. Fox, J. A. Shaw",
+  "year": 1994,
+  "title": "Combination of Multiple Searches",
+  "venue": "The Second Text REtrieval Conference (TREC-2), NIST Special Publication 500-215",
+  "url": "https://doi.org/10.6028/NIST.SP.500-215.vt",
+  "pages": "243-252"
+ },
+ {
+  "key": "montague",
+  "short": "Montague and Aslam, 2001",
+  "authors": "M. Montague, J. A. Aslam",
+  "year": 2001,
+  "title": "Relevance Score Normalization for Metasearch",
+  "venue": "Proceedings of the Tenth International Conference on Information and Knowledge Management (CIKM)",
+  "url": "https://doi.org/10.1145/502585.502657",
+  "pages": "427-433"
+ },
+ {
+  "key": "fagin",
+  "short": "Fagin et al., 2003",
+  "authors": "R. Fagin, A. Lotem, M. Naor",
+  "year": 2003,
+  "title": "Optimal Aggregation Algorithms for Middleware",
+  "venue": "Journal of Computer and System Sciences 66(4)",
+  "url": "https://doi.org/10.1016/S0022-0000(03)00026-6",
+  "pages": "614-656"
+ },
+ {
+  "key": "callan",
+  "short": "Callan, 1994",
+  "authors": "J. P. Callan",
+  "year": 1994,
+  "title": "Passage-Level Evidence in Document Retrieval",
+  "venue": "SIGIR '94, Springer London",
+  "url": "https://doi.org/10.1007/978-1-4471-2099-5_31",
+  "pages": "302-310"
+ },
+ {
+  "key": "maxp",
+  "short": "Dai and Callan, 2019",
+  "authors": "Z. Dai, J. Callan",
+  "year": 2019,
+  "title": "Deeper Text Understanding for IR with Contextual Neural Language Modeling",
+  "venue": "Proceedings of the 42nd International ACM SIGIR Conference on Research and Development in Information Retrieval",
+  "url": "https://doi.org/10.1145/3331184.3331303",
+  "pages": "985-988"
+ },
+ {
+  "key": "truthfinder",
+  "short": "Yin et al., 2008",
+  "authors": "X. Yin, J. Han, P. S. Yu",
+  "year": 2008,
+  "title": "Truth Discovery with Multiple Conflicting Information Providers on the Web",
+  "venue": "IEEE Transactions on Knowledge and Data Engineering 20(6)",
+  "url": "https://doi.org/10.1109/TKDE.2007.190745",
+  "pages": "796-808"
+ },
+ {
+  "key": "mmr",
+  "short": "Carbonell and Goldstein, 1998",
+  "authors": "J. Carbonell, J. Goldstein",
+  "year": 1998,
+  "title": "The Use of MMR, Diversity-Based Reranking for Reordering Documents and Producing Summaries",
+  "venue": "Proceedings of the 21st Annual International ACM SIGIR Conference on Research and Development in Information Retrieval",
+  "url": "https://doi.org/10.1145/290941.291025",
+  "pages": "335-336"
+ },
+ {
+  "key": "broder",
+  "short": "Broder, 1997",
+  "authors": "A. Z. Broder",
+  "year": 1997,
+  "title": "On the Resemblance and Containment of Documents",
+  "venue": "Proceedings. Compression and Complexity of SEQUENCES 1997, IEEE Computer Society",
+  "url": "https://doi.org/10.1109/SEQUEN.1997.666900",
+  "pages": "21-29"
+ },
+ {
+  "key": "hnsw",
+  "short": "Malkov and Yashunin, 2020",
+  "authors": "Y. A. Malkov, D. A. Yashunin",
+  "year": 2020,
+  "title": "Efficient and Robust Approximate Nearest Neighbor Search Using Hierarchical Navigable Small World Graphs",
+  "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence 42(4)",
+  "url": "https://doi.org/10.1109/TPAMI.2018.2889473",
+  "pages": "824-836"
+ },
+ {
+  "key": "rankgpt",
+  "short": "Sun et al., 2023",
+  "authors": "W. Sun, L. Yan, X. Ma, S. Wang, P. Ren, Z. Chen, D. Yin, Z. Ren",
+  "year": 2023,
+  "title": "Is ChatGPT Good at Search? Investigating Large Language Models as Re-Ranking Agents",
+  "venue": "EMNLP",
+  "url": "https://aclanthology.org/2023.emnlp-main.923/",
+  "pages": "14918-14937"
+ },
+ {
+  "key": "ircot",
+  "short": "Trivedi et al., 2023",
+  "authors": "H. Trivedi, N. Balasubramanian, T. Khot, A. Sabharwal",
+  "year": 2023,
+  "title": "Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions",
+  "venue": "ACL",
+  "url": "https://aclanthology.org/2023.acl-long.557/",
+  "pages": "10014-10037"
+ },
+ {
+  "key": "selfask",
+  "short": "Press et al., 2023",
+  "authors": "O. Press, M. Zhang, S. Min, L. Schmidt, N. A. Smith, M. Lewis",
+  "year": 2023,
+  "title": "Measuring and Narrowing the Compositionality Gap in Language Models",
+  "venue": "Findings of EMNLP",
+  "url": "https://aclanthology.org/2023.findings-emnlp.378/",
+  "pages": "5687-5711"
+ },
+ {
+  "key": "finiteagg",
+  "short": "Wang et al., 2022b",
+  "authors": "W. Wang, A. J. Levine, S. Feizi",
+  "year": 2022,
+  "title": "Improved Certified Defenses against Data Poisoning with (Deterministic) Finite Aggregation",
+  "venue": "Proceedings of the 39th International Conference on Machine Learning (ICML), PMLR 162",
+  "url": "https://proceedings.mlr.press/v162/wang22m.html",
+  "pages": "22769-22783"
+ },
+ {
+  "key": "arrow",
+  "short": "Arrow, 1951",
+  "authors": "K. J. Arrow",
+  "year": 1951,
+  "title": "Social Choice and Individual Values",
+  "venue": "Cowles Commission Monograph No. 12, John Wiley & Sons",
+  "url": "https://cowles.yale.edu/research/cfm-121-social-choice-and-individual-values-1st-ed"
+ },
+ {
+  "key": "weller",
+  "short": "Weller et al., 2024",
+  "authors": "O. Weller, A. Khan, N. Weir, D. Lawrie, B. Van Durme",
+  "year": 2024,
+  "title": "Defending Against Disinformation Attacks in Open-Domain Question Answering",
+  "venue": "EACL (Volume 2: Short Papers)",
+  "url": "https://aclanthology.org/2024.eacl-short.35/",
+  "pages": "402-417"
+ },
+ {
+  "key": "pan",
+  "short": "Pan et al., 2023",
+  "authors": "Y. Pan, L. Pan, W. Chen, P. Nakov, M.-Y. Kan, W. Y. Wang",
+  "year": 2023,
+  "title": "On the Risk of Misinformation Pollution with Large Language Models",
+  "venue": "Findings of EMNLP",
+  "url": "https://aclanthology.org/2023.findings-emnlp.97/",
+  "pages": "1389-1403"
  }
 ]

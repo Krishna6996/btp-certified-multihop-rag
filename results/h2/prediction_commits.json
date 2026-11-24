@@ -870,5 +870,21 @@
   "result_entry": "B1f-RESULT",
   "result_commit": "42a1c92",
   "committed_before_result": true
+ },
+ "RR-P1": {
+  "entry": "RR-PREREG",
+  "commit": "8881fa3",
+  "date": "2026-11-24",
+  "result_entry": "RR-RESULT",
+  "result_commit": "5e9e441",
+  "committed_before_result": true
+ },
+ "RR-P2": {
+  "entry": "RR-PREREG",
+  "commit": "8881fa3",
+  "date": "2026-11-24",
+  "result_entry": "RR-RESULT",
+  "result_commit": "5e9e441",
+  "committed_before_result": true
  }
 }

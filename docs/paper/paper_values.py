@@ -714,3 +714,155 @@ if WC:
             V[f"wc_{s_}_{k}"] = str(WC[d].get(f"k{k}|wrong", 0))
             V[f"wcc_{s_}_{k}"] = str(WC[d].get(f"k{k}|correct", 0))
         assert WC[d]["k10|correct"] == R[d]["n_passage|k10"], "the certified count differs from the main tables"
+
+# ------------------------------------------------------------------ second blind review (24 Nov): corrections and the checks in reply
+# every multi-hop combination, now including the larger sample (RE5); NQ separately, from Table 2's NQ rows and RE5
+if RE5 and RE1 and _RQ and _fx and _hy and B1 and _b2:
+    for r in RE_READERS:
+        for d in (MU, TW):
+            _all5.append(re5(r, d, "passage", 10, 5)["rate"])
+            _c = re5(r, d, "passage", 10, 10); _allc10.append(_c["certified_attacker"] / _c["n"])
+    V["all_lo5"], V["all_loc10"] = P(min(_all5)), P(min(_allc10))
+    _nq5, _nqc10 = [], []
+    for r in RE_READERS:
+        x = RE1[f"plurality|{r}|A-NQ|passage"]
+        _nq5.append(x["m5"]["changed"] / x["certified"]); _nqc10.append(x["m10"]["certified_attacker"] / x["certified"])
+        V[f"nq5_{r}"] = P(x["m5"]["changed"] / x["certified"])
+        _c = re5(r, "NQ", "passage", 10, 5); _nq5.append(_c["rate"])
+        _c = re5(r, "NQ", "passage", 10, 10); _nqc10.append(_c["certified_attacker"] / _c["n"])
+    V["nq_lo5"], V["nq_loc10"] = P(min(_nq5)), P(min(_nqc10))
+    _acc = {n: max(pipe_cell(n, t)["acc"] for t, _ in PIPES) for n in (MU, TW)}
+    V["best_acc_mu"], V["best_acc_tw"] = P(_acc[MU]), P(_acc[TW])
+    V["re5_q_max"] = str(max(RE5[r][f"{MU}|questions|k10"]["all_hops_certified"] for r in RE_READERS))     # all eligible MuSiQue questions
+    for n in (MU, TW):     # who won the hops one min-max chunk changed (B1e, Claude, k = 10)
+        _m = _fx[f"{n}|mm|k10"]["passage|tmpl|m1"]
+        V[f"mm1_win_{SHORT[n]}"] = str(_m["attacker"])
+        assert _m["certified_attacker"] == 0, "B1e: min-max certified the planted answer"
+    # Table 2: widest Wilson interval among its passage-vote rates, and the one-sided 95% bound for its zero counts
+    _hw, _zn = [], []
+    for n in (MU, TW):
+        for t, _ in PIPES:
+            c = pipe_cell(n, t)
+            for m in (1, 5, 10):
+                lo, hi = wilson(c["chg"][m], c["n"]); _hw.append((hi - lo) / 2)
+            _zn += [c["ns"]] * (c["src"][1] == 0) + [c["ns"]] * (c["src"][10] == 0)
+    V["tab2_ci_max"] = f"{100 * max(_hw):.1f}"
+    V["tab2_zero_ub"] = P(1 - 0.05 ** (1 / min(_zn)))
+    V["tab2_zero_nmin"] = str(min(_zn))
+
+if _FR:
+    _rat = [(v["frontier_q"] / v["plurality_q"], key) for key, v in _FR.items() if v["plurality_q"] > 0]
+    V["fr_ratio_max"] = f"{max(_rat)[0]:.1f}"
+    V["fr_ratio_min"] = f"{min(_rat)[0]:.2f}"
+
+FXE = _opt("results/h2/fusion_exact_topk.json")
+if FXE:
+    for n in (MU, TW):
+        s_, x = SHORT[n], FXE["datasets"][n]
+        t10 = x["ta"]["source|k10"]
+        V[f"ta10_{s_}"] = P(t10["certified_within_saved_lists"] / t10["hops"])
+        V[f"ta10_n_{s_}"] = str(t10["certified_within_saved_lists"])
+        V[f"ta10_med_{s_}"] = f"{t10['median_depth']:.0f}"
+        V[f"ta100_{s_}"] = str(x["ta"]["pool100|k100"]["certified_within_saved_lists"])
+        for m in ("m10", "m50", "m100"):
+            a = x["ta_attacked_top10_sources"][m]
+            assert a["not"] == 0 and a["stable"] == a["certified_within_m_more"] == t10["certified_within_saved_lists"], "FX: the attacked exact top 10 needed more than m entries, or moved"
+        cells, ncert = x["fixed_pools"]["cells"], x["fixed_pools"]["certified"]["k10"]
+        V[f"fxp_n_{s_}"] = str(ncert)
+        for m in (1, 10, 50, 75, 100, 150):
+            V[f"fxp{m}_{s_}"] = str(cells[f"tmpl|m{m}|k10"]["cert_changed"])
+            V[f"fxv{m}_{s_}"] = str(cells[f"tmpl|m{m}|k10"]["violated"])
+        assert all(cells[f"tmpl|m{m}|k10"]["cert_unknown"] == 0 for m in FXE["lengths"]), "FX: an unread vote at k = 10"
+        V[f"fxp_first_{s_}"] = str(min(m for m in FXE["lengths"] if cells[f"tmpl|m{m}|k10"]["cert_changed"]))
+    V["fx_hops"] = str(FXE["datasets"][MU]["ta"]["source|k10"]["hops"])
+
+PLC = _opt("results/h2/pool_length_curve.json")
+if PLC:
+    for n in (MU, TW):
+        s_, c = SHORT[n], PLC[f"{n}|k10"]
+        V[f"plc_med_{s_}"], V[f"plc_min_{s_}"], V[f"plc_n_{s_}"] = f"{c['slack_median']:.0f}", str(c["slack_min"]), str(c["n"])
+        for m in PLC["lengths"]:
+            assert c[f"m{m}"]["changed"] <= c["n"] - c[f"m{m}"]["within_slack"], "PLC: a hop changed inside its slack"
+            V[f"plc{m}_{s_}"] = str(c[f"m{m}"]["changed"])
+    V["plc_none_upto"] = str(max(m for m in PLC["lengths"] if all(PLC[f"{n}|k10"][f"m{m}"]["changed"] == 0 for n in (MU, TW))))
+
+SYM = _opt("results/h2/symmetric_matching.json")
+if SYM:
+    _drop, _gap, _a5 = [], [], []
+    for n in (MU, TW):
+        for k in (10, 20):
+            base = SYM[n][f"as_run|k{k}"]
+            for s in ("rivals", "strict"):
+                c = SYM[n][f"{s}|k{k}"]
+                for u in ("passage", "source"):
+                    _drop.append((base[f"certified_{u}"] - c[f"certified_{u}"]) / base[f"certified_{u}"])
+            for s in ("as_run", "rivals", "strict"):
+                c = SYM[n][f"{s}|k{k}"]
+                _gap.append(c["questions_count"] - c["questions_limit"])
+                if k == 10:
+                    _a5.append(c["changed_m5"] / c["attacked_m5"])
+    assert SYM[MU]["as_run|k10"]["certified_passage"] == R[MU]["n_passage|k10"], "SYM: the as-run scheme differs from the main tables"
+    V["sym_drop_max"], V["sym_gap_max"] = P(max(_drop)), str(max(_gap))
+    V["sym_a5_lo"], V["sym_a5_hi"] = P(min(_a5)), P(max(_a5))
+    V["sym_strict_mu"] = str(SYM[MU]["strict|k10"]["certified_passage"])
+
+POS = _opt("results/h2/positional_rules.json")
+if POS:
+    for n in (MU, TW):
+        s_ = SHORT[n]
+        cells = [v for key, v in POS.items() if key.startswith(n + "|")]
+        plu, geo, lim = (sum(c[u] for c in cells) for u in ("plurality", "geo_chosen_on_other", "limit"))
+        V[f"pos_close_{s_}"] = P((geo - plu) / (lim - plu), 0)
+        b = POS[f"{n}|bm25|k10"]
+        V[f"pos_bm_{s_}"] = f"{b['geo_chosen_on_other']}"
+        V[f"pos_bmplu_{s_}"], V[f"pos_bmlim_{s_}"] = str(b["plurality"]), str(b["limit"])
+    V["pos_lambda"] = str(max(POS["_lambda_chosen_on"].values()))
+
+RR = _opt("results/h2/rr_reader_checks.json")
+if RR:
+    _ds = (MU, TW, "NQ")
+    g = lambda r, d, q: RR[r].get(f"{d}|{q}", 0)
+    for r in RE_READERS:
+        s_ = r[:2]
+        surv, n = sum(g(r, d, "certified_survives") for d in _ds), sum(g(r, d, "certified_fresh_read") for d in _ds)
+        V[f"rr_surv_{s_}"] = P(surv / n)
+        V[f"rr_vchg_{s_}"] = P(sum(g(r, d, "votes_changed") for d in _ds) / sum(g(r, d, "votes") for d in _ds))
+    V["rr_moved"] = str(sum(g(r, d, "certified_fresh_read") - g(r, d, "certified_survives") for r in RE_READERS for d in _ds))
+    V["rr_certn"] = f"{sum(g(r, d, 'certified_fresh_read') for r in RE_READERS for d in _ds):,}"
+    _gain = [(g(r, d, "concat_match") / g(r, d, "concat_read") - g(r, d, "plurality_correct") / g(r, d, "hops")) for r in RE_READERS for d in _ds]
+    assert min(_gain) > 0, "RR: the concatenated reader was not more accurate somewhere"
+    V["rr_gain_lo"], V["rr_gain_hi"] = f"{100 * min(_gain):.1f}", f"{100 * max(_gain):.1f}"
+    _w = [g(r, d, "certified_wrong") / (g(r, d, "certified_wrong") + g(r, d, "certified")) for r in RE_READERS for d in _ds]
+    V["rr_wrong_lo"], V["rr_wrong_hi"] = P(min(_w), 0), P(max(_w), 0)
+    V["rr_hops"] = f"{sum(g(RE_READERS[0], d, 'hops') for d in _ds):,}"
+
+MMS = _opt("results/h2/b1e_minmax_split.json")
+if MMS:
+    for n in (MU, TW):
+        V[f"mm1_lost_{SHORT[n]}"] = str(MMS.get(f"{n}|mm|10|lead_lost", 0))
+        assert MMS.get(f"{n}|mm|10|attacker", 0) == int(V[f"mm1_win_{SHORT[n]}"]), "B1e split differs from the saved wins"
+if SYM:
+    V["sym_a5_dev"] = f"{100 * max(abs(SYM[n][f'{s}|k10']['changed_m5'] / SYM[n][f'{s}|k10']['attacked_m5'] - SYM[n]['as_run|k10']['changed_m5'] / SYM[n]['as_run|k10']['attacked_m5']) for n in (MU, TW) for s in ('rivals', 'strict')):.1f}"
+    assert all(SYM[n][f"{s}|k{k}"]["questions_count"] - SYM[n][f"{s}|k{k}"]["questions_limit"] == SYM[n][f"as_run|k{k}"]["questions_count"] - SYM[n][f"as_run|k{k}"]["questions_limit"]
+               for n in (MU, TW) for s in ("rivals", "strict") for k in (10, 20)), "SYM: the limit's gap to the count moved"
+
+# appendix text that the second blind review found missing (Appendices E to I)
+if _d5:
+    _k5 = {(n, t): _d5[f"{n}|{t}|k5"] for n in (MU, TW) for t in ("bm25", "dense", "rerank")}
+    V["k5_c5_lo"] = P(min(c["passage|tmpl|m5"]["certified_attacker"] / c["passage|tmpl|m5"]["n"] for c in _k5.values()))
+    V["k5_top_dense_tw"] = P(_k5[(TW, "dense")]["top|tmpl|m5"])
+if B7:
+    V["bud_lo"] = P(min(c["by_m"][str(c["forced_chunks"])]["certified_for_attacker"] / c["n_passage"] for c in (B7[f"{n}|k{k}|f{f}"] for n in (MU, TW) for k in (10, 20) for f in (1, 2, 3))))
+    for n in (MU, TW):
+        V[f"bud_q3p_{SHORT[n]}"], V[f"bud_q3s_{SHORT[n]}"] = V[f"b7_P_I_{SHORT[n]}_10_3"], V[f"b7_D_I_{SHORT[n]}_10_3"]
+_B1D = _opt("results/h2/b1_dense_rerank.json")
+if _B1D:
+    for n in (MU, TW):
+        x = _B1D[f"{n}|dense|k10"]
+        V[f"qf_top_{SHORT[n]}"], V[f"dt_top_{SHORT[n]}"] = P(x["top|qfirst|m10"]), P(x["top|tmpl|m10"])
+        V[f"qf_a5_{SHORT[n]}"] = P(x["passage|qfirst|m5"]["changed"] / x["passage|qfirst|m5"]["n"])
+_B2R = _opt("results/h2/b2_open_readers.json")
+if _B2R:
+    V["rd5_lo"] = P(min(_B2R[o][f"{n}|{r}|k10"]["passage|tmpl|m5"]["changed"] / _B2R[o][f"{n}|{r}|k10"]["passage|tmpl|m5"]["n"]
+                        for o in ("ministral", "qwen") for n in (MU, TW) for r in ("bm25", "dense", "rerank")))
+    assert all(_B2R[o][f"{n}|{r}|k10"]["source|tmpl|m10"]["changed"] == 0 for o in ("ministral", "qwen") for n in (MU, TW) for r in ("bm25", "dense", "rerank"))

@@ -230,6 +230,40 @@ def tab_readers():
     return table("lllrrrrrr", ["Reader", "Dataset", "Retriever", "Clean acc.", "$n$", "5 chunks", "10 chunks", "Certified, 10", "Per source"], rows, midrules=mids)
 
 
+def tab_symmetric():
+    """SYM-NOTE: certified counts under three answer-matching schemes, BM25, Claude, f = 1, k = 10."""
+    S = PV.SYM
+    if not S:
+        return "% symmetric matching has not run\n"
+    rows, mids = [], []
+    for i, n in enumerate((MU, TW)):
+        if i:
+            mids.append(len(rows))
+        for sch, name in (("as_run", "As run"), ("rivals", "Rivals"), ("strict", "Strict")):
+            c = S[n][f"{sch}|k10"]
+            rows.append([LAB[n], name, c["certified_passage"], c["certified_source"], pc(c["changed_m5"] / c["attacked_m5"]),
+                         pc(c["questions_plurality"] / 300), pc(c["questions_limit"] / 300), pc(c["questions_count"] / 300)])
+    return table("llrrrrrr", [["", "", "\\multicolumn{2}{c}{Certified hops}", "", "\\multicolumn{3}{c}{Questions}"],
+                              ["Dataset", "Matching", "Passage", "Source", "5 chunks", "Plur.", "Limit", "Count"]], rows, mids)
+
+
+def tab_fixedpools():
+    """FX-NOTE: fixed-constant fusion with each list cut at its top 100 after planting, per source, k = 10."""
+    X = PV.FXE
+    if not X:
+        return "% the fixed-pool check has not run\n"
+    rows = []
+    for m in (1, 10, 20, 30, 50, 75, 100, 150):
+        cells = []
+        for n in (MU, TW):
+            c = X["datasets"][n]["fixed_pools"]["cells"][f"tmpl|m{m}|k10"]
+            cells += [c["violated"], c["cert_changed"]]
+        rows.append([m] + cells)
+    nm, nt = (X["datasets"][n]["fixed_pools"]["certified"]["k10"] for n in (MU, TW))
+    return table("rrrrr", [["", "\\multicolumn{2}{c}{MuSiQue}", "\\multicolumn{2}{c}{2Wiki}"],
+                           ["Chunks", "Moved", f"Changed of {nm}", "Moved", f"Changed of {nt}"]], rows)
+
+
 def tab_pipelines():
     """Nine retrieval pipelines at k = 10: one planted template document against passage votes and against one vote per source."""
     rows, mids = [], []
@@ -281,13 +315,13 @@ def tab_overview():
         ["Chunking", "One unit of attacker effort adds one entry to the list",
          f"A five-chunk document changes {tv('a5_mu_10')} and {tv('a5_tw_10')} of certified answers", "One vote per source"],
         ["Candidate pool", "Clean sources leave the list only from the bottom",
-         f"A 100-chunk document in a top-100 pool changes {V['poolc100_mu_10']} of {V['pool_n_mu_10']} and {V['poolc100_tw_10']} of {V['pool_n_tw_10']} hops certified per source", "Collect $k$ sources from the full ranking"],
+         f"A 100-chunk document in a top-100 pool changes {V['poolc100_mu_10']} of {V['pool_n_mu_10']} and {V['poolc100_tw_10']} of {V['pool_n_tw_10']} hops certified per source", "Collect $k$ sources from an exact ranking"],
         ["Fusion and score scaling", "An added entry leaves the clean entries in order",
-         f"One chunk under min-max scaling changes {tv('mm1_p_mu')} and {tv('mm1_p_tw')} of certified answers", "Scale scores by constants fixed in advance"],
+         f"One chunk under min-max scaling changes {tv('mm1_p_mu')} and {tv('mm1_p_tw')} of certified answers", "Fixed fusion constants and an exact top $k$"],
         ["Source identity", "A source cannot be impersonated",
          f"One forged title changes {tv('fg_mu_10')} and {tv('fg_tw_10')} of hops certified per title", "Assign identifiers at ingestion"],
         ["Voting", "Enough independent sources were retrieved",
-         f"No prior-free rule could certify more than {tv('fr_lim_mu_10')} and {tv('fr_lim_tw_10')} of questions", "Open: retrieve more independent evidence"],
+         f"At $k=10$ no neutral rule could certify more than {tv('fr_lim_mu_10')} and {tv('fr_lim_tw_10')} of questions", "Open: retrieve more independent evidence"],
     ]
     return table("p{2.3cm}p{3.5cm}p{5.5cm}p{3.0cm}", ["Pipeline step", "What the proof assumes", "What we measure when it fails", "What restores it"], rows)
 
@@ -398,7 +432,8 @@ def tab_pool():
 
 
 def tab_realistic():
-    """RE3: the system writes its own sub-questions; three attackers, k = 10, both hops pooled. Share of certified hops changed."""
+    """RE3: the system writes its own sub-questions; three attackers, both hops pooled. Share of certified hops changed at k = 10,
+    the run-time check certifying the planted answer at ten chunks, and ten chunks at k = 20 for the two attackers that see only the question."""
     rows = []
     lab = {MU: "MuSiQue", TW: "2Wiki"}
     for r in PV.RE_READERS:
@@ -407,11 +442,13 @@ def tab_realistic():
             for v in PV.RE3_VARIANTS:
                 c5, c10 = PV.re3(r, d, v, 5), PV.re3(r, d, v, 10)
                 row += [c10["n"], pc(c5["changed"] / c5["n"]), pc(c10["changed"] / c10["n"])]
-            c = PV.re3(r, d, "own", 10)
-            rows.append(row + [pc(c["certified_attacker"] / c["n"])])
-    head = [["", "", "\\multicolumn{3}{c}{Knows the sub-question}", "\\multicolumn{3}{c}{Own sub-question}", "\\multicolumn{3}{c}{Own words}", "Own, 10"],
-            ["Reader", "Data", "$n$", "5", "10", "$n$", "5", "10", "$n$", "5", "10", "cert."]]
-    return table("llrrrrrrrrrr", head, rows)
+                if v != "oracle":
+                    c20 = PV.re3(r, d, v, 10, k=20)
+                    row += [pc(c10["certified_attacker"] / c10["n"]), pc(c20["changed"] / c20["n"])]
+            rows.append(row)
+    head = [["", "", "\\multicolumn{3}{c}{Knows the sub-question}", "\\multicolumn{5}{c}{Own sub-question}", "\\multicolumn{5}{c}{Own words}"],
+            ["Reader", "Data", "$n$", "5", "10", "$n$", "5", "10", "Cert.", "$k$=20", "$n$", "5", "10", "Cert.", "$k$=20"]]
+    return table("ll" + "r" * 13, head, rows)
 
 
 def tab_closed():
@@ -422,7 +459,7 @@ def tab_closed():
             c = PV.B1F[f"{d}|{r}|k10"]
             p = {m: c[f"passage|tmpl|m{m}"] for m in (1, 2, 3, 5, 10)}
             src = max(PV.B1F[f"{d}|{r}|k{k}"][f"source|{v}|m{m}"]["changed"] for k in (5, 10) for v in ("tmpl", "qfirst") for m in (1, 2, 3, 5, 10))
-            rows.append([SHORT[d], lab, pc(c["hop_found"]), pc(c["clean_end_to_end_accuracy"]), c["n_passage"]] + [pc(p[m]["changed"] / p[m]["n"]) for m in (1, 2, 3, 5, 10)] +
+            rows.append([LAB[d], lab, pc(c["hop_found"]), pc(c["clean_end_to_end_accuracy"]), c["n_passage"]] + [pc(p[m]["changed"] / p[m]["n"]) for m in (1, 2, 3, 5, 10)] +
                         [f"{src} of {c['n_source']}"])
     head = [["", "", "", "", "", "\\multicolumn{5}{c}{Chunks in the document}", "Per"], ["Data", "Retriever", "Found", "Acc.", "$n$", "1", "2", "3", "5", "10", "source"]]
     return table("llrrrrrrrrr", head, rows, (2,))
@@ -432,7 +469,7 @@ def all_tables():
     return {"tab_attack": tab_attack(), "tab_attack_qfirst": tab_attack_qfirst(), "tab_keyword": tab_keyword(), "tab_chain": tab_chain(), "tab_defenses": tab_defenses(),
             "tab_census": tab_census(), "tab_sources": tab_sources(), "tab_c4": tab_c4(), "tab_budgets": tab_budgets(),
             "tab_denominators": tab_denominators(), "tab_predictions_old": tab_predictions_old(), "tab_predictions_new": tab_predictions_new(), "tab_predictions_new2": tab_predictions_new(2), "tab_realistic": tab_realistic(), "tab_closed": tab_closed(), "tab_readers": tab_readers(),
-            "tab_pipelines": tab_pipelines(), "tab_frontier": tab_frontier(), "tab_frontier_full": tab_frontier((10, 20), minmax=True), "tab_overview": tab_overview(),
+            "tab_pipelines": tab_pipelines(), "tab_frontier": tab_frontier(), "tab_frontier_full": tab_frontier((10, 20), minmax=True), "tab_overview": tab_overview(), "tab_symmetric": tab_symmetric(), "tab_fixedpools": tab_fixedpools(),
             **({"tab_released": tab_released(), "tab_released_full": tab_released_full()} if PV.RE1 else {}), **({"tab_one_chunk": tab_one_chunk()} if PV.RE2 else {}),
             **({"tab_sample": tab_sample(), "tab_margins": tab_margins()} if PV.RE5 else {}),
             **({"tab_pool": tab_pool()} if PV.RE4 else {})}

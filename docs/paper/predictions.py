@@ -231,6 +231,16 @@ def _re_predictions():
                   f"BM25 {n10('bm25', MU)} / {n10('bm25', TW)}, Contriever {n10('dense', MU)} / {n10('dense', TW)}"),
                  ("B1f-P2", "Closed pools, k = 10: five template chunks change at least 70% of certified hops in every cell", f"lowest {P(min(c['changed'] / c['n'] for c in c5))}"),
                  ("B1f-P3", "Closed pools, one vote per source: no certified hop changes, either retriever, k = 5 and 10, either document type", f"{srcb} changes")]
+    RRJ = J("results/h2/rr_reader_checks.json")
+    if RRJ:
+        ds = (MU, TW, "NQ")
+        g = lambda r, d, q: RRJ[r].get(f"{d}|{q}", 0)
+        surv = lambda r: P(sum(g(r, d, "certified_survives") for d in ds) / sum(g(r, d, "certified_fresh_read") for d in ds))
+        gain = [100 * (g(r, d, "concat_match") / g(r, d, "concat_read") - g(r, d, "plurality_correct") / g(r, d, "hops")) for r in rd for d in ds]
+        rows += [("RR-P1", "A fresh greedy read with another batch size keeps at least 95% of the hops certified per passage at k = 10, each open reader",
+                  f"Ministral {surv('ministral')}, Qwen {surv('qwen')}"),
+                 ("RR-P2", "A reader given the top 10 together is right more often than plurality over the isolated answers, each reader and dataset",
+                  f"{min(gain):.1f} to {max(gain):.1f} points higher")]
     out = []
     for i, text, outcome in rows:
         assert S[i]["status"] in ("held", "failed"), f"{i} is not scored"

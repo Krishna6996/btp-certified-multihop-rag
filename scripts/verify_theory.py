@@ -437,6 +437,30 @@ def run_edit_checks():
     return bad
 
 
+def run_closed_labels():
+    """T8. With a closed answer set (no label outside the list), Theorem 2's condition still matches the ground truth,
+    but the evidence count of Corollary 3 can fail; P = (a, b, b) at f = 1, k = 4 is the second blind review's example."""
+    bad, floor_fails = 0, 0
+    for f in (1, 2):
+        for k in range(2 * f, 7):
+            for used in (['a', 'b'], ['a', 'b', 'c']):
+                if len(used) == 3 and k > 5:
+                    continue
+                s = check_frontier(k, f, used, [], 'inj')
+                bad += s['FRONTIER_MISMATCH']
+                floor_fails += s['FLOOR_VIOLATION']
+                print(f"  closed k={k} f={f} labels={len(used)}: lists={s['lists']:5d} certifiable={s['certifiable']:5d} "
+                      f"frontier mismatches={s['FRONTIER_MISMATCH']} lists certified below the count={s['FLOOR_VIOLATION']}")
+    ms = renamings_moving('a', ['a', 'b'])
+    c = ('a', 'b', 'b', BOT)
+    R = reach_injection(c, 1, ['a', 'b', BOT])
+    example = certifiable_by_some_neutral_rule(R, ms) and c[:3].count('a') == 1
+    print(f"  example P = (a, b, b), f = 1, k = 4, labels {{a, b}}: certifiable with one vote: {example}")
+    if not example or not floor_fails:
+        bad += 1
+    return bad
+
+
 if __name__ == '__main__':
     total = 0
     print("T1-T4  frontier, floor, rank-blind optimality")
@@ -447,5 +471,7 @@ if __name__ == '__main__':
     total += run_ntc()
     print("T7  run-time checks under edits, including the 4f + 1 threshold")
     total += run_edit_checks()
+    print("T8  closed answer sets: the frontier holds, the evidence count needs a free label")
+    total += run_closed_labels()
     print("\nTOTAL MISMATCHES:", total)
     sys.exit(1 if total else 0)
