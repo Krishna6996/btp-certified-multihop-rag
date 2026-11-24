@@ -5533,3 +5533,16 @@ Per source at k = 10: min-max 181/2,013 (9.0% [7.8, 10.3]), z-score 84/1,886 (4.
 - Pipelines whose scores do not depend on the rest of the list hold. Fixed constants and BM25 alone change nothing. Fixed bounds in `clip` mode and a fixed pool reranked by BGE change nothing at k = 10 and k = 20, and 2 hops each at k = 5, which I have not traced. Rank fusion is near zero (0.1% at k = 10).
 
 **Next.** The deck's one-chunk slide, its next-steps row and its readers limitation take these numbers now. The paper's one-chunk table and RE2 predictions go in with RE1.
+
+
+## N1F-EXT-PREREG | 2026-11-24T05:08:41Z | [PREREG] The exact limit for the fusion pipelines, so the frontier table includes the recommended one
+
+**Why.** The 24 November brief asks for the exact limit (N1) on the min-max and fixed-constant pipelines, so that the frontier table includes the pipeline the paper recommends. Their per-source plurality coverage is known from B1e-RESULT (questions certified per source at k = 10: 9.0% and 5.0% with fixed fusion, 14.3% and 5.7% with fixed fusion + BGE, 8.3% and 3.3% with min-max). Their frontier and evidence floor have not been computed.
+
+**Protocol** (`experiments/n1_frontier.py`). Saved reads only: no model calls and no cluster time. As in N1F-PREREG, with three more pipelines built from B1e's views on the 600 questions. Fixed fusion and fixed fusion + BGE keep clean passages in order. Per-query min-max does not, so its rows are descriptive. Fixed fusion + BGE must pass with and without the last first-stage source, as Hybrid + BGE does. The new lists use B1e's extra reads. The 24 earlier cells are recomputed with the earlier labels, and if any of them differs from the saved file nothing is written.
+
+**Predictions.**
+- N1F-P3: in each of the 12 new cells (three pipelines, k = 10 and 20, two datasets), the frontier is within 1.0 point of the evidence floor, as it is in all 24 earlier cells.
+- N1F-P4: at k = 10, the frontier under fixed fusion + BGE is within 3.0 points of the frontier under Hybrid + BGE (21.7% on MuSiQue, 11.0% on 2Wiki), on both datasets. I set this knowing that plurality coverage under fixed fusion + BGE is 1.7 and 0.3 points below Hybrid + BGE.
+
+**Stopping rule.** If an earlier cell changes, stop and trace it before anything is written.

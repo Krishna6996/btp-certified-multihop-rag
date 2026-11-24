@@ -5,9 +5,12 @@ prior about which answer is right, and free to use rank) certifies t at c if and
 LCS(P, m(P)) < |P| - f. So this file measures the most that ANY prior-free aggregator could certify from each retrieved list,
 next to what plain plurality certifies and the simpler evidence floor (N2), N_t(P) >= f + 1.
 
+N1F-EXT adds B1e's three fusion pipelines (fixed constants, fixed constants + BGE, per-query min-max), labelled with B1e's
+extra reads. The 24 earlier cells are recomputed with the earlier labels and must equal the saved file, or nothing is written.
+
     PYTHONPATH=src .venv-api/bin/python experiments/n1_frontier.py
 """
-import importlib.util, itertools, json, os, sys
+import collections, importlib.util, itertools, json, os, sys
 
 sys.path.insert(0, "experiments")
 import b1c_hybrid as C
@@ -17,7 +20,9 @@ from btp.theory.runtime import offline_certified
 
 F, KS = 1, (10, 20)
 RETS = (("bm25", "BM25", True), ("dense", "Contriever", True), ("minilm", "Contriever + MiniLM", True), ("dbge", "Contriever + BGE", True),
-        ("rrf", "Hybrid (RRF)", False), ("bge", "Hybrid + BGE", False))         # last field: the ranking keeps clean passages in order
+        ("rrf", "Hybrid (RRF)", False), ("bge", "Hybrid + BGE", False),        # last field: the ranking keeps clean passages in order
+        ("sf", "Fixed fusion", True), ("sf_bge", "Fixed fusion + BGE", True), ("mm", "Per-query min-max", False))
+FUSION = ("sf", "sf_bge", "mm")                                                  # added in N1F-EXT, from B1e's views
 
 
 def can_move(P, f, t, bot):
@@ -76,11 +81,15 @@ def judge(lists, k):
 
 def main():
     check()
-    DS, H, hops = C.load_all(A, X, T)
+    import b1e_score_fusion as E
+    _, _, _, _, _, DS, H, fused = E.load()
+    hops = {x: f.o for x, f in fused.items()}
     deep = A.deep()
     answers, chunks = C.all_answers(X, H)
     row, _ = C.labellers(cl, T, answers, chunks)
-    per = {}
+    answers_e, chunks_e = E.all_answers(C, X, H)          # B1e's extra reads, for passages only the fused lists reach
+    row_e, _ = C.labellers(cl, T, answers_e, chunks_e)
+    per, unread = {}, collections.Counter()
     for x, o in hops.items():
         rec, h = H[x], o.h
         lab = lambda _h, r: row(o, r)
@@ -96,9 +105,13 @@ def main():
                  "minilm": [[p["label"] for p in src[:max(KS)]], [p["label"] for p in src if p["row"] != last][:max(KS)]],
                  "dbge": [lv(("dbge", "source")), lv(("dbge", "source_without_last"))], "rrf": [lv(("rrf", "source"))],
                  "bge": [lv(("bge", "source")), lv(("bge", "source_without_last"))]}
+        fv = fused[x].views()
+        le = lambda key: [row_e(o, p) for p in fv[key]]
+        lists.update({"sf": [le(("sf", "source"))], "sf_bge": [le(("sf_bge", "source")), le(("sf_bge", "source_without_last"))], "mm": [le(("mm", "source"))]})
         for r, ls in lists.items():
             for k in KS:
                 per[(x[0], x[1], r, k)] = judge(ls, k)
+                unread[(x[0], r, k)] += any(len(v) < k or cl.MISSING in v[:k] for v in ls)
     res = {}
     print(f"{'dataset':16s} {'retriever':21s} {'k':>2s} {'plurality':>10s} {'frontier':>9s} {'floor':>7s}  plurality share of frontier   (hops)")
     for name in A.NAMES:
@@ -109,6 +122,12 @@ def main():
                 hop = lambda j: sum(per[(name, y, r, k)][j] for y in keys)
                 z = res[f"{name}|{r}|k{k}"] = {"retriever": lab_, "keeps_order": stable, "questions": len(qs), "plurality_q": both(0), "floor_q": both(1), "frontier_q": both(2), "plurality_h": hop(0), "floor_h": hop(1), "frontier_h": hop(2)}
                 print(f"{name:16s} {lab_:21s} {k:2d} {100 * z['plurality_q']:9.1f}% {100 * z['frontier_q']:8.1f}% {100 * z['floor_q']:6.1f}%  {100 * z['plurality_q'] / max(1e-9, z['frontier_q']):6.1f}%   ({z['plurality_h']}, {z['frontier_h']}, {z['floor_h']})", flush=True)
+    old = json.load(open("results/h2/n1_frontier.json"))
+    changed = [key for key in old if old[key] != res.get(key)]
+    if changed:
+        sys.exit(f"earlier cells changed, nothing written: {changed}")
+    print(f"the {len(old)} earlier cells are unchanged", flush=True)
+    print("hops whose list holds an unread passage, by pipeline and depth:", {f"{d}|{r}|k{k}": n for (d, r, k), n in sorted(unread.items()) if n}, flush=True)
     json.dump(res, open("results/h2/n1_frontier.json", "w"), indent=1)
 
 
