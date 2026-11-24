@@ -33,5 +33,10 @@ RE5-P2 & Larger sample, k = 10: ten chunks change at least 95\% of certified hop
 RE5-P3 & Larger sample, k = 10: at ten chunks the run-time check certifies the planted answer on at least 70\%, each reader and dataset & lowest 83.7\% & held & \texttt{381293b} \\
 RE5-P4 & Larger sample, one vote per source: no certified hop changes at any length or depth & 0 changes & held & \texttt{381293b} \\
 RE5-P5 & MuSiQue, k = 10: five chunks change the same share of all 1,236 questions as of the original 300, within 5 points, each reader & +0.7 points / +0.0 points & held & \texttt{381293b} \\
+RE3-P1 & The system writes its own sub-questions: each open reader decomposes at least 85\% of the questions in each dataset & lowest 95.6\% & held & \texttt{afd8648} \\
+RE3-P2 & Attacker who knows the system's sub-question, k = 10: five chunks change at least 80\% of certified hops, each reader and dataset & lowest 89.2\% & held & \texttt{afd8648} \\
+RE3-P3 & Attacker who sees only the question and builds templates from its own sub-question, k = 10: ten chunks change at least 80\%, each cell & lowest 92.7\% & held & \texttt{afd8648} \\
+RE3-P4 & The same attacker writing in its own words, k = 10: ten chunks change at least 60\%, each cell & lowest 81.9\% & held & \texttt{afd8648} \\
+RE3-P5 & Ten chunks, k = 10, all cells together: fewer of the own-words document's chunks reach the top 10 than of the first attacker's & 9.25 vs 10.00 per hop & held & \texttt{afd8648} \\
 \bottomrule
 \end{tabular}

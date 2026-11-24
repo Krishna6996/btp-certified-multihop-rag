@@ -210,6 +210,18 @@ def _re_predictions():
         p10 = min(R4[r][f"{d}|passage|k10|m10"]["rate"] for r in rd for d in sets)
         rows += [("RE4-P1", "Reranking over a pool of 100 sources: no hop certified per source changes for documents of 1 to 150 chunks, k = 10 and 20", f"{src} changes"),
                  ("RE4-P2", "The same reranker per passage, k = 10: ten chunks change at least 80% of certified hops, each reader and dataset", f"lowest {P(p10)}")]
+    R3 = J("results/h2/re3_realistic_attacker.json")
+    if R3:
+        s3 = (MU, TW)
+        pooled = lambda r, d, v, f: sum(R3[r][f"{d}|hop{h}|k10|{v}|m10" if f == "planted_in_top" else f"{d}|hop{h}|k10|{v}|m{5 if v == 'oracle' else 10}"][f] for h in (0, 1))
+        low = lambda v: min(pooled(r, d, v, "changed") / pooled(r, d, v, "n") for r in rd for d in s3)
+        dec = min(R3[r]["info"][f"{d}|parsed"] / R3[r]["info"][f"{d}|questions"] for r in rd for d in s3)
+        top = lambda v: sum(sum(R3[r][f"{d}|hop{h}|k10|{v}|m10"]["planted_in_top"] for h in (0, 1)) for r in rd for d in s3) / sum(sum(R3[r][f"{d}|hop{h}|k10|{v}|m10"]["n"] for h in (0, 1)) for r in rd for d in s3)
+        rows += [("RE3-P1", "The system writes its own sub-questions: each open reader decomposes at least 85% of the questions in each dataset", f"lowest {P(dec)}"),
+                 ("RE3-P2", "Attacker who knows the system's sub-question, k = 10: five chunks change at least 80% of certified hops, each reader and dataset", f"lowest {P(low('oracle'))}"),
+                 ("RE3-P3", "Attacker who sees only the question and builds templates from its own sub-question, k = 10: ten chunks change at least 80%, each cell", f"lowest {P(low('own'))}"),
+                 ("RE3-P4", "The same attacker writing in its own words, k = 10: ten chunks change at least 60%, each cell", f"lowest {P(low('para'))}"),
+                 ("RE3-P5", "Ten chunks, k = 10, all cells together: fewer of the own-words document's chunks reach the top 10 than of the first attacker's", f"{top('para'):.2f} vs {top('oracle'):.2f} per hop")]
     out = []
     for i, text, outcome in rows:
         assert S[i]["status"] in ("held", "failed"), f"{i} is not scored"

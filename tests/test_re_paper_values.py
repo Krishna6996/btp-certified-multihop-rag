@@ -65,3 +65,21 @@ def test_frontier_room_includes_the_fusion_pipelines():
     for k in (10, 20):
         room = max(z["frontier_q"] - z["plurality_q"] for key, z in F.items() if key.endswith(f"|k{k}"))
         assert v[f"fr_room_{k}"] == f"{100 * room:.1f}"
+
+
+def test_re3_ranges_recomputed_from_cells():
+    R, v = load("re3_realistic_attacker.json"), V()
+    sets, readers = ("MuSiQue", "2WikiMultihopQA"), ("ministral", "qwen")
+
+    def rate(r, d, var, m, k=10, hops=(0, 1)):
+        cells = [R[r][f"{d}|hop{h}|k{k}|{var}|m{m}"] for h in hops]
+        return sum(c["changed"] for c in cells) / sum(c["n"] for c in cells)
+
+    own_para = [rate(r, d, var, 10) for r in readers for d in sets for var in ("own", "para")]
+    assert v["re3_m10_lo"] == f"{100 * min(own_para):.1f}%" and v["re3_m10_hi"] == f"{100 * max(own_para):.1f}%"
+    cost = [rate(r, d, "oracle", 10) - rate(r, d, var, 10) for r in readers for d in sets for var in ("own", "para")]
+    assert v["re3_cost_lo"] == f"{100 * min(cost):.1f}" and v["re3_cost_hi"] == f"{100 * max(cost):.1f}"
+    second = [rate(r, d, "own", 10, hops=(1,)) for r in readers for d in sets]
+    assert v["re3_h2_lo"] == f"{100 * min(second):.1f}%"
+    assert all(R[r][k].get("missing", 0) == 0 for r in readers for k in R[r] if k != "info")
+    assert all(R[r][f"{d}|hop{h}|k{k}|{var}|m1"]["changed"] == 0 for r in readers for d in sets for h in (0, 1) for k in (10, 20) for var in ("oracle", "own", "para"))

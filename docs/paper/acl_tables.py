@@ -397,10 +397,27 @@ def tab_pool():
     return table("llrrrrrrrr", head, rows)
 
 
+def tab_realistic():
+    """RE3: the system writes its own sub-questions; three attackers, k = 10, both hops pooled. Share of certified hops changed."""
+    rows = []
+    lab = {MU: "MuSiQue", TW: "2Wiki"}
+    for r in PV.RE_READERS:
+        for d in PV.RE3_SETS:
+            row = [r.capitalize(), lab[d]]
+            for v in PV.RE3_VARIANTS:
+                c5, c10 = PV.re3(r, d, v, 5), PV.re3(r, d, v, 10)
+                row += [c10["n"], pc(c5["changed"] / c5["n"]), pc(c10["changed"] / c10["n"])]
+            c = PV.re3(r, d, "own", 10)
+            rows.append(row + [pc(c["certified_attacker"] / c["n"])])
+    head = [["", "", "\\multicolumn{3}{c}{Knows the sub-question}", "\\multicolumn{3}{c}{Own sub-question}", "\\multicolumn{3}{c}{Own words}", "Own, 10"],
+            ["Reader", "Data", "$n$", "5", "10", "$n$", "5", "10", "$n$", "5", "10", "cert."]]
+    return table("llrrrrrrrrrr", head, rows)
+
+
 def all_tables():
     return {"tab_attack": tab_attack(), "tab_attack_qfirst": tab_attack_qfirst(), "tab_keyword": tab_keyword(), "tab_chain": tab_chain(), "tab_defenses": tab_defenses(),
             "tab_census": tab_census(), "tab_sources": tab_sources(), "tab_c4": tab_c4(), "tab_budgets": tab_budgets(),
-            "tab_denominators": tab_denominators(), "tab_predictions_old": tab_predictions_old(), "tab_predictions_new": tab_predictions_new(), "tab_predictions_new2": tab_predictions_new(2), "tab_readers": tab_readers(),
+            "tab_denominators": tab_denominators(), "tab_predictions_old": tab_predictions_old(), "tab_predictions_new": tab_predictions_new(), "tab_predictions_new2": tab_predictions_new(2), "tab_realistic": tab_realistic(), "tab_readers": tab_readers(),
             "tab_pipelines": tab_pipelines(), "tab_frontier": tab_frontier(), "tab_frontier_full": tab_frontier((10, 20), minmax=True), "tab_overview": tab_overview(),
             **({"tab_released": tab_released(), "tab_released_full": tab_released_full()} if PV.RE1 else {}), **({"tab_one_chunk": tab_one_chunk()} if PV.RE2 else {}),
             **({"tab_sample": tab_sample(), "tab_margins": tab_margins()} if PV.RE5 else {}),

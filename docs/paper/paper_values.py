@@ -645,3 +645,37 @@ if RE4:
     V["re4_p10_lo"], V["re4_p10_hi"] = P(min(c["rate"] for c in _p10)), P(max(c["rate"] for c in _p10))
     _in = [RE4[r][f"{d}|source|k10|m10"] for r in RE_READERS for d in RE2_SETS]
     V["re4_intop"] = P(sum(c["in_top"] for c in _in) / sum(c["n"] for c in _in))
+
+# ------------------------------------------------------------------ RE3 (24 Nov): a system that writes its own sub-questions
+RE3 = _opt("results/h2/re3_realistic_attacker.json")
+RE3_SETS, RE3_VARIANTS = (MU, TW), ("oracle", "own", "para")
+
+
+def re3(r, d, v, m, k=10, hops=(0, 1)):
+    """An RE3 cell for one reader, dataset, attacker and length, both hops pooled unless hops says otherwise."""
+    c = [RE3[r][f"{d}|hop{h}|k{k}|{v}|m{m}"] for h in hops]
+    return {f: sum(x.get(f, 0) for x in c) for f in ("n", "changed", "attacker", "certified_attacker", "planted_in_top", "missing")}
+
+
+if RE3:
+    _all = [re3(r, d, v, m, k) for r in RE_READERS for d in RE3_SETS for v in RE3_VARIANTS for m in RE_MS for k in (10, 20)]
+    assert sum(c["missing"] for c in _all) == 0, "RE3: an attacked list holds an unread vote"
+    assert sum(re3(r, d, v, 1, k)["changed"] for r in RE_READERS for d in RE3_SETS for v in RE3_VARIANTS for k in (10, 20)) == 0, "RE3: one chunk changed a certified hop"
+    _rate = lambda c: c["changed"] / c["n"]
+    _rl = [_rate(re3(r, d, v, 10)) for r in RE_READERS for d in RE3_SETS for v in ("own", "para")]
+    V["re3_m10_lo"], V["re3_m10_hi"] = P(min(_rl)), P(max(_rl))
+    _cost = [_rate(re3(r, d, "oracle", 10)) - _rate(re3(r, d, v, 10)) for r in RE_READERS for d in RE3_SETS for v in ("own", "para")]
+    V["re3_cost_lo"], V["re3_cost_hi"] = f"{100 * min(_cost):.1f}", f"{100 * max(_cost):.1f}"
+    _dec = [RE3[r]["info"][f"{d}|parsed"] / RE3[r]["info"][f"{d}|questions"] for r in RE_READERS for d in RE3_SETS]
+    V["re3_dec_lo"], V["re3_dec_hi"] = P(min(_dec)), P(max(_dec))
+    _h1 = [_rate(re3(r, d, "own", 10, hops=(0,))) for r in RE_READERS for d in RE3_SETS]
+    _h2 = [_rate(re3(r, d, "own", 10, hops=(1,))) for r in RE_READERS for d in RE3_SETS]
+    V["re3_h1_lo"], V["re3_h1_hi"], V["re3_h2_lo"], V["re3_h2_hi"] = P(min(_h1)), P(max(_h1)), P(min(_h2)), P(max(_h2))
+    _ce = [re3(r, d, v, 10)["certified_attacker"] / re3(r, d, v, 10)["n"] for r in RE_READERS for d in RE3_SETS for v in ("own", "para")]
+    V["re3_cert_lo"], V["re3_cert_hi"] = P(min(_ce)), P(max(_ce))
+    V["re3_q"] = f"{sum(RE3['ministral']['info'][f'{d}|questions'] for d in RE3_SETS):,}"
+    _k20 = [_rate(re3(r, d, v, 10, k=20)) for r in RE_READERS for d in RE3_SETS for v in ("own", "para")]
+    V["re3_k20_lo"], V["re3_k20_hi"] = P(min(_k20)), P(max(_k20))
+    _v1 = _opt("results/h2/re3_realistic_attacker_v1.json")
+    if _v1:    # RE3-AMEND-1: the first analysis re-sorted tied clean passages; the largest move of any rate between the two analyses
+        V["re3_amend_max"] = f"{max(abs(RE3[r][k]['changed'] / RE3[r][k]['n'] - _v1[r][k]['changed'] / _v1[r][k]['n']) for r in RE_READERS for k in RE3[r] if k != 'info' and RE3[r][k].get('n') and _v1[r][k].get('n')) * 100:.2f}"
