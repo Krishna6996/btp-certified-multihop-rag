@@ -15,21 +15,18 @@ and chaining them, and what limits it.
 
 ## Where things stand
 
-- **One planted document breaks certified RAG.** Pipelines split documents into chunks, so one document can hold many of the retrieved passages. At k = 10, a 5-chunk document changes 93.2% (MuSiQue) and 100.0% (2Wiki) of certified hops, and a 10-chunk document gets the system to certify the attacker's answer on 97.0% and 100.0%.
-- **One vote per source fixes it**, provided the source id can't be forged. No certified hop changed under the same attack.
-- **There is an estimated ceiling.** A guarantee checkable at run time needs three independent sources per hop at f = 1. Both hops have them on about 39.3% of MuSiQue and 26.3% of 2Wiki questions (25.3% and 12.0% when the articles must state the fact).
+- **One planted document breaks certified RAG.** Pipelines split documents into chunks, so one document can hold many of the retrieved passages. At k = 10, a 5-chunk document changes 93.2% (MuSiQue) and 100.0% (2Wiki) of certified hops, and a 10-chunk document gets our run-time check to certify the attacker's answer on 97.0% and 100.0%. This holds for six retrieval pipelines, three readers, depths up to 50, prose documents, RobustRAG's released aggregators, the benchmarks' own closed paragraph pools, and a system that writes its own sub-questions.
+- **One vote per source repairs it, under conditions.** Sources must come from the full ranking, adding a document must not reorder the existing passages, and source ids must be unforgeable. Under those conditions no certified hop changed. Per-query min-max fusion (OpenSearch's default) breaks the second condition, and then one planted chunk, inside the certificate's budget, changes 6.3% of certified hops.
+- **The corpus limits what can be certified.** No voting rule without a prior can certify below an evidence floor, and the best lists support at most 21.7% and 11.7% of questions. By the census estimate, both hops have the three distinct articles an undeniable guarantee needs under insertion on 39.3% of MuSiQue and 26.3% of 2Wiki questions (25.3% and 12.0% when the articles must state the fact).
 
 ## Read first
 
-1. `docs/GUIDE.md`: the project, every term and statistic in plain words, the
-   papers we build on, paper ideas, and the plan.
-2. `slides/btp_midterm.pdf`: the midterm deck (38 slides; the `.pptx` is next to it).
-3. `docs/paper/paper.pdf`: the main paper, with corrected numbers (`docs/ERRATA.md` explains what changed). `docs/paper/technical_report.pdf` is the longer record of the earlier work.
-4. `results/FINDINGS.md` (top block), then `logs/RESEARCH_LOG.md` from
-   `T0-PREREG` onward. The log is the authoritative record.
-5. `docs/THEORY.md` (the certificates and Theorem 1), `docs/REVIEW.md` (our own
-   reviewer-style audit) and `docs/NOVELTY_LEDGER.md` (what's ours and what's
-   prior work).
+1. `docs/review/FOR_KRISHNA.md`: what is waiting on the authors, in order, with time estimates.
+2. `docs/paper/acl/main.pdf`: the ACL draft (8-page body plus appendices), built by `docs/paper/build_main.py`; `docs/ERRATA.md` lists every correction.
+3. `slides/btp_endterm_talk.pptx` (and `.pdf`): the 30-minute end-term talk, with backup slides and an appendix after the thank-you slide.
+4. `docs/GUIDE.md`: the project, every term and statistic in plain words, the papers we build on, and the plan.
+5. `results/FINDINGS.md` (top block), then `logs/RESEARCH_LOG.md`. The log is the authoritative record: every prediction is written there before its run.
+6. `docs/review/`: the 24 November review, the agent brief, the prediction ledger and the pre-submission check.
 
 ## Repository map
 
@@ -37,12 +34,12 @@ and chaining them, and what limits it.
 |---|---|
 | `src/btp/` | The library. `theory/runtime.py` holds every certificate (offline, runtime, article-level, lookahead). |
 | `experiments/` | One script per experiment, named after its log entry (`n5_`, `w1_`, `t01_` to `t07_`, `t1_` to `t4e_`). `common_labels.py` loads every experiment's saved answers in one shape. |
-| `tests/` | 101 tests, including proofs checked by enumeration. |
+| `tests/` | 115 tests, including proofs checked by enumeration and recomputed paper numbers. |
 | `results/` | Derived summaries (JSON) that the deck and paper read. |
 | `logs/RESEARCH_LOG.md` | Every prediction, written before running, and every result, in order. |
-| `slides/` | Deck source (`build_deck.js`), numbers (`extract_numbers_v2.py` writes `deck_v2.json`), deck files. |
-| `docs/paper/` | The main paper (`build_main.py`, `paper.pdf`) and the long technical report (`build_paper.py`, `technical_report.pdf`). |
-| `docs/judge_validation/` | The 150-passage sheet we still have to label by hand. |
+| `slides/` | The end-term talk (`endterm/`: `collect.py` gathers every number into `data.json`, `build.js` writes `btp_endterm_talk.pptx`) and the midterm deck (`build_deck.js`). |
+| `docs/paper/` | The ACL draft (`acl/main.tex`; `build_main.py` writes the values, tables and figures from saved results), the reference audit (`refs_audit.md`), and the older paper and technical report. |
+| `docs/judge_validation/` | The 200-row census sheet the two authors label by hand (`census_sheet.csv`, instructions in its README). |
 | `data/musique_ans_v1.0_dev.jsonl` | The MuSiQue dev set. |
 | `prof_baseline.py`, `CLAUDE.md` | The advisor's original Self-RAG baseline (fixed) and the original brief. `docs/INITIAL_README.md` is the README from before any experiment ran. |
 
@@ -86,11 +83,6 @@ before running, contradictions get reported at once, and seeds are fixed
 
 ## Open items
 
-- Label `docs/judge_validation/sheet.csv` (instructions in its README).
-- Erratum: slide 17 of the presented deck says a deployed system "cannot tell at
-  runtime" which injection-certified questions it covers. `T1-RESULT` in the log
-  corrects this. The reports and the deck's source are fixed; the presented
-  `.pptx` and `.pdf` keep the old wording until the deck is next rebuilt.
+- Label `docs/judge_validation/census_sheet.csv`, each author separately (instructions in its README). The older `sheet.csv` is no longer needed.
+- The decisions and steps in `docs/review/FOR_KRISHNA.md`: title, commit hashes in the prediction tables, the AI-use statement, the ARR cycle, and the submission itself.
 - The midterm deck and the long technical report show numbers from before the code audit. `docs/ERRATA.md` has the corrected value of each figure.
-- Run the second reader family on the HPC once a project code exists (`scripts/hpc/NEXT.md`).
-- Next steps and open decisions: `docs/GUIDE.md`, section 11.
