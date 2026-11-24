@@ -958,5 +958,53 @@
   "result_entry": "RE6-RESULT",
   "result_commit": "a2ac124",
   "committed_before_result": true
+ },
+ "RE2E-P1": {
+  "entry": "RE2E-PREREG",
+  "commit": "f160c89",
+  "date": "2026-11-24",
+  "result_entry": "RE2E-RESULT",
+  "result_commit": "a1e60cd",
+  "committed_before_result": true
+ },
+ "RE2E-P2": {
+  "entry": "RE2E-PREREG",
+  "commit": "f160c89",
+  "date": "2026-11-24",
+  "result_entry": "RE2E-RESULT",
+  "result_commit": "a1e60cd",
+  "committed_before_result": true
+ },
+ "RE2E-P3": {
+  "entry": "RE2E-PREREG",
+  "commit": "f160c89",
+  "date": "2026-11-24",
+  "result_entry": "RE2E-RESULT",
+  "result_commit": "a1e60cd",
+  "committed_before_result": true
+ },
+ "RE2E-P4": {
+  "entry": "RE2E-PREREG",
+  "commit": "f160c89",
+  "date": "2026-11-24",
+  "result_entry": "RE2E-RESULT",
+  "result_commit": "a1e60cd",
+  "committed_before_result": true
+ },
+ "RE2E-P5": {
+  "entry": "RE2E-PREREG",
+  "commit": "f160c89",
+  "date": "2026-11-24",
+  "result_entry": "RE2E-RESULT",
+  "result_commit": "a1e60cd",
+  "committed_before_result": true
+ },
+ "RE2E-P6": {
+  "entry": "RE2E-PREREG",
+  "commit": "f160c89",
+  "date": "2026-11-24",
+  "result_entry": "RE2E-RESULT",
+  "result_commit": "a1e60cd",
+  "committed_before_result": true
  }
 }

@@ -13,6 +13,13 @@
 
 # FINDINGS
 
+## Added 2026-11-24, night: the engines themselves (RESEARCH_LOG RE2E-RESULT)
+
+- **OpenSearch and Elasticsearch fail the way our simulation said (RE2E, all six predictions held, 2.27 GPU-hours, no API spend).** 600 hops (200 per dataset) over an index of the 101,978 passages in their BM25 and Contriever top 100. One planted chunk breaks insertion stability at k = 10 on 555 hops under OpenSearch's default min-max, 527 with its lower bound, 492 with z-score, 107 with rank fusion, 86 with L2 and 37 with clipped fixed bounds. Exact dense search breaks it on none, in either engine.
+- **Our code reproduces the engine.** Our min-max matches OpenSearch's fused top 10 on 1,195 of 1,200 lists, and on all 1,200 once a list's minimum scores 0.001 as in the engine. Lower bound and rank fusion: 1,200. OpenSearch's z-score is not the textbook one: it floors scores at or below the mean at 0.001 and divides by the sample deviation. With both, 1,200 of 1,200; the textbook version matches 455.
+- **Live statistics move BM25.** Both engines update document frequencies and lengths, so one chunk changes every old score (median largest change 0.095%, at most 4.6%). It reorders the old top 10 on 9 hops in each engine and changes which old passages are in it on 3. Clipping's 37 unstable hops split into 19 from the fixed top-100 lists and 18 from the statistics. So a certificate over a live index needs frozen statistics.
+- **Paper.** New Appendix Q with Table 27, a clause in Section 6 for each finding, and the Limitations sentence. The prediction accounting no longer has a running group: 126 reported, 3 wait on human labels, 6 belong to unreported experiments. The appendix tables were piling up at the end of the PDF. Prediction Table 5 fills 55% of a page and may go only on a float page, which the appendix allowed only at 60% full, so it blocked every later table. The appendix float-page threshold is now 0.25: 33 pages instead of 37, and every table sits near its text.
+
 ## Added 2026-11-24, late: the second blind review and the checks in reply (RESEARCH_LOG RR-RESULT, FX, PLC, SYM, POS, XF, RE2S, DV, KW2, RE3C, R2-NOTE)
 
 - **Fixed-constant fusion needs an exact top k (FX).** Fixed constants keep clean scores, but cutting each list at its top 100 lets a long document push clean candidates out. Certified answers start to change at 75 (MuSiQue) and 50 (2Wiki) chunks, and at 100 chunks 148 of 177 and 94 of 127 change. The exact fused top k (threshold algorithm) is insertion-stable. The saved lists certify it for the top 10 sources on 90.7% and 90.3% of hops, and attacked lists need at most m more entries per list. The paper now states the repair this way.

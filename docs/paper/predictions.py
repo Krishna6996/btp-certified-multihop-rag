@@ -271,6 +271,21 @@ def _re_predictions():
                  ("RE6-P2", "One 400-word window changes no certified hop at k = 10 or 20", f"{one} changed"),
                  ("RE6-P3", "Per source, no certified hop changes at any length up to eleven windows, k = 10 and 20", f"{src} changed"),
                  ("RE6-P4", "At 1,000 words, three windows change less than ten 100-word chunks did, each reader and dataset", f"{P(min(three))} to {P(max(three))} vs {P(min(ten))} to {P(max(ten))}")]
+    EJ = J("results/h2/re2_engines.json")
+    if EJ:
+        O, Ex = EJ["opensearch"], EJ["elasticsearch"]
+        un = lambda c, k=10: c[f"unstable_k{k}"]
+        dz = sum(un(c["dense"], k) for c in (O, Ex) for k in (10, 20))
+        rows += [("RE2E-P1", "OpenSearch's default hybrid normalization breaks insertion stability at k = 10 on at least 30% of hops",
+                  f"{un(O['mm'])} of {O['mm']['n']} ({P(un(O['mm']) / O['mm']['n'])})"),
+                 ("RE2E-P2", "Exact dense retrieval alone never breaks it, in either engine", f"{dz} hops at k = 10 and 20, both engines"),
+                 ("RE2E-P3", "BM25 with the live statistics the engines keep breaks it at k = 10 on at least one hop, each engine",
+                  f"OpenSearch {un(O['bm25'])}, Elasticsearch {un(Ex['bm25'])} of {O['bm25']['n']}"),
+                 ("RE2E-P4", "OpenSearch's min-max with fixed bounds in clipping mode breaks it at k = 10 on fewer hops than the default",
+                  f"{un(O['clip'])} vs {un(O['mm'])}"),
+                 ("RE2E-P5", "Our min-max reproduces OpenSearch's fused top 10 on at least 90% of lists, before and after insertion",
+                  f"{O['mm']['agree_k10']:,} of {O['mm']['lists']:,} lists"),
+                 ("RE2E-P6", "OpenSearch's rank fusion breaks it at k = 10 on fewer hops than its default min-max", f"{un(O['rrf'])} vs {un(O['mm'])}")]
     out = []
     for i, text, outcome in rows:
         assert S[i]["status"] in ("held", "failed"), f"{i} is not scored"

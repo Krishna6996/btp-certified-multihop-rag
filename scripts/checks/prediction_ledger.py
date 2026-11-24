@@ -10,8 +10,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 LOG = open(f"{ROOT}/logs/RESEARCH_LOG.md").read()
 GEN = f"{ROOT}/docs/paper/acl/generated"
 ID = re.compile(r"\b([A-Z][A-Za-z0-9]*-P\d+)\b")
-PENDING = {"C3-P1": "Waits on the human labels (E7).", "C3-P2": "Waits on the human labels (E7).", "C3-P3": "Waits on the human labels (E7).",
-           **{f"RE2E-P{i}": "Registered in RE2E-PREREG; running." for i in range(1, 7)}}
+PENDING = {"C3-P1": "Waits on the human labels (E7).", "C3-P2": "Waits on the human labels (E7).", "C3-P3": "Waits on the human labels (E7)."}
 OUTSIDE = {"W1-P1": "Held. Decomposition against whole-question retrieval, which the paper does not report. Not rescored after the code audit.",
            "W1-P2": "Held. Product rule for chains, not reported. Not rescored after the code audit.",
            "W1-P3": "Failed. Dense re-ranking gain, not reported. Not rescored after the code audit.",
@@ -23,7 +22,7 @@ UNNUMBERED = ["`logs/PREREGISTRATION.md`, hypotheses H0 to H4 (first project pha
 def tables():
     out = {}
     for name, label in (("tab_predictions_old", "Table: first experiments"), ("tab_predictions_new", "Table: later experiments"),
-                        ("tab_predictions_new2", "Table: later experiments, continued")):
+                        ("tab_predictions_new2", "Table: later experiments, continued"), ("tab_predictions_new3", "Table: the last experiments")):
         for l in open(f"{GEN}/{name}.tex"):
             m = re.match(r"\s*([A-Z][A-Za-z0-9]*-P\d+) &", l)
             if m:

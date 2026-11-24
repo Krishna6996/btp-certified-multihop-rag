@@ -315,6 +315,24 @@ def tab_re6():
     return table("llr" + "r" * 8, head, rows, mids)
 
 
+def tab_engines():
+    """RE2E: hops whose old passages one planted chunk moves, in OpenSearch 3.10.0 and Elasticsearch 9.5.7 themselves.
+    Narrow enough for one column, so that it does not queue behind the full-width appendix tables."""
+    R = PV.RE2E
+    if not R:
+        return "% RE2E has not run\n"
+    O, E = R["opensearch"], R["elasticsearch"]
+    u = lambda c, k: c[f"unstable_k{k}"]
+    ag = lambda n, k: f"{O[n][f'agree_k{k}']:,}" if f"agree_k{k}" in O[n] else ""
+    rows = [["BM25", u(O["bm25"], 10), u(O["bm25"], 20), u(E["bm25"], 10), u(E["bm25"], 20), "", ""],
+            ["Contriever", u(O["dense"], 10), u(O["dense"], 20), u(E["dense"], 10), u(E["dense"], 20), "", ""]]
+    for n, name in (("mm", "Min-max"), ("apply", "Min-max, lower bound"), ("clip", "Min-max, fixed bounds"), ("z", "$z$-score"), ("l2", "L2"), ("rrf", "Rank fusion")):
+        rows.append([name, u(O[n], 10), u(O[n], 20), "", "", ag(n, 10), ag(n, 20)])
+    head = [["", "\\multicolumn{2}{c}{OpenSearch}", "\\multicolumn{2}{c}{Elasticsearch}", "\\multicolumn{2}{c}{Our code}"],
+            ["Pipeline", "10", "20", "10", "20", "10", "20"]]
+    return table("lrrrrrr", head, rows, midrules=[2])
+
+
 def tab_pipelines():
     """Nine retrieval pipelines at k = 10: one planted template document against passage votes and against one vote per source."""
     rows, mids = [], []
@@ -520,7 +538,7 @@ def all_tables():
     return {"tab_attack": tab_attack(), "tab_attack_qfirst": tab_attack_qfirst(), "tab_keyword": tab_keyword(), "tab_chain": tab_chain(), "tab_defenses": tab_defenses(),
             "tab_census": tab_census(), "tab_sources": tab_sources(), "tab_c4": tab_c4(), "tab_budgets": tab_budgets(),
             "tab_denominators": tab_denominators(), "tab_predictions_old": tab_predictions_old(), "tab_predictions_new": tab_predictions_new(), "tab_predictions_new2": tab_predictions_new(2), "tab_predictions_new3": tab_predictions_new(3), "tab_realistic": tab_realistic(), "tab_closed": tab_closed(), "tab_readers": tab_readers(),
-            "tab_pipelines": tab_pipelines(), "tab_frontier": tab_frontier(), "tab_frontier_full": tab_frontier((10, 20), minmax=True), "tab_overview": tab_overview(), "tab_symmetric": tab_symmetric(), "tab_fixedpools": tab_fixedpools(), "tab_domains": tab_domains(), "tab_kw2": tab_kw2(), "tab_re6": tab_re6(),
+            "tab_pipelines": tab_pipelines(), "tab_frontier": tab_frontier(), "tab_frontier_full": tab_frontier((10, 20), minmax=True), "tab_overview": tab_overview(), "tab_symmetric": tab_symmetric(), "tab_fixedpools": tab_fixedpools(), "tab_domains": tab_domains(), "tab_kw2": tab_kw2(), "tab_re6": tab_re6(), "tab_engines": tab_engines(),
             **({"tab_released": tab_released(), "tab_released_full": tab_released_full()} if PV.RE1 else {}), **({"tab_one_chunk": tab_one_chunk()} if PV.RE2 else {}),
             **({"tab_sample": tab_sample(), "tab_margins": tab_margins()} if PV.RE5 else {}),
             **({"tab_pool": tab_pool()} if PV.RE4 else {})}

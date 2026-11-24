@@ -14,5 +14,11 @@ RE6-P1 & 400-word windows, k = 10: five windows (1,600 words) change at least 70
 RE6-P2 & One 400-word window changes no certified hop at k = 10 or 20 & 0 changed & held & \texttt{14a216d} \\
 RE6-P3 & Per source, no certified hop changes at any length up to eleven windows, k = 10 and 20 & 0 changed & held & \texttt{14a216d} \\
 RE6-P4 & At 1,000 words, three windows change less than ten 100-word chunks did, each reader and dataset & 39.9\% to 77.5\% vs 99.8\% to 100.0\% & held & \texttt{14a216d} \\
+RE2E-P1 & OpenSearch's default hybrid normalization breaks insertion stability at k = 10 on at least 30\% of hops & 555 of 600 (92.5\%) & held & \texttt{f160c89} \\
+RE2E-P2 & Exact dense retrieval alone never breaks it, in either engine & 0 hops at k = 10 and 20, both engines & held & \texttt{f160c89} \\
+RE2E-P3 & BM25 with the live statistics the engines keep breaks it at k = 10 on at least one hop, each engine & OpenSearch 9, Elasticsearch 9 of 600 & held & \texttt{f160c89} \\
+RE2E-P4 & OpenSearch's min-max with fixed bounds in clipping mode breaks it at k = 10 on fewer hops than the default & 37 vs 555 & held & \texttt{f160c89} \\
+RE2E-P5 & Our min-max reproduces OpenSearch's fused top 10 on at least 90\% of lists, before and after insertion & 1,195 of 1,200 lists & held & \texttt{f160c89} \\
+RE2E-P6 & OpenSearch's rank fusion breaks it at k = 10 on fewer hops than its default min-max & 107 vs 555 & held & \texttt{f160c89} \\
 \bottomrule
 \end{tabular}

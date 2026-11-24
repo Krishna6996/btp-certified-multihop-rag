@@ -948,4 +948,51 @@ if RE6 and RE5:
     V["re6_k20_11_lo"], V["re6_k20_11_hi"] = P(min(_rt("passage", 20, 11))), P(max(_rt("passage", 20, 11)))
     _r10 = [RE5[r][f"{d}|passage|k10|m10"]["rate"] for r in RE_READERS for d in _sets6]
     V["re6_re5_lo"], V["re6_re5_hi"] = P(min(_r10)), P(max(_r10))
-    V["re6_windows"] = f"{RE6['build']['windows']:,}" if isinstance(RE6.get("build"), dict) and "windows" in RE6["build"] else "7,259,398"
+    V["re6_windows"] = f"{RE6['build']['windows']:,}"
+
+# RE2E: one inserted document in OpenSearch and Elasticsearch themselves (experiments/re2_engines.py), with the
+# descriptive checks of scripts/checks/re2e_diagnose.py
+RE2E, RE2ED = _opt("results/h2/re2_engines.json"), _opt("results/h2/re2e_diagnose.json")
+if RE2E and RE2ED:
+    _O, _E = RE2E["opensearch"], RE2E["elasticsearch"]
+    assert _O["restored"] == _O["hops"] and _E["restored"] == _E["hops"], "RE2E: a hop's clean results did not come back"
+    _ck = RE2ED["encode_check"]
+    assert _ck["share_within_0.01"] >= 0.99, "RE2E: the re-encoded vectors fail the registered check"
+    assert all(c["dense"]["unstable_k10"] == 0 and c["dense"]["unstable_k20"] == 0 for c in (_O, _E)), "RE2E: exact dense search moved an old passage"
+    V["re2e_hops"], V["re2e_docs"] = str(_O["hops"]), f"{_O['meta']['docs']:,}"
+    _pd = {v for e in RE2ED["per_dataset"].values() for v in e.values()}
+    assert len(_pd) == 1 and all(len(e) == 3 for e in RE2ED["per_dataset"].values()), "RE2E: the text says the same number of hops per dataset"
+    V["re2e_per_set"] = str(_pd.pop())
+    V["re2e_vec_pairs"], V["re2e_vec_max"] = f"{_ck['pairs']:,}", f"{_ck['largest_difference']:.2g}"
+    for _n in ("mm", "z", "l2", "apply", "clip", "rrf", "bm25"):
+        for _k in (10, 20):
+            V[f"re2e_os_{_n}{_k}"] = str(_O[_n][f"unstable_k{_k}"])
+    for _k in (10, 20):
+        V[f"re2e_es_bm25{_k}"] = str(_E["bm25"][f"unstable_k{_k}"])
+    V["re2e_mm10_pct"] = P(_O["mm"]["unstable_k10"] / _O["mm"]["n"])
+    V["re2e_lists"] = f"{_O['mm']['lists']:,}"
+    for _n in ("mm", "apply", "clip", "rrf", "z"):
+        for _k in (10, 20):
+            V[f"re2e_agree_{_n}{_k}"] = f"{_O[_n][f'agree_k{_k}']:,}"
+    V["re2e_mm_agree_pct"] = P(_O["mm"]["agree_k10"] / _O["mm"]["lists"])
+    _A = RE2ED["agreement"]
+    assert _A["lists"] == _O["mm"]["lists"]
+    for _key in ("z_engine|k10", "z_engine|k20", "mm_floor|k10", "mm_floor|k20"):
+        V["re2e_" + _key.replace("|", "_")] = f"{_A[_key]:,}"
+    assert _A["z_textbook|k10"] == _O["z"]["agree_k10"] and _A["mm_ours|k10"] == _O["mm"]["agree_k10"], "RE2E: the diagnosis does not reproduce the analysis"
+    _L = {e: RE2ED[f"live_statistics|{e}"] for e in ("opensearch", "elasticsearch")}
+    assert all(_L[e]["unstable_k10"] == RE2E[e]["bm25"]["unstable_k10"] for e in _L), "RE2E: live-statistics counts disagree"
+    V["re2e_ls_set10"] = str(_L["opensearch"]["set_changed_k10"])
+    assert _L["elasticsearch"]["set_changed_k10"] == _L["opensearch"]["set_changed_k10"], "RE2E: the engines differ in set changes; the text says 'in each engine'"
+    _C = RE2ED["clip_channels"]
+    assert _C["unstable_k10"] == _O["clip"]["unstable_k10"] and _C["pool_only_but_engine_stable_k10"] == 0
+    V["re2e_clip_pool10"], V["re2e_clip_stats10"] = str(_C["pool_only_unstable_k10"]), str(_C["engine_only_k10"])
+    V["re2e_bm25col"] = str(_O["bm25_collapse"]["changed"])
+    assert _E["bm25_collapse"]["changed"] == _O["bm25_collapse"]["changed"] and _O["bm25_collapse"]["representative_changed"] == 0 == _E["bm25_collapse"]["representative_changed"]
+    V["re2e_bm25col_set"] = str(RE2ED["collapse|opensearch|bm25_collapse"]["set_changed"])
+    V["re2e_mmcol"], V["re2e_mmcol_rep"] = str(_O["mm_collapse"]["changed"]), str(_O["mm_collapse"]["representative_changed"])
+    V["re2e_mmcol_set"] = str(RE2ED["collapse|opensearch|mm_collapse"]["set_changed"])
+    V["re2e_planted_bm10"], V["re2e_planted_de10"] = str(_O["bm25"]["planted_in_top10"]), str(_O["dense"]["planted_in_top10"])
+    _S = [RE2ED[f"live_scores|{e}"] for e in ("opensearch", "elasticsearch")]
+    assert all(x["bm25_scores_moved"] == x["n"] and x["dense_scores_moved"] == 0 for x in _S), "RE2E: the text says every hop's BM25 scores moved and no dense score did"
+    V["re2e_ls_med"], V["re2e_ls_max"] = P(max(x["largest_relative_median"] for x in _S), 3), P(max(x["largest_relative_max"] for x in _S))
