@@ -376,7 +376,7 @@ def tab_margins():
             for k in (10, 20):
                 h = {int(m): v for m, v in PV.RE5[r][f"{d}|margins|k{k}"].items()}
                 n = sum(h.values())
-                row += [n, f"{h.get(2, 0)} ({pc(h.get(2, 0) / n)})", h.get(3, 0), sum(v for m, v in h.items() if m >= 4)]
+                row += [n, pc(h.get(2, 0) / n), pc(h.get(3, 0) / n), pc(sum(v for m, v in h.items() if m >= 4) / n)]
             rows.append(row)
     head = [["", "", "\\multicolumn{4}{c}{$k=10$}", "\\multicolumn{4}{c}{$k=20$}"],
             ["Reader", "Data", "$n$", "2", "3", "4+", "$n$", "2", "3", "4+"]]
