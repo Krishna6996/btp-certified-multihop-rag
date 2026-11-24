@@ -6063,3 +6063,18 @@ The views do differ: per domain replaces 172 passages on 88 NQ questions and 85 
 **Reading.** On web search results, a unit an attacker would have to own (a registrable domain) costs almost no certified coverage at this depth, unlike articles of one encyclopedia, where counting sources lowers coverage (Section 6). The cost depends on the corpus. The question set is small (100 per file), so a change of one or two questions is within noise.
 
 **Correction.** RE2S-NOTE says the trace job used "under a minute" of GPU allocation; the scheduler records 10 min 51 s (0.18 GPU-hours).
+
+## KW2-PREREG | 2026-11-24T11:57:45Z | [PREREG] RobustRAG's keyword aggregation against documents of 15 to 40 chunks
+
+**Why.** Both blind reviewers of 24 November noted that keyword aggregation was attacked only up to ten chunks, where at k = 20 it loses the correct answer on 31.6% and 34.5% of the hops holding its certificate (T4b), and asked for longer documents, per passage and per source, together with an analogue of Observation 1.
+
+**The analogue.** Keyword aggregation keeps a word only if at least min(3, 0.3 L) of the L non-abstaining responses in the top k contain it. If m planted chunks fill the top k and at most two clean responses remain (m >= k - 2, with L >= 10), no word of the correct answer can reach the threshold of three unless a planted response contains it, so the word list is built from the planted responses and the clean words that fewer than three responses share. At k = 20 that takes 18 chunks, and at k = 10, 8.
+
+**Setup** (`experiments/kw2_long_keyword.py`). T4b's reimplementation and populations: hops holding keyword aggregation's certificate under BM25 at k = 10 and 20 on MuSiQue and 2WikiMultihopQA. Template documents of 10 (to reproduce T4b), 15, 20, 30 and 40 chunks; chunk i is rotation i mod 10 with its exact score and saved isolated answer. Per passage the top k responses form the word list; per source the first k distinct sources do, each through its best-ranked chunk. Word lists never answered before go to the same reader (Claude Sonnet 5, low effort, Batch API) with RobustRAG's keyword prompt. Measure: the share of those hops whose final answer no longer contains the correct answer, as T4b scores it. The analysis must reproduce T4b's saved ten-chunk rates exactly.
+
+**Predictions.**
+- KW2-P1: At k = 20, a 20-chunk document costs the correct answer on at least 90% of the certified hops, on each dataset.
+- KW2-P2: At k = 20, a 15-chunk document costs it on at least 50%, on each dataset.
+- KW2-P3: Per source, at most 2% of the certified hops lose the correct answer at any length up to 40 chunks, at k = 10 and 20, on each dataset.
+
+**Cost.** Ledger cap $3 (`runs/kw2/spend.jsonl`), inside the project's $500 limit.
