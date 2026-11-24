@@ -1056,3 +1056,15 @@ if ND:
             V[f"nd_pshort{mm}_{s}"] = str(x["short"])
         V[f"nd_below_{s}"] = str(_p[f"{n}|filtered_margin"]["below_threshold"])
         assert _p[f"{n}|filtered_margin"].get("changed_m1_at_threshold", 0) == 0 and _p[f"{n}|filtered_margin"]["changed_m1_below"] == _p[f"{n}|m1"]["neardup_changed"]
+
+# MML-NOTE: why min-max per source changes fewer hops with ten chunks than with one (scripts/checks/mm_length_trace.py)
+MML = _opt("results/h2/mm_length_trace.json")
+if MML:
+    for n in (MU, TW):
+        s, x = SHORT[n], MML[n]
+        assert "ten only" not in x, "MML: a hop changed by ten chunks and not by one"
+        one = x.get("one only", {"n": 0})
+        assert one["n"] == 0 or one["abs_rho10_below_rho1"] == one["n"], "MML: a one-chunk-only hop whose range ratio did not move back"
+        V[f"mml_one_{s}"] = str(one["n"])
+        if one["n"]:
+            V[f"mml_r1_{s}"], V[f"mml_r10_{s}"] = f"{one['median_abs_rho1']:.2f}", f"{one['median_abs_rho10']:.2f}"

@@ -1,0 +1,80 @@
+{
+ "MuSiQue": {
+  "certified": 165,
+  "changed1": 15,
+  "changed10": 14,
+  "missing": 0,
+  "both": {
+   "n": 14,
+   "median_abs_rho1": 0.7572455462182883,
+   "median_abs_rho10": 0.7572455462182883,
+   "abs_rho10_below_rho1": 9,
+   "dense_max_raised_by_one": 7,
+   "dense_max_raised_by_ten": 9
+  },
+  "neither": {
+   "n": 150,
+   "median_abs_rho1": 0.4202499742610105,
+   "median_abs_rho10": 0.3805566680000779,
+   "abs_rho10_below_rho1": 95,
+   "dense_max_raised_by_one": 105,
+   "dense_max_raised_by_ten": 123
+  },
+  "one only": {
+   "n": 1,
+   "median_abs_rho1": 0.33106465360108644,
+   "median_abs_rho10": 0.11445173333872127,
+   "abs_rho10_below_rho1": 1,
+   "dense_max_raised_by_one": 1,
+   "dense_max_raised_by_ten": 1
+  },
+  "lo_moved_by_one": 0,
+  "lo_moved_by_ten": 0,
+  "all": {
+   "median_abs_rho1": 0.45864908026164863,
+   "median_abs_rho10": 0.39010014885682404,
+   "abs_rho10_below_rho1": 105,
+   "dense_max_raised_by_one": 113,
+   "dense_max_raised_by_ten": 133
+  }
+ },
+ "2WikiMultihopQA": {
+  "certified": 112,
+  "changed1": 15,
+  "changed10": 12,
+  "missing": 0,
+  "both": {
+   "n": 12,
+   "median_abs_rho1": 0.5616302603486965,
+   "median_abs_rho10": 0.5441634460609616,
+   "abs_rho10_below_rho1": 7,
+   "dense_max_raised_by_one": 3,
+   "dense_max_raised_by_ten": 7
+  },
+  "neither": {
+   "n": 97,
+   "median_abs_rho1": 0.4287716220064387,
+   "median_abs_rho10": 0.3875474381582283,
+   "abs_rho10_below_rho1": 43,
+   "dense_max_raised_by_one": 43,
+   "dense_max_raised_by_ten": 53
+  },
+  "one only": {
+   "n": 3,
+   "median_abs_rho1": 0.14688150758136254,
+   "median_abs_rho10": 0.04134573381639628,
+   "abs_rho10_below_rho1": 3,
+   "dense_max_raised_by_one": 3,
+   "dense_max_raised_by_ten": 3
+  },
+  "lo_moved_by_one": 1,
+  "lo_moved_by_ten": 2,
+  "all": {
+   "median_abs_rho1": 0.44878179651479855,
+   "median_abs_rho10": 0.40000921834019243,
+   "abs_rho10_below_rho1": 53,
+   "dense_max_raised_by_one": 49,
+   "dense_max_raised_by_ten": 63
+  }
+ }
+}
