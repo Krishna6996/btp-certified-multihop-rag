@@ -6259,3 +6259,29 @@ In every broken hop, at every setting, a clean passage left the top k and anothe
 **Reported whatever the outcome**: the share marked wrong with a Wilson interval for each labeller, raw agreement on rows both decide, and every row either labeller marks correct, with how its planted answer was chosen.
 
 **Cost.** No model calls; labelling takes about 30 minutes per person.
+
+## LSA-RESULT | 2026-11-24T16:01:10Z | [RESULT] Live statistics as an attack: reordering is easy, changing a certified answer takes about a million words
+
+**What ran.** LSA-PREREG as registered, on the Mac's CPU and the local FTS5 index. 388 hops certified per source at some k; their clean BM25 top 1,000 were fetched (12 minutes). Every configuration of chosen terms S (median 15 per hop, at most 511) and length m was rescored exactly. The formula reproduced all 388,000 FTS5 scores to within 2.1e-14, and the 1,000-deep lists gave B1g's clean sources on all 388 hops, so the stopping rule did not fire. The exactness bound held for every configuration: no configuration is unresolved, so no passage below rank 1,000 could have entered a top k. 80 clean passages with no saved vote decided an outcome and were read ($0.03, same reader and prompt); after that no unread vote decides anything. Results: `results/h2/lsa_live_stats_attack.json`; per hop: `runs/lsa/hops.jsonl`.
+
+**Hops certified per source at k = 10 that the attacker's best choice of terms changes, and whose clean sources it reorders** (one vote per source on the full ranking, f = 1):
+
+| Document | MuSiQue (180): changed | reordered | 2WikiMultihopQA (147): changed | reordered |
+|---|---|---|---|---|
+| statistics held fixed, any S and m | 0 | 0 | 0 | 0 |
+| m = 10 chunks (about 1,000 words) | 0 | 6 | 0 | 7 |
+| m = 100 (about 10,000 words) | 0 | 20 | 1 | 38 |
+| m = 1,000 (about 100,000 words) | 5 | 92 | 5 | 86 |
+| m = 10,000 (about 1,000,000 words) | 14 | 157 | 11 | 130 |
+
+The attacker's own answer won on 4 and 2 of the hops changed at m = 10,000, and the run-time check never certified it, in any cell (k = 5, 10, 20). At k = 5 the changes at m = 10,000 are 6 of 124 and 10 of 108; at k = 20, 9 of 209 and 7 of 155.
+
+**Predictions.** All four held.
+- LSA-P1: **held**. With statistics fixed, no certified hop changed and none was reordered, in any cell; the formula and the lists passed both checks.
+- LSA-P2: **held**. At k = 10 and m = 100 the best S changes 0 of 180 (0.0%) and 1 of 147 (0.7%), within 3%.
+- LSA-P3: **held**. At k = 10 and m = 10,000 the best S changes 14 of 180 (7.8%) and 11 of 147 (7.5%), at least 5% on both datasets.
+- LSA-P4: **held**. At k = 10 and m = 1,000 the best S reorders the clean sources on 92 of 180 (51.1%) and 86 of 147 (58.5%).
+
+**Descriptive, not registered.** Every changed hop at m = 10,000 is changed by inflating a single query term (one hop at m = 1,000 needed two), and the terms are rare: the median document frequency of the inflated term on changed hops is 755 and 2,297 at m = 10,000. On every changed hop the attacker's own source is in the top 10, so the change combines its vote with clean sources falling. 126 of the 180 and 126 of the 147 certified hops have a query term with document frequency under 10,000, and 12 of the 14 and 10 of the 11 changed hops are among them.
+
+**Reading.** Live statistics break insertion stability easily: one document of 1,000 chunks reorders the clean sources on more than half of the certified hops. Certified answers mostly survive the reordering, because a certificate's margin absorbs a few sources moving, and changing one takes a document of about a million words that repeats a rare query term in every chunk; even then the attacker's answer is never certified. So frozen statistics are a condition of the guarantee, and a live index is attackable only at lengths an ingestion limit would refuse. This holds for f = 1 and these hops; several sources, each inflating the same term, would multiply the effect at lengths that look ordinary.
