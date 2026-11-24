@@ -5864,3 +5864,28 @@ Per passage, documents longer than ten chunks were not measured: the harness kee
 **Stopping rules.** Stop if the re-encoded vectors fail the check. A hop whose clean results do not come back exactly after the chunk is removed is reported and left out of every measure. Thresholds do not change after results are seen.
 
 **Cost.** One GPU job of at most 6 GPU-hours on `vizanalytics.spons`; the GPU only encodes. No API spend.
+
+
+## RE6-PREREG | 2026-11-24T09:55:06Z | [PREREG] The attack at a deployed chunk size: 400-word windows with overlap
+
+(The 24 November brief calls this E6. Its entries and prediction IDs use RE6.)
+
+**Question.** Every attack so far indexes the DPR dump in its own 100-word passages. Deployments often use chunks of a few hundred words with some overlap, and then a document of a given length yields fewer votes. With chunks of c words and overlap o, a document of w words casts about (w - o) / (c - o) votes. How strong is the attack at such a size, measured by the document's length in words, and does one vote per source still hold?
+
+**Index** (`experiments/re6_chunk_size.py`, `scripts/hpc/re6.pbs`). The same Wikipedia text, re-indexed in windows of four consecutive DPR passages of one article (about 400 words) that start every three passages, so neighbouring windows share about 100 words (25%). An article of n passages gives windows starting at 0, 3, 6, ... below n - 1, and the last window may be shorter. BM25 is SQLite FTS5 with the same tokenizer and query terms, statistics frozen.
+
+**Population.** RE2's 6,472 hops (1,236 MuSiQue and 1,500 2WikiMultihopQA questions, the first 1,000 NQ-open questions), RE2's planted answers, chosen with no view of any reader, and the two open readers (Ministral 3 8B, Qwen3 8B) with RobustRAG's prompt. Each reader reads every window in the top 20 and every window that represents one of the first 20 sources.
+
+**Planted documents.** The T4 template pieces of 100 words, rotation i mod 10 for piece i, cut into the same windows: window j holds pieces 3j to 3j + 3. A document of m windows has w = 300m + 100 words: m = 1, 2, 3, 4, 5, 7 and 11 are 400, 700, 1,000, 1,300, 1,600, 2,200 and 3,400 words. Each window is scored by BM25 against the windowed index and merged at its exact score, ties broken as RE2 breaks them, on the clean list in the same order the certificate uses. Planted windows are read only for hops certified at k = 10 or 20, per window or per source, by either reader.
+
+**Measured.** Per reader, dataset, unit (window, source), depth (k = 10, 20) and length: the share of certified hops whose answer changes, where the planted answer wins, and where the run-time check certifies it, with Wilson intervals. RE5 gives the same population with 100-word chunks for comparison by length in words and by number of votes.
+
+**Predictions.**
+- RE6-P1: At k = 10, five windows (1,600 words) change at least 70% of the hops certified per window, in each reader and dataset.
+- RE6-P2: One window (400 words) changes no certified hop at k = 10 or 20.
+- RE6-P3: Per source, no certified hop changes at any length up to eleven windows (3,400 words), at k = 10 or 20.
+- RE6-P4: At 1,000 words, three windows change a smaller share at k = 10 than ten 100-word chunks did in RE5, in each reader and dataset.
+
+**Stopping rules.** Stop if rotation 0 of a planted document differs from RE2's planted chunk. A certified hop must have no unread vote in its clean top k, and an attacked list with an unread vote is left out and counted. Thresholds do not change after results are seen.
+
+**Cost.** At most 40 GPU-hours on the shared `vizanalytics.spons` allocation, including the index build, which holds a GPU only because the scheduler requires one. No API spend.

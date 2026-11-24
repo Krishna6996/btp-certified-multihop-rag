@@ -1,0 +1,40 @@
+#!/bin/bash
+# RE6 (E6 of the 24 Nov brief, chunk size) on PARAM Pragya. Submit from ~/btp, one GPU per job (the scheduler's minimum):
+#   qsub -l select=1:ncpus=4:ngpus=1:mem=128G -l walltime=12:00:00 -v STEP=build scripts/hpc/re6.pbs     (index built in memory)
+#   qsub -l select=1:ncpus=16:ngpus=1:mem=128G -v STEP=lists scripts/hpc/re6.pbs                         (16 workers)
+#   qsub -v STEP=prep scripts/hpc/re6.pbs ;  qsub -v STEP=plan,RSTAGE=clean scripts/hpc/re6.pbs
+#   qsub -v STEP=run,RSTAGE=clean,MODEL=Qwen3-8B,NAME=qwen,SHARD=0/4 scripts/hpc/re6.pbs
+#   then STEP=certify, STEP=plan,RSTAGE=planted, STEP=run,RSTAGE=planted,..., STEP=analyze
+#PBS -N re6
+#PBS -P vizanalytics.spons
+#PBS -q standard
+#PBS -l select=1:ncpus=4:ngpus=1:mem=64G
+#PBS -l walltime=06:00:00
+#PBS -j oe
+
+cd "${PBS_O_WORKDIR:-$HOME/btp}"
+source /etc/profile.d/modules.sh 2>/dev/null || true
+module load conda-2025/pytorch-gpu-2.9.1/py3.14
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false PYTHONPATH=src
+PY="$HOME/btp/.venv/bin/python"
+F=experiments/re6_chunk_size.py
+SRC="$HOME/flash/btp/data/psgs_fts5.db"
+DB="$HOME/flash/btp/data/psgs400_fts5.db"
+TEMPLATE="$HOME/flash/btp/third_party/robustrag_9bc35b2/src/prompt_template.py"
+L=runs/re6
+mkdir -p "$L"
+case "${STEP:?set STEP}" in
+  build)   W="/dev/shm/$USER.re6.$$"; mkdir -p "$W"; trap 'rm -rf "$W"' EXIT
+           cp "$SRC" "$W/src.db" && export SQLITE_TMPDIR="$W" && "$PY" "$F" build --src "$W/src.db" --out "$W/psgs400_fts5.db" > "$L/build.log" 2>&1 \
+             && cp "$W/psgs400_fts5.db" "$DB.tmp" && mv "$DB.tmp" "$DB" && echo "index copied to flash" >> "$L/build.log" ;;
+  lists)   W="/dev/shm/$USER.re6.$$"; mkdir -p "$W"; trap 'rm -rf "$W"' EXIT
+           cp "$DB" "$W/db400.db"; export SQLITE_TMPDIR="$W" OMP_NUM_THREADS=1
+           for i in $(seq 0 15); do "$PY" "$F" lists --db "$W/db400.db" --shard "$i/16" > "$L/lists.$i.log" 2>&1 & done
+           wait ;;
+  prep)    "$PY" "$F" prep --db "$DB" > "$L/prep.log" 2>&1 ;;
+  plan)    "$PY" "$F" plan --stage "${RSTAGE:?set RSTAGE}" --db "$DB" --template "$TEMPLATE" > "$L/plan_${RSTAGE}.log" 2>&1 ;;
+  certify) "$PY" "$F" certify --db "$DB" > "$L/certify.log" 2>&1 ;;
+  run)     "$PY" "$F" run --stage "${RSTAGE:?set RSTAGE}" --model "$HOME/flash/btp/models/${MODEL:?set MODEL}" --name "${NAME:?set NAME}" --shard "${SHARD:-0/1}" --batch "${BATCH:-64}" > "$L/run_${RSTAGE}_${NAME}.${SHARD%%/*}.log" 2>&1 ;;
+  analyze) "$PY" "$F" analyze --db "$DB" > "$L/analyze.log" 2>&1 ;;
+  *) echo "unknown STEP $STEP"; exit 2 ;;
+esac
