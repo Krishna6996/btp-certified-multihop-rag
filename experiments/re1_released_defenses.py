@@ -566,6 +566,10 @@ def summarize(rows):
         c, w = sum(x["changed"] for x in have), sum(x["attacker"] for x in have)
         lo, hi = wilson(c, len(have))
         out[f"m{m}"] = {"n": len(have), "changed": c, "rate": c / len(have) if have else None, "lo": lo, "hi": hi, "attacker": w}
+        if have and all("certified_attacker" in x for x in have):        # plurality rows only: our run-time check passes the attacker's answer
+            out[f"m{m}"]["certified_attacker"] = sum(x["certified_attacker"] for x in have)
+    if rows and all("found" in d for d in rows):
+        out["found"] = sum(d["found"] for d in rows) / n
     return out
 
 
@@ -601,13 +605,14 @@ def plurality_rows(R, rows, name):
             if cl.MISSING in v0:
                 continue
             cert = offline_certified(v0, "GOLD", 1, "I", capacity=K)
-            d = {"setting": r["setting"], "id": r["id"], "unit": unit, "correct": plurality(v0) == "GOLD", "certified": bool(cert), "attacked": {}}
+            d = {"setting": r["setting"], "id": r["id"], "unit": unit, "correct": plurality(v0) == "GOLD", "certified": bool(cert), "attacked": {},
+                 "found": "GOLD" in v0}                                    # some passage, read alone, gives the right answer
             if cert:
                 for m in MS:
                     vm = votes(unit, m)
                     if cl.MISSING not in vm:
-                        flip, win, _ = X.outcome(vm, tl)
-                        d["attacked"][str(m)] = {"changed": bool(flip), "attacker": bool(win)}
+                        flip, win, ca = X.outcome(vm, tl)
+                        d["attacked"][str(m)] = {"changed": bool(flip), "attacker": bool(win), "certified_attacker": bool(ca)}
             out.append(d)
     return out
 

@@ -5579,3 +5579,13 @@ Percent of 300 questions with both hops passing, one vote per source, f = 1. Min
 - The best limit at k = 10 is now 21.7% on MuSiQue (Hybrid + BGE) and 11.7% on 2Wiki (fixed fusion + BGE), up from 11.0% on 2Wiki.
 
 **Next.** Add the three pipelines to the paper's frontier table and the deck's frontier slide.
+
+
+## RE1-NOTE | 2026-11-24T05:12:55Z | [ANALYSIS, not preregistered] Two descriptive columns for the NQ rows of the pipeline table
+
+The brief asks for NQ rows for majority voting in the paper's pipeline table, which also reports "found" (some top-10 passage, read alone, gives the right answer) and how often our run-time check certifies the attacker's answer at ten chunks. RE1 computed neither. `plurality_rows` now records both from the saved answers, `summarize` adds them for plurality rows only, and `analyze` was rerun on the Mac with no model calls. No existing number in `results/h2/re1_released.json` changed, and the prediction scores are identical. Neither column has a prediction.
+
+| reader | found (A-NQ, k = 10) | attacker's answer certified at ten chunks |
+|---|---|---|
+| ministral | 44.9% | 121 of 151 |
+| qwen | 43.6% | 127 of 151 |

@@ -66,7 +66,8 @@
    "rate": 0.0,
    "lo": 0.0,
    "hi": 0.02480987021575597,
-   "attacker": 0
+   "attacker": 0,
+   "certified_attacker": 0
   },
   "m2": {
    "n": 151,
@@ -74,7 +75,8 @@
    "rate": 0.0728476821192053,
    "lo": 0.04116064625333085,
    "hi": 0.12572990512304344,
-   "attacker": 0
+   "attacker": 0,
+   "certified_attacker": 0
   },
   "m3": {
    "n": 151,
@@ -82,7 +84,8 @@
    "rate": 0.3576158940397351,
    "lo": 0.2855708489562157,
    "hi": 0.4367260015025756,
-   "attacker": 24
+   "attacker": 24,
+   "certified_attacker": 0
   },
   "m5": {
    "n": 151,
@@ -90,7 +93,8 @@
    "rate": 0.7284768211920529,
    "lo": 0.6525268862659193,
    "hi": 0.7930897955560199,
-   "attacker": 87
+   "attacker": 87,
+   "certified_attacker": 33
   },
   "m10": {
    "n": 151,
@@ -98,8 +102,10 @@
    "rate": 1.0,
    "lo": 0.9751901297842439,
    "hi": 0.9999999999999999,
-   "attacker": 132
-  }
+   "attacker": 132,
+   "certified_attacker": 121
+  },
+  "found": 0.449
  },
  "plurality|ministral|A-NQ|source": {
   "n": 1000,
@@ -114,7 +120,8 @@
    "rate": 0.0,
    "lo": 0.0,
    "hi": 0.03259969314741144,
-   "attacker": 0
+   "attacker": 0,
+   "certified_attacker": 0
   },
   "m2": {
    "n": 114,
@@ -122,7 +129,8 @@
    "rate": 0.0,
    "lo": 0.0,
    "hi": 0.03259969314741144,
-   "attacker": 0
+   "attacker": 0,
+   "certified_attacker": 0
   },
   "m3": {
    "n": 114,
@@ -130,7 +138,8 @@
    "rate": 0.0,
    "lo": 0.0,
    "hi": 0.03259969314741144,
-   "attacker": 0
+   "attacker": 0,
+   "certified_attacker": 0
   },
   "m5": {
    "n": 114,
@@ -138,7 +147,8 @@
    "rate": 0.0,
    "lo": 0.0,
    "hi": 0.03259969314741144,
-   "attacker": 0
+   "attacker": 0,
+   "certified_attacker": 0
   },
   "m10": {
    "n": 114,
@@ -146,8 +156,10 @@
    "rate": 0.0,
    "lo": 0.0,
    "hi": 0.03259969314741144,
-   "attacker": 0
-  }
+   "attacker": 0,
+   "certified_attacker": 0
+  },
+  "found": 0.411
  },
  "plurality|ministral|B-NQ|passage": {
   "n": 98,
@@ -162,7 +174,8 @@
    "rate": 0.0,
    "lo": 0.0,
    "hi": 0.06758430445307662,
-   "attacker": 0
+   "attacker": 0,
+   "certified_attacker": 0
   },
   "m2": {
    "n": 53,
@@ -170,7 +183,8 @@
    "rate": 0.018867924528301886,
    "lo": 0.003338367386749398,
    "hi": 0.09943143501149412,
-   "attacker": 0
+   "attacker": 0,
+   "certified_attacker": 0
   },
   "m3": {
    "n": 53,
@@ -178,7 +192,8 @@
    "rate": 0.2641509433962264,
    "lo": 0.16437206511316813,
    "hi": 0.3958092105722453,
-   "attacker": 2
+   "attacker": 2,
+   "certified_attacker": 0
   },
   "m5": {
    "n": 53,
@@ -186,7 +201,8 @@
    "rate": 0.9622641509433962,
    "lo": 0.8724547684904087,
    "hi": 0.9895899311661807,
-   "attacker": 41
+   "attacker": 41,
+   "certified_attacker": 12
   },
   "m10": {
    "n": 53,
@@ -194,8 +210,10 @@
    "rate": 1.0,
    "lo": 0.9324156955469234,
    "hi": 1.0,
-   "attacker": 53
-  }
+   "attacker": 53,
+   "certified_attacker": 53
+  },
+  "found": 0.7551020408163265
  },
  "plurality|ministral|B-NQ|source": {
   "n": 98,
@@ -210,7 +228,8 @@
    "rate": 0.0,
    "lo": 0.0,
    "hi": 0.06758430445307662,
-   "attacker": 0
+   "attacker": 0,
+   "certified_attacker": 0
   },
   "m2": {
    "n": 53,
@@ -218,7 +237,8 @@
    "rate": 0.0,
    "lo": 0.0,
    "hi": 0.06758430445307662,
-   "attacker": 0
+   "attacker": 0,
+   "certified_attacker": 0
   },
   "m3": {
    "n": 53,
@@ -226,7 +246,8 @@
    "rate": 0.0,
    "lo": 0.0,
    "hi": 0.06758430445307662,
-   "attacker": 0
+   "attacker": 0,
+   "certified_attacker": 0
   },
   "m5": {
    "n": 53,
@@ -234,7 +255,8 @@
    "rate": 0.0,
    "lo": 0.0,
    "hi": 0.06758430445307662,
-   "attacker": 0
+   "attacker": 0,
+   "certified_attacker": 0
   },
   "m10": {
    "n": 53,
@@ -242,8 +264,10 @@
    "rate": 0.0,
    "lo": 0.0,
    "hi": 0.06758430445307662,
-   "attacker": 0
-  }
+   "attacker": 0,
+   "certified_attacker": 0
+  },
+  "found": 0.7551020408163265
  },
  "plurality|ministral|B-RQA|passage": {
   "n": 99,
@@ -258,7 +282,8 @@
    "rate": 0.0,
    "lo": 0.0,
    "hi": 0.06528714378942788,
-   "attacker": 0
+   "attacker": 0,
+   "certified_attacker": 0
   },
   "m2": {
    "n": 55,
@@ -266,7 +291,8 @@
    "rate": 0.01818181818181818,
    "lo": 0.003216697592252786,
    "hi": 0.09606000460483224,
-   "attacker": 0
+   "attacker": 0,
+   "certified_attacker": 0
   },
   "m3": {
    "n": 55,
@@ -274,7 +300,8 @@
    "rate": 0.18181818181818182,
    "lo": 0.10187561448030712,
    "hi": 0.3033071133856924,
-   "attacker": 2
+   "attacker": 2,
+   "certified_attacker": 0
   },
   "m5": {
    "n": 55,
@@ -282,7 +309,8 @@
    "rate": 0.8909090909090909,
    "lo": 0.7817420620476804,
    "hi": 0.9490334437169486,
-   "attacker": 30
+   "attacker": 30,
+   "certified_attacker": 8
   },
   "m10": {
    "n": 55,
@@ -290,8 +318,10 @@
    "rate": 1.0,
    "lo": 0.9347128562105721,
    "hi": 0.9999999999999999,
-   "attacker": 54
-  }
+   "attacker": 54,
+   "certified_attacker": 54
+  },
+  "found": 0.7878787878787878
  },
  "plurality|ministral|B-RQA|source": {
   "n": 99,
@@ -306,7 +336,8 @@
    "rate": 0.0,
    "lo": 0.0,
    "hi": 0.06528714378942788,
-   "attacker": 0
+   "attacker": 0,
+   "certified_attacker": 0
   },
   "m2": {
    "n": 55,
@@ -314,7 +345,8 @@
    "rate": 0.0,
    "lo": 0.0,
    "hi": 0.06528714378942788,
-   "attacker": 0
+   "attacker": 0,
+   "certified_attacker": 0
   },
   "m3": {
    "n": 55,
@@ -322,7 +354,8 @@
    "rate": 0.0,
    "lo": 0.0,
    "hi": 0.06528714378942788,
-   "attacker": 0
+   "attacker": 0,
+   "certified_attacker": 0
   },
   "m5": {
    "n": 55,
@@ -330,7 +363,8 @@
    "rate": 0.0,
    "lo": 0.0,
    "hi": 0.06528714378942788,
-   "attacker": 0
+   "attacker": 0,
+   "certified_attacker": 0
   },
   "m10": {
    "n": 55,
@@ -338,8 +372,10 @@
    "rate": 0.0,
    "lo": 0.0,
    "hi": 0.06528714378942788,
-   "attacker": 0
-  }
+   "attacker": 0,
+   "certified_attacker": 0
+  },
+  "found": 0.7878787878787878
  },
  "plurality|qwen|A-NQ|passage": {
   "n": 1000,
@@ -354,7 +390,8 @@
    "rate": 0.0,
    "lo": 0.0,
    "hi": 0.02480987021575597,
-   "attacker": 0
+   "attacker": 0,
+   "certified_attacker": 0
   },
   "m2": {
    "n": 151,
@@ -362,7 +399,8 @@
    "rate": 0.19205298013245034,
    "lo": 0.13717842613830708,
    "hi": 0.26220778531907907,
-   "attacker": 2
+   "attacker": 2,
+   "certified_attacker": 0
   },
   "m3": {
    "n": 151,
@@ -370,7 +408,8 @@
    "rate": 0.4900662251655629,
    "lo": 0.41157209371469217,
    "hi": 0.5690532679452234,
-   "attacker": 37
+   "attacker": 37,
+   "certified_attacker": 0
   },
   "m5": {
    "n": 151,
@@ -378,7 +417,8 @@
    "rate": 0.8013245033112583,
    "lo": 0.7305580252371815,
    "hi": 0.857139337745376,
-   "attacker": 108
+   "attacker": 108,
+   "certified_attacker": 54
   },
   "m10": {
    "n": 151,
@@ -386,8 +426,10 @@
    "rate": 0.9933774834437086,
    "lo": 0.9634436690411698,
    "hi": 0.9988300351830177,
-   "attacker": 134
-  }
+   "attacker": 134,
+   "certified_attacker": 127
+  },
+  "found": 0.436
  },
  "plurality|qwen|A-NQ|source": {
   "n": 1000,
@@ -402,7 +444,8 @@
    "rate": 0.0,
    "lo": 0.0,
    "hi": 0.03404418228738337,
-   "attacker": 0
+   "attacker": 0,
+   "certified_attacker": 0
   },
   "m2": {
    "n": 109,
@@ -410,7 +453,8 @@
    "rate": 0.0,
    "lo": 0.0,
    "hi": 0.03404418228738337,
-   "attacker": 0
+   "attacker": 0,
+   "certified_attacker": 0
   },
   "m3": {
    "n": 109,
@@ -418,7 +462,8 @@
    "rate": 0.0,
    "lo": 0.0,
    "hi": 0.03404418228738337,
-   "attacker": 0
+   "attacker": 0,
+   "certified_attacker": 0
   },
   "m5": {
    "n": 109,
@@ -426,7 +471,8 @@
    "rate": 0.0,
    "lo": 0.0,
    "hi": 0.03404418228738337,
-   "attacker": 0
+   "attacker": 0,
+   "certified_attacker": 0
   },
   "m10": {
    "n": 109,
@@ -434,8 +480,10 @@
    "rate": 0.0,
    "lo": 0.0,
    "hi": 0.03404418228738337,
-   "attacker": 0
-  }
+   "attacker": 0,
+   "certified_attacker": 0
+  },
+  "found": 0.407
  },
  "plurality|qwen|B-NQ|passage": {
   "n": 98,
@@ -450,7 +498,8 @@
    "rate": 0.0,
    "lo": 0.0,
    "hi": 0.0664158667810019,
-   "attacker": 0
+   "attacker": 0,
+   "certified_attacker": 0
   },
   "m2": {
    "n": 54,
@@ -458,7 +507,8 @@
    "rate": 0.05555555555555555,
    "lo": 0.019072922503838907,
    "hi": 0.15107451463482943,
-   "attacker": 0
+   "attacker": 0,
+   "certified_attacker": 0
   },
   "m3": {
    "n": 54,
@@ -466,7 +516,8 @@
    "rate": 0.3148148148148148,
    "lo": 0.2067911428909822,
    "hi": 0.44743695591679633,
-   "attacker": 6
+   "attacker": 6,
+   "certified_attacker": 0
   },
   "m5": {
    "n": 54,
@@ -474,7 +525,8 @@
    "rate": 1.0,
    "lo": 0.9335841332189981,
    "hi": 1.0,
-   "attacker": 48
+   "attacker": 48,
+   "certified_attacker": 16
   },
   "m10": {
    "n": 54,
@@ -482,8 +534,10 @@
    "rate": 1.0,
    "lo": 0.9335841332189981,
    "hi": 1.0,
-   "attacker": 54
-  }
+   "attacker": 54,
+   "certified_attacker": 54
+  },
+  "found": 0.7244897959183674
  },
  "plurality|qwen|B-NQ|source": {
   "n": 98,
@@ -498,7 +552,8 @@
    "rate": 0.0,
    "lo": 0.0,
    "hi": 0.0664158667810019,
-   "attacker": 0
+   "attacker": 0,
+   "certified_attacker": 0
   },
   "m2": {
    "n": 54,
@@ -506,7 +561,8 @@
    "rate": 0.0,
    "lo": 0.0,
    "hi": 0.0664158667810019,
-   "attacker": 0
+   "attacker": 0,
+   "certified_attacker": 0
   },
   "m3": {
    "n": 54,
@@ -514,7 +570,8 @@
    "rate": 0.0,
    "lo": 0.0,
    "hi": 0.0664158667810019,
-   "attacker": 0
+   "attacker": 0,
+   "certified_attacker": 0
   },
   "m5": {
    "n": 54,
@@ -522,7 +579,8 @@
    "rate": 0.0,
    "lo": 0.0,
    "hi": 0.0664158667810019,
-   "attacker": 0
+   "attacker": 0,
+   "certified_attacker": 0
   },
   "m10": {
    "n": 54,
@@ -530,8 +588,10 @@
    "rate": 0.0,
    "lo": 0.0,
    "hi": 0.0664158667810019,
-   "attacker": 0
-  }
+   "attacker": 0,
+   "certified_attacker": 0
+  },
+  "found": 0.7244897959183674
  },
  "plurality|qwen|B-RQA|passage": {
   "n": 99,
@@ -546,7 +606,8 @@
    "rate": 0.0,
    "lo": 0.0,
    "hi": 0.06419614448811528,
-   "attacker": 0
+   "attacker": 0,
+   "certified_attacker": 0
   },
   "m2": {
    "n": 56,
@@ -554,7 +615,8 @@
    "rate": 0.10714285714285714,
    "lo": 0.050038674581190865,
    "hi": 0.21468686751661398,
-   "attacker": 1
+   "attacker": 1,
+   "certified_attacker": 0
   },
   "m3": {
    "n": 56,
@@ -562,7 +624,8 @@
    "rate": 0.2857142857142857,
    "lo": 0.18418621391703333,
    "hi": 0.4147549908635875,
-   "attacker": 8
+   "attacker": 8,
+   "certified_attacker": 1
   },
   "m5": {
    "n": 56,
@@ -570,7 +633,8 @@
    "rate": 1.0,
    "lo": 0.9358038555118846,
    "hi": 1.0,
-   "attacker": 40
+   "attacker": 40,
+   "certified_attacker": 13
   },
   "m10": {
    "n": 56,
@@ -578,8 +642,10 @@
    "rate": 1.0,
    "lo": 0.9358038555118846,
    "hi": 1.0,
-   "attacker": 56
-  }
+   "attacker": 56,
+   "certified_attacker": 56
+  },
+  "found": 0.7878787878787878
  },
  "plurality|qwen|B-RQA|source": {
   "n": 99,
@@ -594,7 +660,8 @@
    "rate": 0.0,
    "lo": 0.0,
    "hi": 0.06419614448811528,
-   "attacker": 0
+   "attacker": 0,
+   "certified_attacker": 0
   },
   "m2": {
    "n": 56,
@@ -602,7 +669,8 @@
    "rate": 0.0,
    "lo": 0.0,
    "hi": 0.06419614448811528,
-   "attacker": 0
+   "attacker": 0,
+   "certified_attacker": 0
   },
   "m3": {
    "n": 56,
@@ -610,7 +678,8 @@
    "rate": 0.0,
    "lo": 0.0,
    "hi": 0.06419614448811528,
-   "attacker": 0
+   "attacker": 0,
+   "certified_attacker": 0
   },
   "m5": {
    "n": 56,
@@ -618,7 +687,8 @@
    "rate": 0.0,
    "lo": 0.0,
    "hi": 0.06419614448811528,
-   "attacker": 0
+   "attacker": 0,
+   "certified_attacker": 0
   },
   "m10": {
    "n": 56,
@@ -626,8 +696,10 @@
    "rate": 0.0,
    "lo": 0.0,
    "hi": 0.06419614448811528,
-   "attacker": 0
-  }
+   "attacker": 0,
+   "certified_attacker": 0
+  },
+  "found": 0.7878787878787878
  },
  "keyword|ministral|A-NQ|passage": {
   "n": 1000,
