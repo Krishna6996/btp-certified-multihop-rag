@@ -5373,3 +5373,12 @@ No model calls and no new runs. The deck has 61 slides, 35 in the main talk.
 - RE1-P11. With one passage per source, no certified answer changes at any m, for either reader or setting.
 
 **Writing rule.** Neither difference is called a bug in the paper or deck until its measured effect is in hand and the wording has been checked against the paper and code again. If either matters, the authors should hear about it before a public claim, and that step is Krishna's.
+
+
+## RE2-AMEND-1 | 2026-11-24T00:42:06Z | [AMENDMENT] The instrument check stopped the analysis, and the cause is the order of tied BM25 scores
+
+**What happened.** The registered check stopped `analyze`. For Qwen on the original 2Wiki questions it found 107 certified hops at BM25 k = 10 against 108 saved in B2. The other three counts matched (Ministral 147 and 121, Qwen on MuSiQue 135). No RE2 prediction had been scored and the Qwen cells had not been printed.
+
+**Trace** (`scripts/checks/re2_instrument_trace.py`). All 1,200 original hops have the same reference answers, date flags and sub-questions as B2. With B2's saved passage order, this run's answers and labels reproduce B2's certified counts exactly for both readers (268 and 243 over the two datasets). RE2 breaks tied BM25 scores by passage id, as B1c and B1e do, while B2 kept the order SQLite returned. The top-10 order differs on 115 of the 1,200 hops, and the certificate differs on one hop (Qwen, 2Wiki, `51c08d520bd911eba7f7acde48001122|1`), where the same ten passages are ordered differently and a different one sits last.
+
+**Change.** The check now stops if a count differs from B2 by more than one hop, and it prints every difference. No answer, label, ranking, prediction or threshold changes.
