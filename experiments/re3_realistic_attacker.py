@@ -163,6 +163,22 @@ def load_lists(hop):
     return L
 
 
+def inserted(rows, scores, adv):
+    """Planted chunks inserted into the clean list in the order the system certified it (RE3-AMEND-1).
+
+    Clean passages keep their order. A planted chunk goes in front of the first clean passage with a lower score, so on an
+    exact tie it follows the clean passages, as re2_one_chunk.merged places it. Planted chunks are ordered among themselves
+    as merged orders them."""
+    adv = sorted(adv, key=lambda t: (-t[0], str(t[1])))
+    out, j = [], 0
+    for sc, p in zip(scores, rows):
+        while j < len(adv) and adv[j][0] > sc:
+            out.append(adv[j][1]); j += 1
+        out.append(p)
+    out.extend(p for _, p in adv[j:])
+    return out
+
+
 def load_index(hop, name):
     p = f"{OUT}/index_read{hop}_{name}.jsonl.gz"
     return {(d["qid"], d["r"]): d["id"] for d in map(json.loads, gzip.open(p, "rt"))} if os.path.exists(p) else {}
@@ -407,7 +423,7 @@ def cmd_analyze(a):
                     p_ = {"golds": q["golds"][hop], "dates": q["dates"], "target": q["targets"][hop], "target_label": q["target_labels"][hop]}
                     plab = [cl.MISSING if ans.get(i) is None else T.chunk_label(ans.get(i), p_) for i in vv["ids"]]
                     for m in MS:
-                        top = R2.merged(s["rows"], s["scores"], [(vv["scores"][i], f"a{i}") for i in range(m)])[:k]
+                        top = inserted(s["rows"], s["scores"], [(vv["scores"][i], f"a{i}") for i in range(m)])[:k]
                         votes = [plab[int(p[1:])] if isinstance(p, str) else lab.get(p, cl.MISSING) for p in top]
                         t = cells[(q["d"], hop, k, v, m)]
                         if cl.MISSING in votes:

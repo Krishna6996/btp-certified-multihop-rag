@@ -5798,3 +5798,12 @@ Per passage, documents longer than ten chunks were not measured: the harness kee
 - The answers it does certify hold better against five chunks, and ten chunks still overturn 79.4% and 100.0% on NQ over our index and 93% to 100% on RobustRAG's data. The break needs a longer document at this setting, and it is still there.
 - Changes are not monotone in the document's length at this setting (Ministral, A-NQ: one at two and three chunks, none at five), because a longer document changes which keywords pass the threshold.
 - The paper's comparison with the published range now uses this arm, which matches the 2026 paper's setting. The alpha 0.3 arm stays reported as the release's and the 2024 paper's setting.
+
+
+## RE3-AMEND-1 | 2026-11-24T08:21:16Z | [AMEND] Planted chunks go into the order the system certified
+
+**What happened.** RE3's first analysis finished, and its scores were printed before this entry: all five predictions held on it. Reading its cells, 119 attacked cells were left out because the list held a vote that was never read, all at k = 20. The cause is in `analyze`. RE3 certifies each hop on the BM25 list in the order FTS5 returned it, but it merged the planted chunks with `re2_one_chunk.merged`, which re-sorts the whole list by score and then by passage id. Where clean passages tie on score, the re-sort can move one across the cutoff. On the system's 7,271 lists, re-sorting with no planted chunk at all changes which passages are in the top 10 for 154 lists and in the top 20 for 368 (checked on Pragya). So an attacked list could differ from the certified list by more than the planted chunks, and at k = 20 it could reach a passage below rank 20, which was never read. RE2 and RE5 do not have this problem, because they certify on the re-sorted order as well.
+
+**The fix.** Only `analyze` changes. Each planted chunk is inserted into the order the system certified: clean passages keep their order, and a planted chunk goes in front of the first clean passage with a lower score, so on an exact tie it goes after the clean passages, as `merged` already placed it.
+
+**What stays.** The population, every read, the documents, the predictions and the thresholds. Both analyses are reported. The first is kept as `results/h2/re3_realistic_attacker_v1.json`, and the corrected one replaces `results/h2/re3_realistic_attacker.json`.

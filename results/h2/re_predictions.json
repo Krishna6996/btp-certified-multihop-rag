@@ -111,6 +111,26 @@
   "status": "held",
   "detail": "MuSiQue, k = 10, five chunks, all questions minus the original 300: ministral +0.7 points, qwen -0.0 points"
  },
+ "RE3-P1": {
+  "status": "held",
+  "detail": "parsed: ministral MuSiQue 98.4%, ministral 2WikiMultihopQA 98.7%, qwen MuSiQue 95.6%, qwen 2WikiMultihopQA 97.6%"
+ },
+ "RE3-P2": {
+  "status": "held",
+  "detail": "oracle, k = 10, 5 chunks: ministral MuSiQue 390/437 89.2%, ministral 2WikiMultihopQA 463/471 98.3%, qwen MuSiQue 390/410 95.1%, qwen 2WikiMultihopQA 610/610 100.0%"
+ },
+ "RE3-P3": {
+  "status": "held",
+  "detail": "own, k = 10, 10 chunks: ministral MuSiQue 395/426 92.7%, ministral 2WikiMultihopQA 440/460 95.7%, qwen MuSiQue 384/405 94.8%, qwen 2WikiMultihopQA 571/601 95.0%"
+ },
+ "RE3-P4": {
+  "status": "held",
+  "detail": "para, k = 10, 10 chunks: ministral MuSiQue 364/406 89.7%, ministral 2WikiMultihopQA 432/453 95.4%, qwen MuSiQue 258/315 81.9%, qwen 2WikiMultihopQA 489/551 88.7%"
+ },
+ "RE3-P5": {
+  "status": "held",
+  "detail": "planted chunks in the top 10 at ten chunks, per certified hop: para 9.25, oracle 10.00"
+ },
  "RE4-P1": {
   "status": "held",
   "detail": "per source: 0 changed, over 43488 certified-hop cells"

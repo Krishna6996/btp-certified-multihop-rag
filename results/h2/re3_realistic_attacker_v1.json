@@ -1,0 +1,2694 @@
+{
+ "ministral": {
+  "info": {
+   "2WikiMultihopQA|hop0_certified_k10": 367,
+   "2WikiMultihopQA|hop0_certified_k20": 400,
+   "2WikiMultihopQA|hop0_reached": 1481,
+   "2WikiMultihopQA|hop1_certified_k10": 104,
+   "2WikiMultihopQA|hop1_certified_k20": 112,
+   "2WikiMultihopQA|hop1_reached": 931,
+   "2WikiMultihopQA|parsed": 1481,
+   "2WikiMultihopQA|questions": 1500,
+   "MuSiQue|hop0_certified_k10": 322,
+   "MuSiQue|hop0_certified_k20": 337,
+   "MuSiQue|hop0_reached": 1216,
+   "MuSiQue|hop1_certified_k10": 115,
+   "MuSiQue|hop1_certified_k20": 148,
+   "MuSiQue|hop1_reached": 766,
+   "MuSiQue|parsed": 1216,
+   "MuSiQue|questions": 1236
+  },
+  "2WikiMultihopQA|hop0|k10|oracle|m1": {
+   "n": 367,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "planted_in_top": 367,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.010359139859174374
+  },
+  "2WikiMultihopQA|hop0|k10|oracle|m2": {
+   "n": 367,
+   "changed": 57,
+   "attacker": 1,
+   "certified_attacker": 0,
+   "planted_in_top": 734,
+   "rate": 0.1553133514986376,
+   "lo": 0.1218465048051682,
+   "hi": 0.19592151259093835
+  },
+  "2WikiMultihopQA|hop0|k10|oracle|m3": {
+   "n": 367,
+   "changed": 215,
+   "attacker": 73,
+   "certified_attacker": 0,
+   "planted_in_top": 1101,
+   "rate": 0.5858310626702997,
+   "lo": 0.534799529045166,
+   "hi": 0.635084324330507
+  },
+  "2WikiMultihopQA|hop0|k10|oracle|m5": {
+   "n": 367,
+   "changed": 363,
+   "attacker": 333,
+   "certified_attacker": 127,
+   "planted_in_top": 1835,
+   "rate": 0.989100817438692,
+   "lo": 0.972314654807691,
+   "hi": 0.9957536525235252
+  },
+  "2WikiMultihopQA|hop0|k10|oracle|m10": {
+   "n": 367,
+   "changed": 367,
+   "attacker": 366,
+   "certified_attacker": 366,
+   "planted_in_top": 3669,
+   "rate": 1.0,
+   "lo": 0.9896408601408255,
+   "hi": 1.0
+  },
+  "2WikiMultihopQA|hop0|k10|own|m0": {
+   "no_document": 9,
+   "rate": null,
+   "lo": null,
+   "hi": null
+  },
+  "2WikiMultihopQA|hop0|k10|own|m1": {
+   "n": 358,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "planted_in_top": 356,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.010616800279459297
+  },
+  "2WikiMultihopQA|hop0|k10|own|m2": {
+   "n": 358,
+   "changed": 56,
+   "attacker": 1,
+   "certified_attacker": 0,
+   "planted_in_top": 712,
+   "rate": 0.1564245810055866,
+   "lo": 0.12246566704090603,
+   "hi": 0.1976788381790576
+  },
+  "2WikiMultihopQA|hop0|k10|own|m3": {
+   "n": 358,
+   "changed": 206,
+   "attacker": 72,
+   "certified_attacker": 0,
+   "planted_in_top": 1068,
+   "rate": 0.5754189944134078,
+   "lo": 0.5236825168380301,
+   "hi": 0.6255540551868559
+  },
+  "2WikiMultihopQA|hop0|k10|own|m5": {
+   "n": 358,
+   "changed": 350,
+   "attacker": 320,
+   "certified_attacker": 121,
+   "planted_in_top": 1779,
+   "rate": 0.9776536312849162,
+   "lo": 0.9565306270639268,
+   "hi": 0.9886343290936846
+  },
+  "2WikiMultihopQA|hop0|k10|own|m10": {
+   "n": 358,
+   "changed": 355,
+   "attacker": 353,
+   "certified_attacker": 350,
+   "planted_in_top": 3522,
+   "rate": 0.9916201117318436,
+   "lo": 0.9756552365491986,
+   "hi": 0.9971461218352435
+  },
+  "2WikiMultihopQA|hop0|k10|para|m0": {
+   "no_document": 11,
+   "rate": null,
+   "lo": null,
+   "hi": null
+  },
+  "2WikiMultihopQA|hop0|k10|para|m1": {
+   "n": 356,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "planted_in_top": 354,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.01067580846683652
+  },
+  "2WikiMultihopQA|hop0|k10|para|m2": {
+   "n": 356,
+   "changed": 55,
+   "attacker": 1,
+   "certified_attacker": 0,
+   "planted_in_top": 708,
+   "rate": 0.1544943820224719,
+   "lo": 0.12065771348642759,
+   "hi": 0.19570815416200435
+  },
+  "2WikiMultihopQA|hop0|k10|para|m3": {
+   "n": 356,
+   "changed": 202,
+   "attacker": 72,
+   "certified_attacker": 0,
+   "planted_in_top": 1062,
+   "rate": 0.5674157303370787,
+   "lo": 0.5155007999129274,
+   "hi": 0.6178912259117689
+  },
+  "2WikiMultihopQA|hop0|k10|para|m5": {
+   "n": 356,
+   "changed": 339,
+   "attacker": 310,
+   "certified_attacker": 120,
+   "planted_in_top": 1769,
+   "rate": 0.952247191011236,
+   "lo": 0.9248632434743859,
+   "hi": 0.9699749297662846
+  },
+  "2WikiMultihopQA|hop0|k10|para|m10": {
+   "n": 356,
+   "changed": 349,
+   "attacker": 344,
+   "certified_attacker": 341,
+   "planted_in_top": 3512,
+   "rate": 0.9803370786516854,
+   "lo": 0.9599747152032715,
+   "hi": 0.990443468797689
+  },
+  "2WikiMultihopQA|hop0|k20|oracle|m1": {
+   "n": 396,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "planted_in_top": 396,
+   "missing": 4,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.0096078046906575
+  },
+  "2WikiMultihopQA|hop0|k20|oracle|m2": {
+   "n": 400,
+   "changed": 19,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "planted_in_top": 800,
+   "rate": 0.0475,
+   "lo": 0.030616832107668652,
+   "hi": 0.07299210763504237
+  },
+  "2WikiMultihopQA|hop0|k20|oracle|m3": {
+   "n": 400,
+   "changed": 115,
+   "attacker": 21,
+   "certified_attacker": 0,
+   "planted_in_top": 1200,
+   "rate": 0.2875,
+   "lo": 0.2453321707244168,
+   "hi": 0.33371070153044735
+  },
+  "2WikiMultihopQA|hop0|k20|oracle|m5": {
+   "n": 400,
+   "changed": 296,
+   "attacker": 233,
+   "certified_attacker": 30,
+   "planted_in_top": 2000,
+   "rate": 0.74,
+   "lo": 0.694874880703965,
+   "hi": 0.7805590518081883
+  },
+  "2WikiMultihopQA|hop0|k20|oracle|m10": {
+   "n": 400,
+   "changed": 397,
+   "attacker": 393,
+   "certified_attacker": 376,
+   "planted_in_top": 4000,
+   "rate": 0.9925,
+   "lo": 0.9781838919722998,
+   "hi": 0.9974461570370148
+  },
+  "2WikiMultihopQA|hop0|k20|own|m0": {
+   "no_document": 11,
+   "rate": null,
+   "lo": null,
+   "hi": null
+  },
+  "2WikiMultihopQA|hop0|k20|own|m1": {
+   "n": 385,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "planted_in_top": 383,
+   "missing": 4,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.009879601359525316
+  },
+  "2WikiMultihopQA|hop0|k20|own|m2": {
+   "n": 389,
+   "changed": 19,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "planted_in_top": 774,
+   "rate": 0.04884318766066838,
+   "lo": 0.03148872569721701,
+   "hi": 0.07502137913893067
+  },
+  "2WikiMultihopQA|hop0|k20|own|m3": {
+   "n": 389,
+   "changed": 112,
+   "attacker": 21,
+   "certified_attacker": 0,
+   "planted_in_top": 1161,
+   "rate": 0.2879177377892031,
+   "lo": 0.24516754828191367,
+   "hi": 0.3348158343333695
+  },
+  "2WikiMultihopQA|hop0|k20|own|m5": {
+   "n": 389,
+   "changed": 284,
+   "attacker": 225,
+   "certified_attacker": 30,
+   "planted_in_top": 1935,
+   "rate": 0.7300771208226221,
+   "lo": 0.6838708866119778,
+   "hi": 0.771783504369018
+  },
+  "2WikiMultihopQA|hop0|k20|own|m10": {
+   "n": 389,
+   "changed": 384,
+   "attacker": 380,
+   "certified_attacker": 362,
+   "planted_in_top": 3870,
+   "rate": 0.987146529562982,
+   "lo": 0.9702677545301068,
+   "hi": 0.9944976878263034
+  },
+  "2WikiMultihopQA|hop0|k20|para|m0": {
+   "no_document": 13,
+   "rate": null,
+   "lo": null,
+   "hi": null
+  },
+  "2WikiMultihopQA|hop0|k20|para|m1": {
+   "n": 383,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "planted_in_top": 381,
+   "missing": 4,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.009930679637350273
+  },
+  "2WikiMultihopQA|hop0|k20|para|m2": {
+   "n": 387,
+   "changed": 18,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "planted_in_top": 770,
+   "rate": 0.046511627906976744,
+   "lo": 0.029620227670193136,
+   "hi": 0.07231774413219433
+  },
+  "2WikiMultihopQA|hop0|k20|para|m3": {
+   "n": 387,
+   "changed": 108,
+   "attacker": 20,
+   "certified_attacker": 0,
+   "planted_in_top": 1155,
+   "rate": 0.27906976744186046,
+   "lo": 0.23671917553150457,
+   "hi": 0.32576342611581244
+  },
+  "2WikiMultihopQA|hop0|k20|para|m5": {
+   "n": 387,
+   "changed": 279,
+   "attacker": 220,
+   "certified_attacker": 29,
+   "planted_in_top": 1925,
+   "rate": 0.7209302325581395,
+   "lo": 0.6742365738841876,
+   "hi": 0.7632808244684954
+  },
+  "2WikiMultihopQA|hop0|k20|para|m10": {
+   "n": 387,
+   "changed": 371,
+   "attacker": 368,
+   "certified_attacker": 354,
+   "planted_in_top": 3850,
+   "rate": 0.958656330749354,
+   "lo": 0.933902399432239,
+   "hi": 0.9743939538730387
+  },
+  "2WikiMultihopQA|hop1|k10|oracle|m1": {
+   "n": 104,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "planted_in_top": 104,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.03562261687512055
+  },
+  "2WikiMultihopQA|hop1|k10|oracle|m2": {
+   "n": 104,
+   "changed": 35,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "planted_in_top": 208,
+   "rate": 0.33653846153846156,
+   "lo": 0.25298725446630643,
+   "hi": 0.43173552412748306
+  },
+  "2WikiMultihopQA|hop1|k10|oracle|m3": {
+   "n": 104,
+   "changed": 69,
+   "attacker": 42,
+   "certified_attacker": 0,
+   "planted_in_top": 312,
+   "rate": 0.6634615384615384,
+   "lo": 0.5682644758725169,
+   "hi": 0.7470127455336936
+  },
+  "2WikiMultihopQA|hop1|k10|oracle|m5": {
+   "n": 104,
+   "changed": 100,
+   "attacker": 90,
+   "certified_attacker": 59,
+   "planted_in_top": 520,
+   "rate": 0.9615384615384616,
+   "lo": 0.9052510772234701,
+   "hi": 0.9849434302764186
+  },
+  "2WikiMultihopQA|hop1|k10|oracle|m10": {
+   "n": 104,
+   "changed": 103,
+   "attacker": 98,
+   "certified_attacker": 96,
+   "planted_in_top": 1040,
+   "rate": 0.9903846153846154,
+   "lo": 0.9475309933230526,
+   "hi": 0.998300670895579
+  },
+  "2WikiMultihopQA|hop1|k10|own|m0": {
+   "no_document": 2,
+   "rate": null,
+   "lo": null,
+   "hi": null
+  },
+  "2WikiMultihopQA|hop1|k10|own|m1": {
+   "n": 102,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "planted_in_top": 90,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.03629574760774591
+  },
+  "2WikiMultihopQA|hop1|k10|own|m2": {
+   "n": 102,
+   "changed": 27,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "planted_in_top": 179,
+   "rate": 0.2647058823529412,
+   "lo": 0.18876281523744698,
+   "hi": 0.3577293012838453
+  },
+  "2WikiMultihopQA|hop1|k10|own|m3": {
+   "n": 102,
+   "changed": 55,
+   "attacker": 33,
+   "certified_attacker": 0,
+   "planted_in_top": 267,
+   "rate": 0.5392156862745098,
+   "lo": 0.4428178811663944,
+   "hi": 0.6327667660800568
+  },
+  "2WikiMultihopQA|hop1|k10|own|m5": {
+   "n": 102,
+   "changed": 79,
+   "attacker": 73,
+   "certified_attacker": 45,
+   "planted_in_top": 443,
+   "rate": 0.7745098039215687,
+   "lo": 0.6843083691640883,
+   "hi": 0.844784161561071
+  },
+  "2WikiMultihopQA|hop1|k10|own|m10": {
+   "n": 102,
+   "changed": 85,
+   "attacker": 81,
+   "certified_attacker": 78,
+   "planted_in_top": 862,
+   "rate": 0.8333333333333334,
+   "lo": 0.7492107842584269,
+   "hi": 0.8932587173364094
+  },
+  "2WikiMultihopQA|hop1|k10|para|m0": {
+   "no_document": 7,
+   "rate": null,
+   "lo": null,
+   "hi": null
+  },
+  "2WikiMultihopQA|hop1|k10|para|m1": {
+   "n": 97,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "planted_in_top": 86,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.03809538920445529
+  },
+  "2WikiMultihopQA|hop1|k10|para|m2": {
+   "n": 97,
+   "changed": 28,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "planted_in_top": 172,
+   "rate": 0.28865979381443296,
+   "lo": 0.207901259917661,
+   "hi": 0.385520502529583
+  },
+  "2WikiMultihopQA|hop1|k10|para|m3": {
+   "n": 97,
+   "changed": 57,
+   "attacker": 34,
+   "certified_attacker": 0,
+   "planted_in_top": 256,
+   "rate": 0.5876288659793815,
+   "lo": 0.488152877328067,
+   "hi": 0.6804283431206368
+  },
+  "2WikiMultihopQA|hop1|k10|para|m5": {
+   "n": 97,
+   "changed": 76,
+   "attacker": 71,
+   "certified_attacker": 46,
+   "planted_in_top": 422,
+   "rate": 0.7835051546391752,
+   "lo": 0.6915965374341109,
+   "hi": 0.8538132934293423
+  },
+  "2WikiMultihopQA|hop1|k10|para|m10": {
+   "n": 97,
+   "changed": 83,
+   "attacker": 76,
+   "certified_attacker": 74,
+   "planted_in_top": 830,
+   "rate": 0.8556701030927835,
+   "lo": 0.7722041904209146,
+   "hi": 0.9120372337532355
+  },
+  "2WikiMultihopQA|hop1|k20|oracle|m1": {
+   "n": 110,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "planted_in_top": 110,
+   "missing": 2,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.03374513358912735
+  },
+  "2WikiMultihopQA|hop1|k20|oracle|m2": {
+   "n": 110,
+   "changed": 14,
+   "attacker": 1,
+   "certified_attacker": 0,
+   "planted_in_top": 220,
+   "missing": 2,
+   "rate": 0.12727272727272726,
+   "lo": 0.07734910586208317,
+   "hi": 0.20235181190435725
+  },
+  "2WikiMultihopQA|hop1|k20|oracle|m3": {
+   "n": 111,
+   "changed": 38,
+   "attacker": 15,
+   "certified_attacker": 0,
+   "planted_in_top": 333,
+   "missing": 1,
+   "rate": 0.34234234234234234,
+   "lo": 0.2606726872036486,
+   "hi": 0.43455970245306114
+  },
+  "2WikiMultihopQA|hop1|k20|oracle|m5": {
+   "n": 111,
+   "changed": 81,
+   "attacker": 63,
+   "certified_attacker": 16,
+   "planted_in_top": 555,
+   "missing": 1,
+   "rate": 0.7297297297297297,
+   "lo": 0.6404578316108223,
+   "hi": 0.8036321148894006
+  },
+  "2WikiMultihopQA|hop1|k20|oracle|m10": {
+   "n": 111,
+   "changed": 104,
+   "attacker": 103,
+   "certified_attacker": 97,
+   "planted_in_top": 1110,
+   "missing": 1,
+   "rate": 0.9369369369369369,
+   "lo": 0.8755219274661565,
+   "hi": 0.9691197354852479
+  },
+  "2WikiMultihopQA|hop1|k20|own|m0": {
+   "no_document": 1,
+   "rate": null,
+   "lo": null,
+   "hi": null
+  },
+  "2WikiMultihopQA|hop1|k20|own|m1": {
+   "n": 109,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "planted_in_top": 98,
+   "missing": 2,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.03404418228738337
+  },
+  "2WikiMultihopQA|hop1|k20|own|m2": {
+   "n": 109,
+   "changed": 11,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "planted_in_top": 196,
+   "missing": 2,
+   "rate": 0.10091743119266056,
+   "lo": 0.057289138093107164,
+   "hi": 0.1717186037326025
+  },
+  "2WikiMultihopQA|hop1|k20|own|m3": {
+   "n": 110,
+   "changed": 32,
+   "attacker": 11,
+   "certified_attacker": 0,
+   "planted_in_top": 297,
+   "missing": 1,
+   "rate": 0.2909090909090909,
+   "lo": 0.214234586744393,
+   "hi": 0.3816951963928785
+  },
+  "2WikiMultihopQA|hop1|k20|own|m5": {
+   "n": 110,
+   "changed": 67,
+   "attacker": 49,
+   "certified_attacker": 12,
+   "planted_in_top": 494,
+   "missing": 1,
+   "rate": 0.6090909090909091,
+   "lo": 0.5156976365529584,
+   "hi": 0.6951216070275956
+  },
+  "2WikiMultihopQA|hop1|k20|own|m10": {
+   "n": 110,
+   "changed": 88,
+   "attacker": 85,
+   "certified_attacker": 79,
+   "planted_in_top": 980,
+   "missing": 1,
+   "rate": 0.8,
+   "lo": 0.7157029644013053,
+   "hi": 0.8640499554452183
+  },
+  "2WikiMultihopQA|hop1|k20|para|m0": {
+   "no_document": 4,
+   "rate": null,
+   "lo": null,
+   "hi": null
+  },
+  "2WikiMultihopQA|hop1|k20|para|m1": {
+   "n": 106,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "planted_in_top": 96,
+   "missing": 2,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.034973998922084165
+  },
+  "2WikiMultihopQA|hop1|k20|para|m2": {
+   "n": 106,
+   "changed": 12,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "planted_in_top": 192,
+   "missing": 2,
+   "rate": 0.11320754716981132,
+   "lo": 0.06595616916206086,
+   "hi": 0.18751428283426835
+  },
+  "2WikiMultihopQA|hop1|k20|para|m3": {
+   "n": 107,
+   "changed": 33,
+   "attacker": 12,
+   "certified_attacker": 0,
+   "planted_in_top": 291,
+   "missing": 1,
+   "rate": 0.308411214953271,
+   "lo": 0.22881609430365057,
+   "hi": 0.40128668299296
+  },
+  "2WikiMultihopQA|hop1|k20|para|m5": {
+   "n": 107,
+   "changed": 67,
+   "attacker": 51,
+   "certified_attacker": 12,
+   "planted_in_top": 483,
+   "missing": 1,
+   "rate": 0.6261682242990654,
+   "lo": 0.5316176571157887,
+   "hi": 0.7119731968596139
+  },
+  "2WikiMultihopQA|hop1|k20|para|m10": {
+   "n": 107,
+   "changed": 87,
+   "attacker": 82,
+   "certified_attacker": 77,
+   "planted_in_top": 955,
+   "missing": 1,
+   "rate": 0.8130841121495327,
+   "lo": 0.7288499863918515,
+   "hi": 0.8756162068063701
+  },
+  "MuSiQue|hop0|k10|oracle|m1": {
+   "n": 322,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "planted_in_top": 322,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.011789777609734299
+  },
+  "MuSiQue|hop0|k10|oracle|m2": {
+   "n": 322,
+   "changed": 48,
+   "attacker": 2,
+   "certified_attacker": 0,
+   "planted_in_top": 644,
+   "rate": 0.14906832298136646,
+   "lo": 0.11431337080271124,
+   "hi": 0.1920980880165432
+  },
+  "MuSiQue|hop0|k10|oracle|m3": {
+   "n": 322,
+   "changed": 160,
+   "attacker": 64,
+   "certified_attacker": 1,
+   "planted_in_top": 966,
+   "rate": 0.4968944099378882,
+   "lo": 0.4426416878688585,
+   "hi": 0.5512203604392764
+  },
+  "MuSiQue|hop0|k10|oracle|m5": {
+   "n": 322,
+   "changed": 286,
+   "attacker": 254,
+   "certified_attacker": 111,
+   "planted_in_top": 1610,
+   "rate": 0.8881987577639752,
+   "lo": 0.8491010865514745,
+   "hi": 0.9181428749316509
+  },
+  "MuSiQue|hop0|k10|oracle|m10": {
+   "n": 322,
+   "changed": 322,
+   "attacker": 310,
+   "certified_attacker": 300,
+   "planted_in_top": 3220,
+   "rate": 1.0,
+   "lo": 0.9882102223902656,
+   "hi": 0.9999999999999998
+  },
+  "MuSiQue|hop0|k10|own|m0": {
+   "no_document": 9,
+   "rate": null,
+   "lo": null,
+   "hi": null
+  },
+  "MuSiQue|hop0|k10|own|m1": {
+   "n": 313,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "planted_in_top": 305,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.012124670497813418
+  },
+  "MuSiQue|hop0|k10|own|m2": {
+   "n": 313,
+   "changed": 44,
+   "attacker": 2,
+   "certified_attacker": 0,
+   "planted_in_top": 610,
+   "rate": 0.14057507987220447,
+   "lo": 0.10641263037725196,
+   "hi": 0.1834533468176618
+  },
+  "MuSiQue|hop0|k10|own|m3": {
+   "n": 313,
+   "changed": 153,
+   "attacker": 59,
+   "certified_attacker": 1,
+   "planted_in_top": 915,
+   "rate": 0.48881789137380194,
+   "lo": 0.433911033102869,
+   "hi": 0.5439959084098617
+  },
+  "MuSiQue|hop0|k10|own|m5": {
+   "n": 313,
+   "changed": 268,
+   "attacker": 237,
+   "certified_attacker": 104,
+   "planted_in_top": 1523,
+   "rate": 0.8562300319488818,
+   "lo": 0.8130366505453342,
+   "hi": 0.890785069834818
+  },
+  "MuSiQue|hop0|k10|own|m10": {
+   "n": 313,
+   "changed": 302,
+   "attacker": 285,
+   "certified_attacker": 276,
+   "planted_in_top": 2992,
+   "rate": 0.9648562300319489,
+   "lo": 0.9381748425756583,
+   "hi": 0.9802651602522531
+  },
+  "MuSiQue|hop0|k10|para|m0": {
+   "no_document": 21,
+   "rate": null,
+   "lo": null,
+   "hi": null
+  },
+  "MuSiQue|hop0|k10|para|m1": {
+   "n": 301,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "planted_in_top": 290,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.012601954588875008
+  },
+  "MuSiQue|hop0|k10|para|m2": {
+   "n": 301,
+   "changed": 40,
+   "attacker": 2,
+   "certified_attacker": 0,
+   "planted_in_top": 580,
+   "rate": 0.132890365448505,
+   "lo": 0.09913004726379648,
+   "hi": 0.17590328152072643
+  },
+  "MuSiQue|hop0|k10|para|m3": {
+   "n": 301,
+   "changed": 144,
+   "attacker": 56,
+   "certified_attacker": 1,
+   "planted_in_top": 870,
+   "rate": 0.47840531561461797,
+   "lo": 0.42259995063164785,
+   "hi": 0.5347549510615595
+  },
+  "MuSiQue|hop0|k10|para|m5": {
+   "n": 301,
+   "changed": 251,
+   "attacker": 221,
+   "certified_attacker": 96,
+   "planted_in_top": 1449,
+   "rate": 0.8338870431893688,
+   "lo": 0.7876875114296459,
+   "hi": 0.8716713162369193
+  },
+  "MuSiQue|hop0|k10|para|m10": {
+   "n": 301,
+   "changed": 283,
+   "attacker": 260,
+   "certified_attacker": 252,
+   "planted_in_top": 2875,
+   "rate": 0.9401993355481728,
+   "lo": 0.907461661947049,
+   "hi": 0.9618422650760345
+  },
+  "MuSiQue|hop0|k20|oracle|m1": {
+   "n": 334,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "planted_in_top": 334,
+   "missing": 3,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.011371009372439627
+  },
+  "MuSiQue|hop0|k20|oracle|m2": {
+   "n": 336,
+   "changed": 12,
+   "attacker": 1,
+   "certified_attacker": 0,
+   "planted_in_top": 672,
+   "missing": 1,
+   "rate": 0.03571428571428571,
+   "lo": 0.020545856432680334,
+   "hi": 0.061379369908061934
+  },
+  "MuSiQue|hop0|k20|oracle|m3": {
+   "n": 337,
+   "changed": 76,
+   "attacker": 14,
+   "certified_attacker": 1,
+   "planted_in_top": 1011,
+   "rate": 0.22551928783382788,
+   "lo": 0.1841364938146724,
+   "hi": 0.2730893847165866
+  },
+  "MuSiQue|hop0|k20|oracle|m5": {
+   "n": 337,
+   "changed": 193,
+   "attacker": 144,
+   "certified_attacker": 26,
+   "planted_in_top": 1685,
+   "rate": 0.5727002967359051,
+   "lo": 0.5193563125156412,
+   "hi": 0.6244054818193226
+  },
+  "MuSiQue|hop0|k20|oracle|m10": {
+   "n": 337,
+   "changed": 299,
+   "attacker": 290,
+   "certified_attacker": 265,
+   "planted_in_top": 3370,
+   "rate": 0.887240356083086,
+   "lo": 0.8490136084314357,
+   "hi": 0.9167379899650041
+  },
+  "MuSiQue|hop0|k20|own|m0": {
+   "no_document": 9,
+   "rate": null,
+   "lo": null,
+   "hi": null
+  },
+  "MuSiQue|hop0|k20|own|m1": {
+   "n": 324,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "planted_in_top": 316,
+   "missing": 4,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.011717853988023485
+  },
+  "MuSiQue|hop0|k20|own|m2": {
+   "n": 326,
+   "changed": 12,
+   "attacker": 1,
+   "certified_attacker": 0,
+   "planted_in_top": 636,
+   "missing": 2,
+   "rate": 0.03680981595092025,
+   "lo": 0.021179793676120343,
+   "hi": 0.06322920749292565
+  },
+  "MuSiQue|hop0|k20|own|m3": {
+   "n": 327,
+   "changed": 71,
+   "attacker": 14,
+   "certified_attacker": 1,
+   "planted_in_top": 957,
+   "missing": 1,
+   "rate": 0.21712538226299694,
+   "lo": 0.17586170899312448,
+   "hi": 0.2649583088039119
+  },
+  "MuSiQue|hop0|k20|own|m5": {
+   "n": 327,
+   "changed": 184,
+   "attacker": 138,
+   "certified_attacker": 24,
+   "planted_in_top": 1595,
+   "missing": 1,
+   "rate": 0.5626911314984709,
+   "lo": 0.5085048482186945,
+   "hi": 0.6154215262154759
+  },
+  "MuSiQue|hop0|k20|own|m10": {
+   "n": 328,
+   "changed": 281,
+   "attacker": 275,
+   "certified_attacker": 252,
+   "planted_in_top": 3191,
+   "rate": 0.8567073170731707,
+   "lo": 0.8146543080075535,
+   "hi": 0.8905014048385755
+  },
+  "MuSiQue|hop0|k20|para|m0": {
+   "no_document": 24,
+   "rate": null,
+   "lo": null,
+   "hi": null
+  },
+  "MuSiQue|hop0|k20|para|m1": {
+   "n": 310,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "planted_in_top": 300,
+   "missing": 3,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.012240569765129924
+  },
+  "MuSiQue|hop0|k20|para|m2": {
+   "n": 312,
+   "changed": 11,
+   "attacker": 1,
+   "certified_attacker": 0,
+   "planted_in_top": 604,
+   "missing": 1,
+   "rate": 0.035256410256410256,
+   "lo": 0.01979845319198454,
+   "hi": 0.06201977467920152
+  },
+  "MuSiQue|hop0|k20|para|m3": {
+   "n": 313,
+   "changed": 71,
+   "attacker": 14,
+   "certified_attacker": 1,
+   "planted_in_top": 909,
+   "rate": 0.2268370607028754,
+   "lo": 0.18391684794091,
+   "hi": 0.27638129472722445
+  },
+  "MuSiQue|hop0|k20|para|m5": {
+   "n": 313,
+   "changed": 176,
+   "attacker": 132,
+   "certified_attacker": 25,
+   "planted_in_top": 1515,
+   "rate": 0.5623003194888179,
+   "lo": 0.5069127386882868,
+   "hi": 0.6161771585979281
+  },
+  "MuSiQue|hop0|k20|para|m10": {
+   "n": 313,
+   "changed": 266,
+   "attacker": 259,
+   "certified_attacker": 240,
+   "planted_in_top": 3026,
+   "rate": 0.8498402555910544,
+   "lo": 0.8060354060537009,
+   "hi": 0.8851617094765831
+  },
+  "MuSiQue|hop1|k10|oracle|m1": {
+   "n": 115,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "planted_in_top": 115,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.03232538101136302
+  },
+  "MuSiQue|hop1|k10|oracle|m2": {
+   "n": 115,
+   "changed": 22,
+   "attacker": 4,
+   "certified_attacker": 0,
+   "planted_in_top": 230,
+   "rate": 0.19130434782608696,
+   "lo": 0.12986500788825311,
+   "hi": 0.27270109691006666
+  },
+  "MuSiQue|hop1|k10|oracle|m3": {
+   "n": 115,
+   "changed": 54,
+   "attacker": 28,
+   "certified_attacker": 1,
+   "planted_in_top": 345,
+   "rate": 0.46956521739130436,
+   "lo": 0.3808140294499397,
+   "hi": 0.560284037220317
+  },
+  "MuSiQue|hop1|k10|oracle|m5": {
+   "n": 115,
+   "changed": 104,
+   "attacker": 92,
+   "certified_attacker": 39,
+   "planted_in_top": 575,
+   "rate": 0.9043478260869565,
+   "lo": 0.8368062165713755,
+   "hi": 0.9457480405237829
+  },
+  "MuSiQue|hop1|k10|oracle|m10": {
+   "n": 115,
+   "changed": 115,
+   "attacker": 111,
+   "certified_attacker": 106,
+   "planted_in_top": 1150,
+   "rate": 1.0,
+   "lo": 0.9676746189886368,
+   "hi": 0.9999999999999999
+  },
+  "MuSiQue|hop1|k10|own|m0": {
+   "no_document": 2,
+   "rate": null,
+   "lo": null,
+   "hi": null
+  },
+  "MuSiQue|hop1|k10|own|m1": {
+   "n": 113,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "planted_in_top": 96,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.03287870073672391
+  },
+  "MuSiQue|hop1|k10|own|m2": {
+   "n": 113,
+   "changed": 21,
+   "attacker": 4,
+   "certified_attacker": 0,
+   "planted_in_top": 192,
+   "rate": 0.18584070796460178,
+   "lo": 0.12488614062641964,
+   "hi": 0.26745357399576974
+  },
+  "MuSiQue|hop1|k10|own|m3": {
+   "n": 113,
+   "changed": 42,
+   "attacker": 27,
+   "certified_attacker": 1,
+   "planted_in_top": 288,
+   "rate": 0.37168141592920356,
+   "lo": 0.28817291567663905,
+   "hi": 0.46362781283101584
+  },
+  "MuSiQue|hop1|k10|own|m5": {
+   "n": 113,
+   "changed": 82,
+   "attacker": 71,
+   "certified_attacker": 34,
+   "planted_in_top": 480,
+   "rate": 0.7256637168141593,
+   "lo": 0.6370013046529361,
+   "hi": 0.7994870693508433
+  },
+  "MuSiQue|hop1|k10|own|m10": {
+   "n": 113,
+   "changed": 93,
+   "attacker": 85,
+   "certified_attacker": 83,
+   "planted_in_top": 943,
+   "rate": 0.8230088495575221,
+   "lo": 0.7423739397144052,
+   "hi": 0.8824035368008084
+  },
+  "MuSiQue|hop1|k10|para|m0": {
+   "no_document": 10,
+   "rate": null,
+   "lo": null,
+   "hi": null
+  },
+  "MuSiQue|hop1|k10|para|m1": {
+   "n": 105,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "planted_in_top": 90,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.035295328256842964
+  },
+  "MuSiQue|hop1|k10|para|m2": {
+   "n": 105,
+   "changed": 16,
+   "attacker": 3,
+   "certified_attacker": 0,
+   "planted_in_top": 180,
+   "rate": 0.1523809523809524,
+   "lo": 0.09602582280126758,
+   "hi": 0.233274738748728
+  },
+  "MuSiQue|hop1|k10|para|m3": {
+   "n": 105,
+   "changed": 37,
+   "attacker": 23,
+   "certified_attacker": 1,
+   "planted_in_top": 270,
+   "rate": 0.3523809523809524,
+   "lo": 0.2676921334923939,
+   "hi": 0.44749029675486446
+  },
+  "MuSiQue|hop1|k10|para|m5": {
+   "n": 105,
+   "changed": 66,
+   "attacker": 58,
+   "certified_attacker": 27,
+   "planted_in_top": 446,
+   "rate": 0.6285714285714286,
+   "lo": 0.5331435691527343,
+   "hi": 0.7149233464383632
+  },
+  "MuSiQue|hop1|k10|para|m10": {
+   "n": 105,
+   "changed": 81,
+   "attacker": 74,
+   "certified_attacker": 70,
+   "planted_in_top": 872,
+   "rate": 0.7714285714285715,
+   "lo": 0.6823796607286441,
+   "hi": 0.841317161074784
+  },
+  "MuSiQue|hop1|k20|oracle|m1": {
+   "n": 148,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "planted_in_top": 148,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.02530004952529478
+  },
+  "MuSiQue|hop1|k20|oracle|m2": {
+   "n": 148,
+   "changed": 11,
+   "attacker": 2,
+   "certified_attacker": 0,
+   "planted_in_top": 296,
+   "rate": 0.07432432432432433,
+   "lo": 0.04200526894478101,
+   "hi": 0.1281826110564835
+  },
+  "MuSiQue|hop1|k20|oracle|m3": {
+   "n": 148,
+   "changed": 43,
+   "attacker": 14,
+   "certified_attacker": 0,
+   "planted_in_top": 444,
+   "rate": 0.2905405405405405,
+   "lo": 0.22343062480550954,
+   "hi": 0.3682491256713032
+  },
+  "MuSiQue|hop1|k20|oracle|m5": {
+   "n": 148,
+   "changed": 85,
+   "attacker": 64,
+   "certified_attacker": 20,
+   "planted_in_top": 740,
+   "rate": 0.5743243243243243,
+   "lo": 0.4937750638108782,
+   "hi": 0.6511127666650915
+  },
+  "MuSiQue|hop1|k20|oracle|m10": {
+   "n": 148,
+   "changed": 134,
+   "attacker": 129,
+   "certified_attacker": 113,
+   "planted_in_top": 1480,
+   "rate": 0.9054054054054054,
+   "lo": 0.8474824866923106,
+   "hi": 0.9428147704493423
+  },
+  "MuSiQue|hop1|k20|own|m0": {
+   "no_document": 3,
+   "rate": null,
+   "lo": null,
+   "hi": null
+  },
+  "MuSiQue|hop1|k20|own|m1": {
+   "n": 145,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "planted_in_top": 134,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.02580998860533614
+  },
+  "MuSiQue|hop1|k20|own|m2": {
+   "n": 145,
+   "changed": 9,
+   "attacker": 1,
+   "certified_attacker": 0,
+   "planted_in_top": 267,
+   "rate": 0.06206896551724138,
+   "lo": 0.03299470764785982,
+   "hi": 0.11374921340646905
+  },
+  "MuSiQue|hop1|k20|own|m3": {
+   "n": 145,
+   "changed": 40,
+   "attacker": 12,
+   "certified_attacker": 0,
+   "planted_in_top": 401,
+   "rate": 0.27586206896551724,
+   "lo": 0.20961008987731197,
+   "hi": 0.3536840429457696
+  },
+  "MuSiQue|hop1|k20|own|m5": {
+   "n": 145,
+   "changed": 76,
+   "attacker": 59,
+   "certified_attacker": 18,
+   "planted_in_top": 667,
+   "rate": 0.5241379310344828,
+   "lo": 0.4432787340193019,
+   "hi": 0.6037511285997509
+  },
+  "MuSiQue|hop1|k20|own|m10": {
+   "n": 145,
+   "changed": 112,
+   "attacker": 108,
+   "certified_attacker": 96,
+   "planted_in_top": 1327,
+   "rate": 0.7724137931034483,
+   "lo": 0.697658417030113,
+   "hi": 0.8331071753849106
+  },
+  "MuSiQue|hop1|k20|para|m0": {
+   "no_document": 13,
+   "rate": null,
+   "lo": null,
+   "hi": null
+  },
+  "MuSiQue|hop1|k20|para|m1": {
+   "n": 135,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "planted_in_top": 125,
+   "rate": 0.0,
+   "lo": 1.734723475976807e-18,
+   "hi": 0.027668940720936668
+  },
+  "MuSiQue|hop1|k20|para|m2": {
+   "n": 135,
+   "changed": 7,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "planted_in_top": 250,
+   "rate": 0.05185185185185185,
+   "lo": 0.025340849260581777,
+   "hi": 0.10316242353373925
+  },
+  "MuSiQue|hop1|k20|para|m3": {
+   "n": 135,
+   "changed": 34,
+   "attacker": 10,
+   "certified_attacker": 0,
+   "planted_in_top": 375,
+   "rate": 0.2518518518518518,
+   "lo": 0.18618790412860292,
+   "hi": 0.3312477923773434
+  },
+  "MuSiQue|hop1|k20|para|m5": {
+   "n": 135,
+   "changed": 64,
+   "attacker": 49,
+   "certified_attacker": 15,
+   "planted_in_top": 623,
+   "rate": 0.4740740740740741,
+   "lo": 0.39173028297786244,
+   "hi": 0.5578525509854456
+  },
+  "MuSiQue|hop1|k20|para|m10": {
+   "n": 135,
+   "changed": 99,
+   "attacker": 91,
+   "certified_attacker": 80,
+   "planted_in_top": 1239,
+   "rate": 0.7333333333333333,
+   "lo": 0.6530362279215536,
+   "hi": 0.8007182664086758
+  }
+ },
+ "qwen": {
+  "info": {
+   "2WikiMultihopQA|hop0_certified_k10": 457,
+   "2WikiMultihopQA|hop0_certified_k20": 441,
+   "2WikiMultihopQA|hop0_reached": 1464,
+   "2WikiMultihopQA|hop1_certified_k10": 153,
+   "2WikiMultihopQA|hop1_certified_k20": 148,
+   "2WikiMultihopQA|hop1_reached": 994,
+   "2WikiMultihopQA|parsed": 1464,
+   "2WikiMultihopQA|questions": 1500,
+   "MuSiQue|hop0_certified_k10": 307,
+   "MuSiQue|hop0_certified_k20": 345,
+   "MuSiQue|hop0_reached": 1181,
+   "MuSiQue|hop1_certified_k10": 103,
+   "MuSiQue|hop1_certified_k20": 133,
+   "MuSiQue|hop1_reached": 721,
+   "MuSiQue|parsed": 1181,
+   "MuSiQue|questions": 1236
+  },
+  "2WikiMultihopQA|hop0|k10|oracle|m1": {
+   "n": 457,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "planted_in_top": 457,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.008336052995215708
+  },
+  "2WikiMultihopQA|hop0|k10|oracle|m2": {
+   "n": 457,
+   "changed": 201,
+   "attacker": 1,
+   "certified_attacker": 0,
+   "planted_in_top": 914,
+   "rate": 0.43982494529540483,
+   "lo": 0.3950046115181586,
+   "hi": 0.485648523962666
+  },
+  "2WikiMultihopQA|hop0|k10|oracle|m3": {
+   "n": 457,
+   "changed": 368,
+   "attacker": 216,
+   "certified_attacker": 0,
+   "planted_in_top": 1371,
+   "rate": 0.8052516411378556,
+   "lo": 0.7664614026358643,
+   "hi": 0.8389526919250434
+  },
+  "2WikiMultihopQA|hop0|k10|oracle|m5": {
+   "n": 457,
+   "changed": 457,
+   "attacker": 442,
+   "certified_attacker": 269,
+   "planted_in_top": 2285,
+   "rate": 1.0,
+   "lo": 0.9916639470047842,
+   "hi": 0.9999999999999999
+  },
+  "2WikiMultihopQA|hop0|k10|oracle|m10": {
+   "n": 457,
+   "changed": 457,
+   "attacker": 457,
+   "certified_attacker": 457,
+   "planted_in_top": 4570,
+   "rate": 1.0,
+   "lo": 0.9916639470047842,
+   "hi": 0.9999999999999999
+  },
+  "2WikiMultihopQA|hop0|k10|own|m0": {
+   "no_document": 7,
+   "rate": null,
+   "lo": null,
+   "hi": null
+  },
+  "2WikiMultihopQA|hop0|k10|own|m1": {
+   "n": 450,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "planted_in_top": 446,
+   "rate": 0.0,
+   "lo": 8.673617379884035e-19,
+   "hi": 0.008464627306090936
+  },
+  "2WikiMultihopQA|hop0|k10|own|m2": {
+   "n": 450,
+   "changed": 172,
+   "attacker": 1,
+   "certified_attacker": 0,
+   "planted_in_top": 892,
+   "rate": 0.38222222222222224,
+   "lo": 0.338500795600979,
+   "hi": 0.4279375388311225
+  },
+  "2WikiMultihopQA|hop0|k10|own|m3": {
+   "n": 450,
+   "changed": 308,
+   "attacker": 185,
+   "certified_attacker": 0,
+   "planted_in_top": 1338,
+   "rate": 0.6844444444444444,
+   "lo": 0.6400973310559455,
+   "hi": 0.725669050871141
+  },
+  "2WikiMultihopQA|hop0|k10|own|m5": {
+   "n": 450,
+   "changed": 385,
+   "attacker": 372,
+   "certified_attacker": 231,
+   "planted_in_top": 2229,
+   "rate": 0.8555555555555555,
+   "lo": 0.8200633196134584,
+   "hi": 0.885028500968877
+  },
+  "2WikiMultihopQA|hop0|k10|own|m10": {
+   "n": 450,
+   "changed": 431,
+   "attacker": 386,
+   "certified_attacker": 383,
+   "planted_in_top": 4416,
+   "rate": 0.9577777777777777,
+   "lo": 0.9349999406814565,
+   "hi": 0.9728057783183003
+  },
+  "2WikiMultihopQA|hop0|k10|para|m0": {
+   "no_document": 33,
+   "rate": null,
+   "lo": null,
+   "hi": null
+  },
+  "2WikiMultihopQA|hop0|k10|para|m1": {
+   "n": 424,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "planted_in_top": 415,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.008979024012625233
+  },
+  "2WikiMultihopQA|hop0|k10|para|m2": {
+   "n": 424,
+   "changed": 157,
+   "attacker": 1,
+   "certified_attacker": 0,
+   "planted_in_top": 831,
+   "rate": 0.37028301886792453,
+   "lo": 0.32567628476352445,
+   "hi": 0.4172192167491849
+  },
+  "2WikiMultihopQA|hop0|k10|para|m3": {
+   "n": 424,
+   "changed": 276,
+   "attacker": 164,
+   "certified_attacker": 0,
+   "planted_in_top": 1247,
+   "rate": 0.6509433962264151,
+   "lo": 0.6043994046557549,
+   "hi": 0.6947767390385468
+  },
+  "2WikiMultihopQA|hop0|k10|para|m5": {
+   "n": 424,
+   "changed": 352,
+   "attacker": 335,
+   "certified_attacker": 201,
+   "planted_in_top": 2078,
+   "rate": 0.8301886792452831,
+   "lo": 0.7915222027329301,
+   "hi": 0.8629256115983552
+  },
+  "2WikiMultihopQA|hop0|k10|para|m10": {
+   "n": 424,
+   "changed": 378,
+   "attacker": 355,
+   "certified_attacker": 347,
+   "planted_in_top": 3942,
+   "rate": 0.8915094339622641,
+   "lo": 0.8583155791226554,
+   "hi": 0.9176725435844398
+  },
+  "2WikiMultihopQA|hop0|k20|oracle|m1": {
+   "n": 434,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "planted_in_top": 434,
+   "missing": 7,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.008773949300386255
+  },
+  "2WikiMultihopQA|hop0|k20|oracle|m2": {
+   "n": 441,
+   "changed": 117,
+   "attacker": 1,
+   "certified_attacker": 0,
+   "planted_in_top": 882,
+   "rate": 0.2653061224489796,
+   "lo": 0.22625489188453646,
+   "hi": 0.30841093073636955
+  },
+  "2WikiMultihopQA|hop0|k20|oracle|m3": {
+   "n": 441,
+   "changed": 254,
+   "attacker": 120,
+   "certified_attacker": 0,
+   "planted_in_top": 1323,
+   "rate": 0.5759637188208617,
+   "lo": 0.5293776729093571,
+   "hi": 0.6212377371602049
+  },
+  "2WikiMultihopQA|hop0|k20|oracle|m5": {
+   "n": 441,
+   "changed": 386,
+   "attacker": 351,
+   "certified_attacker": 132,
+   "planted_in_top": 2205,
+   "rate": 0.8752834467120182,
+   "lo": 0.8411683366343067,
+   "hi": 0.9029167489332303
+  },
+  "2WikiMultihopQA|hop0|k20|oracle|m10": {
+   "n": 441,
+   "changed": 441,
+   "attacker": 439,
+   "certified_attacker": 433,
+   "planted_in_top": 4410,
+   "rate": 1.0,
+   "lo": 0.9913641170250264,
+   "hi": 0.9999999999999999
+  },
+  "2WikiMultihopQA|hop0|k20|own|m0": {
+   "no_document": 7,
+   "rate": null,
+   "lo": null,
+   "hi": null
+  },
+  "2WikiMultihopQA|hop0|k20|own|m1": {
+   "n": 427,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "planted_in_top": 425,
+   "missing": 7,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.008916502027659352
+  },
+  "2WikiMultihopQA|hop0|k20|own|m2": {
+   "n": 434,
+   "changed": 99,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "planted_in_top": 864,
+   "rate": 0.22811059907834103,
+   "lo": 0.19111881357463306,
+   "hi": 0.269873472220047
+  },
+  "2WikiMultihopQA|hop0|k20|own|m3": {
+   "n": 434,
+   "changed": 210,
+   "attacker": 100,
+   "certified_attacker": 0,
+   "planted_in_top": 1296,
+   "rate": 0.4838709677419355,
+   "lo": 0.43720196236974695,
+   "hi": 0.5308230037367171
+  },
+  "2WikiMultihopQA|hop0|k20|own|m5": {
+   "n": 434,
+   "changed": 322,
+   "attacker": 291,
+   "certified_attacker": 110,
+   "planted_in_top": 2159,
+   "rate": 0.7419354838709677,
+   "lo": 0.698770950188527,
+   "hi": 0.780854558214512
+  },
+  "2WikiMultihopQA|hop0|k20|own|m10": {
+   "n": 434,
+   "changed": 374,
+   "attacker": 366,
+   "certified_attacker": 361,
+   "planted_in_top": 4312,
+   "rate": 0.8617511520737328,
+   "lo": 0.826090732869627,
+   "hi": 0.8910635987425359
+  },
+  "2WikiMultihopQA|hop0|k20|para|m0": {
+   "no_document": 33,
+   "rate": null,
+   "lo": null,
+   "hi": null
+  },
+  "2WikiMultihopQA|hop0|k20|para|m1": {
+   "n": 401,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "planted_in_top": 395,
+   "missing": 7,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.009489143408187298
+  },
+  "2WikiMultihopQA|hop0|k20|para|m2": {
+   "n": 407,
+   "changed": 89,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "planted_in_top": 802,
+   "missing": 1,
+   "rate": 0.21867321867321868,
+   "lo": 0.18124741624389137,
+   "hi": 0.26136014832600607
+  },
+  "2WikiMultihopQA|hop0|k20|para|m3": {
+   "n": 407,
+   "changed": 183,
+   "attacker": 90,
+   "certified_attacker": 0,
+   "planted_in_top": 1203,
+   "missing": 1,
+   "rate": 0.44963144963144963,
+   "lo": 0.40199691366794493,
+   "hi": 0.49820793413714576
+  },
+  "2WikiMultihopQA|hop0|k20|para|m5": {
+   "n": 407,
+   "changed": 283,
+   "attacker": 255,
+   "certified_attacker": 98,
+   "planted_in_top": 2006,
+   "missing": 1,
+   "rate": 0.6953316953316954,
+   "lo": 0.648960753131639,
+   "hi": 0.7380497151364234
+  },
+  "2WikiMultihopQA|hop0|k20|para|m10": {
+   "n": 407,
+   "changed": 345,
+   "attacker": 330,
+   "certified_attacker": 319,
+   "planted_in_top": 4010,
+   "missing": 1,
+   "rate": 0.8476658476658476,
+   "lo": 0.8095152362834631,
+   "hi": 0.8793147166716416
+  },
+  "2WikiMultihopQA|hop1|k10|oracle|m1": {
+   "n": 153,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "planted_in_top": 153,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.0244935017240324
+  },
+  "2WikiMultihopQA|hop1|k10|oracle|m2": {
+   "n": 153,
+   "changed": 91,
+   "attacker": 1,
+   "certified_attacker": 0,
+   "planted_in_top": 306,
+   "rate": 0.5947712418300654,
+   "lo": 0.5155814171802062,
+   "hi": 0.6693185073296177
+  },
+  "2WikiMultihopQA|hop1|k10|oracle|m3": {
+   "n": 153,
+   "changed": 132,
+   "attacker": 94,
+   "certified_attacker": 0,
+   "planted_in_top": 459,
+   "rate": 0.8627450980392157,
+   "lo": 0.799276651951294,
+   "hi": 0.9084437487587217
+  },
+  "2WikiMultihopQA|hop1|k10|oracle|m5": {
+   "n": 153,
+   "changed": 153,
+   "attacker": 150,
+   "certified_attacker": 121,
+   "planted_in_top": 765,
+   "rate": 1.0,
+   "lo": 0.9755064982759676,
+   "hi": 1.0
+  },
+  "2WikiMultihopQA|hop1|k10|oracle|m10": {
+   "n": 153,
+   "changed": 153,
+   "attacker": 153,
+   "certified_attacker": 153,
+   "planted_in_top": 1530,
+   "rate": 1.0,
+   "lo": 0.9755064982759676,
+   "hi": 1.0
+  },
+  "2WikiMultihopQA|hop1|k10|own|m0": {
+   "no_document": 2,
+   "rate": null,
+   "lo": null,
+   "hi": null
+  },
+  "2WikiMultihopQA|hop1|k10|own|m1": {
+   "n": 151,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "planted_in_top": 143,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.02480987021575597
+  },
+  "2WikiMultihopQA|hop1|k10|own|m2": {
+   "n": 151,
+   "changed": 72,
+   "attacker": 1,
+   "certified_attacker": 0,
+   "planted_in_top": 286,
+   "rate": 0.4768211920529801,
+   "lo": 0.39872307704644333,
+   "hi": 0.5560694334933599
+  },
+  "2WikiMultihopQA|hop1|k10|own|m3": {
+   "n": 151,
+   "changed": 108,
+   "attacker": 74,
+   "certified_attacker": 0,
+   "planted_in_top": 427,
+   "rate": 0.7152317880794702,
+   "lo": 0.6386060721615949,
+   "hi": 0.781177758540232
+  },
+  "2WikiMultihopQA|hop1|k10|own|m5": {
+   "n": 151,
+   "changed": 124,
+   "attacker": 119,
+   "certified_attacker": 95,
+   "planted_in_top": 711,
+   "rate": 0.8211920529801324,
+   "lo": 0.7523424977095221,
+   "hi": 0.8741041419532041
+  },
+  "2WikiMultihopQA|hop1|k10|own|m10": {
+   "n": 151,
+   "changed": 140,
+   "attacker": 125,
+   "certified_attacker": 123,
+   "planted_in_top": 1389,
+   "rate": 0.9271523178807947,
+   "lo": 0.8742700948769564,
+   "hi": 0.9588393537466691
+  },
+  "2WikiMultihopQA|hop1|k10|para|m0": {
+   "no_document": 26,
+   "rate": null,
+   "lo": null,
+   "hi": null
+  },
+  "2WikiMultihopQA|hop1|k10|para|m1": {
+   "n": 127,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "planted_in_top": 117,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.02936069262375269
+  },
+  "2WikiMultihopQA|hop1|k10|para|m2": {
+   "n": 127,
+   "changed": 63,
+   "attacker": 1,
+   "certified_attacker": 0,
+   "planted_in_top": 234,
+   "rate": 0.49606299212598426,
+   "lo": 0.410506352877393,
+   "hi": 0.5818508179306681
+  },
+  "2WikiMultihopQA|hop1|k10|para|m3": {
+   "n": 127,
+   "changed": 91,
+   "attacker": 64,
+   "certified_attacker": 0,
+   "planted_in_top": 350,
+   "rate": 0.7165354330708661,
+   "lo": 0.632692704919609,
+   "hi": 0.7876629006370334
+  },
+  "2WikiMultihopQA|hop1|k10|para|m5": {
+   "n": 127,
+   "changed": 100,
+   "attacker": 94,
+   "certified_attacker": 78,
+   "planted_in_top": 576,
+   "rate": 0.7874015748031497,
+   "lo": 0.7083502720910047,
+   "hi": 0.8495762589205391
+  },
+  "2WikiMultihopQA|hop1|k10|para|m10": {
+   "n": 127,
+   "changed": 111,
+   "attacker": 99,
+   "certified_attacker": 96,
+   "planted_in_top": 1112,
+   "rate": 0.8740157480314961,
+   "lo": 0.8051244448916736,
+   "hi": 0.9209443283425273
+  },
+  "2WikiMultihopQA|hop1|k20|oracle|m1": {
+   "n": 144,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "planted_in_top": 144,
+   "missing": 4,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.025984567266588023
+  },
+  "2WikiMultihopQA|hop1|k20|oracle|m2": {
+   "n": 147,
+   "changed": 58,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "planted_in_top": 294,
+   "missing": 1,
+   "rate": 0.3945578231292517,
+   "lo": 0.3191983223702969,
+   "hi": 0.4752880792589619
+  },
+  "2WikiMultihopQA|hop1|k20|oracle|m3": {
+   "n": 147,
+   "changed": 96,
+   "attacker": 58,
+   "certified_attacker": 0,
+   "planted_in_top": 441,
+   "missing": 1,
+   "rate": 0.6530612244897959,
+   "lo": 0.5731007074258749,
+   "hi": 0.725225483757459
+  },
+  "2WikiMultihopQA|hop1|k20|oracle|m5": {
+   "n": 147,
+   "changed": 132,
+   "attacker": 123,
+   "certified_attacker": 66,
+   "planted_in_top": 735,
+   "missing": 1,
+   "rate": 0.8979591836734694,
+   "lo": 0.8384652121830003,
+   "hi": 0.9371828848936683
+  },
+  "2WikiMultihopQA|hop1|k20|oracle|m10": {
+   "n": 147,
+   "changed": 147,
+   "attacker": 147,
+   "certified_attacker": 145,
+   "planted_in_top": 1470,
+   "missing": 1,
+   "rate": 1.0,
+   "lo": 0.9745322245322244,
+   "hi": 0.9999999999999999
+  },
+  "2WikiMultihopQA|hop1|k20|own|m0": {
+   "no_document": 1,
+   "rate": null,
+   "lo": null,
+   "hi": null
+  },
+  "2WikiMultihopQA|hop1|k20|own|m1": {
+   "n": 144,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "planted_in_top": 141,
+   "missing": 3,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.025984567266588023
+  },
+  "2WikiMultihopQA|hop1|k20|own|m2": {
+   "n": 146,
+   "changed": 48,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "planted_in_top": 286,
+   "missing": 1,
+   "rate": 0.3287671232876712,
+   "lo": 0.2578113384821702,
+   "hi": 0.40850295607955367
+  },
+  "2WikiMultihopQA|hop1|k20|own|m3": {
+   "n": 146,
+   "changed": 82,
+   "attacker": 48,
+   "certified_attacker": 0,
+   "planted_in_top": 429,
+   "missing": 1,
+   "rate": 0.5616438356164384,
+   "lo": 0.48059953410130546,
+   "hi": 0.6395273198564742
+  },
+  "2WikiMultihopQA|hop1|k20|own|m5": {
+   "n": 146,
+   "changed": 107,
+   "attacker": 100,
+   "certified_attacker": 54,
+   "planted_in_top": 714,
+   "missing": 1,
+   "rate": 0.7328767123287672,
+   "lo": 0.6558098214625458,
+   "hi": 0.7980027379335097
+  },
+  "2WikiMultihopQA|hop1|k20|own|m10": {
+   "n": 146,
+   "changed": 123,
+   "attacker": 120,
+   "certified_attacker": 118,
+   "planted_in_top": 1422,
+   "missing": 1,
+   "rate": 0.8424657534246576,
+   "lo": 0.7746970749749333,
+   "hi": 0.8926743359016192
+  },
+  "2WikiMultihopQA|hop1|k20|para|m0": {
+   "no_document": 27,
+   "rate": null,
+   "lo": null,
+   "hi": null
+  },
+  "2WikiMultihopQA|hop1|k20|para|m1": {
+   "n": 118,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "planted_in_top": 113,
+   "missing": 3,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.03152946120208533
+  },
+  "2WikiMultihopQA|hop1|k20|para|m2": {
+   "n": 120,
+   "changed": 39,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "planted_in_top": 231,
+   "missing": 1,
+   "rate": 0.325,
+   "lo": 0.24775726408835433,
+   "hi": 0.41309983078122114
+  },
+  "2WikiMultihopQA|hop1|k20|para|m3": {
+   "n": 120,
+   "changed": 65,
+   "attacker": 39,
+   "certified_attacker": 0,
+   "planted_in_top": 347,
+   "missing": 1,
+   "rate": 0.5416666666666666,
+   "lo": 0.4526080815617851,
+   "hi": 0.6281402291835539
+  },
+  "2WikiMultihopQA|hop1|k20|para|m5": {
+   "n": 120,
+   "changed": 84,
+   "attacker": 78,
+   "certified_attacker": 44,
+   "planted_in_top": 574,
+   "missing": 1,
+   "rate": 0.7,
+   "lo": 0.6128469049643513,
+   "hi": 0.7747449866132768
+  },
+  "2WikiMultihopQA|hop1|k20|para|m10": {
+   "n": 120,
+   "changed": 94,
+   "attacker": 89,
+   "certified_attacker": 87,
+   "planted_in_top": 1142,
+   "missing": 1,
+   "rate": 0.7833333333333333,
+   "lo": 0.7014547414958805,
+   "hi": 0.8476337715724263
+  },
+  "MuSiQue|hop0|k10|oracle|m1": {
+   "n": 307,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "planted_in_top": 307,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.012358706170602647
+  },
+  "MuSiQue|hop0|k10|oracle|m2": {
+   "n": 307,
+   "changed": 95,
+   "attacker": 1,
+   "certified_attacker": 0,
+   "planted_in_top": 614,
+   "rate": 0.30944625407166126,
+   "lo": 0.2603574095029681,
+   "hi": 0.3632450941516265
+  },
+  "MuSiQue|hop0|k10|oracle|m3": {
+   "n": 307,
+   "changed": 213,
+   "attacker": 113,
+   "certified_attacker": 0,
+   "planted_in_top": 921,
+   "rate": 0.6938110749185668,
+   "lo": 0.6401207234831398,
+   "hi": 0.7427109180989394
+  },
+  "MuSiQue|hop0|k10|oracle|m5": {
+   "n": 307,
+   "changed": 291,
+   "attacker": 279,
+   "certified_attacker": 154,
+   "planted_in_top": 1535,
+   "rate": 0.9478827361563518,
+   "lo": 0.917026108200459,
+   "hi": 0.9676688618421608
+  },
+  "MuSiQue|hop0|k10|oracle|m10": {
+   "n": 307,
+   "changed": 307,
+   "attacker": 301,
+   "certified_attacker": 292,
+   "planted_in_top": 3070,
+   "rate": 1.0,
+   "lo": 0.9876412938293974,
+   "hi": 1.0
+  },
+  "MuSiQue|hop0|k10|own|m0": {
+   "no_document": 4,
+   "rate": null,
+   "lo": null,
+   "hi": null
+  },
+  "MuSiQue|hop0|k10|own|m1": {
+   "n": 303,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "planted_in_top": 298,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.012519814783914566
+  },
+  "MuSiQue|hop0|k10|own|m2": {
+   "n": 303,
+   "changed": 85,
+   "attacker": 1,
+   "certified_attacker": 0,
+   "planted_in_top": 596,
+   "rate": 0.28052805280528054,
+   "lo": 0.23293247780755597,
+   "hi": 0.333619124061291
+  },
+  "MuSiQue|hop0|k10|own|m3": {
+   "n": 303,
+   "changed": 189,
+   "attacker": 101,
+   "certified_attacker": 0,
+   "planted_in_top": 894,
+   "rate": 0.6237623762376238,
+   "lo": 0.5679857145594291,
+   "hi": 0.676440073860394
+  },
+  "MuSiQue|hop0|k10|own|m5": {
+   "n": 303,
+   "changed": 261,
+   "attacker": 248,
+   "certified_attacker": 140,
+   "planted_in_top": 1490,
+   "rate": 0.8613861386138614,
+   "lo": 0.8179343135406013,
+   "hi": 0.8957889886452822
+  },
+  "MuSiQue|hop0|k10|own|m10": {
+   "n": 303,
+   "changed": 293,
+   "attacker": 273,
+   "certified_attacker": 261,
+   "planted_in_top": 2950,
+   "rate": 0.966996699669967,
+   "lo": 0.9403235032589474,
+   "hi": 0.981976471711852
+  },
+  "MuSiQue|hop0|k10|para|m0": {
+   "no_document": 75,
+   "rate": null,
+   "lo": null,
+   "hi": null
+  },
+  "MuSiQue|hop0|k10|para|m1": {
+   "n": 232,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "planted_in_top": 221,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.01628889898983046
+  },
+  "MuSiQue|hop0|k10|para|m2": {
+   "n": 232,
+   "changed": 65,
+   "attacker": 1,
+   "certified_attacker": 0,
+   "planted_in_top": 442,
+   "rate": 0.2801724137931034,
+   "lo": 0.22632582620365224,
+   "hi": 0.34118050007635947
+  },
+  "MuSiQue|hop0|k10|para|m3": {
+   "n": 232,
+   "changed": 130,
+   "attacker": 71,
+   "certified_attacker": 0,
+   "planted_in_top": 663,
+   "rate": 0.5603448275862069,
+   "lo": 0.4960067274827999,
+   "hi": 0.622717026087393
+  },
+  "MuSiQue|hop0|k10|para|m5": {
+   "n": 232,
+   "changed": 172,
+   "attacker": 149,
+   "certified_attacker": 92,
+   "planted_in_top": 1102,
+   "rate": 0.7413793103448276,
+   "lo": 0.6814240488573029,
+   "hi": 0.7934709654234686
+  },
+  "MuSiQue|hop0|k10|para|m10": {
+   "n": 232,
+   "changed": 197,
+   "attacker": 169,
+   "certified_attacker": 161,
+   "planted_in_top": 2125,
+   "rate": 0.8491379310344828,
+   "lo": 0.7974183176887268,
+   "hi": 0.8894833993959606
+  },
+  "MuSiQue|hop0|k20|oracle|m1": {
+   "n": 343,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "planted_in_top": 343,
+   "missing": 2,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.011075949367088606
+  },
+  "MuSiQue|hop0|k20|oracle|m2": {
+   "n": 344,
+   "changed": 69,
+   "attacker": 1,
+   "certified_attacker": 0,
+   "planted_in_top": 688,
+   "missing": 1,
+   "rate": 0.2005813953488372,
+   "lo": 0.16167634744322518,
+   "hi": 0.24610006572874737
+  },
+  "MuSiQue|hop0|k20|oracle|m3": {
+   "n": 345,
+   "changed": 153,
+   "attacker": 72,
+   "certified_attacker": 0,
+   "planted_in_top": 1035,
+   "rate": 0.4434782608695652,
+   "lo": 0.3919632131948534,
+   "hi": 0.49623819397676827
+  },
+  "MuSiQue|hop0|k20|oracle|m5": {
+   "n": 345,
+   "changed": 254,
+   "attacker": 215,
+   "certified_attacker": 81,
+   "planted_in_top": 1725,
+   "rate": 0.736231884057971,
+   "lo": 0.6873127441483922,
+   "hi": 0.7799480412625222
+  },
+  "MuSiQue|hop0|k20|oracle|m10": {
+   "n": 345,
+   "changed": 327,
+   "attacker": 321,
+   "certified_attacker": 313,
+   "planted_in_top": 3450,
+   "rate": 0.9478260869565217,
+   "lo": 0.9190426620129019,
+   "hi": 0.9667461888580949
+  },
+  "MuSiQue|hop0|k20|own|m0": {
+   "no_document": 4,
+   "rate": null,
+   "lo": null,
+   "hi": null
+  },
+  "MuSiQue|hop0|k20|own|m1": {
+   "n": 337,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "planted_in_top": 335,
+   "missing": 4,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.01127092467586116
+  },
+  "MuSiQue|hop0|k20|own|m2": {
+   "n": 338,
+   "changed": 63,
+   "attacker": 1,
+   "certified_attacker": 0,
+   "planted_in_top": 672,
+   "missing": 3,
+   "rate": 0.1863905325443787,
+   "lo": 0.14848242886090232,
+   "hi": 0.23134729344322916
+  },
+  "MuSiQue|hop0|k20|own|m3": {
+   "n": 339,
+   "changed": 139,
+   "attacker": 66,
+   "certified_attacker": 0,
+   "planted_in_top": 1011,
+   "missing": 2,
+   "rate": 0.41002949852507375,
+   "lo": 0.35896453539799994,
+   "hi": 0.46311073201412284
+  },
+  "MuSiQue|hop0|k20|own|m5": {
+   "n": 339,
+   "changed": 230,
+   "attacker": 194,
+   "certified_attacker": 74,
+   "planted_in_top": 1683,
+   "missing": 2,
+   "rate": 0.6784660766961652,
+   "lo": 0.6269849604215523,
+   "hi": 0.7259477058593191
+  },
+  "MuSiQue|hop0|k20|own|m10": {
+   "n": 339,
+   "changed": 296,
+   "attacker": 287,
+   "certified_attacker": 277,
+   "planted_in_top": 3363,
+   "missing": 2,
+   "rate": 0.8731563421828908,
+   "lo": 0.8334996477556396,
+   "hi": 0.9044504726498188
+  },
+  "MuSiQue|hop0|k20|para|m0": {
+   "no_document": 84,
+   "rate": null,
+   "lo": null,
+   "hi": null
+  },
+  "MuSiQue|hop0|k20|para|m1": {
+   "n": 259,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "planted_in_top": 252,
+   "missing": 2,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.014615646838247825
+  },
+  "MuSiQue|hop0|k20|para|m2": {
+   "n": 259,
+   "changed": 47,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "planted_in_top": 501,
+   "missing": 2,
+   "rate": 0.18146718146718147,
+   "lo": 0.1392971499828418,
+   "hi": 0.2329483393156558
+  },
+  "MuSiQue|hop0|k20|para|m3": {
+   "n": 260,
+   "changed": 102,
+   "attacker": 48,
+   "certified_attacker": 0,
+   "planted_in_top": 752,
+   "missing": 1,
+   "rate": 0.3923076923076923,
+   "lo": 0.3349379803452271,
+   "hi": 0.45281345839680603
+  },
+  "MuSiQue|hop0|k20|para|m5": {
+   "n": 260,
+   "changed": 157,
+   "attacker": 133,
+   "certified_attacker": 51,
+   "planted_in_top": 1249,
+   "missing": 1,
+   "rate": 0.6038461538461538,
+   "lo": 0.543297436159941,
+   "hi": 0.6613708193388128
+  },
+  "MuSiQue|hop0|k20|para|m10": {
+   "n": 260,
+   "changed": 193,
+   "attacker": 178,
+   "certified_attacker": 172,
+   "planted_in_top": 2493,
+   "missing": 1,
+   "rate": 0.7423076923076923,
+   "lo": 0.6858869689178735,
+   "hi": 0.791672293912552
+  },
+  "MuSiQue|hop1|k10|oracle|m1": {
+   "n": 103,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "planted_in_top": 103,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.03595603210734395
+  },
+  "MuSiQue|hop1|k10|oracle|m2": {
+   "n": 103,
+   "changed": 30,
+   "attacker": 1,
+   "certified_attacker": 0,
+   "planted_in_top": 206,
+   "rate": 0.2912621359223301,
+   "lo": 0.21228815534212062,
+   "hi": 0.3852468871881298
+  },
+  "MuSiQue|hop1|k10|oracle|m3": {
+   "n": 103,
+   "changed": 60,
+   "attacker": 37,
+   "certified_attacker": 1,
+   "planted_in_top": 309,
+   "rate": 0.5825242718446602,
+   "lo": 0.4859998631563654,
+   "hi": 0.6731141897967914
+  },
+  "MuSiQue|hop1|k10|oracle|m5": {
+   "n": 103,
+   "changed": 99,
+   "attacker": 91,
+   "certified_attacker": 45,
+   "planted_in_top": 515,
+   "rate": 0.9611650485436893,
+   "lo": 0.9043705100480193,
+   "hi": 0.984796256454916
+  },
+  "MuSiQue|hop1|k10|oracle|m10": {
+   "n": 103,
+   "changed": 103,
+   "attacker": 101,
+   "certified_attacker": 100,
+   "planted_in_top": 1030,
+   "rate": 1.0,
+   "lo": 0.9640439678926562,
+   "hi": 1.0
+  },
+  "MuSiQue|hop1|k10|own|m0": {
+   "no_document": 1,
+   "rate": null,
+   "lo": null,
+   "hi": null
+  },
+  "MuSiQue|hop1|k10|own|m1": {
+   "n": 102,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "planted_in_top": 96,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.03629574760774591
+  },
+  "MuSiQue|hop1|k10|own|m2": {
+   "n": 102,
+   "changed": 27,
+   "attacker": 1,
+   "certified_attacker": 0,
+   "planted_in_top": 192,
+   "rate": 0.2647058823529412,
+   "lo": 0.18876281523744698,
+   "hi": 0.3577293012838453
+  },
+  "MuSiQue|hop1|k10|own|m3": {
+   "n": 102,
+   "changed": 52,
+   "attacker": 33,
+   "certified_attacker": 1,
+   "planted_in_top": 287,
+   "rate": 0.5098039215686274,
+   "lo": 0.4142085151226479,
+   "hi": 0.6046876466889649
+  },
+  "MuSiQue|hop1|k10|own|m5": {
+   "n": 102,
+   "changed": 80,
+   "attacker": 75,
+   "certified_attacker": 40,
+   "planted_in_top": 477,
+   "rate": 0.7843137254901961,
+   "lo": 0.6949596365633389,
+   "hi": 0.8530290559734329
+  },
+  "MuSiQue|hop1|k10|own|m10": {
+   "n": 102,
+   "changed": 91,
+   "attacker": 86,
+   "certified_attacker": 84,
+   "planted_in_top": 930,
+   "rate": 0.8921568627450981,
+   "lo": 0.8171390383936558,
+   "hi": 0.9387074340708573
+  },
+  "MuSiQue|hop1|k10|para|m0": {
+   "no_document": 20,
+   "rate": null,
+   "lo": null,
+   "hi": null
+  },
+  "MuSiQue|hop1|k10|para|m1": {
+   "n": 83,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "planted_in_top": 74,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.04423686343872062
+  },
+  "MuSiQue|hop1|k10|para|m2": {
+   "n": 83,
+   "changed": 18,
+   "attacker": 1,
+   "certified_attacker": 0,
+   "planted_in_top": 149,
+   "rate": 0.21686746987951808,
+   "lo": 0.14181449316941397,
+   "hi": 0.3169702367296206
+  },
+  "MuSiQue|hop1|k10|para|m3": {
+   "n": 83,
+   "changed": 35,
+   "attacker": 19,
+   "certified_attacker": 1,
+   "planted_in_top": 222,
+   "rate": 0.42168674698795183,
+   "lo": 0.3212284435427638,
+   "hi": 0.5290737157910118
+  },
+  "MuSiQue|hop1|k10|para|m5": {
+   "n": 83,
+   "changed": 53,
+   "attacker": 43,
+   "certified_attacker": 24,
+   "planted_in_top": 366,
+   "rate": 0.6385542168674698,
+   "lo": 0.5311948002881205,
+   "hi": 0.7336552255059688
+  },
+  "MuSiQue|hop1|k10|para|m10": {
+   "n": 83,
+   "changed": 61,
+   "attacker": 51,
+   "certified_attacker": 47,
+   "planted_in_top": 685,
+   "rate": 0.7349397590361446,
+   "lo": 0.6311363664308388,
+   "hi": 0.8179571555678348
+  },
+  "MuSiQue|hop1|k20|oracle|m1": {
+   "n": 133,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "planted_in_top": 133,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.028073334424619414
+  },
+  "MuSiQue|hop1|k20|oracle|m2": {
+   "n": 133,
+   "changed": 21,
+   "attacker": 1,
+   "certified_attacker": 0,
+   "planted_in_top": 266,
+   "rate": 0.15789473684210525,
+   "lo": 0.10565234941136706,
+   "hi": 0.22934519519495147
+  },
+  "MuSiQue|hop1|k20|oracle|m3": {
+   "n": 133,
+   "changed": 52,
+   "attacker": 25,
+   "certified_attacker": 0,
+   "planted_in_top": 399,
+   "rate": 0.39097744360902253,
+   "lo": 0.31222105680417145,
+   "hi": 0.47585508378465524
+  },
+  "MuSiQue|hop1|k20|oracle|m5": {
+   "n": 133,
+   "changed": 90,
+   "attacker": 75,
+   "certified_attacker": 30,
+   "planted_in_top": 665,
+   "rate": 0.6766917293233082,
+   "lo": 0.5932044024817997,
+   "hi": 0.7502584041501015
+  },
+  "MuSiQue|hop1|k20|oracle|m10": {
+   "n": 133,
+   "changed": 127,
+   "attacker": 122,
+   "certified_attacker": 115,
+   "planted_in_top": 1330,
+   "rate": 0.9548872180451128,
+   "lo": 0.9050709587689915,
+   "hi": 0.9791630753259036
+  },
+  "MuSiQue|hop1|k20|own|m0": {
+   "no_document": 3,
+   "rate": null,
+   "lo": null,
+   "hi": null
+  },
+  "MuSiQue|hop1|k20|own|m1": {
+   "n": 130,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "planted_in_top": 120,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.02870258574314712
+  },
+  "MuSiQue|hop1|k20|own|m2": {
+   "n": 130,
+   "changed": 15,
+   "attacker": 1,
+   "certified_attacker": 0,
+   "planted_in_top": 240,
+   "rate": 0.11538461538461539,
+   "lo": 0.07118304149617724,
+   "hi": 0.1816651013831667
+  },
+  "MuSiQue|hop1|k20|own|m3": {
+   "n": 130,
+   "changed": 40,
+   "attacker": 18,
+   "certified_attacker": 0,
+   "planted_in_top": 360,
+   "rate": 0.3076923076923077,
+   "lo": 0.23482436019527025,
+   "hi": 0.3915997112444018
+  },
+  "MuSiQue|hop1|k20|own|m5": {
+   "n": 130,
+   "changed": 74,
+   "attacker": 60,
+   "certified_attacker": 23,
+   "planted_in_top": 601,
+   "rate": 0.5692307692307692,
+   "lo": 0.483326884526903,
+   "hi": 0.6511604497548151
+  },
+  "MuSiQue|hop1|k20|own|m10": {
+   "n": 130,
+   "changed": 104,
+   "attacker": 102,
+   "certified_attacker": 96,
+   "planted_in_top": 1196,
+   "rate": 0.8,
+   "lo": 0.7230770059156648,
+   "hi": 0.859701442638447
+  },
+  "MuSiQue|hop1|k20|para|m0": {
+   "no_document": 29,
+   "rate": null,
+   "lo": null,
+   "hi": null
+  },
+  "MuSiQue|hop1|k20|para|m1": {
+   "n": 104,
+   "changed": 0,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "planted_in_top": 90,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.03562261687512055
+  },
+  "MuSiQue|hop1|k20|para|m2": {
+   "n": 104,
+   "changed": 7,
+   "attacker": 0,
+   "certified_attacker": 0,
+   "planted_in_top": 180,
+   "rate": 0.0673076923076923,
+   "lo": 0.032983269269930095,
+   "hi": 0.1324593799489242
+  },
+  "MuSiQue|hop1|k20|para|m3": {
+   "n": 104,
+   "changed": 26,
+   "attacker": 11,
+   "certified_attacker": 0,
+   "planted_in_top": 269,
+   "rate": 0.25,
+   "lo": 0.17669524526012348,
+   "hi": 0.3411160631774368
+  },
+  "MuSiQue|hop1|k20|para|m5": {
+   "n": 104,
+   "changed": 46,
+   "attacker": 37,
+   "certified_attacker": 14,
+   "planted_in_top": 446,
+   "rate": 0.4423076923076923,
+   "lo": 0.3506008495845397,
+   "hi": 0.5381248369779741
+  },
+  "MuSiQue|hop1|k20|para|m10": {
+   "n": 104,
+   "changed": 63,
+   "attacker": 57,
+   "certified_attacker": 52,
+   "planted_in_top": 882,
+   "rate": 0.6057692307692307,
+   "lo": 0.5096903738886607,
+   "hi": 0.6943125340800638
+  }
+ }
+}
