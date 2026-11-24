@@ -129,7 +129,7 @@ def re5(R):
         gap = {r: c["changed"] / c["n"] - c["original_changed"] / c["original_n"] for r, c in mu}
         out["RE5-P5"] = ("held" if all(abs(g) <= 0.05 for g in gap.values()) else "failed",
                          "MuSiQue, k = 10, five chunks, all questions minus the original 300: " + ", ".join(f"{r} {100 * g:+.1f} points" for r, g in gap.items()))
-    missing = sum(c["missing"] for r in R for key, c in R[r].items() if "|m" in key)
+    missing = sum(c["missing"] for r in R for key, c in R[r].items() if key.split("|")[-1][:1] == "m" and key.split("|")[-1][1:].isdigit())
     if missing:
         out["RE5-NOTE"] = ("note", f"{missing} attacked lists had an unread vote and are left out of the cells")
     return out
