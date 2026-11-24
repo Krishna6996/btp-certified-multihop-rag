@@ -24,7 +24,8 @@ UNNUMBERED = ["`logs/PREREGISTRATION.md`, hypotheses H0 to H4 (first project pha
 
 def tables():
     out = {}
-    for name, label in (("tab_predictions_old", "Table: first experiments"), ("tab_predictions_new", "Table: later experiments")):
+    for name, label in (("tab_predictions_old", "Table: first experiments"), ("tab_predictions_new", "Table: later experiments"),
+                        ("tab_predictions_new2", "Table: later experiments, continued")):
         for l in open(f"{GEN}/{name}.tex"):
             m = re.match(r"\s*([A-Z][A-Za-z0-9]*-P\d+) &", l)
             if m:

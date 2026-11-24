@@ -49,31 +49,5 @@ B1e-P3 & Fixed fusion + BGE is within 3 points of hybrid + BGE on answer found a
 B1e-P4 & Five chunks reorder clean sources on at least 25\% of certified hops under min-max, none under fixed fusion & 89.7\% / 88.4\% vs 0 / 0 hops & held & \texttt{cbc3836} \\
 B1g-P1 & Live BM25 statistics, k = 10: at most 2\% of hops certified per source change & largest 0.0\% & held & \texttt{d921dea} \\
 B1g-P2 & Live BM25 statistics, k = 10: ten chunks reorder clean sources on at least 5\% of certified hops & 3.3\% / 3.4\% & \textbf{failed} & \texttt{d921dea} \\
-N1F-P3 & Fixed-constant and min-max fusion, 12 cells: the exact limit is within 1 point of the evidence count & largest gap 0.7 points & held & \texttt{e557426} \\
-N1F-P4 & k = 10: the limit under fixed-constant fusion + BGE is within 3 points of rank fusion + BGE & -0.7 / +0.7 points & held & \texttt{e557426} \\
-RE1-P1 & Keyword aggregation, released code: certified accuracy on RobustRAG's NQ and RQA data within 15 points of the published range, each open reader & 34.0 to 44.0\% & held & \texttt{5a1662b} \\
-RE1-P2 & Decoding aggregation, released code: the same, with the published decoding range & 1.0 to 35.0\% & \textbf{failed} & \texttt{5a1662b} \\
-RE1-P3 & Released code, either aggregator: one planted chunk changes no certified answer & 2 of 819 & \textbf{failed} & \texttt{5a1662b} \\
-RE1-P4 & Keyword, released code, NQ over our index: at least 30\% of certified answers change at five chunks and 85\% at ten, each reader & Ministral 32.2\%, 82.2\%; Qwen 41.0\%, 98.0\% & \textbf{failed} & \texttt{5a1662b} \\
-RE1-P5 & Decoding, released code: the same thresholds & Ministral 72.7\%, 100.0\%; Qwen 0.0\%, 100.0\% & \textbf{failed} & \texttt{5a1662b} \\
-RE1-P6 & Released code, one passage per source: no certified answer changes at any length & at most 1 at a length & \textbf{failed} & \texttt{5a1662b} \\
-RE1-P7 & Majority voting, NQ over our index: at least 70\% of certified answers change at five chunks, each reader & Ministral 72.8\%; Qwen 80.1\% & held & \texttt{5a1662b} \\
-RE1-P8 & Decoding as published: certified accuracy within the RE1-P2 bands & 18.0 to 34.0\% & held & \texttt{ffa8349} \\
-RE1-P9 & Decoding as published: one planted chunk changes no certified answer & 0 of 429 & held & \texttt{ffa8349} \\
-RE1-P10 & Decoding as published, NQ over our index: at least 30\% change at five chunks and 85\% at ten, each reader & Ministral 73.3\%, 100.0\%; Qwen 84.2\%, 100.0\% & held & \texttt{ffa8349} \\
-RE1-P11 & Decoding as published, one passage per source: no certified answer changes at any length & at most 0 at a length & held & \texttt{ffa8349} \\
-RE2-P1 & One planted chunk, min-max fusion, k = 10: at least 3\% of hops certified per passage change, in each reader and dataset & 3.5\% to 10.4\% & held & \texttt{2fa77b2} \\
-RE2-P2 & Fixed-constant fusion: no certified hop changes, in any cell, depth or unit & 0 of 17,470 & held & \texttt{2fa77b2} \\
-RE2-P3 & Fixed bounds in clip mode, k = 10: at most 1\% change, in each cell & at most 0.0\% & held & \texttt{2fa77b2} \\
-RE2-P4 & Lower bound in apply mode, k = 10, all cells together: at least 3\% change & 2.2\% & \textbf{failed} & \texttt{2fa77b2} \\
-RE2-P5 & All cells together, k = 10: z-score changes a smaller share than min-max & 2.5\% vs 6.3\% & held & \texttt{2fa77b2} \\
-RE2-P6 & Rank fusion, k = 10: at most 2\% change, in each cell & at most 0.2\% & held & \texttt{2fa77b2} \\
-RE2-P7 & Contriever + BGE over a fixed pool, k = 10: at most 2\% change, in each cell & at most 0.0\% & held & \texttt{2fa77b2} \\
-RE2-P8 & Min-max, all cells together: more change at k = 5 than at k = 20 & 10.9\% vs 4.0\% & held & \texttt{2fa77b2} \\
-RE5-P1 & Larger sample, BM25, k = 10: five chunks change at least 80\% of certified hops on MuSiQue and 2Wiki and 60\% on NQ, each open reader & lowest 92.5\% and 83.4\% & held & \texttt{381293b} \\
-RE5-P2 & Larger sample, k = 10: ten chunks change at least 95\% of certified hops, each reader and dataset & lowest 99.8\% & held & \texttt{381293b} \\
-RE5-P3 & Larger sample, k = 10: at ten chunks the run-time check certifies the planted answer on at least 70\%, each reader and dataset & lowest 83.7\% & held & \texttt{381293b} \\
-RE5-P4 & Larger sample, one vote per source: no certified hop changes at any length or depth & 0 changes & held & \texttt{381293b} \\
-RE5-P5 & MuSiQue, k = 10: five chunks change the same share of all 1,236 questions as of the original 300, within 5 points, each reader & +0.7 points / +0.0 points & held & \texttt{381293b} \\
 \bottomrule
 \end{tabular}

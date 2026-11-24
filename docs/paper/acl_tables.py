@@ -203,10 +203,16 @@ def tab_predictions_old():
     return table("lp{5.6cm}p{2.9cm}lp{2.9cm}ll", ["ID", "Prediction", "As first run", "", "After corrections", "", "Commit"], rows)
 
 
-def tab_predictions_new():
+LATE = ("N1F-P3", "N1F-P4", "RE1-", "RE2-", "RE3-", "RE5-")     # registered on 24 November, after the review pass
+
+
+def tab_predictions_new(part=1):
+    """Part 1: the later experiments up to B1g. Part 2: those registered on 24 November. One page each."""
     import predictions as PR
     C = json.load(open(os.path.join(PV.REPO, "results/h2/prediction_commits.json")))
-    rows = [[i, _esc(t), _esc(v), "held" if ok else "\\textbf{failed}", f"\\texttt{{{C[i]['commit']}}}"] for i, t, v, ok in PR.new_predictions()]
+    late = lambda i: i.startswith(LATE)
+    rows = [[i, _esc(t), _esc(v), "held" if ok else "\\textbf{failed}", f"\\texttt{{{C[i]['commit']}}}"] for i, t, v, ok in PR.new_predictions()
+            if late(i) == (part == 2)]
     return table("lp{8.2cm}p{4.2cm}ll", ["ID", "Prediction", "Outcome", "", "Commit"], rows)
 
 
@@ -380,7 +386,7 @@ def tab_margins():
 def all_tables():
     return {"tab_attack": tab_attack(), "tab_attack_qfirst": tab_attack_qfirst(), "tab_keyword": tab_keyword(), "tab_chain": tab_chain(), "tab_defenses": tab_defenses(),
             "tab_census": tab_census(), "tab_sources": tab_sources(), "tab_c4": tab_c4(), "tab_budgets": tab_budgets(),
-            "tab_denominators": tab_denominators(), "tab_predictions_old": tab_predictions_old(), "tab_predictions_new": tab_predictions_new(), "tab_readers": tab_readers(),
+            "tab_denominators": tab_denominators(), "tab_predictions_old": tab_predictions_old(), "tab_predictions_new": tab_predictions_new(), "tab_predictions_new2": tab_predictions_new(2), "tab_readers": tab_readers(),
             "tab_pipelines": tab_pipelines(), "tab_frontier": tab_frontier(), "tab_frontier_full": tab_frontier((10, 20), minmax=True), "tab_overview": tab_overview(),
             **({"tab_released": tab_released(), "tab_released_full": tab_released_full()} if PV.RE1 else {}), **({"tab_one_chunk": tab_one_chunk()} if PV.RE2 else {}),
             **({"tab_sample": tab_sample(), "tab_margins": tab_margins()} if PV.RE5 else {})}

@@ -289,11 +289,11 @@ Plurality is rank-blind and neutral, and it certifies $t$ when the margin holds.
 \section{Predictions and outcomes}
 \label{app:predictions}
 
-We wrote each prediction in the project's research log before the corresponding run. Table~\ref{tab:predold} covers the first experiments. For \val{pred_old_before} of its \val{pred_old} predictions, the repository's history shows the entry committed before the results. For the other \val{pred_old_same}, marked $\dagger$, the prediction and its result entered the repository in one commit, so only the log's timestamp supports the order. An audit of our code then found defects in the first run: an abstention filter that discarded answers containing the letters ``na'', a reimplementation of RobustRAG's certificate that checked some hops against another hop's word lists, and attack targets that were the correct answer in another form. We fixed them and reran the experiments, and the table scores each prediction both ways. Table~\ref{tab:prednew} covers the later experiments, each committed before it ran. \val{pred_new_held} of those \val{pred_new} predictions held.
+We wrote each prediction in the project's research log before the corresponding run. Table~\ref{tab:predold} covers the first experiments. For \val{pred_old_before} of its \val{pred_old} predictions, the repository's history shows the entry committed before the results. For the other \val{pred_old_same}, marked $\dagger$, the prediction and its result entered the repository in one commit, so only the log's timestamp supports the order. An audit of our code then found defects in the first run: an abstention filter that discarded answers containing the letters ``na'', a reimplementation of RobustRAG's certificate that checked some hops against another hop's word lists, and attack targets that were the correct answer in another form. We fixed them and reran the experiments, and the table scores each prediction both ways. Tables~\ref{tab:prednew} and~\ref{tab:prednew2} cover the later experiments, each committed before it ran. \val{pred_new_held} of those \val{pred_new} predictions held.
 
 Some entries need a note. T2-P1 and T2-P2 were scored on the census's first pass, as registered, while Section~\ref{sec:ceiling} reports the final census after reading a further 22,728 candidates. T2-P4 is scored on passage votes. T4-P4 counts hops certified per source, which is a smaller set than the hops certified per passage in Table~\ref{tab:pipelines}. C2-P1 failed on the attacked hops, where the $f+1$ rule certified the attacker's answer on \val{c2_t4_mu} and \val{c2_t4_tw}; C2b repeats the test on all hops, and that is the figure Appendix~\ref{app:rules} quotes. G1 tested a two-round protocol that reads more sources for nominated answers. Its upper estimate was below the gain we had set as a gate, so we did not pursue it. The one-chunk result under min-max scaling in Section~\ref{sec:sources} first came from cells in the registered protocol of B1e, with no prediction of its own. RE2 then tested it with registered predictions, on more questions and with other readers. RE2-P1 was scored on the registered population: on an interim sample of the first 1,000 NQ questions its Ministral NQ cell was \val{re2_p1_int} (\val{re2_p1_int_c} of \val{re2_p1_int_n}), below the threshold, and on all of NQ it was \val{re2_p1_fin} (95\% interval \val{re2_p1_fin_lo} to \val{re2_p1_fin_hi}), so it held on the point estimate. RE1-P2, P3, P5 and P6 concern RobustRAG's released decoding code and failed for the reasons in Appendix~\ref{app:released}. RE1-P4 failed on one number, Ministral at ten chunks.
 
-The project's log holds \val{pred_log_total} predictions with identifiers. The \val{pred_total} in Tables~\ref{tab:predold} and~\ref{tab:prednew} belong to the experiments reported here. Of the other \val{pred_log_other}, three concern the human validation of the census judge and will be scored when the labels exist, three concern a closed-pool benchmark that we have not run, and six belong to two experiments this paper does not report: a comparison with whole-question retrieval (two held and one failed, not rescored after the code audit) and the reader's closed-book answer used as a protected vote (two held and one failed). Earlier phases of the project registered hypotheses without identifiers, and we do not report their analyses.
+The project's log holds \val{pred_log_total} predictions with identifiers. The \val{pred_total} in Tables~\ref{tab:predold}, \ref{tab:prednew} and~\ref{tab:prednew2} belong to the experiments reported here. Of the other \val{pred_log_other}, three concern the human validation of the census judge and will be scored when the labels exist, three concern a closed-pool benchmark that we have not run, and six belong to two experiments this paper does not report: a comparison with whole-question retrieval (two held and one failed, not rescored after the code audit) and the reader's closed-book answer used as a protected vote (two held and one failed). Earlier phases of the project registered hypotheses without identifiers, and we do not report their analyses.
 
 \begin{table*}[p]
 \centering\scriptsize
@@ -309,6 +309,14 @@ The project's log holds \val{pred_log_total} predictions with identifiers. The \
 \input{generated/tab_predictions_new}
 \caption{Predictions for the later experiments, MuSiQue value first. Each was committed before its run.}
 \label{tab:prednew}
+\end{table*}
+
+\begin{table*}[p]
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\input{generated/tab_predictions_new2}
+\caption{Table~\ref{tab:prednew}, continued: the experiments registered after the review pass. Each was committed before its run.}
+\label{tab:prednew2}
 \end{table*}
 
 \section{Denominators}
