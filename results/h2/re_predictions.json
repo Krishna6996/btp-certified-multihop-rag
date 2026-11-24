@@ -1,0 +1,78 @@
+{
+ "RE2-P1": {
+  "status": "failed",
+  "detail": "mm, k = 10, at least 3% in each cell: 3.8%, 6.9%, 2.8%, 8.4%, 10.4%, 5.5%"
+ },
+ "RE2-P2": {
+  "status": "held",
+  "detail": "sf: 0 changed of 12020 in 36 cells"
+ },
+ "RE2-P3": {
+  "status": "held",
+  "detail": "clip, k = 10, at most 1% in each cell: 0.0%, 0.0%, 0.0%, 0.0%, 0.0%, 0.0%"
+ },
+ "RE2-P4": {
+  "status": "failed",
+  "detail": "apply pooled, k = 10: 2.5%"
+ },
+ "RE2-P5": {
+  "status": "held",
+  "detail": "pooled k = 10: z 2.6%, mm 7.0%"
+ },
+ "RE2-P6": {
+  "status": "held",
+  "detail": "rrf, k = 10, at most 2% in each cell: 0.0%, 0.0%, 0.0%, 0.2%, 0.0%, 0.6%"
+ },
+ "RE2-P7": {
+  "status": "held",
+  "detail": "dbge, k = 10, at most 2% in each cell: 0.0%, 0.0%, 0.0%, 0.0%, 0.0%, 0.0%"
+ },
+ "RE2-P8": {
+  "status": "held",
+  "detail": "mm pooled: k = 5 11.7%, k = 20 4.7%"
+ },
+ "RE1-P1": {
+  "status": "held",
+  "detail": "keyword certified accuracy: ministral B-NQ 34.0, ministral B-RQA 42.0, qwen B-NQ 44.0, qwen B-RQA 43.0"
+ },
+ "RE1-P2": {
+  "status": "failed",
+  "detail": "decoding certified accuracy: ministral B-NQ 17.0, ministral B-RQA 35.0, qwen B-NQ 1.0, qwen B-RQA 1.0"
+ },
+ "RE1-P3": {
+  "status": "failed",
+  "detail": "one chunk: 2 changed of 819"
+ },
+ "RE1-P4": {
+  "status": "failed",
+  "detail": "keyword A-NQ: m5 32.2%, m10 82.2%, m5 41.0%, m10 98.0%"
+ },
+ "RE1-P5": {
+  "status": "failed",
+  "detail": "decoding A-NQ: m5 72.7%, m10 100.0%, m5 0.0%, m10 100.0%"
+ },
+ "RE1-P6": {
+  "status": "failed",
+  "detail": "per source: 5 changed across all lengths"
+ },
+ "RE1-P7": {
+  "status": "held",
+  "detail": "plurality A-NQ: m5 72.8%, m5 80.1%"
+ },
+ "RE1-P8": {
+  "status": "held",
+  "detail": "decoding-paper certified accuracy: ministral B-NQ 18.0, ministral B-RQA 33.0, qwen B-NQ 30.0, qwen B-RQA 34.0"
+ },
+ "RE1-P9": {
+  "status": "held",
+  "detail": "one chunk: 0 changed of 429"
+ },
+ "RE1-P10": {
+  "status": "held",
+  "detail": "decoding-paper A-NQ: m5 73.3%, m10 100.0%, m5 84.2%, m10 100.0%"
+ },
+ "RE1-P11": {
+  "status": "held",
+  "detail": "per source: 0 changed across all lengths"
+ }
+}
