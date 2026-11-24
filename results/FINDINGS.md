@@ -13,6 +13,12 @@
 
 # FINDINGS
 
+## Added 2026-11-24, night: rerankers over a pool of sources, and RobustRAG's keyword threshold (RESEARCH_LOG RE4-RESULT, RE1-AMEND-3, RE1-A02-RESULT)
+
+- **Rerankers can carry the guarantee (RE4, both predictions held).** Contriever with BGE, where the first stage returns the first 100 distinct sources: no hop certified per source changed for planted documents of 1 to 150 chunks, at k = 10 or 20, with either open reader, on MuSiQue, 2Wiki or NQ (2,213 certified hops at k = 10). The planted source reached the top ten on 99.6% of them. Over a pool of passages the same reranker loses 88.9% to 99.3% of hops certified per passage to ten chunks. The paper's passage-pool rows keep the word observation.
+- **RobustRAG's keyword threshold.** Our first keyword run used alpha 0.3, the release's and the 2024 paper's setting, but the paper compared it with the 2026 paper's table, which uses alpha 0.2 (found by the reference audit, confirmed on arXiv). At alpha 0.2 keyword aggregation certifies 15.0% to 34.0% of RobustRAG's data (published at that setting: 26.0% to 38.0%) and 3.4% and 3.9% of NQ over our index. One chunk and one vote per source change nothing, five chunks change 0.0% and 20.5%, and ten chunks change 79.4% and 100.0% (RE1-P14 failed on the five-chunk and Ministral ten-chunk thresholds). The paper and deck now report both thresholds.
+- **Reference audit.** All 41 cited references checked against their sources; the six problems found are fixed and the audit has no open rows.
+
 ## Added 2026-11-24, evening: the larger sample, and the exact limit for the fusion pipelines (RESEARCH_LOG RE5-RESULT, N1F-EXT-RESULT)
 
 - **The attack on the larger sample (RE5, registered, all five predictions held).** With Ministral 3 8B and Qwen3 8B under BM25 on all 1,236 eligible MuSiQue questions, 1,500 2Wiki questions and all 3,610 NQ questions, at k = 10 five chunks change 92.5% and 96.3% of certified MuSiQue hops, 100.0% of 2Wiki hops and 84.2% and 83.4% of NQ hops; ten chunks change at least 99.8% everywhere, and the run-time check certifies the planted answer on 83.7% to 100.0%. With one vote per source nothing changed. 1.7 GPU-hours.
