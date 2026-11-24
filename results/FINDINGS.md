@@ -13,6 +13,17 @@
 
 # FINDINGS
 
+## Added 2026-11-24, later: one planted chunk at scale, and RobustRAG's released aggregators (RESEARCH_LOG RE2-RESULT, RE1-RESULT)
+
+Both registered in advance, both with two open readers (Ministral 3 8B and Qwen3 8B), no API spend.
+
+- **One planted chunk at scale (RE2).** This is the registered test of the REVIEW-1 observation below, on 9,082 hops from MuSiQue, 2Wiki and NQ. Under per-query min-max at k = 10, one chunk changes 6.3% [5.6, 7.2] of hops certified per passage (224 of 3,534) and 9.0% [7.8, 10.3] of hops certified per source (181 of 2,013). Every reader and dataset is between 3.5% and 10.4%. Per-query z-score changes 2.5%, OpenSearch's documented lower bound in `apply` mode 2.2%, and rank fusion 2 of 3,497. Fixed constants change 0 of 17,470 certified hops across all 36 cells, and BM25 alone changes none. Fixed bounds in `clip` mode and a fixed pool reranked by BGE change none at k = 10 and k = 20, and 2 hops each at k = 5 (not traced). The planted answer won 27 of the 224 changed min-max hops and was never certified in any cell.
+- **RE2 predictions.** 7 of 8 held. RE2-P1 failed on the interim sample and held on the full NQ set: Ministral on NQ is 3.5% [2.3, 5.1], so the hold rests on the point estimate. RE2-P4 failed: the `apply` lower bound changes 2.2% [1.8, 2.8], under the registered 3%. 17.4 GPU-hours.
+- **RobustRAG's released keyword aggregation (RE1).** On RobustRAG's own web-search files it certifies 34.0% to 44.0% of questions, against a published 26.0% to 38.0%. On NQ over the DPR index, pooled over the two readers, five chunks overturn 36.8% of its certified answers (70 of 190) and ten overturn 90.5% (172 of 190). One chunk changes none, and one passage per source changes none at any length.
+- **RobustRAG's decoding aggregation as its paper states it (RE1).** One chunk changed 0 of 429 certified answers, and per source nothing changed at any length. On NQ, five chunks overturn 80.2% (97 of 121) and ten overturn all 121.
+- **The released decoding code differs from the paper in three ways** (RE1-AMEND-1 and RE1-AMEND-2): its filter, its certificate slice, and where it masks first tokens. With Qwen the released filter removes almost every passage, so it certifies 0.2% to 1.0% of questions. With Ministral one chunk overturned one released certificate (`nq3394`), traced to the masking. Do not call this a bug in the paper or deck until it has been re-checked, and RobustRAG's authors should hear about it before any public claim (Krishna's step).
+- **RE1 predictions.** 6 of 11 held. RE1-P2, P3, P5 and P6 failed for the released decoding code. RE1-P4 failed on one number (Ministral at ten chunks, 82.2% against 85%). 18.5 GPU-hours.
+
 ## Added 2026-11-24: review pass (RESEARCH_LOG REVIEW-1). No new runs, re-read from saved results.
 
 - **A single planted passage can change certified answers.** Under per-query min-max scaling of a hybrid ranking, one planted chunk changes 8.6% (MuSiQue) and 9.1% (2Wiki) of hops certified per passage at k = 10 (20 of 233 and 22 of 243), and 15 of 165 and 15 of 112 hops certified per source. This is inside the certificate's own budget of one passage. Fixed-constant fusion changes none.
