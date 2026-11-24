@@ -655,6 +655,38 @@
   "result_commit": "d50599c",
   "committed_before_result": true
  },
+ "RE1-P12": {
+  "entry": "RE1-AMEND-3",
+  "commit": "0db2067",
+  "date": "2026-11-24",
+  "result_entry": "RE1-A02-RESULT",
+  "result_commit": "c078c03",
+  "committed_before_result": true
+ },
+ "RE1-P13": {
+  "entry": "RE1-AMEND-3",
+  "commit": "0db2067",
+  "date": "2026-11-24",
+  "result_entry": "RE1-A02-RESULT",
+  "result_commit": "c078c03",
+  "committed_before_result": true
+ },
+ "RE1-P14": {
+  "entry": "RE1-AMEND-3",
+  "commit": "0db2067",
+  "date": "2026-11-24",
+  "result_entry": "RE1-A02-RESULT",
+  "result_commit": "c078c03",
+  "committed_before_result": true
+ },
+ "RE1-P15": {
+  "entry": "RE1-AMEND-3",
+  "commit": "0db2067",
+  "date": "2026-11-24",
+  "result_entry": "RE1-A02-RESULT",
+  "result_commit": "c078c03",
+  "committed_before_result": true
+ },
  "RE2-P1": {
   "entry": "RE2-PREREG",
   "commit": "2fa77b2",

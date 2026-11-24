@@ -532,7 +532,8 @@ def wilson(c, n, z=1.96):
 
 RE1, RE2 = _opt("results/h2/re1_released.json"), _opt("results/h2/re2_one_chunk.json")
 RE_READERS, RE_SETTINGS, RE_MS = ("ministral", "qwen"), ("A-NQ", "B-NQ", "B-RQA"), (1, 2, 3, 5, 10)
-RE1_METHODS = (("plurality", "pl", "Majority voting (ours)"), ("keyword", "kw", "Keyword, released code"),
+RE1_METHODS = (("plurality", "pl", "Majority voting (ours)"), ("keyword", "kw", "Keyword, $\\alpha=0.3$ (release)"),
+               ("keyword-a0.2", "kw2", "Keyword, $\\alpha=0.2$ (2026 paper)"),
                ("decoding", "dr", "Decoding, released code"), ("decoding-paper", "dp", "Decoding, as published"))
 RE2_SETS = (MU, TW, "NQ")
 RE2_PIPES = (("mm", "Min-max fusion"), ("z", "z-score fusion"), ("apply", "Min-max, lower bound"), ("rrf", "Rank fusion"),

@@ -297,9 +297,9 @@ def tab_released():
     attack on NQ over our index, summed over the two open readers."""
     rows = []
     for meth, t, name in PV.RE1_METHODS:
-        pub = "" if t in ("pl", "dp") else f"{V[f're1_{t}_pub_lo'][:-1]} to {V[f're1_{t}_pub_hi'][:-1]}"
-        if t == "dp":
-            pub = f"{V['re1_dr_pub_lo'][:-1]} to {V['re1_dr_pub_hi'][:-1]}"
+        # the published ranges are the 2026 paper's Table I: keyword at alpha 0.2, decoding at eta 0
+        pub = {"kw2": "kw", "dr": "dr", "dp": "dr"}.get(t)
+        pub = f"{V[f're1_{pub}_pub_lo'][:-1]} to {V[f're1_{pub}_pub_hi'][:-1]}" if pub else ""
         n = int(V[f"re1_{t}_anq1_n"])
         rows.append([name, f"{V[f're1_{t}_files_lo'][:-1]} to {V[f're1_{t}_files_hi'][:-1]}", pub, n] +
                     [V[f"re1_{t}_anq{m}"][:-1] for m in PV.RE_MS] + [V[f"re1_{t}_src_max"]])
