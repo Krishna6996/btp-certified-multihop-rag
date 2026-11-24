@@ -31,6 +31,7 @@ for n in (MU, TW):
             V[f"c{m}_{s}_{k}"] = P(r[f"passage|false_cert_target|k{k}|m{m}"])
             V[f"br{m}_{s}_{k}"] = P(r[f"chain_broken|k{k}|m{m}"])
         V[f"fg_{s}_{k}"] = P(r[f"forged|flip|k{k}"]); V[f"fgh_{s}_{k}"] = P(r[f"forged|hijack|k{k}"])
+        V[f"fgn_{s}_{k}"] = str(r[f"n_forged|k{k}"])          # hops certified per title that the forged-title test uses
         V[f"src_max_{s}_{k}"] = P(max(r[f"source|flip|k{k}|m{m}"] for m in range(1, 11)))
 assert all(max(R[n][f"source|flip|k{k}|m{m}"] for k in (10, 20, 50) for m in range(1, 11)) == 0 for n in (MU, TW))
 assert all(R[n][f"passage|flip|k{k}|m1"] == 0 for n in (MU, TW) for k in (10, 20, 50))

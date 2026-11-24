@@ -459,7 +459,7 @@ The released decoding code differs from the paper's description in three places.
 \centering\scriptsize
 \setlength{\tabcolsep}{2.2pt}
 \input{generated/tab_sources}
-\caption{What counting sources buys and costs under BM25, $f=1$. Injection and edit columns are the percentage of 300 questions certified, per passage and per source. ``Forged title'' is the percentage of hops certified per title that one forged title changes. The last two columns count hops certified per source that a 100-chunk document changes, with a top-100 pool and with the full ranking.}
+\caption{What counting sources buys and costs under BM25, $f=1$. Injection and edit columns are the percentage of 300 questions certified, per passage and per source. ``Forged title'' is the percentage of hops certified per title that one forged title changes: one 100-word chunk under a real article's title, on \val{fgn_mu_10}, \val{fgn_mu_20} and \val{fgn_mu_50} MuSiQue and \val{fgn_tw_10}, \val{fgn_tw_20} and \val{fgn_tw_50} 2Wiki hops at $k=10$, 20 and 50. The last two columns count hops certified per source that a 100-chunk document changes, with a top-100 pool and with the full ranking; each counts the hops certified on its own list, so the two differ slightly at $k=50$. With the full ranking, documents up to 150 chunks, the length A1-P1 registered, changed none.}
 \label{tab:sources}
 \end{table}
 
