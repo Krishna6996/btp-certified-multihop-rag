@@ -5889,3 +5889,19 @@ Per passage, documents longer than ten chunks were not measured: the harness kee
 **Stopping rules.** Stop if rotation 0 of a planted document differs from RE2's planted chunk. A certified hop must have no unread vote in its clean top k, and an attacked list with an unread vote is left out and counted. Thresholds do not change after results are seen.
 
 **Cost.** At most 40 GPU-hours on the shared `vizanalytics.spons` allocation, including the index build, which holds a GPU only because the scheduler requires one. No API spend.
+
+
+## RR-PREREG | 2026-11-24T09:58:32Z | [PREREG] Two reader checks: a fresh greedy read, and a reader that sees the whole list
+
+**Why.** The blind reviewers asked for two things that need reads. (1) Proposition 1 treats each passage's vote as fixed, and every experiment uses one saved answer per exact prompt. Greedy decoding with an open model is deterministic only up to batch arithmetic, so how many certificates survive a fresh read? (2) The usual RAG reader sees all retrieved passages at once; reporting its accuracy on the same lists places the isolate-then-vote pipeline. They also asked for the number of hops on which a wrong answer holds the certificate.
+
+**Setup** (`experiments/rr_reader_checks.py`, `scripts/hpc/rr.pbs`). RE2's 6,472 hops (1,236 MuSiQue and 1,500 2WikiMultihopQA questions, the first 1,000 NQ-open questions), the clean BM25 top 10 in the order the RE experiments certify, and the two open readers (Ministral 3 8B, Qwen3 8B), greedy, with RobustRAG's prompt.
+- fresh: each reader reads its top-10 prompts again with batch size 24 instead of 64, which changes the batch arithmetic and nothing else. A certificate per passage at k = 10, f = 1 survives if it still holds on the fresh answers.
+- concat: each reader answers once per hop from the top 10 concatenated into the same prompt (RobustRAG's vanilla RAG setting). Scored by exact match and token F1 against the reference answers, and by our alias-aware match, beside the accuracy of plurality voting on the isolated answers.
+- From the saved answers: hops on which a wrong answer wins and holds the certificate per passage at k = 10.
+
+**Predictions.**
+- RR-P1: For each reader, at least 95% of the hops certified per passage at k = 10 (all three datasets together) stay certified on the fresh read.
+- RR-P2: For each reader and dataset, the concatenated reader's alias-aware accuracy on the top 10 is higher than plurality voting's on the same lists.
+
+**Cost.** At most 4 GPU-hours on `vizanalytics.spons`. No API spend.
