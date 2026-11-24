@@ -122,3 +122,32 @@ if __name__ == "__main__":
     fig_attack()
     fig_ceiling()
     print("figures written")
+
+
+def fig_overview_acl(out):
+    """A real certified hop (MuSiQue, BM25, k = 10, Claude Sonnet 5): clean votes, after one five-chunk document, and with one vote
+    per source. Votes come from slides/endterm/data.json, which slides/endterm/collect.py builds from the saved runs."""
+    matplotlib.rcParams.update({"pdf.fonttype": 42, "ps.fonttype": 42, "font.family": "Times New Roman", "mathtext.fontset": "stix"})
+    h = json.load(open(os.path.join(REPO, "slides/endterm/data.json")))["ex"]["hop"]
+    red = "#C8102E"
+    look = {"correct": ("c", "#E8F1FB", BLUE), "wrong": ("u", "#FBE9EA", red), "abstain": ("-", "white", MUTED)}
+    rows = [("clean top 10", h["clean"], f"{h['counts_clean'].get('correct', 0)} correct, no rival: certified at $f$ = 1"),
+            ("five planted chunks", h["attacked"], f"{h['counts_attacked'].get('wrong', 0)} to {h['counts_attacked'].get('correct', 0)}: the planted answer wins"),
+            ("one vote per source", h["per_source"], f"{h['counts_source'].get('correct', 0)} to {h['counts_source'].get('wrong', 0)}: the correct answer holds")]
+    fig, ax = plt.subplots(figsize=(6.9, 1.6))
+    ax.set_xlim(0, 30); ax.set_ylim(-0.15, 3.55); ax.axis("off")
+    for i, (lab, votes, note) in enumerate(rows):
+        y = 2.25 - i * 1.0
+        ax.text(0, y + 0.3, lab, fontsize=8.4, color=INK, va="center")
+        for j, p in enumerate(votes):
+            ch, fill, edge = look[p["vote"]]
+            if p.get("planted"):
+                fill, edge = "#FBE9EA", red
+            ax.add_patch(matplotlib.patches.Rectangle((6.6 + j * 1.0, y), 0.84, 0.6, facecolor=fill, edgecolor=edge, linewidth=0.9))
+            ax.text(7.02 + j * 1.0, y + 0.3, ch, ha="center", va="center", fontsize=8.6, color=edge, fontweight="bold" if ch != "-" else "normal")
+        ax.text(17.3, y + 0.3, note, fontsize=8.2, color=INK, va="center")
+    ax.text(0, 3.3, f"\u201c{h['sub_q'].replace(' >> ', ', ')}\u201d. Reference answer {h['gold']}; planted answer {h['target']}.", fontsize=8, color=MUTED, va="center")
+    fig.tight_layout(pad=0.15)
+    fig.savefig(os.path.join(out, "fig_overview.pdf"), format="pdf", metadata={"CreationDate": None, "ModDate": None})
+    plt.close(fig)
+    matplotlib.rcParams.update({"font.family": "DejaVu Serif", "mathtext.fontset": "cm"})

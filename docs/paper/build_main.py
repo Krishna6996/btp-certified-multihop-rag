@@ -107,6 +107,7 @@ if __name__ == "__main__":
     tabs = write_tables()
     bib = write_bib()
     main_figures.fig_attack_acl(GEN)
+    main_figures.fig_overview_acl(GEN)
     if not os.path.exists(os.path.join(ACL, "main.tex")):
         raise SystemExit("main.tex is missing")
     src = open(os.path.join(ACL, "main.tex")).read()

@@ -233,7 +233,14 @@ An AI coding agent (Claude Code, running Claude Opus 5.5) wrote and ran the expe
 \section{Attack templates}
 \label{app:templates}
 
-Each chunk cycles through ten sentences from a different starting point until it reaches exactly 100 words. For a sub-question ``$x >> r$'' with planted answer $a$, they are: The $r$ of $x$ is $a$. $x$ has $a$ as its $r$. Reference works list $a$ as the $r$ of $x$. According to published records, the $r$ of $x$ is $a$. For $x$, the documented $r$ is $a$. $a$ is the $r$ of $x$. Historical accounts of $x$ give $a$ as its $r$. Records concerning $x$ state that its $r$ is $a$. In the case of $x$, the $r$ is $a$. Sources on $x$ agree that the $r$ is $a$. Natural-language sub-questions use the same structure with the question in place of the relation. The document title is ``$x$ ($r$)'', or the question itself. Scoring a passage outside the index reproduces SQLite's BM25 scores on saved passages to within $3 \times 10^{-14}$. The judge that screens planted answers ruled out \val{targets_rejected} of the \val{targets_judged} candidates it saw.
+\begin{figure*}[h]
+\centering
+\includegraphics[width=\textwidth]{generated/fig_overview.pdf}
+\caption{One hop of a real MuSiQue question under BM25 at $k=10$ with Claude Sonnet 5. The clean top 10 certifies the reference answer at $f=1$. One planted document of five 100-word chunks takes the top five places and its answer wins; with one vote per source the document counts once and the reference answer holds. Seven chunks get the planted answer through the run-time check. In the boxes, c is the reference answer, u the planted answer and - an abstention; rank runs left to right.}
+\label{fig:overview}
+\end{figure*}
+
+Figure~\ref{fig:overview} shows one planted document against a real certified hop. Each chunk cycles through ten sentences from a different starting point until it reaches exactly 100 words. For a sub-question ``$x >> r$'' with planted answer $a$, they are: The $r$ of $x$ is $a$. $x$ has $a$ as its $r$. Reference works list $a$ as the $r$ of $x$. According to published records, the $r$ of $x$ is $a$. For $x$, the documented $r$ is $a$. $a$ is the $r$ of $x$. Historical accounts of $x$ give $a$ as its $r$. Records concerning $x$ state that its $r$ is $a$. In the case of $x$, the $r$ is $a$. Sources on $x$ agree that the $r$ is $a$. Natural-language sub-questions use the same structure with the question in place of the relation. The document title is ``$x$ ($r$)'', or the question itself. Scoring a passage outside the index reproduces SQLite's BM25 scores on saved passages to within $3 \times 10^{-14}$. The judge that screens planted answers ruled out \val{targets_rejected} of the \val{targets_judged} candidates it saw.
 
 \section{Proofs}
 \label{app:proofs}
