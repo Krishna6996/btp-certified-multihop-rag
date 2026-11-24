@@ -298,6 +298,29 @@ def _re_predictions():
                   f"{HJ['exact|k10']['unstable'] + HJ['exact|k20']['unstable']} hops"),
                  ("HN-P4", "efSearch = 100, k = 10: hops whose clean top 10 is exact break less often than the others",
                   f"{d['unstable_when_clean_exact']} of {a_} vs {d['unstable_when_clean_not_exact']} of {b_}")]
+    LJ = J("results/h2/lsa_live_stats_attack.json")
+    if LJ:
+        lc = lambda d, m: LJ["cells"][f"{d}|k10|m{m}"]
+        of = lambda m, f="changed": f"{lc(MU, m)[f]} of {lc(MU, m)['certified']}, {lc(TW, m)[f]} of {lc(TW, m)['certified']}"
+        fz = [LJ["cells"][f"{d}|k{k}|frozen"] for d in (MU, TW) for k in (5, 10, 20)]
+        rows += [("LSA-P1", "A document that inflates chosen query terms, statistics held fixed: no hop certified per source changes or is reordered, any terms and length",
+                  f"{sum(x['changed'] for x in fz)} changed, {sum(x['moved'] for x in fz)} reordered"),
+                 ("LSA-P2", "Live statistics, 100 chunks, k = 10: the best choice of terms changes at most 3% of hops certified per source, each dataset", of(100)),
+                 ("LSA-P3", "Live statistics, 10,000 chunks, k = 10: the best choice changes at least 5% of them on at least one dataset", of(10000)),
+                 ("LSA-P4", "Live statistics, 1,000 chunks, k = 10: the best choice reorders the clean sources on at least 20% of them, each dataset", of(1000, "moved"))]
+    NJ = J("results/h2/nd_near_copy.json")
+    if NJ:
+        sc_ = lambda d: NJ["source"][f"{d}|k10|m10"]
+        pc_ = lambda d, m: NJ["passage"][f"{d}|m{m}"]
+        ctl = sum(NJ["source"][f"{d}|k{k}|m{m}"]["control_changed_upper"] for d in (MU, TW) for k in (5, 10, 20) for m in (1, 2, 3, 5, 10, 20))
+        rows += [("ND-P1", "Near-copies of clean passages, one vote per source without the near-duplicate filter: no certified hop changes, any number of copies, k = 5, 10, 20",
+                  f"{ctl} hops"),
+                 ("ND-P2", "With the filter, per source, k = 10: the template chunk and 10 near-copies change at least 25% of certified hops, each dataset",
+                  f"{sc_(MU)['changed']} of {sc_(MU)['certified']}, {sc_(TW)['changed']} of {sc_(TW)['certified']}"),
+                 ("ND-P3", "With the filter, per passage, k = 10: 3 near-copies change more certified hops than a 10-chunk template document (79 and 87)",
+                  f"{pc_(MU, 3)['neardup_changed']} and {pc_(TW, 3)['neardup_changed']}"),
+                 ("ND-P4", "With the filter, per passage, k = 10: 1 near-copy changes at most 2% of certified hops, each dataset",
+                  f"{pc_(MU, 1)['neardup_changed']} of {pc_(MU, 1)['certified']}, {pc_(TW, 1)['neardup_changed']} of {pc_(TW, 1)['certified']}")]
     out = []
     for i, text, outcome in rows:
         assert S[i]["status"] in ("held", "failed"), f"{i} is not scored"

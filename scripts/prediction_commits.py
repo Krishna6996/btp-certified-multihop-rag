@@ -50,6 +50,8 @@ GROUPS = [
     ([f"RE6-P{i}" for i in range(1, 5)], "RE6-PREREG", "RE6-RESULT"),
     ([f"RE2E-P{i}" for i in range(1, 7)], "RE2E-PREREG", "RE2E-RESULT"),
     ([f"HN-P{i}" for i in range(1, 5)], "HN-PREREG", "HN-RESULT"),
+    ([f"LSA-P{i}" for i in range(1, 5)], "LSA-PREREG", "LSA-RESULT"),
+    ([f"ND-P{i}" for i in range(1, 5)], "ND-PREREG", "ND-RESULT"),
 ]
 
 

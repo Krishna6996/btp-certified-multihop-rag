@@ -24,5 +24,13 @@ HN-P1 & HNSW at OpenSearch's defaults (M = 16, efConstruction = 100, efSearch = 
 HN-P2 & At k = 10, efSearch = 16 breaks it on more hops than efSearch = 400 & 99 vs 0 & held & \texttt{848d7ac} \\
 HN-P3 & Exact search over the same vectors breaks it on no hop, k = 10 and 20 & 0 hops & held & \texttt{848d7ac} \\
 HN-P4 & efSearch = 100, k = 10: hops whose clean top 10 is exact break less often than the others & 1 of 557 vs 1 of 43 & held & \texttt{848d7ac} \\
+LSA-P1 & A document that inflates chosen query terms, statistics held fixed: no hop certified per source changes or is reordered, any terms and length & 0 changed, 0 reordered & held & \texttt{631bdc3} \\
+LSA-P2 & Live statistics, 100 chunks, k = 10: the best choice of terms changes at most 3\% of hops certified per source, each dataset & 0 of 180, 1 of 147 & held & \texttt{631bdc3} \\
+LSA-P3 & Live statistics, 10,000 chunks, k = 10: the best choice changes at least 5\% of them on at least one dataset & 14 of 180, 11 of 147 & held & \texttt{631bdc3} \\
+LSA-P4 & Live statistics, 1,000 chunks, k = 10: the best choice reorders the clean sources on at least 20\% of them, each dataset & 92 of 180, 86 of 147 & held & \texttt{631bdc3} \\
+ND-P1 & Near-copies of clean passages, one vote per source without the near-duplicate filter: no certified hop changes, any number of copies, k = 5, 10, 20 & 0 hops & held & \texttt{ed1e6dd} \\
+ND-P2 & With the filter, per source, k = 10: the template chunk and 10 near-copies change at least 25\% of certified hops, each dataset & 155 of 180, 136 of 147 & held & \texttt{ed1e6dd} \\
+ND-P3 & With the filter, per passage, k = 10: 3 near-copies change more certified hops than a 10-chunk template document (79 and 87) & 95 and 158 & held & \texttt{ed1e6dd} \\
+ND-P4 & With the filter, per passage, k = 10: 1 near-copy changes at most 2\% of certified hops, each dataset & 51 of 234, 97 of 243 & \textbf{failed} & \texttt{ed1e6dd} \\
 \bottomrule
 \end{tabular}

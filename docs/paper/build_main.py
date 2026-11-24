@@ -104,7 +104,7 @@ if __name__ == "__main__":
     _log_ids = set(re.findall(r"\b([A-Z][A-Za-z0-9]*-P\d+)\b", open(os.path.join(os.path.dirname(ACL), "..", "..", "logs", "RESEARCH_LOG.md")).read()))
     PV.V["pred_log_total"], PV.V["pred_log_other"] = str(len(_log_ids)), str(len(_log_ids) - int(PV.V["pred_total"]))
     _reported = {i for i, _ in PV.PRED_TEXT} | {x[0] for x in predictions.new_predictions()}
-    _human = {i for i in _log_ids if i.startswith("C3-")}
+    _human = {i for i in _log_ids if i.startswith(("C3-", "PA-"))}
     _outside = {i for i in _log_ids if i.startswith(("W1-", "T3-"))}
     _rest = _log_ids - _reported - _human - _outside
     assert not _rest and _reported <= _log_ids, f"predictions not accounted for: {sorted(_rest)}, or reported but not logged: {sorted(_reported - _log_ids)}"

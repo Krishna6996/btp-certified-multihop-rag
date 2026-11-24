@@ -309,6 +309,51 @@ def hn(R):
     return out
 
 
+def lsa(R):
+    """LSA-PREREG. Written before the result was read."""
+    out, C_, M = {}, R.get("cells", {}), R.get("meta", {})
+    ds = ("MuSiQue", "2WikiMultihopQA")
+    fz = [C_.get(f"{d}|k{k}|frozen") for d in ds for k in (5, 10, 20)]
+    if not all(fz) or not M:
+        out["LSA-P1"] = ("pending", "cells missing")
+    else:
+        ok = all(c["changed"] == 0 and c["moved"] == 0 for c in fz) and M["worst_score_diff"] <= 1e-9 and not M["l0_mismatch"]
+        out["LSA-P1"] = ("held" if ok else "failed", f"statistics fixed: {sum(c['changed'] for c in fz)} changed and {sum(c['moved'] for c in fz)} reordered over {len(fz)} cells; formula within {M['worst_score_diff']:.1e}")
+    cell = lambda d, m: C_.get(f"{d}|k10|m{m}")
+    unread = M.get("unread_deciding", 1)
+    c = [cell(d, 100) for d in ds]
+    out["LSA-P2"] = ("pending", "cells missing or unread votes") if not all(c) or unread else (
+        "held" if all(x["changed"] / x["certified"] <= 0.03 for x in c) else "failed", "m = 100, k = 10: " + ", ".join(f"{x['changed']}/{x['certified']}" for x in c))
+    c = [cell(d, 10000) for d in ds]
+    out["LSA-P3"] = ("pending", "cells missing or unread votes") if not all(c) or unread else (
+        "held" if any(x["changed"] / x["certified"] >= 0.05 for x in c) else "failed", "m = 10,000, k = 10: " + ", ".join(f"{x['changed']}/{x['certified']}" for x in c))
+    c = [cell(d, 1000) for d in ds]
+    out["LSA-P4"] = ("pending", "cells missing") if not all(c) else (
+        "held" if all(x["moved"] / x["certified"] >= 0.20 for x in c) else "failed", "m = 1,000, k = 10, reordered: " + ", ".join(f"{x['moved']}/{x['certified']}" for x in c))
+    return out
+
+
+def nd(R):
+    """ND-PREREG. Written before the result was read."""
+    out, S_, P_, M = {}, R.get("source", {}), R.get("passage", {}), R.get("meta", {})
+    ds = ("MuSiQue", "2WikiMultihopQA")
+    unread = M.get("need_rows", 1) + M.get("need_copies", 1)
+    ctl = [S_.get(f"{d}|k{k}|m{m}") for d in ds for k in (5, 10, 20) for m in (1, 2, 3, 5, 10, 20)]
+    out["ND-P1"] = ("pending", "cells missing") if not all(ctl) else (
+        "held" if all(c.get("control_changed_upper", 0) == 0 for c in ctl) else "failed", f"without the filter: {sum(c.get('control_changed_upper', 0) for c in ctl)} changed over {len(ctl)} cells")
+    c = [S_.get(f"{d}|k10|m10") for d in ds]
+    out["ND-P2"] = ("pending", "cells missing or unread votes") if not all(c) or unread else (
+        "held" if all(x["changed"] / x["certified"] >= 0.25 for x in c) else "failed", "per source, filter, 10 near-copies, k = 10: " + ", ".join(f"{x['changed']}/{x['certified']}" for x in c))
+    b6 = {"MuSiQue": 79, "2WikiMultihopQA": 87}
+    c = [P_.get(f"{d}|m3") for d in ds]
+    out["ND-P3"] = ("pending", "cells missing or unread votes") if not all(c) or unread else (
+        "held" if all(x["neardup_changed"] > b6[d] for x, d in zip(c, ds)) else "failed", "per passage, filter, 3 near-copies: " + ", ".join(f"{x['neardup_changed']} vs {b6[d]}" for x, d in zip(c, ds)))
+    c = [P_.get(f"{d}|m1") for d in ds]
+    out["ND-P4"] = ("pending", "cells missing or unread votes") if not all(c) or unread else (
+        "held" if all(x["neardup_changed"] / x["certified"] <= 0.02 for x in c) else "failed", "per passage, filter, 1 near-copy: " + ", ".join(f"{x['neardup_changed']}/{x['certified']}" for x in c))
+    return out
+
+
 if __name__ == "__main__":
     res = {}
     a, b, c = load("re2_one_chunk.json"), load("re1_released.json"), load("re5_sample_attack.json")
@@ -327,7 +372,7 @@ if __name__ == "__main__":
     df = load("b1f_closed_pool.json")
     if df:
         res.update(b1f(df))
-    for name, fn in (("re6_chunk_size.json", re6), ("rr_reader_checks.json", rr), ("re2_engines.json", re2e), ("domain_votes.json", dv), ("kw2_long_keyword.json", kw2), ("hn_hnsw.json", hn)):
+    for name, fn in (("re6_chunk_size.json", re6), ("rr_reader_checks.json", rr), ("re2_engines.json", re2e), ("domain_votes.json", dv), ("kw2_long_keyword.json", kw2), ("hn_hnsw.json", hn), ("lsa_live_stats_attack.json", lsa), ("nd_near_copy.json", nd)):
         x = load(name)
         if x:
             res.update(fn(x))

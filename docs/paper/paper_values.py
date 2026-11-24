@@ -1013,3 +1013,46 @@ if HN:
             V[f"hn_cx{_ef}_{_k}"] = str(_c["clean_equals_exact"])
             V[f"hn_ucx{_ef}_{_k}"], V[f"hn_unx{_ef}_{_k}"] = str(_c["unstable_when_clean_exact"]), str(_c["unstable_when_clean_not_exact"])
             V[f"hn_ncx{_ef}_{_k}"] = str(_c["n"] - _c["clean_equals_exact"])
+
+# LSA: live statistics as an attack, one document inflating chosen query terms (experiments/lsa_live_stats_attack.py)
+LSA = _opt("results/h2/lsa_live_stats_attack.json")
+if LSA:
+    _m, _c = LSA["meta"], LSA["cells"]
+    assert _m["worst_score_diff"] <= 1e-9 and not _m["l0_mismatch"] and _m["unread_deciding"] == 0, "LSA: a check failed or votes are unread"
+    assert all(_c[f"{n}|k{k}|frozen"]["changed"] == 0 and _c[f"{n}|k{k}|frozen"]["moved"] == 0 for n in (MU, TW) for k in (5, 10, 20)), "LSA: fixed statistics moved a hop"
+    assert all(_c[f"{n}|k{k}|m{mm}"]["unresolved"] == 0 for n in (MU, TW) for k in (5, 10, 20) for mm in _m["MS"]), "LSA: an unresolved configuration"
+    V["lsa_hops"], V["lsa_scores"], V["lsa_diff"] = str(_m["hops"]), f"{_m['scores_checked']:,}", f"{_m['worst_score_diff']:.1e}"
+    for n in (MU, TW):
+        s = SHORT[n]
+        V[f"lsa_n_{s}"] = str(_c[f"{n}|k10|m10"]["certified"])
+        for mm in _m["MS"]:
+            x = _c[f"{n}|k10|m{mm}"]
+            V[f"lsa_c{mm}_{s}"], V[f"lsa_r{mm}_{s}"] = str(x["changed"]), str(x["moved"])
+            V[f"lsa_cp{mm}_{s}"], V[f"lsa_rp{mm}_{s}"] = P(x["changed"] / x["certified"]), P(x["moved"] / x["certified"])
+            V[f"lsa_att{mm}_{s}"] = str(x["attacker"])
+        _d = LSA["descriptive"][f"{n}|k10|m10000"]
+        V[f"lsa_df_{s}"] = f"{_d['median_df']:,.0f}"
+        assert _d["attacker_in_top"] == _d["changed"], "LSA: a changed hop without the attacker's source in the top 10"
+    V["lsa_certatt"] = str(sum(_c[f"{n}|k{k}|m{mm}"]["certified_attacker"] for n in (MU, TW) for k in (5, 10, 20) for mm in _m["MS"]))
+
+# ND: near-copies against the near-duplicate filter (experiments/nd_near_copy.py)
+ND = _opt("results/h2/nd_near_copy.json")
+if ND:
+    _s, _p = ND["source"], ND["passage"]
+    assert ND["meta"]["need_rows"] == 0 and ND["meta"]["need_copies"] == 0, "ND: votes are unread"
+    V["nd_ctl"] = str(sum(_s[f"{n}|k{k}|m{mm}"]["control_changed_upper"] for n in (MU, TW) for k in (5, 10, 20) for mm in (1, 2, 3, 5, 10, 20)))
+    assert V["nd_ctl"] == "0", "ND: the control changed a hop"
+    for n in (MU, TW):
+        s = SHORT[n]
+        V[f"nd_n_{s}"] = str(_s[f"{n}|k10|m1"]["certified"])
+        for mm in (1, 2, 3, 5, 10, 20):
+            x = _s[f"{n}|k10|m{mm}"]
+            V[f"nd_s{mm}_{s}"], V[f"nd_sp{mm}_{s}"], V[f"nd_sa{mm}_{s}"] = str(x["changed"]), P(x["changed"] / x["certified"]), str(x["attacker"])
+        V[f"nd_scert_{s}"] = str(_s[f"{n}|k10|m10"]["certified_attacker"])
+        V[f"nd_pn_{s}"] = str(_p[f"{n}|m1"]["certified"])
+        for mm in (1, 2, 3, 5, 10):
+            x = _p[f"{n}|m{mm}"]
+            V[f"nd_p{mm}_{s}"], V[f"nd_pp{mm}_{s}"], V[f"nd_pnf{mm}_{s}"] = str(x["neardup_changed"]), P(x["neardup_changed"] / x["certified"]), str(x["none_changed"])
+            V[f"nd_pshort{mm}_{s}"] = str(x["short"])
+        V[f"nd_below_{s}"] = str(_p[f"{n}|filtered_margin"]["below_threshold"])
+        assert _p[f"{n}|filtered_margin"].get("changed_m1_at_threshold", 0) == 0 and _p[f"{n}|filtered_margin"]["changed_m1_below"] == _p[f"{n}|m1"]["neardup_changed"]

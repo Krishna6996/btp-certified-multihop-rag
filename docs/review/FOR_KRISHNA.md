@@ -7,7 +7,7 @@ This is the one page the 24 November brief asks for. Everything here is yours or
 | # | What | Who | Time | By when |
 |---|---|---|---|---|
 | 1 | Rehearse the talk: `slides/btp_endterm_talk.pptx`, 23 slides, about 26 minutes with the speaker notes. If the slot turns out shorter, slides 13, 17 and 19 can be skipped live, and they stay in the deck. | You and Naman | 1 to 2 hours | 27 Nov |
-| 2 | Label the census sheet, `docs/judge_validation/census_sheet.csv`, 200 rows each, independently. Instructions are below. Both blind reviews also ask for a human check of a random sample of planted answers (that each is really wrong); I can add 100 such rows to the sheet if you agree. | You and Naman | 2 to 3 hours each | 10 Dec |
+| 2 | Label the census sheet, `docs/judge_validation/census_sheet.csv`, 200 rows each, independently. Instructions are below. Both blind reviews also ask for a human check that the planted answers are really wrong: that is `planted_sheet.csv` in the same folder, 100 rows, about 30 minutes each, instructions in its README (recommended, registered as PA-PREREG). | You and Naman | 2 to 3 hours each, plus 30 minutes | 10 Dec |
 | 3 | Choose the title: "What Certified RAG Requires of the Retrieval Pipeline" or "Why Certified RAG Needs Independent Evidence". | You | 5 minutes | Any time before 20 Dec |
 | 4 | Commit hashes in the prediction tables: keep them in the paper, or move them to supplementary material. | You | 5 minutes | Before 20 Dec |
 | 5 | The AI-use statement (draft is in the paper), and whether one of you rewrites the abstract and introduction by hand. | You | 15 minutes to decide, a few hours to rewrite | Before 20 Dec |

@@ -204,7 +204,7 @@ def tab_predictions_old():
 
 
 LATE = ("N1F-P3", "N1F-P4", "RE1-", "RE2-", "RE3-", "RE5-")     # registered on 24 November, after the review pass
-LATER = ("RR-", "DV-", "KW2-", "RE6-", "RE2E-", "HN-")           # the last ones registered on 24 November
+LATER = ("RR-", "DV-", "KW2-", "RE6-", "RE2E-", "HN-", "LSA-", "ND-")           # the last ones registered on 24 November
 
 
 def tab_predictions_new(part=1):
@@ -331,6 +331,38 @@ def tab_engines():
     head = [["", "\\multicolumn{2}{c}{OpenSearch}", "\\multicolumn{2}{c}{Elasticsearch}", "\\multicolumn{2}{c}{Our code}"],
             ["Pipeline", "10", "20", "10", "20", "10", "20"]]
     return table("lrrrrrr", head, rows, midrules=[2])
+
+
+def tab_livestats():
+    """LSA: hops certified per source at k = 10 that one document inflating chosen query terms changes or reorders."""
+    R = PV.LSA
+    if not R:
+        return "% LSA has not run\n"
+    C_ = R["cells"]
+    fz = lambda n, f: sum(C_[f"{n}|k10|frozen"][f] for _ in (0,))
+    rows = [["Fixed statistics", fz(MU, "changed"), fz(MU, "moved"), fz(TW, "changed"), fz(TW, "moved")]]
+    for m in R["meta"]["MS"]:
+        a, b = C_[f"{MU}|k10|m{m}"], C_[f"{TW}|k10|m{m}"]
+        rows.append([f"{m:,} chunks", a["changed"], a["moved"], b["changed"], b["moved"]])
+    head = [["", "\\multicolumn{2}{c}{MuSiQue}", "\\multicolumn{2}{c}{2Wiki}"], ["Document", "Changed", "Reordered", "Changed", "Reordered"]]
+    return table("lrrrr", head, rows, midrules=[1])
+
+
+def tab_nearcopy():
+    """ND: near-copies of clean passages under the near-duplicate filter, k = 10."""
+    R = PV.ND
+    if not R:
+        return "% ND has not run\n"
+    S_, P_ = R["source"], R["passage"]
+    rows = []
+    for m in (1, 2, 3, 5, 10, 20):
+        s = [S_[f"{n}|k10|m{m}"]["changed"] for n in (MU, TW)]
+        p = [P_[f"{n}|m{m}"]["neardup_changed"] if m <= 10 else "" for n in (MU, TW)]
+        q = [P_[f"{n}|m{m}"]["none_changed"] if m <= 10 else "" for n in (MU, TW)]
+        rows.append([m] + s + p + q)
+    head = [["", "\\multicolumn{2}{c}{Per source}", "\\multicolumn{2}{c}{Per passage}", "\\multicolumn{2}{c}{No filter}"],
+            ["Copies", "MuS.", "2Wiki", "MuS.", "2Wiki", "MuS.", "2Wiki"]]
+    return table("rrrrrrr", head, rows)
 
 
 def tab_pipelines():
@@ -538,7 +570,7 @@ def all_tables():
     return {"tab_attack": tab_attack(), "tab_attack_qfirst": tab_attack_qfirst(), "tab_keyword": tab_keyword(), "tab_chain": tab_chain(), "tab_defenses": tab_defenses(),
             "tab_census": tab_census(), "tab_sources": tab_sources(), "tab_c4": tab_c4(), "tab_budgets": tab_budgets(),
             "tab_denominators": tab_denominators(), "tab_predictions_old": tab_predictions_old(), "tab_predictions_new": tab_predictions_new(), "tab_predictions_new2": tab_predictions_new(2), "tab_predictions_new3": tab_predictions_new(3), "tab_realistic": tab_realistic(), "tab_closed": tab_closed(), "tab_readers": tab_readers(),
-            "tab_pipelines": tab_pipelines(), "tab_frontier": tab_frontier(), "tab_frontier_full": tab_frontier((10, 20), minmax=True), "tab_overview": tab_overview(), "tab_symmetric": tab_symmetric(), "tab_fixedpools": tab_fixedpools(), "tab_domains": tab_domains(), "tab_kw2": tab_kw2(), "tab_re6": tab_re6(), "tab_engines": tab_engines(),
+            "tab_pipelines": tab_pipelines(), "tab_frontier": tab_frontier(), "tab_frontier_full": tab_frontier((10, 20), minmax=True), "tab_overview": tab_overview(), "tab_symmetric": tab_symmetric(), "tab_fixedpools": tab_fixedpools(), "tab_domains": tab_domains(), "tab_kw2": tab_kw2(), "tab_re6": tab_re6(), "tab_engines": tab_engines(), "tab_livestats": tab_livestats(), "tab_nearcopy": tab_nearcopy(),
             **({"tab_released": tab_released(), "tab_released_full": tab_released_full()} if PV.RE1 else {}), **({"tab_one_chunk": tab_one_chunk()} if PV.RE2 else {}),
             **({"tab_sample": tab_sample(), "tab_margins": tab_margins()} if PV.RE5 else {}),
             **({"tab_pool": tab_pool()} if PV.RE4 else {})}

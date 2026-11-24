@@ -234,5 +234,37 @@
  "HN-P4": {
   "status": "held",
   "detail": "clean top 10 exact: 1/557 (0.2%); otherwise 1/43 (2.3%)"
+ },
+ "LSA-P1": {
+  "status": "held",
+  "detail": "statistics fixed: 0 changed and 0 reordered over 6 cells; formula within 2.1e-14"
+ },
+ "LSA-P2": {
+  "status": "held",
+  "detail": "m = 100, k = 10: 0/180, 1/147"
+ },
+ "LSA-P3": {
+  "status": "held",
+  "detail": "m = 10,000, k = 10: 14/180, 11/147"
+ },
+ "LSA-P4": {
+  "status": "held",
+  "detail": "m = 1,000, k = 10, reordered: 92/180, 86/147"
+ },
+ "ND-P1": {
+  "status": "held",
+  "detail": "without the filter: 0 changed over 36 cells"
+ },
+ "ND-P2": {
+  "status": "held",
+  "detail": "per source, filter, 10 near-copies, k = 10: 155/180, 136/147"
+ },
+ "ND-P3": {
+  "status": "held",
+  "detail": "per passage, filter, 3 near-copies: 95 vs 79, 158 vs 87"
+ },
+ "ND-P4": {
+  "status": "failed",
+  "detail": "per passage, filter, 1 near-copy: 51/234, 97/243"
  }
 }
