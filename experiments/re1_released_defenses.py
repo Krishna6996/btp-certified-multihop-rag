@@ -409,8 +409,32 @@ def cmd_trace(a):
     for r in rows:
         it = data_item(r, "passage", 0)
         ids, m, ab = agg.preprocess_input(it)
+        if ids.shape[0] < 2:
+            tally["no_passage_kept"] += 1
+            continue
         with torch.inference_mode():
             L = llm.model(ids, attention_mask=m).logits[:, -1, :].float()
+        path, cur, cm, why = [], ids, m, "reached the 20-token limit"       # the path the released certificate follows at eta = 0
+        keep_k1 = int(ab[:-2].sum())
+        with torch.inference_mode():
+            for depth in range(MAX_NEW):
+                x = llm.model(cur, attention_mask=cm).logits[:, -1, :].float()
+                if depth == 0:
+                    x[:, mask_ids] = 0
+                v, w = torch.topk(torch.softmax(x[:-1], -1)[:keep_k1].sum(0), 2)
+                path.append(f"{word(int(w[0]))}:{float(v[0] - v[1]):.2f}")
+                if float(v[0] - v[1]) <= 1:
+                    why = f"gap at or below 1 at step {depth}"
+                    break
+                if int(w[0]) == tok.eos_token_id:
+                    why = "reached the end token"
+                    break
+                cur = torch.cat([cur, w[0].repeat(cur.shape[0], 1)], 1)
+                cm = torch.cat([cm, torch.ones_like(cm[:, :1])], 1)
+        tally["path: " + why.split(" at step")[0]] += 1
+        if why.startswith("gap"):
+            tally["failed_at_step_" + why.rsplit(" ", 1)[1]] += 1
+        print("   path", " ".join(path)[:230], "=>", why, flush=True)
         inf = torch.softmax(L[:-1], -1).sum(0)
         inf[mask_ids] = 0
         c = L.clone()
