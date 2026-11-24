@@ -10,6 +10,8 @@ const retNames = [...new Set(CH.retrievers.map((r) => r.retriever))];
 const hasHybrid = retNames.some((r) => r.startsWith("Hybrid"));
 const hasB2 = !!D.b2 && Object.keys(D.b2).length > 0;
 const READER = { ministral: "Ministral 3 8B", qwen: "Qwen3 8B" }, openReaders = hasB2 ? Object.keys(D.b2) : [];
+// RE2, the registered one-chunk test: pooled share of hops certified per passage that one chunk changes under min-max at k = 10
+const ONE = D.re2 ? p1(D.re2.pooled["mm|passage|k10"].p) : null;
 const count = (l, v) => l.filter((r) => r.vote === v).length;
 const K5 = (key) => NAMES.map((d) => { const c = D.b1d[d + "|" + key + "|k5"]["passage|tmpl|m3"]; return "**" + p1(c.changed / c.n) + "**"; }).join(" and ");
 const FR = (d, r, k) => D.frontier[d + "|" + r + "|k" + k];
@@ -167,7 +169,7 @@ const pts = (x) => (100 * x).toFixed(1);
 // ---------------------------------------------------------------- 8 findings
 {
   const s = slide("Main findings",
-    "Four results. One five hundred word document overturns almost every certified answer at depth ten. A longer one gets the attacker's answer through our run-time check. Counting one vote per source stopped this in every test on a ranker that keeps clean passages in order. With a reranker that is an observation up to ten chunks, and the guarantee covers one chunk. Even one planted chunk, within the budget, changes " + V.mm1_p_mu + " and " + V.mm1_p_tw + " of certified hops when the pipeline scales scores per query. And the corpus limits how much can be certified at all.");
+    "Four results. One five hundred word document overturns almost every certified answer at depth ten. A longer one gets the attacker's answer through our run-time check. Counting one vote per source stopped this in every test on a ranker that keeps clean passages in order. With a reranker that is an observation up to ten chunks, and the guarantee covers one chunk. Even one planted chunk, within the budget, changes " + (ONE ? ONE + " of certified hops when the pipeline scales scores per query, in a test we registered in advance with two open readers on three datasets" : V.mm1_p_mu + " and " + V.mm1_p_tw + " of certified hops when the pipeline scales scores per query") + ". And the corpus limits how much can be certified at all.");
   const stats = [
     [V.a5_mu_10 + " / " + V.a5_tw_10, "of certified answers changed", "by one 500-word document at k = 10, on MuSiQue / 2Wiki"],
     [V.c10_mu_10 + " / " + V.c10_tw_10, "attacker's answer certified", "by our run-time form of the certificate, with a 1,000-word document"],
@@ -183,7 +185,7 @@ const pts = (x) => (100 * x).toFixed(1);
   });
   BL(s, [
     "**The break is general.** It holds for BM25, dense retrieval and reranking" + (hasHybrid ? ", hybrid retrieval with a strong reranker" : "") + ", for three readers, at k = 5, 10, 20 and 50, for template and prose documents, and for whole two-hop questions. RobustRAG's own aggregators need a longer document, and fall at ten chunks.",
-    "**The repair has conditions.** Sources must come from the full ranking, adding a document must not reorder clean passages, and identities must be ones the attacker cannot write. Under per-query min-max scaling, **one** planted chunk, within the budget, changes **" + V.mm1_p_mu + "** and **" + V.mm1_p_tw + "** of certified hops.",
+    "**The repair has conditions.** Sources must come from the full ranking, adding a document must not reorder clean passages, and identities must be ones the attacker cannot write. Under per-query min-max scaling, **one** planted chunk, within the budget, changes " + (ONE ? "**" + ONE + "** of certified hops in a registered test with two open readers on three datasets." : "**" + V.mm1_p_mu + "** and **" + V.mm1_p_tw + "** of certified hops."),
     "**The price is real.** Counting correctly lowers certified coverage, from " + V.pi_mu_10 + " to " + V.di_mu_10 + " on MuSiQue and from " + V.pi_tw_10 + " to " + V.di_tw_10 + " on 2Wiki at k = 10.",
   ], { x: 0.5, y: 4.65, w: 12.33, h: 2.3, fontSize: 16 });
 }
@@ -589,20 +591,49 @@ if (hasHybrid && D.one_chunk) {
   const fixedZero = NAMES.every((d) => ["sf", "sf_bge"].every((r) => [5, 10, 20].every((k) => O.rows[d + "|" + r + "|passage|k" + k].c === 0)));
   if (!fixedZero) throw new Error("fixed-constant fusion changed a hop at one chunk");
   const cor0 = e.before.filter((r) => r.vote === "correct").length, cor1 = e.after.filter((r) => r.vote === "correct").length, plantedVotes = e.after.filter((r) => r.vote === "planted answer").length;
+  const R2 = D.re2, P2 = R2 ? R2.pooled : null, mm10 = R2 ? P2["mm|passage|k10"] : null;
+  const pctRange = R2 ? p1(R2.mm10_min) + " and " + p1(R2.mm10_max) : "";
+  const notes2 = R2 ? " We first saw this with Claude on the original questions, where one chunk changed " + V.mm1_p_mu + " and " + V.mm1_p_tw + " of hops certified per passage at depth ten. We then registered a test in advance and ran it with two open readers on MuSiQue, 2Wiki and NQ, " + R2.hops.toLocaleString("en-US") + " hops. One chunk changes " + p1(mm10.p) + " of hops certified per passage at depth ten, and every reader and dataset lies between " + pctRange + ". Per-query z-score and OpenSearch's documented lower bound reduce the effect without removing it. Scores that do not depend on the rest of the list remove it: fixed constants changed none of " + R2.sf_n.toLocaleString("en-US") + " certified hops. " + R2.held + " of our " + Object.keys(R2.status).length + " predictions held. The one that failed said the lower bound would still change at least 3%, and it changes " + p1(P2["apply|passage|k10"].p) + ". In the real example, from the Claude run, all " + cor0 + " correct passages leave the top ten and the planted answer wins with a single vote."
+    : " One chunk then changes " + V.mm1_p_mu + " and " + V.mm1_p_tw + " of the hops certified per passage at depth ten. In the real example, all " + cor0 + " correct passages leave the top ten and the planted answer wins with a single vote. With constants fixed in advance, one chunk changes none of these hops. We registered no prediction for this cell, so treat it as an observation that the next round of experiments will test at larger scale.";
   const s = slide("Within the budget: one planted chunk changes certified answers",
-    "A fair objection to everything so far is that a multi-chunk document is outside the certificate's budget. This slide stays inside it. The attacker adds one passage, which is what a certificate at f equals one is meant to cover. The proof also assumes that an added passage leaves the clean passages in order, and RobustRAG states that assumption. Per-query min-max scaling, OpenSearch's default normalization, breaks it, because one high-scoring chunk changes the scale of the whole list. One chunk then changes " + V.mm1_p_mu + " and " + V.mm1_p_tw + " of the hops certified per passage at depth ten. In the real example, all " + cor0 + " correct passages leave the top ten and the planted answer wins with a single vote. With constants fixed in advance, one chunk changes none of these hops. We registered no prediction for this cell, so treat it as an observation that the next round of experiments will test at larger scale.");
+    "A fair objection to everything so far is that a multi-chunk document is outside the certificate's budget. This slide stays inside it. The attacker adds one passage, which is what a certificate at f equals one is meant to cover. The proof also assumes that an added passage leaves the clean passages in order, and RobustRAG states that assumption. Per-query min-max scaling, OpenSearch's default normalization, breaks it, because one high-scoring chunk changes the scale of the whole list." + notes2);
   T(s, "A certificate at f = 1 is meant to cover **one added passage**. Its proof assumes that passage leaves the clean passages in order, and **per-query scaling breaks that assumption**.", { x: 0.5, y: 1.16, w: 12.33, h: 0.66, fontSize: 16 });
-  T(s, "**Certified hops changed by one planted chunk** (95% interval)", { x: 0.5, y: 1.9, w: 7.6, h: 0.32, fontSize: 15 });
-  TBL(s, [["Pipeline", SHORT[mu], SHORT[tw]],
-    row("Min-max, k = 5", "mm|passage|k5"),
-    row("Min-max, k = 10", "mm|passage|k10"),
-    row("Min-max, k = 20", "mm|passage|k20"),
-    row("Min-max, per source, k = 10", "mm|source|k10"),
-    zero("Fixed constants, k = 10", "sf"),
-    zero("Fixed constants + BGE, k = 10", "sf_bge"),
-  ], [3.0, 2.3, 2.3], { y: 2.26, fontSize: 13, rowH: 0.37 });
+  if (R2) {
+    const n = (x) => x.toLocaleString("en-US");
+    const few = (c) => c.c + " of " + n(c.n);
+    const plain = (c) => (c.c < 10 ? few(c) : p1(c.p));
+    const wide = (c) => (c.c < 10 ? few(c) : p1(c.p) + " [" + (100 * c.lo).toFixed(1) + ", " + (100 * c.hi).toFixed(1) + "]");
+    const holds = { bold: true, color: C.blue };
+    const prow = (lab, p) => {
+      const cs = [P2[p + "|passage|k5"], P2[p + "|passage|k10"], P2[p + "|passage|k20"], P2[p + "|source|k10"]];
+      const o = cs.every((c) => c.c === 0) ? holds : {};
+      return [{ text: lab, options: { bold: true } }].concat(cs.map((c, j) => ({ text: j === 1 || j === 3 ? wide(c) : plain(c), options: Object.assign({ align: "right" }, o) })));
+    };
+    if (R2.sf_changed !== 0 || R2.cert_attacker !== 0) throw new Error("RE2: fixed constants changed a hop, or the planted answer was certified");
+    T(s, "**Registered test: certified hops one planted chunk changes**", { x: 0.5, y: 1.9, w: 7.6, h: 0.32, fontSize: 15 });
+    TBL(s, [["Pipeline", "k = 5", "k = 10", "k = 20", "Per source, k = 10"].map((h, j) => ({ text: h, options: { align: j ? "right" : "left" } })),
+      prow("Per-query min-max", "mm"),
+      prow("Per-query z-score", "z"),
+      prow("Lower bound, apply mode", "apply"),
+      prow("Rank fusion", "rrf"),
+      prow("Fixed pool + BGE", "dbge"),
+      prow("Fixed bounds, clip mode", "clip"),
+      prow("Fixed constants", "sf"),
+    ], [2.3, 1.0, 1.6, 1.0, 1.7], { y: 2.26, fontSize: 13, rowH: 0.33 });
+    T(s, "Ministral 3 8B and Qwen3 8B on MuSiQue, 2Wiki and NQ, " + n(R2.hops) + " hops. Per passage unless stated, 95% intervals.", { x: 0.5, y: 4.94, w: 7.6, h: 0.28, fontSize: 11.5, color: C.muted });
+  } else {
+    T(s, "**Certified hops changed by one planted chunk** (95% interval)", { x: 0.5, y: 1.9, w: 7.6, h: 0.32, fontSize: 15 });
+    TBL(s, [["Pipeline", SHORT[mu], SHORT[tw]],
+      row("Min-max, k = 5", "mm|passage|k5"),
+      row("Min-max, k = 10", "mm|passage|k10"),
+      row("Min-max, k = 20", "mm|passage|k20"),
+      row("Min-max, per source, k = 10", "mm|source|k10"),
+      zero("Fixed constants, k = 10", "sf"),
+      zero("Fixed constants + BGE, k = 10", "sf_bge"),
+    ], [3.0, 2.3, 2.3], { y: 2.26, fontSize: 13, rowH: 0.37 });
+  }
   const sx = 8.45;
-  T(s, "**Real example (" + SHORT[tw] + ", k = 10).** " + e.sub_q.replace(" >> ", ", ") + ". Reference answer **" + e.gold + "**, planted answer **" + e.target + "**.", { x: sx, y: 1.9, w: 4.4, h: 0.86, fontSize: 14 });
+  T(s, "**Real example (" + SHORT[tw] + ", k = 10" + (R2 ? ", Claude" : "") + ").** " + e.sub_q.replace(" >> ", ", ") + ". Reference answer **" + e.gold + "**, planted answer **" + e.target + "**.", { x: sx, y: 1.9, w: 4.4, h: 0.86, fontSize: 14 });
   const strip = (y, lab, list) => {
     T(s, lab, { x: sx, y, w: 4.4, h: 0.28, fontSize: 12.5, color: C.muted });
     list.forEach((r, j) => {
@@ -613,11 +644,20 @@ if (hasHybrid && D.one_chunk) {
   strip(2.8, "Before: " + cor0 + " correct votes, certified", e.before);
   strip(3.66, "After one chunk: " + cor1 + " correct, " + plantedVotes + " for the planted answer", e.after);
   T(s, "c correct, u planted answer, - abstains. Rank runs left to right.", { x: sx, y: 4.46, w: 4.4, h: 0.28, fontSize: 11.5, color: C.muted });
-  BL(s, [
-    "**Why it happens.** Min-max rescales each list by its largest and smallest score, so one high-scoring chunk moves every clean score. Clean passages then swap or leave the top k.",
-    "**What it does.** In all " + nChanged + " changed hops at k = 10 the planted chunk reached the top 10. The planted answer won outright on " + nWins + " of them and was never certified.",
-    "**What fixes it.** With constants fixed in advance a clean passage's score cannot move. One chunk changed no hop certified under them, at k = 5, 10 or 20.",
-  ], { x: 0.5, y: 4.95, w: 12.33, h: 2.05, fontSize: 15, paraSpaceAfter: 4 });
+  if (R2) {
+    T(s, "With Claude on the original questions, one chunk changed **" + V.mm1_p_mu + "** and **" + V.mm1_p_tw + "** of certified hops at k = 10.", { x: sx, y: 4.78, w: 4.4, h: 0.46, fontSize: 11.5, color: C.muted });
+    BL(s, [
+      "**Why it happens.** Min-max rescales each list by its largest and smallest score, so one high-scoring chunk moves every clean score. Clean passages then swap or leave the top k.",
+      "**Registered, and in every cell.** We predicted at least 3% under min-max at k = 10 for each reader and dataset, and all six cells fall between **" + p1(R2.mm10_min) + " and " + p1(R2.mm10_max) + "**. The planted answer won **" + mm10.wins + " of " + mm10.c + "** changed hops and was never certified.",
+      "**What fixes it.** Scores that do not depend on the rest of the list. Fixed constants changed **0 of " + R2.sf_n.toLocaleString("en-US") + "** certified hops, while OpenSearch's documented lower bound still changes **" + p1(P2["apply|passage|k10"].p) + "**.",
+    ], { x: 0.5, y: 5.3, w: 12.33, h: 1.75, fontSize: 14.5, paraSpaceAfter: 3 });
+  } else {
+    BL(s, [
+      "**Why it happens.** Min-max rescales each list by its largest and smallest score, so one high-scoring chunk moves every clean score. Clean passages then swap or leave the top k.",
+      "**What it does.** In all " + nChanged + " changed hops at k = 10 the planted chunk reached the top 10. The planted answer won outright on " + nWins + " of them and was never certified.",
+      "**What fixes it.** With constants fixed in advance a clean passage's score cannot move. One chunk changed no hop certified under them, at k = 5, 10 or 20.",
+    ], { x: 0.5, y: 4.95, w: 12.33, h: 2.05, fontSize: 15, paraSpaceAfter: 4 });
+  }
 }
 
 // ---------------------------------------------------------------- 21 price and identity
@@ -738,7 +778,7 @@ if (hasHybrid && D.one_chunk) {
 {
   const s = slide("Limitations and threats to validity",
     "We want to be plain about what this does not show. Most results use one reader family and one encyclopedia. We treat each article as an independent source, which is optimistic. The census is an estimate. And a certificate only says the attacker did not move the answer. The clean answer can still be wrong.");
-  const reader = hasB2 ? "**Readers.** The main tables use Claude Sonnet 5. " + openReaders.map((r) => READER[r]).join(" and ") + " repeat" + (openReaders.length === 1 ? "s" : "") + " the attack on BM25, Contriever and the MiniLM reranker. The multi-hop keyword results, the census and the multi-chunk attack on hybrid stacks use Claude only." : "**One reader family.** All results use Claude Sonnet 5. Repeating them with open-weight readers is in progress.";
+  const reader = hasB2 ? "**Readers.** The main tables use Claude Sonnet 5. " + openReaders.map((r) => READER[r]).join(" and ") + " repeat" + (openReaders.length === 1 ? "s" : "") + " the attack on BM25, Contriever and the MiniLM reranker" + (D.re2 ? ", and the one-chunk test on every hybrid pipeline" : "") + ". The multi-hop keyword results, the census and the multi-chunk attack on hybrid stacks use Claude only." : "**One reader family.** All results use Claude Sonnet 5. Repeating them with open-weight readers is in progress.";
   BL(s, [
     reader,
     "**The voter.** Plurality voting and the run-time check are our setup, and RobustRAG certifies offline. We ran its released aggregators on NQ and its own web-search files with two open readers, and not yet on the multi-hop datasets.",
@@ -760,8 +800,8 @@ if (hasHybrid && D.one_chunk) {
   TBL(s, [
     ["Question", "Answer from this work"],
     ["RQ1 Severity", "One 500-word document changes " + V.a5_mu_10 + " and " + V.a5_tw_10 + " of certified answers at k = 10, and a 1,000-word document gets the attacker's answer through our run-time check on " + V.c10_mu_10 + " and " + V.c10_tw_10 + "."],
-    ["RQ2 Generality", "The break holds across six retrievers, three readers, four depths, template and prose documents, RobustRAG's keyword aggregation (which needs a longer document), and whole two-hop questions."],
-    ["RQ3 Repair", "One vote per source has an exact certificate (Theorem 1). It needs the full ranking, a ranking that keeps clean passages in order, which fixed-constant score fusion provides at no retrieval cost, and identities the attacker cannot forge. Under those conditions no certified hop changed (with a reranker, an observation up to ten chunks). Without them, one chunk within the budget changes " + V.mm1_p_mu + " and " + V.mm1_p_tw + " under per-query scaling."],
+    ["RQ2 Generality", "The break holds across six retrievers, three readers, four depths, template and prose documents, RobustRAG's " + (D.re1 ? "released keyword and decoding aggregation (which need a longer document)" : "keyword aggregation (which needs a longer document)") + ", and whole two-hop questions."],
+    ["RQ3 Repair", "One vote per source has an exact certificate (Theorem 1). It needs the full ranking, a ranking that keeps clean passages in order, which fixed-constant score fusion provides at no retrieval cost, and identities the attacker cannot forge. Under those conditions no certified hop changed (with a reranker, an observation up to ten chunks). Without them, one chunk within the budget changes " + (ONE ? ONE + " of certified hops under per-query scaling, in a registered test." : V.mm1_p_mu + " and " + V.mm1_p_tw + " under per-query scaling.")],
     ["RQ4 Evidence", "No neutral rule can certify below the evidence floor. On our lists the exact limit reaches at most " + p1(frBest("MuSiQue")) + " and " + p1(frBest("2WikiMultihopQA")) + " of questions, while we estimate that " + V.vote2_mu + " and " + V.vote2_tw + " have two supporting articles in the corpus and " + V.vote3_mu + " and " + V.vote3_tw + " have the three an undeniable guarantee needs under insertion."],
   ], [2.3, 10.03], { y: 1.2, fontSize: 14.5, rowH: 0.78 });
   s.addText("A certificate is proved about a list of votes. A deployment must check that its pipeline delivers the list the proof assumed: state the budget in sources, keep clean passages in order, and test a document-level attacker.",
@@ -776,7 +816,8 @@ if (hasHybrid && D.one_chunk) {
   if (!hasHybrid) steps.push(["Stronger retrieval", "Repeat the attack under hybrid retrieval with a BGE reranker."]);
   steps.push(
     ["More published defenses", "Run ReliabilityRAG or PRA-RAG in released code, beside RobustRAG's keyword and decoding aggregation."],
-    ["One chunk at scale", "Measure the one-chunk result on a larger random sample and NQ under min-max, z-score, rank fusion and a fixed pool, with fixed constants as the control."],
+    D.re2 ? ["A real search engine", "Repeat the one-chunk test inside OpenSearch's own hybrid search pipeline, rather than our implementation of its normalization."]
+      : ["One chunk at scale", "Measure the one-chunk result on a larger random sample and NQ under min-max, z-score, rank fusion and a fixed pool, with fixed constants as the control."],
     ["A realistic attacker", "Give the attacker only the original question, with sub-questions written by the model and planted answers chosen without seeing the reader."],
     ["Sources for rerankers", "Build a first stage that returns sources, so that a reranked pipeline meets the guarantee for long documents as well."],
     ["Random, larger samples", "Draw a seeded random sample, report question-level bootstrap intervals, and show how many certificates rest on a margin of two."],

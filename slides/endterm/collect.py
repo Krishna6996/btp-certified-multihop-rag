@@ -42,6 +42,34 @@ def one_chunk():
     return {"rows": rows, "cells": t["cells"], "examples": t["examples"]}
 
 
+def re2():
+    """RE2, the registered one-chunk test: pooled over two open readers and three datasets, per-cell min-max at k = 10,
+    hop count and prediction scores. Pooling sums changed and certified hops over the six cells, as the scorer does."""
+    R, P = J("results/h2/re2_one_chunk.json"), J("results/h2/re_predictions.json")
+    if not R or not P:
+        return None
+    readers, sets = ("ministral", "qwen"), ("MuSiQue", "2WikiMultihopQA", "NQ")
+
+    def pool(p, u, k):
+        cs = [R[r][f"{d}|{p}|{u}|k{k}"] for r in readers for d in sets]
+        c, n = sum(x["changed"] for x in cs), sum(x["n"] for x in cs)
+        lo, hi = wilson(c, n)
+        return {"c": c, "n": n, "p": c / n, "lo": lo, "hi": hi, "wins": sum(x["attacker"] for x in cs), "cert": sum(x["certified_attacker"] for x in cs)}
+    pipes = ("mm", "z", "apply", "rrf", "dbge", "clip", "sf", "bm25")
+    pooled = {f"{p}|{u}|k{k}": pool(p, u, k) for p in pipes for u in ("passage", "source") for k in (5, 10, 20)}
+    mm10 = {f"{r}|{d}": R[r][f"{d}|mm|passage|k10"]["rate"] for r in readers for d in sets}
+    sf = [R[r][f"{d}|sf|{u}|k{k}"] for r in readers for d in sets for u in ("passage", "source") for k in (5, 10, 20)]
+    hops = None
+    files = ["runs/re2_one_chunk/hops.jsonl.gz", "runs/re2_nq_ext/hops.jsonl.gz"]
+    if all(os.path.exists(f) for f in files):
+        hops = sum(sum(1 for _ in gzip.open(f, "rt")) for f in files)
+    status = {k: v["status"] for k, v in P.items() if k.startswith("RE2-")}
+    return {"pooled": pooled, "mm10": mm10, "mm10_min": min(mm10.values()), "mm10_max": max(mm10.values()),
+            "sf_changed": sum(x["changed"] for x in sf), "sf_n": sum(x["n"] for x in sf),
+            "cert_attacker": sum(c["certified_attacker"] for r in readers for c in R[r].values()), "cells": sum(len(R[r]) for r in readers),
+            "hops": hops, "status": status, "held": sum(v == "held" for v in status.values())}
+
+
 # ------------------------------------------------------------------ paper values and tables
 def values():
     V = {}
@@ -251,7 +279,7 @@ if __name__ == "__main__":
             "charts": charts(), "ex": examples(), "levels": J("results/h2/n4_levels.json"), "b2": J("results/h2/b2_open_readers.json"),
             "refs": list({r["url"]: r for r in J("docs/paper/references_main.json") + J("slides/endterm/refs_extra.json")}.values()), "b1d": J("results/h2/b1d_k5.json"), "b1c": J("results/h2/b1c_hybrid.json"), "trace": J("results/h2/b1c_trace.json"),
             "frontier": J("results/h2/n1_frontier.json"), "g1": J("results/h2/g1_stage1.json"),
-            "b1e": J("results/h2/b1e_fusion.json"), "b1g": J("results/h2/b1g_live_stats.json"), "one_chunk": one_chunk(), "re1": J("results/h2/re1_released.json")}
+            "b1e": J("results/h2/b1e_fusion.json"), "b1g": J("results/h2/b1g_live_stats.json"), "one_chunk": one_chunk(), "re1": J("results/h2/re1_released.json"), "re2": re2()}
     json.dump(data, open("slides/endterm/data.json", "w"), indent=1, ensure_ascii=False)
     print("values", len(data["V"]), "| tables", {k: len(v["rows"]) for k, v in data["tables"].items()})
     e = data["ex"]["hop"]
