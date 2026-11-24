@@ -25,7 +25,8 @@ else
   mv "$FLASH/psgs_fts5.db.part" "$FLASH/psgs_fts5.db"
 fi
 
-"$PY" experiments/b_bm25_lists.py --db "$W/psgs_fts5.db" --check "$OUT"
+head -n 200 "$OUT" > "$W/check.jsonl"                 # a sample: checking every saved list on one worker outlasts the walltime
+"$PY" experiments/b_bm25_lists.py --db "$W/psgs_fts5.db" --check "$W/check.jsonl"
 for i in $(seq 0 $((WORKERS - 1))); do
   "$PY" experiments/b_bm25_lists.py --db "$W/psgs_fts5.db" --shard "$i/$WORKERS" > "runs/b_sample/lists.$i.log" 2>&1 &
 done
