@@ -49,3 +49,20 @@ An independent audit of the code before submission found two bugs that affect nu
 | One vote per article, edits, k = 50: MuSiQue / 2Wiki | 11.7% / 3.0% | **13.7% / 3.3%** |
 | Census: both hops have 3+ articles giving the right answer: MuSiQue / 2Wiki | 33.7% / 24.0% | **39.3% / 26.3%** |
 | Census: both hops have 3+ articles stating the fact: MuSiQue / 2Wiki | 22.3% / 11.0% | **25.3% / 12.0%** |
+
+# Corrections of 23 and 24 November 2026
+
+These come from the external review pass (`REVIEW-1` of 23 November in `logs/RESEARCH_LOG.md`) and from the checks that followed it. They change wording and comparisons, not measured values, except where a row says so. The paper (`docs/paper/acl/main.tex`) and the end-term talk (`slides/btp_endterm_talk.pptx`) carry the corrected statements. The midterm deck and older write-ups do not.
+
+| Earlier statement | Corrected statement | Where it is recorded |
+|---|---|---|
+| "The defense's own run-time check" certifies the attacker's answer. | The run-time check W - U > 2f is this project's construction. RobustRAG certifies offline only (its Sec. IV-D). | REVIEW-1 |
+| Majority voting is RobustRAG's method. | Majority voting is RobustRAG's warm-up aggregator for multiple-choice questions; we apply it to short answers. | REVIEW-1 |
+| A check no attacker can block needs 2f + 1 sources. | That holds under insertion. Under edits, with no rival votes, it needs 4f + 1 (five sources at f = 1). | REVIEW-1 |
+| Robust, attested and undeniable form a ladder. | Undeniable implies robust and attested; neither of those implies the other. | REVIEW-1, N4-LEVELS-RESULT |
+| One vote per source is guaranteed under a reranker. | Over a pool of passages the guarantee covers a one-chunk document, and "no change" for longer documents is an observation. Over a pool of sources it is a guarantee for any length (RE4). | REVIEW-1, RE4-RESULT |
+| No paper tests poisoning against rank fusion. | Two papers run hybrid retrieval under poisoning (arXiv 2603.18034 and 2611.04264). Neither treats order preservation as a condition for a certificate. | REVIEW-1 |
+| The attacker does not query the reader. | For 66 of 234 and 76 of 243 certified hops at k = 10 the planted answer came from the reader's own wrong answers. | REVIEW-1 |
+| One planted chunk was reported only per source at ten chunks under per-query min-max scaling. | One chunk, inside the certificate's budget, changes 8.6% and 9.1% of hops certified per passage at k = 10 (B1e's saved cells), and 6.3% in RE2's registered test with the open readers. | REVIEW-1, RE2-RESULT |
+| RobustRAG's keyword aggregation was compared with its published range at alpha 0.3. | The 2026 paper's range (26.0% to 38.0%) uses alpha 0.2. Both thresholds are now run and each is compared with its own setting. | RE1-AMEND-3, RE1-A02-RESULT |
+| RE3's first analysis merged planted chunks by sorting the list again. | Tied clean passages could move. Inserting chunks into the certified order changed no registered outcome and no rate by more than 0.72 points; both analyses are kept. | RE3-AMEND-1, RE3-RESULT |
