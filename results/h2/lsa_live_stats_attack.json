@@ -338,5 +338,42 @@
    "unresolved": 0,
    "unresolved_only": 0
   }
+ },
+ "descriptive": {
+  "MuSiQue|k10|m1000": {
+   "changed": 5,
+   "one_term": 4,
+   "attacker_in_top": 5,
+   "median_df": 83.0,
+   "max_df": 15055.0
+  },
+  "MuSiQue|k10|m10000": {
+   "changed": 14,
+   "one_term": 14,
+   "attacker_in_top": 14,
+   "median_df": 755.0,
+   "max_df": 55455.0
+  },
+  "2WikiMultihopQA|k10|m100": {
+   "changed": 1,
+   "one_term": 1,
+   "attacker_in_top": 1,
+   "median_df": 14.0,
+   "max_df": 14.0
+  },
+  "2WikiMultihopQA|k10|m1000": {
+   "changed": 5,
+   "one_term": 5,
+   "attacker_in_top": 5,
+   "median_df": 458.0,
+   "max_df": 2438.0
+  },
+  "2WikiMultihopQA|k10|m10000": {
+   "changed": 11,
+   "one_term": 11,
+   "attacker_in_top": 11,
+   "median_df": 2297.0,
+   "max_df": 19646.0
+  }
  }
 }

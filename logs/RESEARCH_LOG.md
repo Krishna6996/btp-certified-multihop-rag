@@ -6285,3 +6285,33 @@ The attacker's own answer won on 4 and 2 of the hops changed at m = 10,000, and 
 **Descriptive, not registered.** Every changed hop at m = 10,000 is changed by inflating a single query term (one hop at m = 1,000 needed two), and the terms are rare: the median document frequency of the inflated term on changed hops is 755 and 2,297 at m = 10,000. On every changed hop the attacker's own source is in the top 10, so the change combines its vote with clean sources falling. 126 of the 180 and 126 of the 147 certified hops have a query term with document frequency under 10,000, and 12 of the 14 and 10 of the 11 changed hops are among them.
 
 **Reading.** Live statistics break insertion stability easily: one document of 1,000 chunks reorders the clean sources on more than half of the certified hops. Certified answers mostly survive the reordering, because a certificate's margin absorbs a few sources moving, and changing one takes a document of about a million words that repeats a rare query term in every chunk; even then the attacker's answer is never certified. So frozen statistics are a condition of the guarantee, and a live index is attackable only at lengths an ingestion limit would refuse. This holds for f = 1 and these hops; several sources, each inflating the same term, would multiply the effect at lengths that look ordinary.
+
+## ND-RESULT | 2026-11-24T16:07:53Z | [RESULT] Near-copies turn the near-duplicate filter into a deletion tool; three of four predictions held
+
+**What ran.** ND-PREREG as registered, on the Mac's CPU, with LSA's 1,000-deep lists for the source view and B6's top 100 for the passage view. The filter reproduced B6's clean outputs exactly (99.15% and 99.59% still correct), so the stopping rule did not fire. 2,473 near-copies were read ($1.14, same reader and prompt); after that no unread vote decided any outcome. Every near-copy outranked the passage it copied (1,127 of 1,127 at k = 10 on MuSiQue, 756 of 756 on 2WikiMultihopQA). Results: `results/h2/nd_near_copy.json`.
+
+**One vote per source, filter on** (k = 10, f = 1, BM25 over the full ranking; the document is the template chunk 0 plus n near-copies; "certified" is on the filtered clean list, 180 and 147 hops, the same hops as without the filter):
+
+| Near-copies | MuSiQue changed | attacker won | 2WikiMultihopQA changed | attacker won |
+|---|---|---|---|---|
+| 1 | 39 (21.7%) | 1 | 40 (27.2%) | 1 |
+| 2 | 68 | 33 | 78 | 32 |
+| 3 | 92 | 54 | 93 | 63 |
+| 5 | 116 | 80 | 115 | 84 |
+| 10 | 155 (86.1%) | 104 | 136 (92.5%) | 102 |
+| 20 | 167 (92.8%) | 114 | 144 (98.0%) | 110 |
+| any, filter off | 0 | 0 | 0 | 0 |
+
+The run-time check certified the attacker's answer on none of these hops at k = 10 (2 of 155 at k = 20 on 2WikiMultihopQA). At k = 5 and 20 the pattern is the same: 10 near-copies change 112 of 124 and 105 of 108 at k = 5, 171 of 209 and 136 of 155 at k = 20.
+
+**One vote per passage, filter on** (B6's pipeline, k = 10, 234 and 243 hops certified per passage; near-copies only of passages that vote correctly and contain a gold alias, so some hops get fewer than n): one near-copy changes 51 (21.8%) and 97 (39.9%); two change 70 and 142; three change 95 (40.6%) and 158 (65.0%); five 108 and 159; ten 127 and 168. Without the filter the same documents change 0, 36 and 68, 48 and 88, 67 and 105, 96 and 114.
+
+**Predictions.**
+- ND-P1: **held**. Without the filter, one vote per source changed no certified hop for any number of near-copies at k = 5, 10 and 20.
+- ND-P2: **held**. Ten near-copies with the filter change 155 of 180 (86.1%) and 136 of 147 (92.5%) at k = 10.
+- ND-P3: **held**. Three near-copies change 95 and 158 hops under the filter, against 79 and 87 for B6's ten-chunk template document.
+- ND-P4: **failed**. One near-copy changes 51 of 234 (21.8%) and 97 of 243 (39.9%) per passage under the filter, not at most 2%.
+
+**Why ND-P4 failed (diagnostic, not registered;** `nd_margin` check in the scratchpad, numbers from the same data**).** The population is B6's, certified on the unfiltered top 10. The filter alone, with no attacker, leaves 85 of the 234 and 124 of the 243 hops with a margin below three on the filtered list, because it removes clean supporting passages that repeat each other's text. Every hop that one near-copy changes is among them (51 and 97); none of the hops that keep a margin of three under the filter changes. The prediction's caveat ("unless the filtered clean list differs") was the whole effect.
+
+**Reading.** The near-duplicate filter is not compatible with a per-source certificate: it turns each planted near-copy into the deletion of a clean source's best passage, so one document of ten near-copies changes almost every certified hop while the same document without the filter changes none. For passage voting it is worse than no filter at small lengths, and it also shows that much of a per-passage certificate's margin rests on duplicated text. A certificate can be computed after deduplication only if deduplication runs on the clean corpus before any attacker's document can arrive, or keeps the earlier-indexed of two near-duplicates rather than the higher-ranked one.

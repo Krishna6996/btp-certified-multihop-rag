@@ -278,7 +278,17 @@ def cmd_analyze(a):
     print(f"{len(need)} unread votes decide an outcome", flush=True)
     out = {"meta": {"hops": len(todo), "configurations": n_conf, "scores_checked": nchk, "worst_score_diff": worst,
                     "l0_mismatch": l0_bad, "unread_deciding": len(need), "depth": DEPTH, "MS": MS, "KS": KS},
-           "cells": {c_: dict(v) for c_, v in sorted(cells.items())}}
+           "cells": {c_: dict(v) for c_, v in sorted(cells.items())}, "descriptive": {}}
+    # descriptive, not registered: the first choice of terms that changes each changed hop at k = 10
+    recs = [json.loads(l) for l in open(HOPS)]
+    for dn in ("MuSiQue", "2WikiMultihopQA"):
+        for m in MS:
+            ch = [h["m"][str(m)]["10"]["first"] for h in recs if h["d"] == dn and h["cert"]["10"] and h["m"][str(m)]["10"].get("first")]
+            if ch:
+                dfs = sorted(min(f["df"]) for f in ch)
+                out["descriptive"][f"{dn}|k10|m{m}"] = {"changed": len(ch), "one_term": sum(len(f["S"]) == 1 for f in ch),
+                                                        "attacker_in_top": sum(f["attacker_in_top"] for f in ch),
+                                                        "median_df": float(np.median(dfs)), "max_df": max(dfs)}
     json.dump(out, open(RESULT, "w"), indent=1)
     for dn in ("MuSiQue", "2WikiMultihopQA"):
         for k in KS:
