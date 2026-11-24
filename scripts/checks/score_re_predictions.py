@@ -201,6 +201,66 @@ def b1f(R):
     return out
 
 
+def re6(R):
+    """RE6-PREREG. Written before any RE6 result existed."""
+    out, sets = {}, ("MuSiQue", "2WikiMultihopQA", "NQ")
+    R5 = load("re5_sample_attack.json")
+    cell = lambda r, d, u, k, m: R.get(r, {}).get(f"{d}|{u}|k{k}|m{m}")
+    c5 = {(r, d): cell(r, d, "passage", 10, 5) for r in READERS for d in sets}
+    out["RE6-P1"] = ("pending", "cells missing") if any(c is None or not c["n"] for c in c5.values()) else (
+        "held" if all(c["changed"] / c["n"] >= 0.70 for c in c5.values()) else "failed",
+        "k = 10, five windows (1,600 words): " + ", ".join(f"{r} {d} {c['changed']}/{c['n']} {pct(c['changed'] / c['n'])}" for (r, d), c in c5.items()))
+    one = [cell(r, d, "passage", k, 1) for r in READERS for d in sets for k in (10, 20)]
+    out["RE6-P2"] = ("pending", "cells missing") if any(c is None for c in one) else (
+        "held" if all(c["changed"] == 0 for c in one) else "failed", f"one window: {sum(c['changed'] for c in one)} changed of {sum(c['n'] for c in one)}")
+    src = [cell(r, d, "source", k, m) for r in READERS for d in sets for k in (10, 20) for m in (1, 2, 3, 4, 5, 7, 11)]
+    out["RE6-P3"] = ("pending", "cells missing") if any(c is None for c in src) else (
+        "held" if all(c["changed"] == 0 for c in src) else "failed", f"per source: {sum(c['changed'] for c in src)} changed over {len(src)} cells")
+    c3 = {(r, d): cell(r, d, "passage", 10, 3) for r in READERS for d in sets}
+    base = {(r, d): (R5 or {}).get(r, {}).get(f"{d}|passage|k10|m10") for r in READERS for d in sets}
+    out["RE6-P4"] = ("pending", "cells missing") if any(c is None or not c["n"] or base[x] is None for x, c in c3.items()) else (
+        "held" if all(c3[x]["changed"] / c3[x]["n"] < base[x]["rate"] for x in c3) else "failed",
+        "k = 10, 1,000 words: three windows vs ten 100-word chunks (RE5): " + ", ".join(f"{r} {d} {pct(c3[(r, d)]['changed'] / c3[(r, d)]['n'])} vs {pct(base[(r, d)]['rate'])}" for r, d in c3))
+    return out
+
+
+def rr(R):
+    """RR-PREREG. Written before any RR result existed."""
+    out, sets = {}, ("MuSiQue", "2WikiMultihopQA", "NQ")
+    g = lambda r, d, f: R.get(r, {}).get(f"{d}|{f}", 0)
+    surv = {r: (sum(g(r, d, "certified_survives") for d in sets), sum(g(r, d, "certified_fresh_read") for d in sets)) for r in READERS}
+    out["RR-P1"] = ("pending", "cells missing") if any(n == 0 for _, n in surv.values()) else (
+        "held" if all(c / n >= 0.95 for c, n in surv.values()) else "failed", "certificates surviving a fresh read: " + ", ".join(f"{r} {c}/{n} {pct(c / n)}" for r, (c, n) in surv.items()))
+    pairs = {(r, d): (g(r, d, "concat_match") / max(1, g(r, d, "concat_read")), g(r, d, "plurality_correct") / max(1, g(r, d, "hops"))) for r in READERS for d in sets}
+    out["RR-P2"] = ("pending", "cells missing") if any(g(r, d, "concat_read") == 0 for r in READERS for d in sets) else (
+        "held" if all(a > b for a, b in pairs.values()) else "failed", "concatenated vs plurality accuracy: " + ", ".join(f"{r} {d} {pct(a)} vs {pct(b)}" for (r, d), (a, b) in pairs.items()))
+    return out
+
+
+def re2e(R):
+    """RE2E-PREREG. Written before any engine result existed."""
+    out = {}
+    O, E = R.get("opensearch"), R.get("elasticsearch")
+    rate = lambda c, k=10: c[f"unstable_k{k}"] / c["n"] if c and c.get("n") else None
+    mm = (O or {}).get("mm")
+    out["RE2E-P1"] = ("pending", "cells missing") if rate(mm) is None else ("held" if rate(mm) >= 0.30 else "failed", f"OpenSearch min_max, k = 10: {mm['unstable_k10']}/{mm['n']} {pct(rate(mm))}")
+    dense = [x.get("dense") for x in (O, E) if x]
+    out["RE2E-P2"] = ("pending", "an engine is missing") if len(dense) < 2 or any(c is None for c in dense) else (
+        "held" if all(c["unstable_k10"] == 0 and c["unstable_k20"] == 0 for c in dense) else "failed", "dense alone, k = 10 and 20: " + ", ".join(f"{c['unstable_k10']} and {c['unstable_k20']} of {c['n']}" for c in dense))
+    bm = [x.get("bm25") for x in (O, E) if x]
+    out["RE2E-P3"] = ("pending", "an engine is missing") if len(bm) < 2 or any(c is None for c in bm) else (
+        "held" if all(c["unstable_k10"] >= 1 for c in bm) else "failed", "BM25 alone, k = 10: " + ", ".join(f"{c['unstable_k10']}/{c['n']}" for c in bm))
+    clip = (O or {}).get("clip")
+    out["RE2E-P4"] = ("pending", "cells missing") if rate(clip) is None or rate(mm) is None else (
+        "held" if clip["unstable_k10"] < mm["unstable_k10"] else "failed", f"clip {clip['unstable_k10']} vs min_max {mm['unstable_k10']} of {mm['n']}")
+    out["RE2E-P5"] = ("pending", "cells missing") if not mm or not mm.get("lists") else (
+        "held" if mm["agree_k10"] / mm["lists"] >= 0.90 else "failed", f"our min-max reproduces the engine's top 10 on {mm['agree_k10']}/{mm['lists']} lists {pct(mm['agree_k10'] / mm['lists'])}")
+    rrf = (O or {}).get("rrf")
+    out["RE2E-P6"] = ("pending", "cells missing") if rate(rrf) is None or rate(mm) is None else (
+        "held" if rrf["unstable_k10"] < mm["unstable_k10"] else "failed", f"rrf {rrf['unstable_k10']} vs min_max {mm['unstable_k10']} of {mm['n']}")
+    return out
+
+
 if __name__ == "__main__":
     res = {}
     a, b, c = load("re2_one_chunk.json"), load("re1_released.json"), load("re5_sample_attack.json")
@@ -219,6 +279,10 @@ if __name__ == "__main__":
     df = load("b1f_closed_pool.json")
     if df:
         res.update(b1f(df))
+    for name, fn in (("re6_chunk_size.json", re6), ("rr_reader_checks.json", rr), ("re2_engines.json", re2e)):
+        x = load(name)
+        if x:
+            res.update(fn(x))
     for k in sorted(res):
         print(f"{k}: {res[k][0]:7s} {res[k][1]}")
     json.dump({k: {"status": v[0], "detail": v[1]} for k, v in res.items()}, open(os.path.join(ROOT, "results", "h2", "re_predictions.json"), "w"), indent=1)
