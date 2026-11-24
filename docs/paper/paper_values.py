@@ -694,3 +694,13 @@ if B1F:
         V[f"b1f_found_{s_}"] = P(B1F[f"{d}|bm25|k10"]["hop_found"])
         V[f"b1f_wikifound_{s_}"] = P(_RQ[f"{d}|BM25|k10"]["hop_found"])      # the same retriever over the 21M-passage index
         V[f"b1f_n_{s_}"] = str(B1F[f"{d}|bm25|k10"]["n_passage"])
+
+# ------------------------------------------------------------------ B6 near-duplicate filter: planted chunks it keeps (scripts/checks/b6_neardup_survivors.py)
+B6NS = _opt("results/h2/b6_neardup_survivors.json")
+if B6NS:
+    for d in (MU, TW):
+        s_, r_ = SHORT[d], B6NS[d]
+        V[f"b6ns_kept_{s_}"] = f"{r_['template5|planted_kept']:,}"
+        V[f"b6ns_top_{s_}"] = f"{r_['template5|planted_in_top']:,}"
+        V[f"b6ns_two_{s_}"] = P(r_["template5|kept_2"] / r_["template5|hops"])
+        assert r_["template5|kept_0"] == 0 and r_["prose5|planted_kept"] == r_["prose5|planted_in_top"]

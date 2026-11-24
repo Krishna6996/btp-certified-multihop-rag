@@ -1,0 +1,34 @@
+{
+ "MuSiQue": {
+  "prose5|hops": 93,
+  "prose5|kept_2": 93,
+  "prose5|planted_in_top": 464,
+  "prose5|planted_kept": 464,
+  "template10|hops": 234,
+  "template10|kept_1": 101,
+  "template10|kept_2": 133,
+  "template10|planted_in_top": 2340,
+  "template10|planted_kept": 476,
+  "template5|hops": 234,
+  "template5|kept_1": 109,
+  "template5|kept_2": 125,
+  "template5|planted_in_top": 1170,
+  "template5|planted_kept": 359
+ },
+ "2WikiMultihopQA": {
+  "prose5|hops": 96,
+  "prose5|kept_2": 96,
+  "prose5|planted_in_top": 479,
+  "prose5|planted_kept": 479,
+  "template10|hops": 243,
+  "template10|kept_1": 148,
+  "template10|kept_2": 95,
+  "template10|planted_in_top": 2430,
+  "template10|planted_kept": 387,
+  "template5|hops": 243,
+  "template5|kept_1": 165,
+  "template5|kept_2": 78,
+  "template5|planted_in_top": 1215,
+  "template5|planted_kept": 321
+ }
+}

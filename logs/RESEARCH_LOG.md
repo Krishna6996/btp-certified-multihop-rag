@@ -5928,3 +5928,12 @@ Per passage, documents longer than ten chunks were not measured: the harness kee
 ## B1f-NOTE | 2026-11-24T10:03:22Z | [NOTE] Correction to one sentence of B1f-RESULT
 
 B1f-RESULT says question-first documents give the same picture "within a hop or two per cell". Checked on every cell and length, the largest difference from template documents is three hops (Contriever, MuSiQue, k = 10, three chunks: 67 against 70 of 89).
+
+
+## B6-NOTE | 2026-11-24T10:07:28Z | [NOTE] Planted chunks that survive the near-duplicate filter (no model calls)
+
+The blind reviewers asked how many planted template chunks survive B6's near-duplicate filter. `scripts/checks/b6_neardup_survivors.py` rebuilds B6's attacked rankings from its saved inputs (BM25, k = 10, Claude Sonnet 5, hops certified per passage) and counts planted chunks in the filtered top 10. No prediction was registered.
+- Five template chunks: the filter keeps 359 of the 1,170 that reach the top 10 on MuSiQue and 321 of 1,215 on 2Wiki. Every hop keeps at least one, and 125 of 234 and 78 of 243 keep two or more.
+- Ten template chunks: 476 of 2,340 and 387 of 2,430 kept.
+- Prose (five windows): all 464 and 479 kept.
+Result: `results/h2/b6_neardup_survivors.json`. The paper's defense appendix now states it.
