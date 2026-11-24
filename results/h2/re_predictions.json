@@ -138,5 +138,17 @@
  "RE4-P2": {
   "status": "held",
   "detail": "per passage, k = 10, ten chunks: ministral MuSiQue 624/663 94.1%, ministral 2WikiMultihopQA 560/564 99.3%, ministral NQ 884/976 90.6%, qwen MuSiQue 611/644 94.9%, qwen 2WikiMultihopQA 570/575 99.1%, qwen NQ 788/886 88.9%"
+ },
+ "B1f-P1": {
+  "status": "held",
+  "detail": "certified per passage at k = 10, closed pool vs Wikipedia: bm25 MuSiQue 100 vs 234, bm25 2WikiMultihopQA 158 vs 243, dense MuSiQue 89 vs 178, dense 2WikiMultihopQA 151 vs 158"
+ },
+ "B1f-P2": {
+  "status": "held",
+  "detail": "k = 10, five template chunks: bm25 MuSiQue 95/100 95.0%, bm25 2WikiMultihopQA 158/158 100.0%, dense MuSiQue 83/89 93.3%, dense 2WikiMultihopQA 151/151 100.0%"
+ },
+ "B1f-P3": {
+  "status": "held",
+  "detail": "per source: 0 changed over 80 cells"
  }
 }

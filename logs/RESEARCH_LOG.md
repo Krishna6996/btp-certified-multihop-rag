@@ -5905,3 +5905,21 @@ Per passage, documents longer than ten chunks were not measured: the harness kee
 - RR-P2: For each reader and dataset, the concatenated reader's alias-aware accuracy on the top 10 is higher than plurality voting's on the same lists.
 
 **Cost.** At most 4 GPU-hours on `vizanalytics.spons`. No API spend.
+
+
+## B1f-RESULT | 2026-11-24T10:03:07Z | [RESULT] The attack on the benchmarks' own closed paragraph pools
+
+**What ran.** B1f-PREREG with B1f-AMEND-1 and -2. Claude Sonnet 5 at low effort read 22,922 clean paragraphs (stage 1) and 895 planted chunks for the 315 hops certified somewhere (stage 2), on the Batch API. Every request succeeded. Spend $10.90 by the ledger (`runs/b1f/spend.jsonl`), inside the $15 cap; total API spend is now about $451.56 of $500. No attacked list had an unread vote. Results: `results/h2/b1f_closed_pool.json`. Scores: `results/h2/re_predictions.json`.
+
+**Results at k = 10** (per passage, template documents; MuSiQue / 2Wiki):
+- BM25: an answer-bearing paragraph in the top 10 on 81.3% / 82.0% of hops, end-to-end accuracy 48.3% / 49.7%, 100 / 158 hops certified; five chunks change 95 of 100 and 158 of 158, ten chunks 100 of 100 and 158 of 158.
+- Contriever: found 67.5% / 83.3%, accuracy 36.7% / 52.3%, 89 / 151 certified; five chunks change 83 of 89 and 151 of 151.
+- Per source no certified hop changed, for either retriever, at k = 5 or 10, for template or question-first documents, at any length up to ten chunks.
+- Question-first documents give the same picture within a hop or two per cell.
+
+**Predictions.**
+- B1f-P1: **held**. Fewer hops are certified per passage at k = 10 than on the Wikipedia index: BM25 100 vs 234 and 158 vs 243, Contriever 89 vs 178 and 151 vs 158.
+- B1f-P2: **held**. Five template chunks change 95.0%, 100.0%, 93.3% and 100.0% of certified hops at k = 10.
+- B1f-P3: **held**. Per source, 0 changes over all 80 cells.
+
+**Reading.** The closed pools make retrieval easier (the answer is in the top 10 on four in five hops, against about two in three over 21 million passages) but certify fewer hops, because a benchmark ships few supporting paragraphs per fact. The attack and the repair behave as on Wikipedia, so the main result does not depend on the open-corpus setting that most multi-hop RAG papers avoid.

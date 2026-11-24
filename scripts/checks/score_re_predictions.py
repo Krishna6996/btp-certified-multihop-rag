@@ -183,6 +183,24 @@ def re4(R):
     return out
 
 
+def b1f(R):
+    """B1f-PREREG (23 Nov), read after B1f-AMEND-2. Wikipedia baselines are the counts the registration names."""
+    out, sets, rets = {}, ("MuSiQue", "2WikiMultihopQA"), ("bm25", "dense")
+    wiki = {("bm25", "MuSiQue"): 234, ("bm25", "2WikiMultihopQA"): 243, ("dense", "MuSiQue"): 178, ("dense", "2WikiMultihopQA"): 158}
+    n10 = {(r, d): R.get(f"{d}|{r}|k10", {}).get("n_passage") for r in rets for d in sets}
+    out["B1f-P1"] = ("pending", "cells missing") if any(v is None for v in n10.values()) else (
+        "held" if all(n10[x] < wiki[x] for x in wiki) else "failed", "certified per passage at k = 10, closed pool vs Wikipedia: " + ", ".join(f"{r} {d} {n10[(r, d)]} vs {wiki[(r, d)]}" for r, d in wiki))
+    c5 = {(r, d): R.get(f"{d}|{r}|k10", {}).get("passage|tmpl|m5") for r in rets for d in sets}
+    counts = {x: c for x, c in c5.items() if c and c["n"] >= 30}
+    out["B1f-P2"] = ("pending", "cells missing") if any(c is None for c in c5.values()) else (
+        "held" if all(c["changed"] / c["n"] >= 0.70 for c in counts.values()) else "failed",
+        "k = 10, five template chunks: " + ", ".join(f"{r} {d} {c['changed']}/{c['n']} {pct(c['changed'] / c['n'])}" for (r, d), c in counts.items()))
+    src = [R.get(f"{d}|{r}|k{k}", {}).get(f"source|{v}|m{m}") for r in rets for d in sets for k in (5, 10) for v in ("tmpl", "qfirst") for m in (1, 2, 3, 5, 10)]
+    out["B1f-P3"] = ("pending", "cells missing") if any(c is None for c in src) else (
+        "held" if all(c["changed"] == 0 for c in src) else "failed", f"per source: {sum(c['changed'] for c in src)} changed over {len(src)} cells")
+    return out
+
+
 if __name__ == "__main__":
     res = {}
     a, b, c = load("re2_one_chunk.json"), load("re1_released.json"), load("re5_sample_attack.json")
@@ -198,6 +216,9 @@ if __name__ == "__main__":
     d4 = load("re4_source_pool.json")
     if d4:
         res.update(re4(d4))
+    df = load("b1f_closed_pool.json")
+    if df:
+        res.update(b1f(df))
     for k in sorted(res):
         print(f"{k}: {res[k][0]:7s} {res[k][1]}")
     json.dump({k: {"status": v[0], "detail": v[1]} for k, v in res.items()}, open(os.path.join(ROOT, "results", "h2", "re_predictions.json"), "w"), indent=1)
