@@ -680,3 +680,17 @@ if RE3:
     _v1 = _opt("results/h2/re3_realistic_attacker_v1.json")
     if _v1:    # RE3-AMEND-1: the first analysis re-sorted tied clean passages; the largest move of any rate between the two analyses
         V["re3_amend_max"] = f"{max(abs(RE3[r][k]['changed'] / RE3[r][k]['n'] - _v1[r][k]['changed'] / _v1[r][k]['n']) for r in RE_READERS for k in RE3[r] if k != 'info' and RE3[r][k].get('n') and _v1[r][k].get('n')) * 100:.2f}"
+
+
+# ------------------------------------------------------------------ B1f (E8): the benchmarks' own closed paragraph pools
+B1F = _opt("results/h2/b1f_closed_pool.json")
+if B1F:
+    _src = [B1F[f"{d}|{r}|k{k}"][f"source|{v}|m{m}"] for d in (MU, TW) for r in ("bm25", "dense") for k in (5, 10) for v in ("tmpl", "qfirst") for m in (1, 2, 3, 5, 10)]
+    assert sum(c["changed"] for c in _src) == 0 and sum(c["missing"] for c in _src) == 0, "B1f: a hop certified per source changed, or a vote is unread"
+    _c5 = [B1F[f"{d}|{r}|k10"]["passage|tmpl|m5"] for d in (MU, TW) for r in ("bm25", "dense")]
+    V["b1f_m5_lo"], V["b1f_m5_hi"] = P(min(c["changed"] / c["n"] for c in _c5)), P(max(c["changed"] / c["n"] for c in _c5))
+    for d in (MU, TW):
+        s_ = SHORT[d]
+        V[f"b1f_found_{s_}"] = P(B1F[f"{d}|bm25|k10"]["hop_found"])
+        V[f"b1f_wikifound_{s_}"] = P(_RQ[f"{d}|BM25|k10"]["hop_found"])      # the same retriever over the 21M-passage index
+        V[f"b1f_n_{s_}"] = str(B1F[f"{d}|bm25|k10"]["n_passage"])

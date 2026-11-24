@@ -51,5 +51,8 @@ B1g-P1 & Live BM25 statistics, k = 10: at most 2\% of hops certified per source 
 B1g-P2 & Live BM25 statistics, k = 10: ten chunks reorder clean sources on at least 5\% of certified hops & 3.3\% / 3.4\% & \textbf{failed} & \texttt{d921dea} \\
 RE4-P1 & Reranking over a pool of 100 sources: no hop certified per source changes for documents of 1 to 150 chunks, k = 10 and 20 & 0 changes & held & \texttt{bd186e9} \\
 RE4-P2 & The same reranker per passage, k = 10: ten chunks change at least 80\% of certified hops, each reader and dataset & lowest 88.9\% & held & \texttt{bd186e9} \\
+B1f-P1 & Closed paragraph pools, k = 10: fewer hops certified per passage than on the Wikipedia index, for each retriever and dataset & BM25 100 / 158, Contriever 89 / 151 & held & \texttt{bae36fb} \\
+B1f-P2 & Closed pools, k = 10: five template chunks change at least 70\% of certified hops in every cell & lowest 93.3\% & held & \texttt{bae36fb} \\
+B1f-P3 & Closed pools, one vote per source: no certified hop changes, either retriever, k = 5 and 10, either document type & 0 changes & held & \texttt{bae36fb} \\
 \bottomrule
 \end{tabular}

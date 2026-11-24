@@ -222,6 +222,15 @@ def _re_predictions():
                  ("RE3-P3", "Attacker who sees only the question and builds templates from its own sub-question, k = 10: ten chunks change at least 80%, each cell", f"lowest {P(low('own'))}"),
                  ("RE3-P4", "The same attacker writing in its own words, k = 10: ten chunks change at least 60%, each cell", f"lowest {P(low('para'))}"),
                  ("RE3-P5", "Ten chunks, k = 10, all cells together: fewer of the own-words document's chunks reach the top 10 than of the first attacker's", f"{top('para'):.2f} vs {top('oracle'):.2f} per hop")]
+    BF = J("results/h2/b1f_closed_pool.json")
+    if BF:
+        n10 = lambda r, d: BF[f"{d}|{r}|k10"]["n_passage"]
+        c5 = [BF[f"{d}|{r}|k10"]["passage|tmpl|m5"] for d in (MU, TW) for r in ("bm25", "dense")]
+        srcb = sum(BF[f"{d}|{r}|k{k}"][f"source|{v}|m{m}"]["changed"] for d in (MU, TW) for r in ("bm25", "dense") for k in (5, 10) for v in ("tmpl", "qfirst") for m in (1, 2, 3, 5, 10))
+        rows += [("B1f-P1", "Closed paragraph pools, k = 10: fewer hops certified per passage than on the Wikipedia index, for each retriever and dataset",
+                  f"BM25 {n10('bm25', MU)} / {n10('bm25', TW)}, Contriever {n10('dense', MU)} / {n10('dense', TW)}"),
+                 ("B1f-P2", "Closed pools, k = 10: five template chunks change at least 70% of certified hops in every cell", f"lowest {P(min(c['changed'] / c['n'] for c in c5))}"),
+                 ("B1f-P3", "Closed pools, one vote per source: no certified hop changes, either retriever, k = 5 and 10, either document type", f"{srcb} changes")]
     out = []
     for i, text, outcome in rows:
         assert S[i]["status"] in ("held", "failed"), f"{i} is not scored"

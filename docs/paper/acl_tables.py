@@ -414,10 +414,24 @@ def tab_realistic():
     return table("llrrrrrrrrrr", head, rows)
 
 
+def tab_closed():
+    """B1f: the attack on the benchmarks' own paragraph pools, k = 10, Claude Sonnet 5."""
+    rows = []
+    for d in (MU, TW):
+        for r, lab in (("bm25", "BM25"), ("dense", "Contriever")):
+            c = PV.B1F[f"{d}|{r}|k10"]
+            p = {m: c[f"passage|tmpl|m{m}"] for m in (1, 2, 3, 5, 10)}
+            src = max(PV.B1F[f"{d}|{r}|k{k}"][f"source|{v}|m{m}"]["changed"] for k in (5, 10) for v in ("tmpl", "qfirst") for m in (1, 2, 3, 5, 10))
+            rows.append([SHORT[d], lab, pc(c["hop_found"]), pc(c["clean_end_to_end_accuracy"]), c["n_passage"]] + [pc(p[m]["changed"] / p[m]["n"]) for m in (1, 2, 3, 5, 10)] +
+                        [f"{src} of {c['n_source']}"])
+    head = [["", "", "", "", "", "\\multicolumn{5}{c}{Chunks in the document}", "Per"], ["Data", "Retriever", "Found", "Acc.", "$n$", "1", "2", "3", "5", "10", "source"]]
+    return table("llrrrrrrrrr", head, rows, (2,))
+
+
 def all_tables():
     return {"tab_attack": tab_attack(), "tab_attack_qfirst": tab_attack_qfirst(), "tab_keyword": tab_keyword(), "tab_chain": tab_chain(), "tab_defenses": tab_defenses(),
             "tab_census": tab_census(), "tab_sources": tab_sources(), "tab_c4": tab_c4(), "tab_budgets": tab_budgets(),
-            "tab_denominators": tab_denominators(), "tab_predictions_old": tab_predictions_old(), "tab_predictions_new": tab_predictions_new(), "tab_predictions_new2": tab_predictions_new(2), "tab_realistic": tab_realistic(), "tab_readers": tab_readers(),
+            "tab_denominators": tab_denominators(), "tab_predictions_old": tab_predictions_old(), "tab_predictions_new": tab_predictions_new(), "tab_predictions_new2": tab_predictions_new(2), "tab_realistic": tab_realistic(), "tab_closed": tab_closed(), "tab_readers": tab_readers(),
             "tab_pipelines": tab_pipelines(), "tab_frontier": tab_frontier(), "tab_frontier_full": tab_frontier((10, 20), minmax=True), "tab_overview": tab_overview(),
             **({"tab_released": tab_released(), "tab_released_full": tab_released_full()} if PV.RE1 else {}), **({"tab_one_chunk": tab_one_chunk()} if PV.RE2 else {}),
             **({"tab_sample": tab_sample(), "tab_margins": tab_margins()} if PV.RE5 else {}),
