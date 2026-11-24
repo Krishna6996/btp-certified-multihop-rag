@@ -17,6 +17,21 @@ This is the one page the 24 November brief asks for. Everything here is yours or
 | 9 | Whether to write to RobustRAG's authors about the three places where their released decoding code differs from their paper. The paper describes this neutrally and does not call it a bug. | You | 15 minutes | Before any public version |
 | 10 | The advisor's read of the full draft (`docs/paper/acl/main.pdf`). | Prof. Mukherjea | About a week | Send by early December |
 | 11 | The submission form on OpenReview, authors' profiles and the final upload. The agent does not submit anything. | You | About an hour | The cycle's deadline |
+| 12 | **A qualified ARR service contributor.** Since October 2026 each submission names one person, an author or not, who vouches that the paper is ready and serves as a reviewer or chair. They need at least 2 papers at major CL venues (ACL, EMNLP, NAACL, EACL, COLING, CoNLL, TACL, CL, LREC and others; 3 for a doctoral student or an industry researcher), can cover at most 2 submissions per cycle, and must fill in the form within 48 hours after the deadline. Without one, the paper goes into a lottery for spare reviewing capacity and is desk-rejected if not drawn. Undergraduates cannot qualify, so ask Prof. Mukherjea whether they qualify and will do it, and if not, who could. | You, with the advisor | 10 minutes to ask | Before 20 Dec (form by 6 Jan) |
+| 13 | OpenReview profiles with ORCID, affiliation history and email: the submitting author's by the deadline, every other author's within a week of it. | You and each author | 20 minutes each | 4 Jan (others by 11 Jan) |
+| 14 | The Responsible NLP checklist is now a separate form in the author console, due within 48 hours after the deadline. Draft answers, with licences checked on 24 November, are in `SUBMISSION_PACKAGE.md`; the annotator answer (D) depends on the final author list. | You | 30 minutes | 6 Jan |
+
+## ARR rules checked on 24 November 2026
+
+Read from aclrollingreview.org (cfp, authors, dates, qualifications, the September 2026 sustainable-reviewing post), 2027.aclweb.org and the ACL publication-ethics policy. Re-check in the week of submission.
+
+- **Deadline**: 4 January 2027, 11:59 pm anywhere on earth (UTC-12). The ACL 2027 commitment date is not announced. The next cycle's date is not listed yet.
+- **Length**: 8 pages of content for a long paper; Limitations (required, titled "Limitations", before the references), an optional ethics section and the references do not count. Appendices go after the references in the same PDF, double-column, and reviewers need not read them, so anything needed to judge the claims must be in the body. **Limitations must not introduce new methods, analysis or results**: every number in ours also appears in an appendix (checked by script on 24 November).
+- **Supplement**: one .zip or .tgz for software and one for data, anonymized; links must be anonymous (Anonymous GitHub style), not Google Drive or Dropbox. No size limit is stated.
+- **Anonymity and preprints**: no anonymity period; a non-anonymous preprint is allowed, and the form asks about it. If you answer that there is none, you may not post one until the metareviews are out.
+- **AI assistants**: disclosed in the checklist (section E); the ACL policy puts the details in the Acknowledgements. ACL's template omits Acknowledgements in the review version, so the paper keeps its "Use of AI assistants" section now and moves it into Acknowledgements for the camera-ready.
+- **Dual submission**: no paper under review elsewhere while ARR reviews it. Check whether an ICLR 2027 workshop is archival before planning to send it there at the same time.
+- **Style files**: ours are at the official repository's latest commit (d5adc823, 29 June 2026).
 
 ## The census labels (item 2)
 

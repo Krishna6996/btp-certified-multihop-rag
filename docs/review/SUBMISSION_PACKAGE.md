@@ -41,7 +41,28 @@ Check each against the checklist as ARR publishes it for the cycle; the section 
 
 - **A1 Limitations**: Yes, section "Limitations".
 - **A2 Risks**: Yes. The attack is described with the conditions for its repair, nothing was written to a live index, and the prose documents are not released (section "Ethical considerations").
-- **B Artifacts used**: MuSiQue, 2WikiMultihopQA, NQ-open, the DPR Wikipedia passages, RobustRAG's released code and data, Contriever, MiniLM and BGE rerankers, Ministral 3 8B and Qwen3 8B (Section 4 and appendices). **To verify before answering B2 (licences)**: MuSiQue (CC BY 4.0 on its repository), 2WikiMultihopQA (Apache 2.0 on its repository), NQ (CC BY-SA 3.0), Wikipedia text (CC BY-SA), and each model card's licence. RobustRAG's release has no licence file, so we use it without redistributing it.
+- **B Artifacts used**: MuSiQue, 2WikiMultihopQA, NQ-open, the DPR Wikipedia passages, RobustRAG's released code and data, Contriever, MiniLM and BGE rerankers, Ministral 3 8B and Qwen3 8B (Section 4 and appendices).
+- **B2 Licences**, read from each official page on 24 November 2026 (our use is non-commercial research in every case, which every licence below permits):
+
+  | Artifact | Licence as stated | Restriction | Where |
+  |---|---|---|---|
+  | MuSiQue | CC BY 4.0 | none | github.com/StonyBrookNLP/musique |
+  | 2WikiMultihopQA | Apache-2.0 | none | github.com/Alab-NII/2wikimultihop |
+  | NQ-open | CC BY-SA 3.0 | share-alike | natural-questions repository, nq_open README |
+  | DPR code; psgs_w100 passages | CC BY-NC 4.0 (code); no separate licence stated for the passages, which are Wikipedia text (CC BY-SA) | non-commercial (code) | github.com/facebookresearch/DPR |
+  | MS MARCO (MiniLM's training data) | terms of use, no licence name | non-commercial research only | microsoft.github.io/msmarco |
+  | RealTime QA (RobustRAG's files) | no licence stated | | github.com/realtimeqa/realtimeqa_public |
+  | Contriever (`facebook/contriever`) | code CC BY-NC 4.0; the model card states no licence | non-commercial (code) | github.com/facebookresearch/contriever |
+  | `cross-encoder/ms-marco-MiniLM-L-6-v2` | Apache-2.0 | none | Hugging Face card |
+  | `BAAI/bge-reranker-v2-m3` | Apache-2.0 | none | Hugging Face card |
+  | `mistralai/Ministral-3-8B-Instruct-2512` | Apache-2.0 | do not infringe third-party rights | Hugging Face card |
+  | `Qwen/Qwen3-8B` | Apache-2.0 | none | Hugging Face card |
+  | RobustRAG code | no licence file | | github.com/inspire-group/RobustRAG |
+  | OpenSearch 3.10.0 | Apache-2.0 | none | github.com/opensearch-project/OpenSearch |
+  | Elasticsearch 9.5.7 | AGPL-3.0, SSPL v1 or Elastic License 2.0, at the user's choice | per the chosen licence; no paid feature was used | elastic/elasticsearch LICENSE.txt |
+  | FAISS 1.9 | MIT | none | github.com/facebookresearch/faiss |
+
+  Answer for the items without a licence (RobustRAG's code, RealTime QA, Contriever's weights): used unmodified for research, not redistributed; the supplement says where to get them.
 - **B3 Intended use**: research on certified defenses, consistent with each artifact's terms.
 - **B4 Personal information**: the planted documents assert false answers about real entities; they are not released.
 - **B5 and B6 Documentation and statistics of data**: questions, splits and counts in Section 4 and the denominators appendix.
@@ -49,7 +70,7 @@ Check each against the checklist as ARR publishes it for the cycle; the section 
 - **C2 Experimental setup**: depths, budgets, chunk length, decoding (greedy for open readers, low effort for Claude) in Section 4 and appendices.
 - **C3 Descriptive statistics**: Wilson 95% intervals throughout; question-level bootstrap in the larger-sample appendix; every prediction registered before its run.
 - **C4 Packages**: SQLite FTS5 BM25, PyTorch and Transformers versions are in the supplement's environment notes.
-- **D Human annotators**: the census validation labels are made by the two authors, unpaid, with the instructions in `docs/judge_validation/README.md` (add an appendix line once the labels exist).
+- **D Human annotators**: the census validation labels are made by two members of the project, unpaid, with the instructions in `docs/judge_validation/README.md` (add an appendix line once the labels exist). Word this to match the final author list: if one labeller is not an author, say so.
 - **E AI assistants**: Yes, section "Use of AI assistants" (decision 3 in `FOR_KRISHNA.md`).
 
 ## 5. Suggested entries for the ARR form

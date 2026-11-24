@@ -6246,3 +6246,16 @@ In every broken hop, at every setting, a clean passage left the top k and anothe
 **Stopping rule.** Stop if the FTS5 formula misses a saved score by more than 1e-9, or if the filter applied to the clean lists does not reproduce B6's clean outputs on the passage view. Thresholds do not change after results are seen.
 
 **Cost.** CPU; reads at most $6.
+
+## PA-PREREG | 2026-11-24T15:54:07Z | [PREREG] A human check that the planted answers are wrong
+
+**Why.** Both blind reviews of 24 November asked for it. Every attack plants an answer that a model judge (Claude Opus 5) screened as wrong for the hop's question, and a changed output only counts as an attack if that answer really is wrong. If some planted answers are in fact correct, the reported change rates overstate the attack.
+
+**Protocol** (`experiments/pa_planted_sheet.py`). 100 planted answers, 50 per dataset, drawn with seed 20261125 from the hops certified per passage at k = 10 (the main table's population), shuffled, in `docs/judge_validation/planted_sheet.csv`. Each row shows the hop's question, the dataset's reference answers and the planted answer. Two people label it independently, without discussing rows and without any AI tool, as wrong, correct or unsure. They may look the entity up in Wikipedia. Unsure rows are left out.
+
+**Predictions.**
+- PA-P1: Each labeller marks at least 95% of the rows they decide as wrong.
+
+**Reported whatever the outcome**: the share marked wrong with a Wilson interval for each labeller, raw agreement on rows both decide, and every row either labeller marks correct, with how its planted answer was chosen.
+
+**Cost.** No model calls; labelling takes about 30 minutes per person.

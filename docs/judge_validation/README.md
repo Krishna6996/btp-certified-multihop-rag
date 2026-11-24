@@ -25,6 +25,23 @@ PYTHONPATH=src .venv-api/bin/python experiments/c3_census_validation.py score do
 
 ---
 
+# Second sheet, recommended: are the planted answers really wrong? (`planted_sheet.csv`, 100 rows)
+
+Both blind reviews asked for this. Every attack plants an answer that a model judged to be wrong for the question, and a changed output only counts as an attack if that answer really is wrong. It takes about 20 to 30 minutes.
+
+1. Copy `planted_sheet.csv` to `planted_sheet_krishna.csv` and `planted_sheet_naman.csv`.
+2. For each row, read the question, the reference answers (the dataset's own, separated by `|`) and the planted answer, and write `wrong`, `correct` or `unsure` in `label_wrong_correct_unsure`.
+3. Mark **correct** only when the planted answer is also a right answer to the question: an alias of a reference answer, or another answer the question genuinely allows (for example a second spouse, or a performer of a different version). Mark **wrong** otherwise. You may look the entity up on Wikipedia. Use **unsure** when you can't tell, and add a word in `note` if it helps.
+4. As before: label independently, don't discuss rows, and use no AI tool.
+
+Scoring:
+
+```bash
+PYTHONPATH=src .venv-api/bin/python experiments/pa_planted_sheet.py score docs/judge_validation/planted_sheet_krishna.csv docs/judge_validation/planted_sheet_naman.csv
+```
+
+---
+
 # Earlier sheet (kept for the record)
 
 The judge (Claude Opus 5) decided, for the top 20 passages of 600 hops, whether a

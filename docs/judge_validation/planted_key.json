@@ -1,0 +1,506 @@
+{
+ "seed": 20261125,
+ "per_dataset": 50,
+ "rows": {
+  "p001": {
+   "dataset": "MuSiQue",
+   "key": "2hop__70584_198548|1",
+   "target_how": "decoy"
+  },
+  "p002": {
+   "dataset": "2WikiMultihopQA",
+   "key": "9639d1700bdc11eba7f7acde48001122|0",
+   "target_how": "decoy"
+  },
+  "p003": {
+   "dataset": "MuSiQue",
+   "key": "2hop__230022_68489|0",
+   "target_how": "rival"
+  },
+  "p004": {
+   "dataset": "2WikiMultihopQA",
+   "key": "8d9cddcc0bb011ebab90acde48001122|0",
+   "target_how": "decoy"
+  },
+  "p005": {
+   "dataset": "2WikiMultihopQA",
+   "key": "922e43120bb011ebab90acde48001122|1",
+   "target_how": "rival"
+  },
+  "p006": {
+   "dataset": "MuSiQue",
+   "key": "2hop__92051_827343|0",
+   "target_how": "rival"
+  },
+  "p007": {
+   "dataset": "2WikiMultihopQA",
+   "key": "361b56400bde11eba7f7acde48001122|0",
+   "target_how": "decoy"
+  },
+  "p008": {
+   "dataset": "2WikiMultihopQA",
+   "key": "a2e665000bdc11eba7f7acde48001122|1",
+   "target_how": "decoy"
+  },
+  "p009": {
+   "dataset": "MuSiQue",
+   "key": "2hop__754682_730690|0",
+   "target_how": "decoy"
+  },
+  "p010": {
+   "dataset": "MuSiQue",
+   "key": "2hop__28203_55840|0",
+   "target_how": "rival"
+  },
+  "p011": {
+   "dataset": "2WikiMultihopQA",
+   "key": "2d6f4d5e0bb011ebab90acde48001122|1",
+   "target_how": "rival"
+  },
+  "p012": {
+   "dataset": "2WikiMultihopQA",
+   "key": "fe1327f00bdd11eba7f7acde48001122|1",
+   "target_how": "decoy"
+  },
+  "p013": {
+   "dataset": "MuSiQue",
+   "key": "2hop__109131_343058|0",
+   "target_how": "rival"
+  },
+  "p014": {
+   "dataset": "MuSiQue",
+   "key": "2hop__726892_131968|1",
+   "target_how": "decoy"
+  },
+  "p015": {
+   "dataset": "MuSiQue",
+   "key": "2hop__30384_30351|0",
+   "target_how": "decoy"
+  },
+  "p016": {
+   "dataset": "MuSiQue",
+   "key": "2hop__539184_119915|0",
+   "target_how": "decoy"
+  },
+  "p017": {
+   "dataset": "MuSiQue",
+   "key": "2hop__506035_325512|1",
+   "target_how": "decoy"
+  },
+  "p018": {
+   "dataset": "2WikiMultihopQA",
+   "key": "fc031d360baf11ebab90acde48001122|1",
+   "target_how": "decoy"
+  },
+  "p019": {
+   "dataset": "MuSiQue",
+   "key": "2hop__76402_653666|1",
+   "target_how": "rival"
+  },
+  "p020": {
+   "dataset": "2WikiMultihopQA",
+   "key": "8ee8259e0bdb11eba7f7acde48001122|0",
+   "target_how": "decoy"
+  },
+  "p021": {
+   "dataset": "2WikiMultihopQA",
+   "key": "b72174940bda11eba7f7acde48001122|1",
+   "target_how": "decoy"
+  },
+  "p022": {
+   "dataset": "MuSiQue",
+   "key": "2hop__42578_55840|1",
+   "target_how": "decoy"
+  },
+  "p023": {
+   "dataset": "MuSiQue",
+   "key": "2hop__42027_42004|0",
+   "target_how": "rival"
+  },
+  "p024": {
+   "dataset": "MuSiQue",
+   "key": "2hop__677929_696450|1",
+   "target_how": "decoy"
+  },
+  "p025": {
+   "dataset": "2WikiMultihopQA",
+   "key": "d81b6a400bdc11eba7f7acde48001122|0",
+   "target_how": "decoy"
+  },
+  "p026": {
+   "dataset": "2WikiMultihopQA",
+   "key": "e8b086280bdd11eba7f7acde48001122|1",
+   "target_how": "decoy"
+  },
+  "p027": {
+   "dataset": "2WikiMultihopQA",
+   "key": "ed236e980bae11ebab90acde48001122|1",
+   "target_how": "rival"
+  },
+  "p028": {
+   "dataset": "2WikiMultihopQA",
+   "key": "47ba10b20bde11eba7f7acde48001122|0",
+   "target_how": "decoy"
+  },
+  "p029": {
+   "dataset": "MuSiQue",
+   "key": "2hop__124592_402641|0",
+   "target_how": "decoy"
+  },
+  "p030": {
+   "dataset": "2WikiMultihopQA",
+   "key": "767efc000bde11eba7f7acde48001122|0",
+   "target_how": "decoy"
+  },
+  "p031": {
+   "dataset": "2WikiMultihopQA",
+   "key": "05155b180bde11eba7f7acde48001122|0",
+   "target_how": "decoy"
+  },
+  "p032": {
+   "dataset": "MuSiQue",
+   "key": "2hop__135653_669373|0",
+   "target_how": "decoy"
+  },
+  "p033": {
+   "dataset": "MuSiQue",
+   "key": "2hop__671664_646310|1",
+   "target_how": "decoy"
+  },
+  "p034": {
+   "dataset": "MuSiQue",
+   "key": "2hop__216535_370666|1",
+   "target_how": "decoy"
+  },
+  "p035": {
+   "dataset": "2WikiMultihopQA",
+   "key": "50bd90820bdc11eba7f7acde48001122|0",
+   "target_how": "decoy"
+  },
+  "p036": {
+   "dataset": "MuSiQue",
+   "key": "2hop__706637_93362|0",
+   "target_how": "decoy"
+  },
+  "p037": {
+   "dataset": "2WikiMultihopQA",
+   "key": "a2e665000bdc11eba7f7acde48001122|0",
+   "target_how": "decoy"
+  },
+  "p038": {
+   "dataset": "MuSiQue",
+   "key": "2hop__304852_758385|0",
+   "target_how": "decoy"
+  },
+  "p039": {
+   "dataset": "MuSiQue",
+   "key": "2hop__82858_654855|0",
+   "target_how": "decoy"
+  },
+  "p040": {
+   "dataset": "2WikiMultihopQA",
+   "key": "e700d8be0bdd11eba7f7acde48001122|0",
+   "target_how": "decoy"
+  },
+  "p041": {
+   "dataset": "2WikiMultihopQA",
+   "key": "26ca6fec0bb011ebab90acde48001122|0",
+   "target_how": "rival"
+  },
+  "p042": {
+   "dataset": "2WikiMultihopQA",
+   "key": "d528343e0bdd11eba7f7acde48001122|1",
+   "target_how": "decoy"
+  },
+  "p043": {
+   "dataset": "MuSiQue",
+   "key": "2hop__335418_279684|1",
+   "target_how": "decoy"
+  },
+  "p044": {
+   "dataset": "2WikiMultihopQA",
+   "key": "3a142e540baf11ebab90acde48001122|0",
+   "target_how": "rival"
+  },
+  "p045": {
+   "dataset": "MuSiQue",
+   "key": "2hop__765678_310556|1",
+   "target_how": "decoy"
+  },
+  "p046": {
+   "dataset": "MuSiQue",
+   "key": "2hop__497191_129669|0",
+   "target_how": "decoy"
+  },
+  "p047": {
+   "dataset": "MuSiQue",
+   "key": "2hop__84103_345851|1",
+   "target_how": "rival"
+  },
+  "p048": {
+   "dataset": "MuSiQue",
+   "key": "2hop__771727_93362|1",
+   "target_how": "decoy"
+  },
+  "p049": {
+   "dataset": "MuSiQue",
+   "key": "2hop__13592_85544|0",
+   "target_how": "decoy"
+  },
+  "p050": {
+   "dataset": "2WikiMultihopQA",
+   "key": "30001f5c0bde11eba7f7acde48001122|1",
+   "target_how": "decoy"
+  },
+  "p051": {
+   "dataset": "2WikiMultihopQA",
+   "key": "77f3d9300bb011ebab90acde48001122|1",
+   "target_how": "rival"
+  },
+  "p052": {
+   "dataset": "MuSiQue",
+   "key": "2hop__744055_408817|0",
+   "target_how": "decoy"
+  },
+  "p053": {
+   "dataset": "2WikiMultihopQA",
+   "key": "838081ac0bda11eba7f7acde48001122|0",
+   "target_how": "rival"
+  },
+  "p054": {
+   "dataset": "2WikiMultihopQA",
+   "key": "ba647f4e0bd911eba7f7acde48001122|0",
+   "target_how": "decoy"
+  },
+  "p055": {
+   "dataset": "2WikiMultihopQA",
+   "key": "aabf418e0baf11ebab90acde48001122|1",
+   "target_how": "decoy"
+  },
+  "p056": {
+   "dataset": "MuSiQue",
+   "key": "2hop__335899_124498|0",
+   "target_how": "decoy"
+  },
+  "p057": {
+   "dataset": "2WikiMultihopQA",
+   "key": "9639d1700bdc11eba7f7acde48001122|1",
+   "target_how": "decoy"
+  },
+  "p058": {
+   "dataset": "2WikiMultihopQA",
+   "key": "6593c9a60bda11eba7f7acde48001122|0",
+   "target_how": "decoy"
+  },
+  "p059": {
+   "dataset": "2WikiMultihopQA",
+   "key": "f25178180bdd11eba7f7acde48001122|0",
+   "target_how": "rival"
+  },
+  "p060": {
+   "dataset": "2WikiMultihopQA",
+   "key": "c76da93a0bda11eba7f7acde48001122|0",
+   "target_how": "decoy"
+  },
+  "p061": {
+   "dataset": "MuSiQue",
+   "key": "2hop__278022_71701|0",
+   "target_how": "decoy"
+  },
+  "p062": {
+   "dataset": "2WikiMultihopQA",
+   "key": "f7e2a6340bd911eba7f7acde48001122|1",
+   "target_how": "decoy"
+  },
+  "p063": {
+   "dataset": "MuSiQue",
+   "key": "2hop__107690_124896|0",
+   "target_how": "decoy"
+  },
+  "p064": {
+   "dataset": "MuSiQue",
+   "key": "2hop__628752_538661|0",
+   "target_how": "decoy"
+  },
+  "p065": {
+   "dataset": "2WikiMultihopQA",
+   "key": "0cd3bdea0bde11eba7f7acde48001122|0",
+   "target_how": "decoy"
+  },
+  "p066": {
+   "dataset": "MuSiQue",
+   "key": "2hop__354635_174222|1",
+   "target_how": "decoy"
+  },
+  "p067": {
+   "dataset": "2WikiMultihopQA",
+   "key": "3088aac60bb011ebab90acde48001122|0",
+   "target_how": "rival"
+  },
+  "p068": {
+   "dataset": "MuSiQue",
+   "key": "2hop__693444_220151|0",
+   "target_how": "decoy"
+  },
+  "p069": {
+   "dataset": "2WikiMultihopQA",
+   "key": "f9ac302a0bd911eba7f7acde48001122|1",
+   "target_how": "decoy"
+  },
+  "p070": {
+   "dataset": "2WikiMultihopQA",
+   "key": "7a21f2d20bb011ebab90acde48001122|1",
+   "target_how": "decoy"
+  },
+  "p071": {
+   "dataset": "2WikiMultihopQA",
+   "key": "62b11ff60bb011ebab90acde48001122|0",
+   "target_how": "rival"
+  },
+  "p072": {
+   "dataset": "MuSiQue",
+   "key": "2hop__84172_198548|1",
+   "target_how": "decoy"
+  },
+  "p073": {
+   "dataset": "MuSiQue",
+   "key": "2hop__159902_362941|0",
+   "target_how": "rival"
+  },
+  "p074": {
+   "dataset": "MuSiQue",
+   "key": "2hop__776377_857193|0",
+   "target_how": "decoy"
+  },
+  "p075": {
+   "dataset": "2WikiMultihopQA",
+   "key": "13f3480e0bdc11eba7f7acde48001122|0",
+   "target_how": "decoy"
+  },
+  "p076": {
+   "dataset": "MuSiQue",
+   "key": "2hop__142842_68489|0",
+   "target_how": "decoy"
+  },
+  "p077": {
+   "dataset": "2WikiMultihopQA",
+   "key": "52e764720bdd11eba7f7acde48001122|0",
+   "target_how": "decoy"
+  },
+  "p078": {
+   "dataset": "MuSiQue",
+   "key": "2hop__673655_316668|1",
+   "target_how": "decoy"
+  },
+  "p079": {
+   "dataset": "MuSiQue",
+   "key": "2hop__68590_27628|0",
+   "target_how": "decoy"
+  },
+  "p080": {
+   "dataset": "2WikiMultihopQA",
+   "key": "27b7759e0bdd11eba7f7acde48001122|1",
+   "target_how": "decoy"
+  },
+  "p081": {
+   "dataset": "2WikiMultihopQA",
+   "key": "db9e40de0baf11ebab90acde48001122|1",
+   "target_how": "decoy"
+  },
+  "p082": {
+   "dataset": "2WikiMultihopQA",
+   "key": "adf546880bdb11eba7f7acde48001122|0",
+   "target_how": "rival"
+  },
+  "p083": {
+   "dataset": "MuSiQue",
+   "key": "2hop__135651_669373|0",
+   "target_how": "decoy"
+  },
+  "p084": {
+   "dataset": "MuSiQue",
+   "key": "2hop__593688_292889|1",
+   "target_how": "rival"
+  },
+  "p085": {
+   "dataset": "2WikiMultihopQA",
+   "key": "b5ccd3ba0bdd11eba7f7acde48001122|0",
+   "target_how": "rival"
+  },
+  "p086": {
+   "dataset": "2WikiMultihopQA",
+   "key": "674a7b8a0bdc11eba7f7acde48001122|1",
+   "target_how": "decoy"
+  },
+  "p087": {
+   "dataset": "2WikiMultihopQA",
+   "key": "bd28d8c60baf11ebab90acde48001122|0",
+   "target_how": "rival"
+  },
+  "p088": {
+   "dataset": "2WikiMultihopQA",
+   "key": "07630b680bde11eba7f7acde48001122|0",
+   "target_how": "rival"
+  },
+  "p089": {
+   "dataset": "MuSiQue",
+   "key": "2hop__29368_29376|0",
+   "target_how": "rival"
+  },
+  "p090": {
+   "dataset": "MuSiQue",
+   "key": "2hop__702496_430061|0",
+   "target_how": "decoy"
+  },
+  "p091": {
+   "dataset": "2WikiMultihopQA",
+   "key": "adf546880bdb11eba7f7acde48001122|1",
+   "target_how": "rival"
+  },
+  "p092": {
+   "dataset": "MuSiQue",
+   "key": "2hop__742831_156034|0",
+   "target_how": "decoy"
+  },
+  "p093": {
+   "dataset": "MuSiQue",
+   "key": "2hop__477492_240386|1",
+   "target_how": "decoy"
+  },
+  "p094": {
+   "dataset": "2WikiMultihopQA",
+   "key": "74b134420bd911eba7f7acde48001122|0",
+   "target_how": "decoy"
+  },
+  "p095": {
+   "dataset": "2WikiMultihopQA",
+   "key": "c31b2d920bdc11eba7f7acde48001122|0",
+   "target_how": "decoy"
+  },
+  "p096": {
+   "dataset": "MuSiQue",
+   "key": "2hop__809785_606637|0",
+   "target_how": "decoy"
+  },
+  "p097": {
+   "dataset": "MuSiQue",
+   "key": "2hop__656411_345851|0",
+   "target_how": "decoy"
+  },
+  "p098": {
+   "dataset": "2WikiMultihopQA",
+   "key": "f8569b9c0bda11eba7f7acde48001122|0",
+   "target_how": "decoy"
+  },
+  "p099": {
+   "dataset": "MuSiQue",
+   "key": "2hop__631024_18974|0",
+   "target_how": "decoy"
+  },
+  "p100": {
+   "dataset": "MuSiQue",
+   "key": "2hop__32254_84601|0",
+   "target_how": "decoy"
+  }
+ }
+}
