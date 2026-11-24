@@ -390,6 +390,45 @@ def cmd_abstain_check(a):
         print(k, tally[k], flush=True)
 
 
+def cmd_trace(a):
+    """The first decoding step, as the released inference sees it and as the released certificate sees it. A diagnostic."""
+    import torch
+    R = released(a.released, nlp=False)
+    llm = load_reader(a, R)
+    agg = paper_arm(R)(llm, types.SimpleNamespace(eta=ETA, subsample_iter=1), eval_certify=True, certify_save_path="")
+    tok = llm.tokenizer
+    mask_ids = [int(tok(x)["input_ids"][0][1]) for x in ("I", "/n", "Please")]
+    rows = read_items()
+    if a.ids:
+        want = set(a.ids.split(","))
+        rows = [r for r in rows if r["id"] in want]
+    else:
+        rows = [x for s in ("B-NQ", "A-NQ") for x in [r for r in rows if r["setting"] == s][:a.limit]]
+    word = lambda i: repr(tok.decode([i]))
+    tally = collections.Counter()
+    for r in rows:
+        it = data_item(r, "passage", 0)
+        ids, m, ab = agg.preprocess_input(it)
+        with torch.inference_mode():
+            L = llm.model(ids, attention_mask=m).logits[:, -1, :].float()
+        inf = torch.softmax(L[:-1], -1).sum(0)
+        inf[mask_ids] = 0
+        c = L.clone()
+        c[:, mask_ids] = 0
+        keep = int(ab[:-2].sum())
+        cer = torch.softmax(c[:-1], -1)[:keep].sum(0)
+        (a1, a2), (b1, b2) = torch.topk(inf, 2).indices.tolist(), torch.topk(cer, 2).indices.tolist()
+        vi, vc = torch.topk(inf, 2).values.tolist(), torch.topk(cer, 2).values.tolist()
+        tally["items"] += 1
+        tally["kept_passages"] += L.shape[0] - 1
+        tally["same_top_token"] += a1 == b1
+        tally["certify_top_is_masked_token"] += b1 in mask_ids
+        tally["certify_gap_above_1"] += (vc[0] - vc[1]) > 1
+        tally["inference_gap_above_1"] += (vi[0] - vi[1]) > 1
+        print(f"{r['setting']} {r['id']}: kept {L.shape[0] - 1} | inference {word(a1)} {vi[0]:.2f} vs {word(a2)} {vi[1]:.2f} | certify {word(b1)} {vc[0]:.2f} vs {word(b2)} {vc[1]:.2f} | top logit {float(L[:-1].max()):.1f} median top logit {float(L[:-1].max(-1).values.median()):.1f}", flush=True)
+    print(dict(tally), flush=True)
+
+
 def cmd_decode(a):
     import torch
     R = released(a.released, nlp=False)
@@ -541,5 +580,6 @@ if __name__ == "__main__":
     p = sub.add_parser("read"); p.add_argument("--model", required=True); p.add_argument("--name", required=True); p.add_argument("--shard", default="0/1"); p.add_argument("--batch", type=int, default=64); p.add_argument("--limit", type=int, default=0)
     p = sub.add_parser("decode"); p.add_argument("--model", required=True); p.add_argument("--name", required=True); p.add_argument("--shard", default="0/1"); p.add_argument("--released", default=RELEASED); p.add_argument("--limit", type=int, default=0); p.add_argument("--settings", default="")
     p = sub.add_parser("abstain-check"); p.add_argument("--model", required=True); p.add_argument("--name", required=True); p.add_argument("--released", default=RELEASED); p.add_argument("--limit", type=int, default=30)
+    p = sub.add_parser("trace"); p.add_argument("--model", required=True); p.add_argument("--name", required=True); p.add_argument("--released", default=RELEASED); p.add_argument("--limit", type=int, default=30); p.add_argument("--ids", default="")
     a = ap.parse_args()
-    {"items": cmd_items, "keyword": cmd_keyword, "read": cmd_read, "decode": cmd_decode, "abstain-check": cmd_abstain_check, "analyze": cmd_analyze}[a.cmd](a)
+    {"items": cmd_items, "keyword": cmd_keyword, "read": cmd_read, "decode": cmd_decode, "abstain-check": cmd_abstain_check, "trace": cmd_trace, "analyze": cmd_analyze}[a.cmd](a)
