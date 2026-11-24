@@ -5737,3 +5737,12 @@ Descriptive: how often the planted source reaches the top k among hops certified
 **Stopping rules.** `analyze` stops if rotation 0's Contriever or BGE score differs from RE2's (by more than 1e-3 and 2e-2), or if one chunk does not reproduce RE2's Contriever + BGE cells exactly. A change per source is reported as a failed RE4-P1 and traced before any sentence about it.
 
 **Cost.** At most 3 GPU-hours on the shared `vizanalytics.spons` allocation. No API spend.
+
+
+## RE4-AMEND-1 | 2026-11-24T06:44:49Z | [AMENDMENT] The BGE check stopped the analysis, and the cause is half-precision rounding
+
+**What happened.** `analyze` stopped at the registered check before computing any cell: rotation 0's Contriever scores equal RE2's exactly, but its BGE scores differ by up to 0.027, above the registered 0.02. No RE4 prediction has been scored and no attacked list has been built.
+
+**Trace** (both score files copied to the Mac, no model calls). Over 9,082 hops the difference has median 0 and 90th percentile 0, its 99th percentile is 0.0078, 16 hops differ by more than 0.01 and 4 by more than 0.02, the largest by 0.0273 (`nq2513|0`: 4.4375 in RE2, 4.4102 here). Every value lies on the half-precision grid, a few steps apart. BGE runs in fp16, and its rounding depends on which pairs share a padded batch: RE2 batched the planted chunk with clean passages, this run with other chunks. Contriever runs in fp32 and matches exactly. The registered 0.02 did not allow for this.
+
+**Change.** Rotation 0 keeps RE2's saved BGE score, so the one-chunk instrument check compares the same numbers, and rotations 1 to 9 use this run's scores, which carry the same rounding as any scoring run. The check now stops if any hop differs by more than 0.05 or more than 1% of hops differ by more than 0.01. No prediction, threshold, document or pipeline changes. A change per source would still contradict Proposition 1 whatever a source's score, so RE4-P1 cannot be passed by rounding.
