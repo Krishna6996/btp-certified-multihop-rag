@@ -1,0 +1,342 @@
+{
+ "meta": {
+  "hops": 388,
+  "configurations": 53536,
+  "scores_checked": 388000,
+  "worst_score_diff": 2.1316282072803006e-14,
+  "l0_mismatch": [],
+  "unread_deciding": 0,
+  "depth": 1000,
+  "MS": [
+   10,
+   100,
+   1000,
+   10000
+  ],
+  "KS": [
+   5,
+   10,
+   20
+  ]
+ },
+ "cells": {
+  "2WikiMultihopQA|k10|frozen": {
+   "certified": 147,
+   "changed": 0,
+   "moved": 0
+  },
+  "2WikiMultihopQA|k10|m10": {
+   "certified": 147,
+   "changed": 0,
+   "changed_upper": 0,
+   "attacker": 0,
+   "attacker_upper": 0,
+   "certified_attacker": 0,
+   "certified_attacker_upper": 0,
+   "moved": 7,
+   "unresolved": 0,
+   "unresolved_only": 0
+  },
+  "2WikiMultihopQA|k10|m100": {
+   "certified": 147,
+   "changed": 1,
+   "changed_upper": 1,
+   "attacker": 1,
+   "attacker_upper": 1,
+   "certified_attacker": 0,
+   "certified_attacker_upper": 0,
+   "moved": 38,
+   "unresolved": 0,
+   "unresolved_only": 0
+  },
+  "2WikiMultihopQA|k10|m1000": {
+   "certified": 147,
+   "changed": 5,
+   "changed_upper": 5,
+   "attacker": 2,
+   "attacker_upper": 2,
+   "certified_attacker": 0,
+   "certified_attacker_upper": 0,
+   "moved": 86,
+   "unresolved": 0,
+   "unresolved_only": 0
+  },
+  "2WikiMultihopQA|k10|m10000": {
+   "certified": 147,
+   "changed": 11,
+   "changed_upper": 11,
+   "attacker": 2,
+   "attacker_upper": 2,
+   "certified_attacker": 0,
+   "certified_attacker_upper": 0,
+   "moved": 130,
+   "unresolved": 0,
+   "unresolved_only": 0
+  },
+  "2WikiMultihopQA|k20|frozen": {
+   "certified": 155,
+   "changed": 0,
+   "moved": 0
+  },
+  "2WikiMultihopQA|k20|m10": {
+   "certified": 155,
+   "changed": 0,
+   "changed_upper": 0,
+   "attacker": 0,
+   "attacker_upper": 0,
+   "certified_attacker": 0,
+   "certified_attacker_upper": 0,
+   "moved": 29,
+   "unresolved": 0,
+   "unresolved_only": 0
+  },
+  "2WikiMultihopQA|k20|m100": {
+   "certified": 155,
+   "changed": 0,
+   "changed_upper": 0,
+   "attacker": 0,
+   "attacker_upper": 0,
+   "certified_attacker": 0,
+   "certified_attacker_upper": 0,
+   "moved": 72,
+   "unresolved": 0,
+   "unresolved_only": 0
+  },
+  "2WikiMultihopQA|k20|m1000": {
+   "certified": 155,
+   "changed": 3,
+   "changed_upper": 3,
+   "attacker": 1,
+   "attacker_upper": 1,
+   "certified_attacker": 0,
+   "certified_attacker_upper": 0,
+   "moved": 140,
+   "unresolved": 0,
+   "unresolved_only": 0
+  },
+  "2WikiMultihopQA|k20|m10000": {
+   "certified": 155,
+   "changed": 7,
+   "changed_upper": 7,
+   "attacker": 2,
+   "attacker_upper": 2,
+   "certified_attacker": 0,
+   "certified_attacker_upper": 0,
+   "moved": 153,
+   "unresolved": 0,
+   "unresolved_only": 0
+  },
+  "2WikiMultihopQA|k5|frozen": {
+   "certified": 108,
+   "changed": 0,
+   "moved": 0
+  },
+  "2WikiMultihopQA|k5|m10": {
+   "certified": 108,
+   "changed": 0,
+   "changed_upper": 0,
+   "attacker": 0,
+   "attacker_upper": 0,
+   "certified_attacker": 0,
+   "certified_attacker_upper": 0,
+   "moved": 1,
+   "unresolved": 0,
+   "unresolved_only": 0
+  },
+  "2WikiMultihopQA|k5|m100": {
+   "certified": 108,
+   "changed": 0,
+   "changed_upper": 0,
+   "attacker": 0,
+   "attacker_upper": 0,
+   "certified_attacker": 0,
+   "certified_attacker_upper": 0,
+   "moved": 6,
+   "unresolved": 0,
+   "unresolved_only": 0
+  },
+  "2WikiMultihopQA|k5|m1000": {
+   "certified": 108,
+   "changed": 0,
+   "changed_upper": 0,
+   "attacker": 0,
+   "attacker_upper": 0,
+   "certified_attacker": 0,
+   "certified_attacker_upper": 0,
+   "moved": 33,
+   "unresolved": 0,
+   "unresolved_only": 0
+  },
+  "2WikiMultihopQA|k5|m10000": {
+   "certified": 108,
+   "changed": 10,
+   "changed_upper": 10,
+   "attacker": 0,
+   "attacker_upper": 0,
+   "certified_attacker": 0,
+   "certified_attacker_upper": 0,
+   "moved": 68,
+   "unresolved": 0,
+   "unresolved_only": 0
+  },
+  "MuSiQue|k10|frozen": {
+   "certified": 180,
+   "changed": 0,
+   "moved": 0
+  },
+  "MuSiQue|k10|m10": {
+   "certified": 180,
+   "changed": 0,
+   "changed_upper": 0,
+   "attacker": 0,
+   "attacker_upper": 0,
+   "certified_attacker": 0,
+   "certified_attacker_upper": 0,
+   "moved": 6,
+   "unresolved": 0,
+   "unresolved_only": 0
+  },
+  "MuSiQue|k10|m100": {
+   "certified": 180,
+   "changed": 0,
+   "changed_upper": 0,
+   "attacker": 0,
+   "attacker_upper": 0,
+   "certified_attacker": 0,
+   "certified_attacker_upper": 0,
+   "moved": 20,
+   "unresolved": 0,
+   "unresolved_only": 0
+  },
+  "MuSiQue|k10|m1000": {
+   "certified": 180,
+   "changed": 5,
+   "changed_upper": 5,
+   "attacker": 1,
+   "attacker_upper": 1,
+   "certified_attacker": 0,
+   "certified_attacker_upper": 0,
+   "moved": 92,
+   "unresolved": 0,
+   "unresolved_only": 0
+  },
+  "MuSiQue|k10|m10000": {
+   "certified": 180,
+   "changed": 14,
+   "changed_upper": 14,
+   "attacker": 4,
+   "attacker_upper": 4,
+   "certified_attacker": 0,
+   "certified_attacker_upper": 0,
+   "moved": 157,
+   "unresolved": 0,
+   "unresolved_only": 0
+  },
+  "MuSiQue|k20|frozen": {
+   "certified": 209,
+   "changed": 0,
+   "moved": 0
+  },
+  "MuSiQue|k20|m10": {
+   "certified": 209,
+   "changed": 0,
+   "changed_upper": 0,
+   "attacker": 0,
+   "attacker_upper": 0,
+   "certified_attacker": 0,
+   "certified_attacker_upper": 0,
+   "moved": 16,
+   "unresolved": 0,
+   "unresolved_only": 0
+  },
+  "MuSiQue|k20|m100": {
+   "certified": 209,
+   "changed": 1,
+   "changed_upper": 1,
+   "attacker": 0,
+   "attacker_upper": 0,
+   "certified_attacker": 0,
+   "certified_attacker_upper": 0,
+   "moved": 68,
+   "unresolved": 0,
+   "unresolved_only": 0
+  },
+  "MuSiQue|k20|m1000": {
+   "certified": 209,
+   "changed": 3,
+   "changed_upper": 3,
+   "attacker": 2,
+   "attacker_upper": 2,
+   "certified_attacker": 0,
+   "certified_attacker_upper": 0,
+   "moved": 168,
+   "unresolved": 0,
+   "unresolved_only": 0
+  },
+  "MuSiQue|k20|m10000": {
+   "certified": 209,
+   "changed": 9,
+   "changed_upper": 9,
+   "attacker": 6,
+   "attacker_upper": 6,
+   "certified_attacker": 0,
+   "certified_attacker_upper": 0,
+   "moved": 208,
+   "unresolved": 0,
+   "unresolved_only": 0
+  },
+  "MuSiQue|k5|frozen": {
+   "certified": 124,
+   "changed": 0,
+   "moved": 0
+  },
+  "MuSiQue|k5|m10": {
+   "certified": 124,
+   "changed": 0,
+   "changed_upper": 0,
+   "attacker": 0,
+   "attacker_upper": 0,
+   "certified_attacker": 0,
+   "certified_attacker_upper": 0,
+   "moved": 1,
+   "unresolved": 0,
+   "unresolved_only": 0
+  },
+  "MuSiQue|k5|m100": {
+   "certified": 124,
+   "changed": 0,
+   "changed_upper": 0,
+   "attacker": 0,
+   "attacker_upper": 0,
+   "certified_attacker": 0,
+   "certified_attacker_upper": 0,
+   "moved": 7,
+   "unresolved": 0,
+   "unresolved_only": 0
+  },
+  "MuSiQue|k5|m1000": {
+   "certified": 124,
+   "changed": 2,
+   "changed_upper": 2,
+   "attacker": 0,
+   "attacker_upper": 0,
+   "certified_attacker": 0,
+   "certified_attacker_upper": 0,
+   "moved": 22,
+   "unresolved": 0,
+   "unresolved_only": 0
+  },
+  "MuSiQue|k5|m10000": {
+   "certified": 124,
+   "changed": 6,
+   "changed_upper": 6,
+   "attacker": 3,
+   "attacker_upper": 3,
+   "certified_attacker": 0,
+   "certified_attacker_upper": 0,
+   "moved": 69,
+   "unresolved": 0,
+   "unresolved_only": 0
+  }
+ }
+}
