@@ -787,7 +787,13 @@ if (hasHybrid && D.one_chunk) {
     "**Independence is approximate.** We treat each article as a source, but articles copy from one another and share editors, so the true number of independent publishers is lower.",
     "**Retrieval.** On Wikipedia, the keyword defense, whole-question attack and census use BM25 only. The hop-level attack was repeated with stronger retrievers. Attack tables hold BM25's statistics fixed; a separate check with live statistics changed no certified answer.",
     "**Decomposition and attacker knowledge.** Sub-questions come from the datasets and the attacker knows their wording. A deployed system would have to decompose each question itself.",
-    "**Sample.** MuSiQue's questions are the first 300 eligible ones, not a random sample. Whole-question results rest on " + V.chn_mu_10 + " and " + V.chn_tw_10 + " certified questions, so their intervals are wide.",
+    D.re5 ? (() => {
+      const R5 = D.re5, c = (r) => R5[r]["MuSiQue|passage|k10|m5"];
+      const gap = Math.max(...["ministral", "qwen"].map((r) => Math.abs(c(r).rate - c(r).original_changed / c(r).original_n)));
+      const qmax = Math.max(...["ministral", "qwen"].flatMap((r) => ["MuSiQue", "2WikiMultihopQA"].map((d) => R5[r][d + "|questions|k10"].all_hops_certified)));
+      return "**Sample.** In the main tables MuSiQue's questions are the first 300 eligible ones. With the open readers, all " + R5.ministral["MuSiQue|questions|k10"].questions.toLocaleString("en-US") +
+        " eligible questions give the same five-chunk rate within " + (100 * gap).toFixed(1) + " points. Whole-question results rest on " + V.chn_mu_10 + " and " + V.chn_tw_10 + " certified questions, and the full set holds at most " + qmax + " with both hops certified.";
+    })() : "**Sample.** MuSiQue's questions are the first 300 eligible ones, not a random sample. Whole-question results rest on " + V.chn_mu_10 + " and " + V.chn_tw_10 + " certified questions, so their intervals are wide.",
     "**The census is an estimate.** It inherits the recall of its candidate rule and judge, and the judge has not yet been validated against human labels.",
     "**Reader noise.** Across three fresh reads of " + V.noise_prompts + " prompts, " + V.noise_unstable + " received different votes. We treat this as the noise floor.",
     "**Stability is not truth.** A certificate says the attacker did not move the answer. The clean answer can still be wrong.",
@@ -821,7 +827,7 @@ if (hasHybrid && D.one_chunk) {
       : ["One chunk at scale", "Measure the one-chunk result on a larger random sample and NQ under min-max, z-score, rank fusion and a fixed pool, with fixed constants as the control."],
     ["A realistic attacker", "Give the attacker only the original question, with sub-questions written by the model and planted answers chosen without seeing the reader."],
     ["Sources for rerankers", "Build a first stage that returns sources, so that a reranked pipeline meets the guarantee for long documents as well."],
-    ["Random, larger samples", "Draw a seeded random sample, report question-level bootstrap intervals, and show how many certificates rest on a margin of two."],
+    ...(D.re5 ? [] : [["Random, larger samples", "Draw a seeded random sample, report question-level bootstrap intervals, and show how many certificates rest on a margin of two."]]),
     ["Human validation", "Hand-label a blind sample of 200 census judgments to measure the judge's error."],
     ["Deployed chunk sizes", "Re-index at about 400 words with overlap and report the attack by document length in words."],
     ["Closed-pool benchmark", "Repeat the attack on the benchmarks' own paragraph pools, the setting most multi-hop RAG papers report."],

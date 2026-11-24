@@ -279,7 +279,7 @@ if __name__ == "__main__":
             "charts": charts(), "ex": examples(), "levels": J("results/h2/n4_levels.json"), "b2": J("results/h2/b2_open_readers.json"),
             "refs": list({r["url"]: r for r in J("docs/paper/references_main.json") + J("slides/endterm/refs_extra.json")}.values()), "b1d": J("results/h2/b1d_k5.json"), "b1c": J("results/h2/b1c_hybrid.json"), "trace": J("results/h2/b1c_trace.json"),
             "frontier": J("results/h2/n1_frontier.json"), "g1": J("results/h2/g1_stage1.json"),
-            "b1e": J("results/h2/b1e_fusion.json"), "b1g": J("results/h2/b1g_live_stats.json"), "one_chunk": one_chunk(), "re1": J("results/h2/re1_released.json"), "re2": re2()}
+            "b1e": J("results/h2/b1e_fusion.json"), "b1g": J("results/h2/b1g_live_stats.json"), "one_chunk": one_chunk(), "re1": J("results/h2/re1_released.json"), "re2": re2(), "re5": J("results/h2/re5_sample_attack.json")}
     json.dump(data, open("slides/endterm/data.json", "w"), indent=1, ensure_ascii=False)
     print("values", len(data["V"]), "| tables", {k: len(v["rows"]) for k, v in data["tables"].items()})
     e = data["ex"]["hop"]
