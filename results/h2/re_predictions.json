@@ -158,5 +158,13 @@
  "RR-P2": {
   "status": "held",
   "detail": "concatenated vs plurality accuracy: ministral MuSiQue 49.3% vs 38.9%, ministral 2WikiMultihopQA 50.4% vs 38.0%, ministral NQ 37.4% vs 27.3%, qwen MuSiQue 45.6% vs 38.8%, qwen 2WikiMultihopQA 46.1% vs 38.6%, qwen NQ 36.0% vs 29.2%"
+ },
+ "DV-P1": {
+  "status": "failed",
+  "detail": "certified per page vs per domain: ministral B-NQ 55 vs 55, ministral B-RQA 55 vs 56, qwen B-NQ 55 vs 53, qwen B-RQA 56 vs 56"
+ },
+ "DV-P2": {
+  "status": "failed",
+  "detail": "NQ, certified per page vs per domain: ministral 55 vs 55, qwen 55 vs 53"
  }
 }

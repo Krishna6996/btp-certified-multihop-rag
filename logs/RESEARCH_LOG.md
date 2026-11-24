@@ -6044,3 +6044,22 @@ The asymmetry moves certified counts by at most 10 hops (4%) and the attack rate
 - DV-P2: On NQ, counting one vote per domain at least halves the questions certified per page, for each reader.
 
 **Cost.** Under 0.5 GPU-hours on `vizanalytics.spons`; no API spend.
+
+## DV-RESULT | 2026-11-24T11:52:17Z | [RESULT] One vote per web domain costs almost nothing on RobustRAG's search results
+
+**Result** (`results/h2/domain_votes.json`; jobs 199405 and 199406, 0.06 GPU-hours; 261 prompts read by both readers into `runs/dv`; no view has an unread passage). Questions certified for the correct answer at k = 10, f = 1, of 100:
+
+| Reader | File | Per passage | Per page | Per domain | Per domain, Wikipedia pages separate |
+|---|---|---|---|---|---|
+| Ministral | NQ | 55 | 55 | 55 | 54 |
+| Ministral | RealTime QA | 55 | 55 | 56 | 56 |
+| Qwen | NQ | 55 | 55 | 53 | 53 |
+| Qwen | RealTime QA | 56 | 56 | 56 | 56 |
+
+The views do differ: per domain replaces 172 passages on 88 NQ questions and 85 on 54 RealTime QA questions (the most repeated domains are wikipedia.org, youtube.com, quora.com and imdb.com on NQ, and cnn.com, cbsnews.com, apnews.com and youtube.com on RealTime QA), and the passages from new domains support the same answer about as often.
+
+**Predictions.** DV-P1 FAILED: per domain certifies fewer questions than per page in only one of four cells (Qwen on NQ, 53 against 55); it is equal in two and one higher in one. DV-P2 FAILED: on NQ per domain certifies 55 and 53 against 55 and 55, far from halving. I expected Wikipedia's repeated pages to carry the NQ answers; the scorer for these two rules was written after the result, from the logged rules.
+
+**Reading.** On web search results, a unit an attacker would have to own (a registrable domain) costs almost no certified coverage at this depth, unlike articles of one encyclopedia, where counting sources lowers coverage (Section 6). The cost depends on the corpus. The question set is small (100 per file), so a change of one or two questions is within noise.
+
+**Correction.** RE2S-NOTE says the trace job used "under a minute" of GPU allocation; the scheduler records 10 min 51 s (0.18 GPU-hours).

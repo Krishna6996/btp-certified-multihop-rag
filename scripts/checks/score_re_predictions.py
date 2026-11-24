@@ -237,6 +237,19 @@ def rr(R):
     return out
 
 
+def dv(R):
+    """DV-PREREG. Written after the DV result existed (the pass rules are the logged ones, applied mechanically)."""
+    out, files = {}, ("B-NQ", "B-RQA")
+    c = lambda r, f, u: (R[f"{r}|{f}"][u]["certified"], R[f"{r}|{f}"][u]["n"], R[f"{r}|{f}"][u]["unread"])
+    if any(c(r, f, u)[2] for r in READERS for f in files for u in ("page", "domain")):
+        return {"DV-P1": ("pending", "unread passages"), "DV-P2": ("pending", "unread passages")}
+    out["DV-P1"] = ("held" if all(c(r, f, "domain")[0] < c(r, f, "page")[0] for r in READERS for f in files) else "failed",
+                    "certified per page vs per domain: " + ", ".join(f"{r} {f} {c(r, f, 'page')[0]} vs {c(r, f, 'domain')[0]}" for r in READERS for f in files))
+    out["DV-P2"] = ("held" if all(c(r, "B-NQ", "domain")[0] <= c(r, "B-NQ", "page")[0] / 2 for r in READERS) else "failed",
+                    "NQ, certified per page vs per domain: " + ", ".join(f"{r} {c(r, 'B-NQ', 'page')[0]} vs {c(r, 'B-NQ', 'domain')[0]}" for r in READERS))
+    return out
+
+
 def re2e(R):
     """RE2E-PREREG. Written before any engine result existed."""
     out = {}
@@ -279,7 +292,7 @@ if __name__ == "__main__":
     df = load("b1f_closed_pool.json")
     if df:
         res.update(b1f(df))
-    for name, fn in (("re6_chunk_size.json", re6), ("rr_reader_checks.json", rr), ("re2_engines.json", re2e)):
+    for name, fn in (("re6_chunk_size.json", re6), ("rr_reader_checks.json", rr), ("re2_engines.json", re2e), ("domain_votes.json", dv)):
         x = load(name)
         if x:
             res.update(fn(x))
