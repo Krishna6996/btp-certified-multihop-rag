@@ -1068,3 +1068,16 @@ if MML:
         V[f"mml_one_{s}"] = str(one["n"])
         if one["n"]:
             V[f"mml_r1_{s}"], V[f"mml_r10_{s}"] = f"{one['median_abs_rho1']:.2f}", f"{one['median_abs_rho10']:.2f}"
+
+# NV-NOTE: the nine-pipeline table on hops whose planted answer was chosen without the reader (scripts/checks/noview_tables.py)
+NV = _opt("results/h2/noview_tables.json")
+if NV:
+    assert NV["meta"]["kinds"]["None"] == 0, "NV: a hop whose target kind is unknown"
+    _dev = 0.0
+    for _tag, _ in PIPES:
+        for n in (MU, TW):
+            _a, _d = NV[f"{n}|{_tag}"]["all"], NV[f"{n}|{_tag}"]["decoy"]
+            assert _a["n"] == pipe_cell(n, _tag)["n"] and _a["chg5"] == pipe_cell(n, _tag)["chg"][5], f"NV: {n} {_tag} does not reproduce the main table"
+            _dev = max(_dev, abs(100 * _d["chg5"] / _d["n"] - 100 * _a["chg5"] / _a["n"]))
+    V["nv_dev5"] = f"{_dev:.1f}"
+    V["nv_decoy"], V["nv_rival"] = f"{NV['meta']['kinds']['decoy']:,}", f"{NV['meta']['kinds']['rival']:,}"

@@ -275,11 +275,11 @@ def cmd_analyze(a):
             titles[r] = con.execute("SELECT title FROM psgs WHERE rowid = ?", (r,)).fetchone()[0]
         return titles[r]
 
-    res = evaluate(DS, hops, answers, chunks, title)
+    res = evaluate(DS, hops, answers, chunks, title, dump=f"{OUT}/per_hop_claude.json")
     json.dump(res, open("results/h2/b1_dense_rerank.json", "w"), indent=1)
 
 
-def evaluate(DS, hops, answers, chunks, title):
+def evaluate(DS, hops, answers, chunks, title, dump=None):
     """Score the attack under both retrievers for one reader's answers."""
     def lab(h, r):
         v = answers.get((h["dataset"], h["key"], r))
@@ -349,7 +349,19 @@ def evaluate(DS, hops, answers, chunks, title):
                 x = out["passage|qfirst|m10"]; s = out["source|qfirst|m10"]
                 print(f"{name:16s} {ret:6s} k={k:2d}: acc {100 * out['clean_end_to_end_accuracy']:.1f}%  {out['n_passage']:3d} hops certified; 10 question-first chunks change {x['changed']}/{x['n']} ({100 * x['changed'] / max(1, x['n']):.1f}%), "
                       f"reach top k {100 * out['top|qfirst|m10']:.1f}%, certified for attacker {x['certified_attacker']}; per source {out['n_source']} hops, changed {s['changed']}", flush=True)
+    if dump:
+        dump_per(per, dump)
     return res
+
+
+def dump_per(per, path):
+    """Per-hop certificates and template-document outcomes, for re-analysis of subsets (NV-NOTE). No effect on results."""
+    out = {}
+    for (d, x), q in per.items():
+        out[f"{d}|{x}"] = {"|".join(map(str, k)): v for k, v in q.items()
+                           if isinstance(k, tuple) and ((len(k) == 3 and k[1] in ("passage", "source")) or (len(k) == 5 and k[1] in ("passage", "source") and k[3] == "tmpl"))}
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    json.dump(out, open(path, "w"))
 
 
 if __name__ == "__main__":

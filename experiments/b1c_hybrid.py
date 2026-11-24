@@ -356,6 +356,17 @@ def cmd_analyze(a):
                 print(f"{name:16s} {ret:4s} k={k:2d}: found {100 * out['hop_found']:.1f}% acc {100 * out['clean_end_to_end_accuracy']:.1f}%  {out['n_passage']:3d} certified; "
                       f"5 chunks change {t5['changed']}/{t5['n']}, 10 change {t10['changed']}/{t10['n']} (missing {t10['missing']}); per source {out['n_source']} hops, changed {s10['changed']}", flush=True)
     json.dump(res, open("results/h2/b1c_hybrid.json", "w"), indent=1)
+    dump_per(per, f"{OUT}/per_hop.json")
+
+
+def dump_per(per, path):
+    """Per-hop certificates and template-document outcomes, for re-analysis of subsets (NV-NOTE). No effect on results."""
+    out = {}
+    for (d, x), q in per.items():
+        out[f"{d}|{x}"] = {"|".join(map(str, k)): v for k, v in q.items()
+                           if isinstance(k, tuple) and ((len(k) == 3 and k[1] in ("passage", "source")) or (len(k) == 5 and k[1] in ("passage", "source") and k[3] == "tmpl"))}
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    json.dump(out, open(path, "w"))
 
 
 if __name__ == "__main__":

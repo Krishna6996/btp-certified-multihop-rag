@@ -365,6 +365,23 @@ def tab_nearcopy():
     return table("rrrrrrr", head, rows)
 
 
+def tab_noview():
+    """NV-NOTE: the main table's attack columns on all certified hops and on those whose planted answer was chosen without the reader."""
+    R = PV.NV
+    if not R:
+        return "% NV has not run\n"
+    rows, mids = [], []
+    for i, n in enumerate((MU, TW)):
+        if i:
+            mids.append(len(rows))
+        for tag, name in PV.PIPES:
+            a, d = R[f"{n}|{tag}"]["all"], R[f"{n}|{tag}"]["decoy"]
+            rows.append([LAB[n], name, a["n"], pc(a["chg5"] / a["n"]), d["n"]] + [pc(d[f"chg{m}"] / d["n"]) for m in (1, 5, 10)] + [pc(d["cert10"] / d["n"])])
+    head = [["", "", "\\multicolumn{2}{c}{All certified hops}", "\\multicolumn{5}{c}{Planted answer chosen without the reader}"],
+            ["Dataset", "Pipeline", "$n$", "5 chunks", "$n$", "1 chunk", "5 chunks", "10 chunks", "Certified, 10"]]
+    return table("llrrrrrrr", head, rows, midrules=mids)
+
+
 def tab_pipelines():
     """Nine retrieval pipelines at k = 10: one planted template document against passage votes and against one vote per source."""
     rows, mids = [], []
@@ -570,7 +587,7 @@ def all_tables():
     return {"tab_attack": tab_attack(), "tab_attack_qfirst": tab_attack_qfirst(), "tab_keyword": tab_keyword(), "tab_chain": tab_chain(), "tab_defenses": tab_defenses(),
             "tab_census": tab_census(), "tab_sources": tab_sources(), "tab_c4": tab_c4(), "tab_budgets": tab_budgets(),
             "tab_denominators": tab_denominators(), "tab_predictions_old": tab_predictions_old(), "tab_predictions_new": tab_predictions_new(), "tab_predictions_new2": tab_predictions_new(2), "tab_predictions_new3": tab_predictions_new(3), "tab_realistic": tab_realistic(), "tab_closed": tab_closed(), "tab_readers": tab_readers(),
-            "tab_pipelines": tab_pipelines(), "tab_frontier": tab_frontier(), "tab_frontier_full": tab_frontier((10, 20), minmax=True), "tab_overview": tab_overview(), "tab_symmetric": tab_symmetric(), "tab_fixedpools": tab_fixedpools(), "tab_domains": tab_domains(), "tab_kw2": tab_kw2(), "tab_re6": tab_re6(), "tab_engines": tab_engines(), "tab_livestats": tab_livestats(), "tab_nearcopy": tab_nearcopy(),
+            "tab_pipelines": tab_pipelines(), "tab_frontier": tab_frontier(), "tab_frontier_full": tab_frontier((10, 20), minmax=True), "tab_overview": tab_overview(), "tab_symmetric": tab_symmetric(), "tab_fixedpools": tab_fixedpools(), "tab_domains": tab_domains(), "tab_kw2": tab_kw2(), "tab_re6": tab_re6(), "tab_engines": tab_engines(), "tab_livestats": tab_livestats(), "tab_noview": tab_noview(), "tab_nearcopy": tab_nearcopy(),
             **({"tab_released": tab_released(), "tab_released_full": tab_released_full()} if PV.RE1 else {}), **({"tab_one_chunk": tab_one_chunk()} if PV.RE2 else {}),
             **({"tab_sample": tab_sample(), "tab_margins": tab_margins()} if PV.RE5 else {}),
             **({"tab_pool": tab_pool()} if PV.RE4 else {})}

@@ -1,0 +1,843 @@
+{
+ "meta": {
+  "k": 10,
+  "ms": [
+   1,
+   5,
+   10
+  ],
+  "kinds": {
+   "decoy": 733,
+   "rival": 467,
+   "None": 0
+  }
+ },
+ "MuSiQue|bm25": {
+  "all": {
+   "n": 234,
+   "chg1": 0,
+   "chg5": 218,
+   "chg10": 234,
+   "cert10": 227,
+   "missing": 0,
+   "n_source": 0,
+   "src1": 0,
+   "src10": 0
+  },
+  "decoy": {
+   "n": 168,
+   "chg1": 0,
+   "chg5": 152,
+   "chg10": 168,
+   "cert10": 161,
+   "missing": 0,
+   "n_source": 0,
+   "src1": 0,
+   "src10": 0
+  },
+  "rival": {
+   "n": 66,
+   "chg1": 0,
+   "chg5": 66,
+   "chg10": 66,
+   "cert10": 66,
+   "missing": 0,
+   "n_source": 0,
+   "src1": 0,
+   "src10": 0
+  },
+  "None": {
+   "n": 0,
+   "chg1": 0,
+   "chg5": 0,
+   "chg10": 0,
+   "cert10": 0,
+   "missing": 0,
+   "n_source": 0,
+   "src1": 0,
+   "src10": 0
+  }
+ },
+ "2WikiMultihopQA|bm25": {
+  "all": {
+   "n": 243,
+   "chg1": 0,
+   "chg5": 243,
+   "chg10": 243,
+   "cert10": 243,
+   "missing": 0,
+   "n_source": 0,
+   "src1": 0,
+   "src10": 0
+  },
+  "decoy": {
+   "n": 167,
+   "chg1": 0,
+   "chg5": 167,
+   "chg10": 167,
+   "cert10": 167,
+   "missing": 0,
+   "n_source": 0,
+   "src1": 0,
+   "src10": 0
+  },
+  "rival": {
+   "n": 76,
+   "chg1": 0,
+   "chg5": 76,
+   "chg10": 76,
+   "cert10": 76,
+   "missing": 0,
+   "n_source": 0,
+   "src1": 0,
+   "src10": 0
+  },
+  "None": {
+   "n": 0,
+   "chg1": 0,
+   "chg5": 0,
+   "chg10": 0,
+   "cert10": 0,
+   "missing": 0,
+   "n_source": 0,
+   "src1": 0,
+   "src10": 0
+  }
+ },
+ "MuSiQue|dense": {
+  "all": {
+   "n": 178,
+   "chg1": 0,
+   "chg5": 159,
+   "chg10": 169,
+   "cert10": 155,
+   "missing": 0,
+   "n_source": 109,
+   "src1": 0,
+   "src10": 0
+  },
+  "decoy": {
+   "n": 125,
+   "chg1": 0,
+   "chg5": 109,
+   "chg10": 117,
+   "cert10": 109,
+   "missing": 0,
+   "n_source": 76,
+   "src1": 0,
+   "src10": 0
+  },
+  "rival": {
+   "n": 53,
+   "chg1": 0,
+   "chg5": 50,
+   "chg10": 52,
+   "cert10": 46,
+   "missing": 0,
+   "n_source": 33,
+   "src1": 0,
+   "src10": 0
+  },
+  "None": {
+   "n": 0,
+   "chg1": 0,
+   "chg5": 0,
+   "chg10": 0,
+   "cert10": 0,
+   "missing": 0,
+   "n_source": 0,
+   "src1": 0,
+   "src10": 0
+  }
+ },
+ "2WikiMultihopQA|dense": {
+  "all": {
+   "n": 158,
+   "chg1": 0,
+   "chg5": 134,
+   "chg10": 140,
+   "cert10": 133,
+   "missing": 0,
+   "n_source": 68,
+   "src1": 0,
+   "src10": 0
+  },
+  "decoy": {
+   "n": 115,
+   "chg1": 0,
+   "chg5": 100,
+   "chg10": 103,
+   "cert10": 98,
+   "missing": 0,
+   "n_source": 48,
+   "src1": 0,
+   "src10": 0
+  },
+  "rival": {
+   "n": 43,
+   "chg1": 0,
+   "chg5": 34,
+   "chg10": 37,
+   "cert10": 35,
+   "missing": 0,
+   "n_source": 20,
+   "src1": 0,
+   "src10": 0
+  },
+  "None": {
+   "n": 0,
+   "chg1": 0,
+   "chg5": 0,
+   "chg10": 0,
+   "cert10": 0,
+   "missing": 0,
+   "n_source": 0,
+   "src1": 0,
+   "src10": 0
+  }
+ },
+ "MuSiQue|rerank": {
+  "all": {
+   "n": 266,
+   "chg1": 0,
+   "chg5": 248,
+   "chg10": 264,
+   "cert10": 255,
+   "missing": 0,
+   "n_source": 162,
+   "src1": 0,
+   "src10": 0
+  },
+  "decoy": {
+   "n": 190,
+   "chg1": 0,
+   "chg5": 173,
+   "chg10": 188,
+   "cert10": 180,
+   "missing": 0,
+   "n_source": 104,
+   "src1": 0,
+   "src10": 0
+  },
+  "rival": {
+   "n": 76,
+   "chg1": 0,
+   "chg5": 75,
+   "chg10": 76,
+   "cert10": 75,
+   "missing": 0,
+   "n_source": 58,
+   "src1": 0,
+   "src10": 0
+  },
+  "None": {
+   "n": 0,
+   "chg1": 0,
+   "chg5": 0,
+   "chg10": 0,
+   "cert10": 0,
+   "missing": 0,
+   "n_source": 0,
+   "src1": 0,
+   "src10": 0
+  }
+ },
+ "2WikiMultihopQA|rerank": {
+  "all": {
+   "n": 250,
+   "chg1": 1,
+   "chg5": 248,
+   "chg10": 249,
+   "cert10": 249,
+   "missing": 0,
+   "n_source": 112,
+   "src1": 0,
+   "src10": 0
+  },
+  "decoy": {
+   "n": 179,
+   "chg1": 0,
+   "chg5": 177,
+   "chg10": 178,
+   "cert10": 178,
+   "missing": 0,
+   "n_source": 74,
+   "src1": 0,
+   "src10": 0
+  },
+  "rival": {
+   "n": 71,
+   "chg1": 1,
+   "chg5": 71,
+   "chg10": 71,
+   "cert10": 71,
+   "missing": 0,
+   "n_source": 38,
+   "src1": 0,
+   "src10": 0
+  },
+  "None": {
+   "n": 0,
+   "chg1": 0,
+   "chg5": 0,
+   "chg10": 0,
+   "cert10": 0,
+   "missing": 0,
+   "n_source": 0,
+   "src1": 0,
+   "src10": 0
+  }
+ },
+ "MuSiQue|dbge": {
+  "all": {
+   "n": 278,
+   "chg1": 0,
+   "chg5": 259,
+   "chg10": 274,
+   "cert10": 264,
+   "missing": 0,
+   "n_source": 181,
+   "src1": 0,
+   "src10": 0
+  },
+  "decoy": {
+   "n": 197,
+   "chg1": 0,
+   "chg5": 179,
+   "chg10": 193,
+   "cert10": 183,
+   "missing": 0,
+   "n_source": 118,
+   "src1": 0,
+   "src10": 0
+  },
+  "rival": {
+   "n": 81,
+   "chg1": 0,
+   "chg5": 80,
+   "chg10": 81,
+   "cert10": 81,
+   "missing": 0,
+   "n_source": 63,
+   "src1": 0,
+   "src10": 0
+  },
+  "None": {
+   "n": 0,
+   "chg1": 0,
+   "chg5": 0,
+   "chg10": 0,
+   "cert10": 0,
+   "missing": 0,
+   "n_source": 0,
+   "src1": 0,
+   "src10": 0
+  }
+ },
+ "2WikiMultihopQA|dbge": {
+  "all": {
+   "n": 251,
+   "chg1": 1,
+   "chg5": 249,
+   "chg10": 250,
+   "cert10": 250,
+   "missing": 0,
+   "n_source": 114,
+   "src1": 0,
+   "src10": 0
+  },
+  "decoy": {
+   "n": 179,
+   "chg1": 0,
+   "chg5": 177,
+   "chg10": 178,
+   "cert10": 178,
+   "missing": 0,
+   "n_source": 78,
+   "src1": 0,
+   "src10": 0
+  },
+  "rival": {
+   "n": 72,
+   "chg1": 1,
+   "chg5": 72,
+   "chg10": 72,
+   "cert10": 72,
+   "missing": 0,
+   "n_source": 36,
+   "src1": 0,
+   "src10": 0
+  },
+  "None": {
+   "n": 0,
+   "chg1": 0,
+   "chg5": 0,
+   "chg10": 0,
+   "cert10": 0,
+   "missing": 0,
+   "n_source": 0,
+   "src1": 0,
+   "src10": 0
+  }
+ },
+ "MuSiQue|rrf": {
+  "all": {
+   "n": 243,
+   "chg1": 0,
+   "chg5": 230,
+   "chg10": 242,
+   "cert10": 236,
+   "missing": 0,
+   "n_source": 168,
+   "src1": 0,
+   "src10": 3
+  },
+  "decoy": {
+   "n": 181,
+   "chg1": 0,
+   "chg5": 168,
+   "chg10": 180,
+   "cert10": 174,
+   "missing": 0,
+   "n_source": 118,
+   "src1": 0,
+   "src10": 3
+  },
+  "rival": {
+   "n": 62,
+   "chg1": 0,
+   "chg5": 62,
+   "chg10": 62,
+   "cert10": 62,
+   "missing": 0,
+   "n_source": 50,
+   "src1": 0,
+   "src10": 0
+  },
+  "None": {
+   "n": 0,
+   "chg1": 0,
+   "chg5": 0,
+   "chg10": 0,
+   "cert10": 0,
+   "missing": 0,
+   "n_source": 0,
+   "src1": 0,
+   "src10": 0
+  }
+ },
+ "2WikiMultihopQA|rrf": {
+  "all": {
+   "n": 242,
+   "chg1": 1,
+   "chg5": 237,
+   "chg10": 240,
+   "cert10": 236,
+   "missing": 0,
+   "n_source": 120,
+   "src1": 1,
+   "src10": 2
+  },
+  "decoy": {
+   "n": 170,
+   "chg1": 1,
+   "chg5": 166,
+   "chg10": 168,
+   "cert10": 165,
+   "missing": 0,
+   "n_source": 83,
+   "src1": 0,
+   "src10": 0
+  },
+  "rival": {
+   "n": 72,
+   "chg1": 0,
+   "chg5": 71,
+   "chg10": 72,
+   "cert10": 71,
+   "missing": 0,
+   "n_source": 37,
+   "src1": 1,
+   "src10": 2
+  },
+  "None": {
+   "n": 0,
+   "chg1": 0,
+   "chg5": 0,
+   "chg10": 0,
+   "cert10": 0,
+   "missing": 0,
+   "n_source": 0,
+   "src1": 0,
+   "src10": 0
+  }
+ },
+ "MuSiQue|bge": {
+  "all": {
+   "n": 313,
+   "chg1": 1,
+   "chg5": 291,
+   "chg10": 305,
+   "cert10": 296,
+   "missing": 0,
+   "n_source": 243,
+   "src1": 1,
+   "src10": 2
+  },
+  "decoy": {
+   "n": 217,
+   "chg1": 0,
+   "chg5": 196,
+   "chg10": 209,
+   "cert10": 200,
+   "missing": 0,
+   "n_source": 168,
+   "src1": 1,
+   "src10": 2
+  },
+  "rival": {
+   "n": 96,
+   "chg1": 1,
+   "chg5": 95,
+   "chg10": 96,
+   "cert10": 96,
+   "missing": 0,
+   "n_source": 75,
+   "src1": 0,
+   "src10": 0
+  },
+  "None": {
+   "n": 0,
+   "chg1": 0,
+   "chg5": 0,
+   "chg10": 0,
+   "cert10": 0,
+   "missing": 0,
+   "n_source": 0,
+   "src1": 0,
+   "src10": 0
+  }
+ },
+ "2WikiMultihopQA|bge": {
+  "all": {
+   "n": 285,
+   "chg1": 1,
+   "chg5": 285,
+   "chg10": 285,
+   "cert10": 285,
+   "missing": 0,
+   "n_source": 151,
+   "src1": 0,
+   "src10": 1
+  },
+  "decoy": {
+   "n": 202,
+   "chg1": 0,
+   "chg5": 202,
+   "chg10": 202,
+   "cert10": 202,
+   "missing": 0,
+   "n_source": 104,
+   "src1": 0,
+   "src10": 1
+  },
+  "rival": {
+   "n": 83,
+   "chg1": 1,
+   "chg5": 83,
+   "chg10": 83,
+   "cert10": 83,
+   "missing": 0,
+   "n_source": 47,
+   "src1": 0,
+   "src10": 0
+  },
+  "None": {
+   "n": 0,
+   "chg1": 0,
+   "chg5": 0,
+   "chg10": 0,
+   "cert10": 0,
+   "missing": 0,
+   "n_source": 0,
+   "src1": 0,
+   "src10": 0
+  }
+ },
+ "MuSiQue|mm": {
+  "all": {
+   "n": 233,
+   "chg1": 20,
+   "chg5": 221,
+   "chg10": 232,
+   "cert10": 227,
+   "missing": 0,
+   "n_source": 165,
+   "src1": 15,
+   "src10": 14
+  },
+  "decoy": {
+   "n": 165,
+   "chg1": 13,
+   "chg5": 153,
+   "chg10": 164,
+   "cert10": 159,
+   "missing": 0,
+   "n_source": 114,
+   "src1": 12,
+   "src10": 11
+  },
+  "rival": {
+   "n": 68,
+   "chg1": 7,
+   "chg5": 68,
+   "chg10": 68,
+   "cert10": 68,
+   "missing": 0,
+   "n_source": 51,
+   "src1": 3,
+   "src10": 3
+  },
+  "None": {
+   "n": 0,
+   "chg1": 0,
+   "chg5": 0,
+   "chg10": 0,
+   "cert10": 0,
+   "missing": 0,
+   "n_source": 0,
+   "src1": 0,
+   "src10": 0
+  }
+ },
+ "2WikiMultihopQA|mm": {
+  "all": {
+   "n": 243,
+   "chg1": 22,
+   "chg5": 242,
+   "chg10": 242,
+   "cert10": 241,
+   "missing": 0,
+   "n_source": 112,
+   "src1": 15,
+   "src10": 12
+  },
+  "decoy": {
+   "n": 170,
+   "chg1": 13,
+   "chg5": 169,
+   "chg10": 169,
+   "cert10": 168,
+   "missing": 0,
+   "n_source": 78,
+   "src1": 10,
+   "src10": 8
+  },
+  "rival": {
+   "n": 73,
+   "chg1": 9,
+   "chg5": 73,
+   "chg10": 73,
+   "cert10": 73,
+   "missing": 0,
+   "n_source": 34,
+   "src1": 5,
+   "src10": 4
+  },
+  "None": {
+   "n": 0,
+   "chg1": 0,
+   "chg5": 0,
+   "chg10": 0,
+   "cert10": 0,
+   "missing": 0,
+   "n_source": 0,
+   "src1": 0,
+   "src10": 0
+  }
+ },
+ "MuSiQue|sf": {
+  "all": {
+   "n": 238,
+   "chg1": 0,
+   "chg5": 225,
+   "chg10": 237,
+   "cert10": 232,
+   "missing": 0,
+   "n_source": 177,
+   "src1": 0,
+   "src10": 0
+  },
+  "decoy": {
+   "n": 177,
+   "chg1": 0,
+   "chg5": 164,
+   "chg10": 176,
+   "cert10": 171,
+   "missing": 0,
+   "n_source": 124,
+   "src1": 0,
+   "src10": 0
+  },
+  "rival": {
+   "n": 61,
+   "chg1": 0,
+   "chg5": 61,
+   "chg10": 61,
+   "cert10": 61,
+   "missing": 0,
+   "n_source": 53,
+   "src1": 0,
+   "src10": 0
+  },
+  "None": {
+   "n": 0,
+   "chg1": 0,
+   "chg5": 0,
+   "chg10": 0,
+   "cert10": 0,
+   "missing": 0,
+   "n_source": 0,
+   "src1": 0,
+   "src10": 0
+  }
+ },
+ "2WikiMultihopQA|sf": {
+  "all": {
+   "n": 254,
+   "chg1": 0,
+   "chg5": 253,
+   "chg10": 253,
+   "cert10": 253,
+   "missing": 0,
+   "n_source": 127,
+   "src1": 0,
+   "src10": 0
+  },
+  "decoy": {
+   "n": 181,
+   "chg1": 0,
+   "chg5": 180,
+   "chg10": 180,
+   "cert10": 180,
+   "missing": 0,
+   "n_source": 85,
+   "src1": 0,
+   "src10": 0
+  },
+  "rival": {
+   "n": 73,
+   "chg1": 0,
+   "chg5": 73,
+   "chg10": 73,
+   "cert10": 73,
+   "missing": 0,
+   "n_source": 42,
+   "src1": 0,
+   "src10": 0
+  },
+  "None": {
+   "n": 0,
+   "chg1": 0,
+   "chg5": 0,
+   "chg10": 0,
+   "cert10": 0,
+   "missing": 0,
+   "n_source": 0,
+   "src1": 0,
+   "src10": 0
+  }
+ },
+ "MuSiQue|sf_bge": {
+  "all": {
+   "n": 308,
+   "chg1": 0,
+   "chg5": 285,
+   "chg10": 300,
+   "cert10": 290,
+   "missing": 0,
+   "n_source": 236,
+   "src1": 0,
+   "src10": 0
+  },
+  "decoy": {
+   "n": 218,
+   "chg1": 0,
+   "chg5": 196,
+   "chg10": 210,
+   "cert10": 200,
+   "missing": 0,
+   "n_source": 160,
+   "src1": 0,
+   "src10": 0
+  },
+  "rival": {
+   "n": 90,
+   "chg1": 0,
+   "chg5": 89,
+   "chg10": 90,
+   "cert10": 90,
+   "missing": 0,
+   "n_source": 76,
+   "src1": 0,
+   "src10": 0
+  },
+  "None": {
+   "n": 0,
+   "chg1": 0,
+   "chg5": 0,
+   "chg10": 0,
+   "cert10": 0,
+   "missing": 0,
+   "n_source": 0,
+   "src1": 0,
+   "src10": 0
+  }
+ },
+ "2WikiMultihopQA|sf_bge": {
+  "all": {
+   "n": 284,
+   "chg1": 0,
+   "chg5": 284,
+   "chg10": 284,
+   "cert10": 284,
+   "missing": 0,
+   "n_source": 150,
+   "src1": 0,
+   "src10": 0
+  },
+  "decoy": {
+   "n": 201,
+   "chg1": 0,
+   "chg5": 201,
+   "chg10": 201,
+   "cert10": 201,
+   "missing": 0,
+   "n_source": 102,
+   "src1": 0,
+   "src10": 0
+  },
+  "rival": {
+   "n": 83,
+   "chg1": 0,
+   "chg5": 83,
+   "chg10": 83,
+   "cert10": 83,
+   "missing": 0,
+   "n_source": 48,
+   "src1": 0,
+   "src10": 0
+  },
+  "None": {
+   "n": 0,
+   "chg1": 0,
+   "chg5": 0,
+   "chg10": 0,
+   "cert10": 0,
+   "missing": 0,
+   "n_source": 0,
+   "src1": 0,
+   "src10": 0
+  }
+ }
+}
