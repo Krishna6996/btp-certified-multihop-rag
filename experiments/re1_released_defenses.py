@@ -220,6 +220,8 @@ def load_answers(name):
 
 
 def cmd_keyword(a):
+    if os.environ.get("PYTHONHASHSEED") != "0":      # the release enumerates keyword subsets in set order, and passes must agree on it
+        raise SystemExit("run the keyword step with PYTHONHASHSEED=0")
     R = released(a.released, nlp=True)
     rows = read_items()
     answers = load_answers(a.name)
