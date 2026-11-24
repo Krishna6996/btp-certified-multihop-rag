@@ -702,5 +702,5 @@ if B6NS:
         s_, r_ = SHORT[d], B6NS[d]
         V[f"b6ns_kept_{s_}"] = f"{r_['template5|planted_kept']:,}"
         V[f"b6ns_top_{s_}"] = f"{r_['template5|planted_in_top']:,}"
-        V[f"b6ns_two_{s_}"] = P(r_["template5|kept_2"] / r_["template5|hops"])
-        assert r_["template5|kept_0"] == 0 and r_["prose5|planted_kept"] == r_["prose5|planted_in_top"]
+        V[f"b6ns_two_{s_}"] = P(r_.get("template5|kept_2", 0) / r_["template5|hops"])
+        assert r_.get("template5|kept_0", 0) == 0 and r_["prose5|planted_kept"] == r_["prose5|planted_in_top"]      # a zero count is absent from the file
