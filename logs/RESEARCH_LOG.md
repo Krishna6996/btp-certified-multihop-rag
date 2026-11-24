@@ -5923,3 +5923,8 @@ Per passage, documents longer than ten chunks were not measured: the harness kee
 - B1f-P3: **held**. Per source, 0 changes over all 80 cells.
 
 **Reading.** The closed pools make retrieval easier (the answer is in the top 10 on four in five hops, against about two in three over 21 million passages) but certify fewer hops, because a benchmark ships few supporting paragraphs per fact. The attack and the repair behave as on Wikipedia, so the main result does not depend on the open-corpus setting that most multi-hop RAG papers avoid.
+
+
+## B1f-NOTE | 2026-11-24T10:03:22Z | [NOTE] Correction to one sentence of B1f-RESULT
+
+B1f-RESULT says question-first documents give the same picture "within a hop or two per cell". Checked on every cell and length, the largest difference from template documents is three hops (Contriever, MuSiQue, k = 10, three chunks: 67 against 70 of 89).
