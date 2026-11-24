@@ -983,7 +983,7 @@ S.next = () => {
     ["Human labels", "Two of us label 200 of the census judge's decisions and 100 planted answers, blind and independently."],
     ["Several cooperating sources", "Repeat the live-statistics and near-copy attacks with f > 1, where each source needs far less."],
     ["An iterative pipeline", "Attack a system that retrieves again after each answer, such as IRCoT, instead of one query per hop."],
-    ["More published defenses", "Run ReliabilityRAG or PRA-RAG from released code, beside RobustRAG's aggregators."],
+    ["More published defenses", "Run ReliabilityRAG, PRA-RAG or RAGSentinel once their code is released, beside RobustRAG's aggregators."],
   ];
   if (!RE3) rows.unshift(["A realistic attacker", "Let the system write its own sub-questions, and give the attacker only the original question."]);
   TBL(s, [["Step", "What we will do"]].concat(rows.map((x) => [{ text: x[0], options: { bold: true } }, x[1]])), [3.5, 8.83], { y: 1.35, fontSize: 18, rowH: 0.85 });
