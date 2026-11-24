@@ -18,7 +18,7 @@ QVEC, QORDER = "runs/b1_dense/query_vectors.npy", "runs/b1_dense/query_order.jso
 TOP, F = 100, 1
 KS, MS, VARIANTS = (5, 10), (1, 2, 3, 5, 10), ("tmpl", "qfirst")
 RETS = ("bm25", "dense")
-CAP = 10.0
+CAP = 15.0                        # B1f-AMEND-2
 
 
 def pool_path(d):

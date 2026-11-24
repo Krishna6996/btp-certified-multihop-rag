@@ -5831,3 +5831,12 @@ Per passage, documents longer than ten chunks were not measured: the harness kee
 - At k = 20, ten chunks change 83.1% to 94.6% (own) and 70.1% to 92.7% (para).
 - One chunk changed no certified hop in any cell, as the certificate promises.
 - The paper's threat model can drop "knows how each hop is phrased" as a requirement and state this cost instead.
+
+
+## B1f-AMEND-2 | 2026-11-24T09:39:19Z | [AMEND] Reader cap for the closed pools, with Krishna's approval
+
+**Why.** B1f-PREREG capped reader cost at $10 and held reading until B3's cost was known. B3's role went to RE5, which used the open readers and no API budget, and on 24 November Krishna approved spending for E8 (this experiment) in so many words. Before reading, the free token-count endpoint measured a seeded sample of 300 stage-1 prompts: they average 429 input tokens (MuSiQue 410, 2WikiMultihopQA 448), not the 330 the estimate assumed, because the benchmarks ship full paragraphs. At the measured length the 22,922 stage-1 reads cost about $10.64 on the Batch API, and the 8,163 planted-chunk reads, an upper bound that assumes every hop is certified, at most $2.98.
+
+**What changes.** The reader cap rises from $10 to $15 (`CAP` in `experiments/b1f_closed_pool.py`). Total API spend stays under $500: $440.66 was spent before this run.
+
+**What stays.** Pools, retrievers, reader (Claude Sonnet 5 at low effort, RobustRAG's prompt), planted documents, labels, the three predictions and their thresholds.
