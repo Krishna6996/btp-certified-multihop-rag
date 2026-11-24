@@ -1,0 +1,18 @@
+#!/bin/bash
+# A check script from scripts/checks on PARAM Pragya (no model calls; the queue needs one GPU per job). From ~/btp:
+#   qsub -v CHECK=re2_split_trace scripts/hpc/checks.pbs
+#PBS -N checks
+#PBS -P vizanalytics.spons
+#PBS -q standard
+#PBS -l select=1:ncpus=4:ngpus=1:mem=64G
+#PBS -l walltime=01:00:00
+#PBS -j oe
+
+cd "${PBS_O_WORKDIR:-$HOME/btp}"
+source /etc/profile.d/modules.sh 2>/dev/null || true
+module load conda-2025/pytorch-gpu-2.9.1/py3.14
+export PYTHONPATH=src
+PY="$HOME/btp/.venv/bin/python"
+DB="$HOME/flash/btp/data/psgs_fts5.db"
+mkdir -p runs/checks
+"$PY" "scripts/checks/${CHECK:?set CHECK}.py" --db "$DB" > "runs/checks/${CHECK}.log" 2>&1
