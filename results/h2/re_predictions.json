@@ -1,11 +1,11 @@
 {
  "RE2-P1": {
-  "status": "failed",
-  "detail": "mm, k = 10, at least 3% in each cell: 3.8%, 6.9%, 2.8%, 8.4%, 10.4%, 5.5%"
+  "status": "held",
+  "detail": "mm, k = 10, at least 3% in each cell: 3.8%, 6.9%, 3.5%, 8.4%, 10.4%, 5.6%"
  },
  "RE2-P2": {
   "status": "held",
-  "detail": "sf: 0 changed of 12020 in 36 cells"
+  "detail": "sf: 0 changed of 17470 in 36 cells"
  },
  "RE2-P3": {
   "status": "held",
@@ -13,15 +13,15 @@
  },
  "RE2-P4": {
   "status": "failed",
-  "detail": "apply pooled, k = 10: 2.5%"
+  "detail": "apply pooled, k = 10: 2.2%"
  },
  "RE2-P5": {
   "status": "held",
-  "detail": "pooled k = 10: z 2.6%, mm 7.0%"
+  "detail": "pooled k = 10: z 2.5%, mm 6.3%"
  },
  "RE2-P6": {
   "status": "held",
-  "detail": "rrf, k = 10, at most 2% in each cell: 0.0%, 0.0%, 0.0%, 0.2%, 0.0%, 0.6%"
+  "detail": "rrf, k = 10, at most 2% in each cell: 0.0%, 0.0%, 0.0%, 0.2%, 0.0%, 0.2%"
  },
  "RE2-P7": {
   "status": "held",
@@ -29,7 +29,7 @@
  },
  "RE2-P8": {
   "status": "held",
-  "detail": "mm pooled: k = 5 11.7%, k = 20 4.7%"
+  "detail": "mm pooled: k = 5 10.9%, k = 20 4.0%"
  },
  "RE1-P1": {
   "status": "held",

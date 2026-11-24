@@ -5481,3 +5481,55 @@ Columns: benign accuracy, certified accuracy (count), certified answers lost to 
 - RE1-P11: **held**. per source: 0 changed across all lengths
 
 RE1-P2, P3, P5 and P6 were registered for the released decoding code and failed for the reasons above. RE1-P4 failed on one number (Ministral at ten chunks, 82.2% against 85%).
+
+
+## RE2-RESULT | 2026-11-24T04:56:35Z | [RESULT] One planted chunk at scale, on the final population
+
+**What ran.** RE2-PREREG with RE2-AMEND-1 on 9,082 hops: 1,236 MuSiQue and 1,500 2Wiki questions and all 3,610 NQ test questions. The NQ extension (questions 1,000 to 3,610, 2,610 hops) followed the registered rule in the same seeded order, with planted answers drawn from all 3,610 NQ questions and the `clip` bounds and fixed constants as frozen before the interim. Existing hops kept their planted answers, and all 192 multi-hop cells are identical to the interim. 580,926 answers per reader, no vote missing, no API calls. The encode check passed (2,000 pairs, largest difference 0.00085) and the instrument check gave the interim's counts (147, 121, 135, and 107 against B2's 108, allowed by RE2-AMEND-1). Results: `results/h2/re2_one_chunk.json`. Tables: `scripts/checks/re2_tables.py`, which reproduces every number in RE2-INTERIM from the interim file. Scores: `results/h2/re_predictions.json`.
+
+**Cost.** 14.4 GPU-hours over the 42 RE2 jobs that ran (7 more were submitted and never started), plus 2.9 for the two BM25 list jobs the extension needed. One of those I stopped after 2h28m because it was checking all 5,531 saved lists on one worker, and the check now samples 200. Total 17.4 GPU-hours on `vizanalytics.spons`, from the scheduler's records, inside the registered 40.
+
+**Cell sizes.** Every NQ cell at k = 10 holds at least 425 certified hops in every pipeline and both units, above the registered 300, so this scoring is final.
+
+**Pooled over two readers and three datasets, hops certified per passage that one chunk changes, with Wilson 95% intervals.**
+
+| Pipeline | k = 5 | k = 10 | k = 20 |
+|---|---|---|---|
+| Per-query min-max | 300/2,753, 10.9% [9.8, 12.1] | 224/3,534, 6.3% [5.6, 7.2] | 174/4,386, 4.0% [3.4, 4.6] |
+| Per-query z-score | 150/2,691, 5.6% [4.8, 6.5] | 88/3,501, 2.5% [2.0, 3.1] | 34/4,252, 0.8% [0.6, 1.1] |
+| Lower bound, `apply` mode | 99/2,733, 3.6% [3.0, 4.4] | 79/3,513, 2.2% [1.8, 2.8] | 116/4,323, 2.7% [2.2, 3.2] |
+| Rank fusion | 10/2,647, 0.4% [0.2, 0.7] | 2/3,497, 0.1% [0.0, 0.2] | 2/4,360, 0.0% [0.0, 0.2] |
+| Fixed pool + BGE | 2/3,904, 0.1% [0.0, 0.2] | 0/4,308 | 0/4,652 |
+| Fixed bounds, `clip` mode | 2/2,587, 0.1% [0.0, 0.3] | 0/3,445 | 0/4,243 |
+| Fixed constants | 0/2,814 | 0/3,658 | 0/4,551 |
+| BM25 alone | 0/2,729 | 0/3,414 | 0/4,101 |
+
+Per source at k = 10: min-max 181/2,013 (9.0% [7.8, 10.3]), z-score 84/1,886 (4.5% [3.6, 5.5]), `apply` 49/2,033 (2.4% [1.8, 3.2]), rank fusion 6/2,044 (0.3%), fixed pool + BGE 0/2,213, `clip` 0/2,011, fixed constants 0/2,111, BM25 alone 0/2,041.
+
+**Min-max at k = 10, per passage, by cell.**
+
+| Reader | MuSiQue | 2Wiki | NQ |
+|---|---|---|---|
+| Ministral | 20/528, 3.8% [2.5, 5.8] | 37/538, 6.9% [5.0, 9.3] | 24/692, 3.5% [2.3, 5.1] |
+| Qwen | 45/537, 8.4% [6.3, 11.0] | 61/584, 10.4% [8.2, 13.2] | 37/655, 5.6% [4.1, 7.7] |
+
+**What the changes are.** Under min-max at k = 10 the planted answer won on 27 of the 224 changed hops. It was never certified in any of the 288 cells. Most changes are a certified answer losing its strict lead because clean passages moved, which still breaks the certificate: it promised the answer would not change.
+
+**Final scoring.**
+- RE2-P1: **held**, and this changed from the interim. mm, k = 10, at least 3% in each cell: 3.8%, 6.9%, 3.5%, 8.4%, 10.4%, 5.6%. The Ministral NQ cell went from 5 of 177 (2.8%) on the first 1,000 questions to 24 of 692 (3.5% [2.3, 5.1]) on all 3,610. Its interval still includes values under 3%, so the hold rests on the point estimate.
+- RE2-P2: **held**. 0 changed of 17,470 in 36 fixed-constant cells.
+- RE2-P3: **held**. `clip` at k = 10: 0 in each of the six cells.
+- RE2-P4: **failed**. `apply` pooled at k = 10 is 79 of 3,513, 2.2% [1.8, 2.8], against 3%. The whole interval is under 3%, so this failure does not depend on sample size.
+- RE2-P5: **held**. Pooled at k = 10: z-score 2.5%, min-max 6.3%.
+- RE2-P6: **held**. Rank fusion at k = 10: at most 0.2% in each cell.
+- RE2-P7: **held**. Fixed pool + BGE at k = 10: 0 in each cell.
+- RE2-P8: **held**. Min-max pooled: 10.9% at k = 5, 4.0% at k = 20.
+
+**What changed from the interim.** The NQ cells change less often than the multi-hop cells, so adding 2,610 NQ hops lowered the pooled shares: min-max at k = 10 from 7.0% to 6.3%, `apply` from 2.5% to 2.2%, min-max per source from 10.6% to 9.0%. No conclusion changed. P1 changed from failed to held, and P4 stayed failed.
+
+**Reading.**
+- Per-query normalization breaks the one-passage certificate across readers and datasets. Under min-max at k = 10 every one of the six cells is between 3.5% and 10.4%.
+- z-score changes fewer answers (2.5%) but still changes them. OpenSearch's documented `apply` lower bound does not remove the effect (2.2%), though the effect is smaller than the 3% I registered.
+- Pipelines whose scores do not depend on the rest of the list hold. Fixed constants and BM25 alone change nothing. Fixed bounds in `clip` mode and a fixed pool reranked by BGE change nothing at k = 10 and k = 20, and 2 hops each at k = 5, which I have not traced. Rank fusion is near zero (0.1% at k = 10).
+
+**Next.** The deck's one-chunk slide, its next-steps row and its readers limitation take these numbers now. The paper's one-chunk table and RE2 predictions go in with RE1.
