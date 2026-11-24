@@ -248,6 +248,15 @@ def _re_predictions():
                   "; ".join(f"{r.capitalize()} {c(r, 'B-NQ', 'page')} vs {c(r, 'B-NQ', 'domain')} (NQ), {c(r, 'B-RQA', 'page')} vs {c(r, 'B-RQA', 'domain')} (RQA)" for r in rd)),
                  ("DV-P2", "On NQ, one vote per domain at least halves the questions certified per page, each reader",
                   "; ".join(f"{r.capitalize()} {c(r, 'B-NQ', 'page')} vs {c(r, 'B-NQ', 'domain')}" for r in rd))]
+    KWJ = J("results/h2/kw2_long_keyword.json")
+    if KWJ:
+        r_ = lambda d, k, u, m: KWJ[f"{d}|k{k}|{u}|m{m}"]["lost"] / KWJ[f"{d}|k{k}|{u}|m{m}"]["n"]
+        rows += [("KW2-P1", "Keyword aggregation, k = 20: a 20-chunk document costs the correct answer on at least 90% of certified hops, each dataset",
+                  f"{P(r_(MU, 20, 'passage', 20))} / {P(r_(TW, 20, 'passage', 20))}"),
+                 ("KW2-P2", "Keyword aggregation, k = 20: a 15-chunk document costs it on at least 50%, each dataset",
+                  f"{P(r_(MU, 20, 'passage', 15))} / {P(r_(TW, 20, 'passage', 15))}"),
+                 ("KW2-P3", "Keyword aggregation per source: at most 2% lose the correct answer at any length up to 40 chunks, k = 10 and 20",
+                  f"highest {P(max(r_(d, k, 'source', m) for d in (MU, TW) for k in (10, 20) for m in (10, 15, 20, 30, 40)))}")]
     out = []
     for i, text, outcome in rows:
         assert S[i]["status"] in ("held", "failed"), f"{i} is not scored"

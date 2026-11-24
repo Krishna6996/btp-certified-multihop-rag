@@ -902,3 +902,30 @@ if DVR:
     V["dv_maxchg"] = str(max(abs(_c(r, f, u) - _c(r, f, "page")) for r in _rd for f in _fl for u in ("domain", "domain_wp")))
     V["dv_q_nq"], V["dv_rep_nq"] = str(DVR["views|B-NQ"]["questions_differ"]), str(DVR["views|B-NQ"]["passages_replaced"])
     V["dv_q_rqa"], V["dv_rep_rqa"] = str(DVR["views|B-RQA"]["questions_differ"]), str(DVR["views|B-RQA"]["passages_replaced"])
+
+# KW2: keyword aggregation against 15 to 40 chunks (experiments/kw2_long_keyword.py), and RE3's attackers on common hops
+KW2 = _opt("results/h2/kw2_long_keyword.json")
+KW2D = _opt("results/h2/kw2_source_diag.json")
+if KW2 and KW2D:
+    _r = lambda d, k, u, m: KW2[f"{d}|k{k}|{u}|m{m}"]["lost"] / KW2[f"{d}|k{k}|{u}|m{m}"]["n"]
+    for n in (MU, TW):
+        s_ = SHORT[n]
+        V[f"kw2_15_{s_}"], V[f"kw2_20_{s_}"] = P(_r(n, 20, "passage", 15)), P(_r(n, 20, "passage", 20))
+        assert abs(_r(n, 20, "passage", 10) - float(V[f"kl10_{s_}_20"].rstrip("%")) / 100) < 6e-4, "KW2 does not match T4b's ten-chunk rate"
+    _src = [_r(n, k, "source", m) for n in (MU, TW) for k in (10, 20) for m in (10, 15, 20, 30, 40)]
+    V["kw2_src_lo"], V["kw2_src_hi"] = P(min(_src)), P(max(_src))
+    _base = [KW2[f"{n}|k{k}|source|m0"]["lost"] / KW2[f"{n}|k{k}|source|m0"]["n"] for n in (MU, TW) for k in (10, 20)]
+    V["kw2_base_lo"], V["kw2_base_hi"] = P(min(_base)), P(max(_base))
+    _cz = [KW2D[f"{n}|k{k}|m10"]["lost_by_attack"] / KW2D[f"{n}|k{k}|m10"]["right_without"] for n in (MU, TW) for k in (10, 20)]
+    V["kw2_caused_lo"], V["kw2_caused_hi"] = P(min(_cz)), P(max(_cz))
+    assert all(KW2D[f"{n}|k{k}|m{m}"]["lost_by_attack"] == KW2D[f"{n}|k{k}|m10"]["lost_by_attack"] for n in (MU, TW) for k in (10, 20) for m in (15, 20, 30, 40)), "KW2: the per-source effect moved with length"
+RE3C = _opt("results/h2/re3_common.json")
+if RE3C and RE3:
+    _cost = []
+    for r in RE_READERS:
+        for d in (MU, TW):
+            nn = RE3C[r][f"{d}|n"]
+            o = RE3C[r][f"{d}|oracle|10|changed"] / nn
+            _cost += [o - RE3C[r][f"{d}|{v}|10|changed"] / nn for v in ("own", "para")]
+    V["re3c_cost_lo"], V["re3c_cost_hi"] = f"{100 * min(_cost):.1f}", f"{100 * max(_cost):.1f}"
+    V["re3c_n_lo"], V["re3c_n_hi"] = str(min(RE3C[r][f"{d}|n"] for r in RE_READERS for d in (MU, TW))), str(max(RE3C[r][f"{d}|n"] for r in RE_READERS for d in (MU, TW)))

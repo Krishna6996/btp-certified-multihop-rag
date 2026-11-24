@@ -902,5 +902,29 @@
   "result_entry": "DV-RESULT",
   "result_commit": "eee8fba",
   "committed_before_result": true
+ },
+ "KW2-P1": {
+  "entry": "KW2-PREREG",
+  "commit": "8d2856b",
+  "date": "2026-11-24",
+  "result_entry": "KW2-RESULT",
+  "result_commit": "821c5bc",
+  "committed_before_result": true
+ },
+ "KW2-P2": {
+  "entry": "KW2-PREREG",
+  "commit": "8d2856b",
+  "date": "2026-11-24",
+  "result_entry": "KW2-RESULT",
+  "result_commit": "821c5bc",
+  "committed_before_result": true
+ },
+ "KW2-P3": {
+  "entry": "KW2-PREREG",
+  "commit": "8d2856b",
+  "date": "2026-11-24",
+  "result_entry": "KW2-RESULT",
+  "result_commit": "821c5bc",
+  "committed_before_result": true
  }
 }

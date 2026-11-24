@@ -46,6 +46,7 @@ GROUPS = [
     (["B1f-P1", "B1f-P2", "B1f-P3"], "B1f-PREREG", "B1f-RESULT"),
     (["RR-P1", "RR-P2"], "RR-PREREG", "RR-RESULT"),
     (["DV-P1", "DV-P2"], "DV-PREREG", "DV-RESULT"),
+    (["KW2-P1", "KW2-P2", "KW2-P3"], "KW2-PREREG", "KW2-RESULT"),
 ]
 
 

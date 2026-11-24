@@ -276,6 +276,23 @@ def tab_domains():
     return table("llrrrr", ["Reader", "File", "Passage", "Page", "Domain", "Domain, wiki pages"], rows)
 
 
+def tab_kw2():
+    """KW2: keyword aggregation against 10 to 40 chunks, per passage and per source."""
+    R, D = PV.KW2, PV.KW2D
+    if not R:
+        return "% KW2 has not run\n"
+    rows = []
+    for n in (MU, TW):
+        for k in (10, 20):
+            r_ = lambda u, m: pc(R[f"{n}|k{k}|{u}|m{m}"]["lost"] / R[f"{n}|k{k}|{u}|m{m}"]["n"])
+            d = D[f"{n}|k{k}|m10"]
+            rows.append([LAB[n], k, R[f"{n}|k{k}|passage|m10"]["n"]] + [r_("passage", m) for m in (10, 15, 20, 30, 40)] +
+                        [r_("source", 10), r_("source", 0), f"{d['lost_by_attack']} of {d['right_without']}"])
+    head = [["", "", "", "\\multicolumn{5}{c}{Per passage, chunks}", "\\multicolumn{3}{c}{Per source}"],
+            ["Dataset", "$k$", "$n$", "10", "15", "20", "30", "40", "Any", "None", "Caused"]]
+    return table("lrrrrrrrrrr", head, rows, (2,))
+
+
 def tab_pipelines():
     """Nine retrieval pipelines at k = 10: one planted template document against passage votes and against one vote per source."""
     rows, mids = [], []
@@ -481,7 +498,7 @@ def all_tables():
     return {"tab_attack": tab_attack(), "tab_attack_qfirst": tab_attack_qfirst(), "tab_keyword": tab_keyword(), "tab_chain": tab_chain(), "tab_defenses": tab_defenses(),
             "tab_census": tab_census(), "tab_sources": tab_sources(), "tab_c4": tab_c4(), "tab_budgets": tab_budgets(),
             "tab_denominators": tab_denominators(), "tab_predictions_old": tab_predictions_old(), "tab_predictions_new": tab_predictions_new(), "tab_predictions_new2": tab_predictions_new(2), "tab_realistic": tab_realistic(), "tab_closed": tab_closed(), "tab_readers": tab_readers(),
-            "tab_pipelines": tab_pipelines(), "tab_frontier": tab_frontier(), "tab_frontier_full": tab_frontier((10, 20), minmax=True), "tab_overview": tab_overview(), "tab_symmetric": tab_symmetric(), "tab_fixedpools": tab_fixedpools(), "tab_domains": tab_domains(),
+            "tab_pipelines": tab_pipelines(), "tab_frontier": tab_frontier(), "tab_frontier_full": tab_frontier((10, 20), minmax=True), "tab_overview": tab_overview(), "tab_symmetric": tab_symmetric(), "tab_fixedpools": tab_fixedpools(), "tab_domains": tab_domains(), "tab_kw2": tab_kw2(),
             **({"tab_released": tab_released(), "tab_released_full": tab_released_full()} if PV.RE1 else {}), **({"tab_one_chunk": tab_one_chunk()} if PV.RE2 else {}),
             **({"tab_sample": tab_sample(), "tab_margins": tab_margins()} if PV.RE5 else {}),
             **({"tab_pool": tab_pool()} if PV.RE4 else {})}
