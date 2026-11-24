@@ -6162,3 +6162,21 @@ Collapsed by title, top 10 sources: under BM25 the old sources' order or represe
 - Hybrid min_max collapsed by title: the set of old sources in the top 10 changed on 440 of 600.
 
 **Reading.** The failures that RE2 simulated happen in the engines themselves, and our code reproduces the engines' fused lists, so RE2's simulation is not the cause. Clipping mode keeps the fixed-pool channel. On a live index BM25 is itself not exactly insertion-stable: one document moves every score a little and changed which old passages were in the top 10 on 3 of 600 hops, which is why Section 6 names frozen statistics among the conditions for insertion stability. Exact dense search was stable in both engines.
+
+## HN-PREREG | 2026-11-24T13:09:16Z | [PREREG] Is HNSW insertion-stable? One planted chunk against a FAISS HNSW index
+
+**Why.** Both blind reviews of 24 November asked for an empirical test of graph-based approximate search. The paper's component table lists HNSW as not insertion-stable on its mechanism alone: adding a node links it to its nearest neighbours and rewires their link lists, so a search can reach different clean passages afterwards. The response to the reviews lists the test as not done.
+
+**Setup** (`experiments/hn_hnsw.py`). RE2E's small index: the 101,978 passages in the 600 sampled hops' BM25 and Contriever top 100 (200 per dataset), their re-encoded Contriever vectors, each hop's saved Contriever query vector, and the vector of its planted chunk (RE2's chunk 0 with its title). HNSW is FAISS 1.9's IndexHNSWFlat with inner product, M = 16 and efConstruction = 100 (OpenSearch's k-NN defaults for m and ef_construction), built once with one thread. For each hop the base index is cloned, the planted vector is added to the clone, and the query is searched in the base and in the clone at efSearch 16, 100 (OpenSearch's default) and 400, for k = 10 and k = 20. Exact search is FAISS's flat index with the planted vector added and then removed for each hop.
+
+**Measured.** Insertion stability (Definition 1, as in RE2E) at k = 10 and 20 for each efSearch; whether a broken hop lost a clean passage from the top k or gained an old one; the clean HNSW top k's recall of the exact top k; the same for exact search.
+
+**Predictions.**
+- HN-P1: At OpenSearch's defaults (M = 16, efConstruction = 100, efSearch = 100), one planted chunk breaks insertion stability at k = 10 on at least one of the 600 hops.
+- HN-P2: At k = 10, efSearch = 16 breaks it on more hops than efSearch = 400.
+- HN-P3: Exact inner-product search over the same vectors breaks it on none of the 600 hops, at k = 10 or 20.
+- HN-P4: At efSearch = 100 and k = 10, the share of hops that break is lower among hops whose clean HNSW top 10 equals the exact top 10 than among the others. Reason: where the clean search already found every true neighbour, insertion can only make it miss one; where it missed one, insertion can also make it find it. If either group is empty, HN-P4 is reported as not scorable.
+
+**Stopping rule.** Stop if exact search over these vectors does not give OpenSearch's clean dense top 10 on at least 99% of hops. Thresholds do not change after results are seen.
+
+**Cost.** CPU on the Mac; no GPU, no API spend.
