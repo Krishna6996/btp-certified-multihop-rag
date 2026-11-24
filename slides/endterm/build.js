@@ -182,7 +182,7 @@ const pts = (x) => (100 * x).toFixed(1);
     T(s, x[2], { x: px + 0.15, y: 3.12, w: 2.7, h: 1.2, fontSize: 13, color: C.muted, align: "center" });
   });
   BL(s, [
-    "**The break is general.** It holds for BM25, dense retrieval and reranking" + (hasHybrid ? ", hybrid retrieval with a strong reranker" : "") + ", for three readers, at k = 5, 10, 20 and 50, for template and prose documents, and for whole two-hop questions. RobustRAG's keyword aggregation needs a longer document, and falls at ten chunks.",
+    "**The break is general.** It holds for BM25, dense retrieval and reranking" + (hasHybrid ? ", hybrid retrieval with a strong reranker" : "") + ", for three readers, at k = 5, 10, 20 and 50, for template and prose documents, and for whole two-hop questions. RobustRAG's own aggregators need a longer document, and fall at ten chunks.",
     "**The repair has conditions.** Sources must come from the full ranking, adding a document must not reorder clean passages, and identities must be ones the attacker cannot write. Under per-query min-max scaling, **one** planted chunk, within the budget, changes **" + V.mm1_p_mu + "** and **" + V.mm1_p_tw + "** of certified hops.",
     "**The price is real.** Counting correctly lowers certified coverage, from " + V.pi_mu_10 + " to " + V.di_mu_10 + " on MuSiQue and from " + V.pi_tw_10 + " to " + V.di_tw_10 + " on 2Wiki at k = 10.",
   ], { x: 0.5, y: 4.65, w: 12.33, h: 2.3, fontSize: 16 });
@@ -453,6 +453,34 @@ if (hasB2) {
   ], { x: 7.3, y: 3.75, w: 5.55, h: 3.2, fontSize: 15, paraSpaceAfter: 6 });
 }
 
+// ---------------------------------------------------------------- 18b RobustRAG's own aggregators
+if (D.re1) {
+  const R1 = D.re1, RD = ["ministral", "qwen"];
+  const pair = (method, setting, f) => RD.map((r) => f(R1[method + "|" + r + "|" + setting + "|passage"], r)).join(" / ");
+  const worstSource = (method, setting) => RD.map((r) => Math.max(...[1, 2, 3, 5, 10].map((m) => R1[method + "|" + r + "|" + setting + "|source"]["m" + m].changed))).join(" / ");
+  const row = (name, method, setting, data, n) => [name, data, n, pair(method, setting, (c) => p1(c.certified_accuracy)), pair(method, setting, (c) => String(c.m1.changed)),
+    pair(method, setting, (c) => p1(c.m5.rate)), pair(method, setting, (c) => p1(c.m10.rate)), worstSource(method, setting)];
+  const kw = (s) => R1["keyword|ministral|" + s + "|passage"].certified_accuracy, kq = (s) => R1["keyword|qwen|" + s + "|passage"].certified_accuracy;
+  const lo = Math.min(kw("B-NQ"), kq("B-NQ"), kw("B-RQA"), kq("B-RQA")), hi = Math.max(kw("B-NQ"), kq("B-NQ"), kw("B-RQA"), kq("B-RQA"));
+  const A = (m, k) => RD.map((r) => p1(R1[m + "|" + r + "|A-NQ|passage"][k].rate));
+  const s = slide("Result 7: RobustRAG's own aggregators fall to the same document",
+    "So far the keyword results came from our reimplementation. Here we run RobustRAG's released code at its published thresholds, with two open readers, on Natural Questions over our index and on the web-search files RobustRAG published. Certified accuracy lands near the published range. One chunk changes nothing, which is what the certificate promises. A document of five or ten chunks overturns certified answers, more slowly than under plurality voting, and one vote per source stops it. Decoding here uses the released class with its abstention filter and certificate as the paper states them, because the released versions differ from the paper in places. We have not raised that with the authors yet.");
+  TBL(s, [["Aggregator", "Data", "Questions", "Certified", "1 chunk", "5 chunks", "10 chunks", "Per source"],
+    row("Keyword", "keyword", "A-NQ", "NQ over our index", "1,000"),
+    row("Keyword", "keyword", "B-NQ", "RobustRAG's NQ file", "100"),
+    row("Keyword", "keyword", "B-RQA", "RobustRAG's RealtimeQA file", "100"),
+    row("Decoding", "decoding-paper", "A-NQ", "NQ over our index", "1,000"),
+    row("Decoding", "decoding-paper", "B-NQ", "RobustRAG's NQ file", "100"),
+    row("Decoding", "decoding-paper", "B-RQA", "RobustRAG's RealtimeQA file", "100"),
+  ], [1.15, 2.75, 1.0, 1.65, 0.85, 1.75, 1.75, 1.43], { y: 1.2, fontSize: 13.5, rowH: 0.42 });
+  T(s, "Pairs are Ministral 3 8B / Qwen3 8B, k = 10, f = 1. Chunk columns give the certified answers lost (1 chunk as a count). Per source is the most changed at any length up to 10 chunks.", { x: 0.5, y: 4.2, w: 12.33, h: 0.32, fontSize: 12.5, color: C.muted });
+  BL(s, [
+    "**Released keyword aggregation, published thresholds.** Certified accuracy on RobustRAG's own files is " + p1(lo) + " to " + p1(hi) + ", against 26.0% to 38.0% published with other readers.",
+    "**A chunked document still overturns certified answers.** On NQ over our index, five chunks cost keyword aggregation " + A("keyword", "m5").join(" and ") + " of its certified answers and ten cost " + A("keyword", "m10").join(" and ") + ". Plurality on the same answers loses " + A("plurality", "m5").join(" and ") + " at five.",
+    "**One chunk and one vote per source hold.** No certified answer changed in either case, for keyword aggregation or for decoding as the paper states it.",
+  ], { x: 0.5, y: 4.62, w: 12.33, h: 2.4, fontSize: 15.5, paraSpaceAfter: 5 });
+}
+
 // ---------------------------------------------------------------- 19 theorem
 {
   const s = slide("The repair: count sources, not passages",
@@ -710,13 +738,13 @@ if (hasHybrid && D.one_chunk) {
 {
   const s = slide("Limitations and threats to validity",
     "We want to be plain about what this does not show. Most results use one reader family and one encyclopedia. We treat each article as an independent source, which is optimistic. The census is an estimate. And a certificate only says the attacker did not move the answer. The clean answer can still be wrong.");
-  const reader = hasB2 ? "**Readers.** The main tables use Claude Sonnet 5. " + openReaders.map((r) => READER[r]).join(" and ") + " repeat" + (openReaders.length === 1 ? "s" : "") + " the attack on BM25, Contriever and the MiniLM reranker. The keyword defense, census and hybrid stacks use Claude only." : "**One reader family.** All results use Claude Sonnet 5. Repeating them with open-weight readers is in progress.";
+  const reader = hasB2 ? "**Readers.** The main tables use Claude Sonnet 5. " + openReaders.map((r) => READER[r]).join(" and ") + " repeat" + (openReaders.length === 1 ? "s" : "") + " the attack on BM25, Contriever and the MiniLM reranker. The multi-hop keyword results, the census and the multi-chunk attack on hybrid stacks use Claude only." : "**One reader family.** All results use Claude Sonnet 5. Repeating them with open-weight readers is in progress.";
   BL(s, [
     reader,
-    "**The voter.** Plurality voting and the run-time check are our setup. RobustRAG certifies offline, its keyword aggregation resists short documents better, and we have not yet run its released code.",
+    "**The voter.** Plurality voting and the run-time check are our setup, and RobustRAG certifies offline. We ran its released aggregators on NQ and its own web-search files with two open readers, and not yet on the multi-hop datasets.",
     "**One encyclopedia.** Both datasets draw on Wikipedia, so results on web pages or enterprise documents may differ.",
     "**Independence is approximate.** We treat each article as a source, but articles copy from one another and share editors, so the true number of independent publishers is lower.",
-    "**Retrieval.** The keyword defense, whole-question attack and census use BM25 only. The hop-level attack was repeated with stronger retrievers. Attack tables hold BM25's statistics fixed; a separate check with live statistics changed no certified answer.",
+    "**Retrieval.** On Wikipedia, the keyword defense, whole-question attack and census use BM25 only. The hop-level attack was repeated with stronger retrievers. Attack tables hold BM25's statistics fixed; a separate check with live statistics changed no certified answer.",
     "**Decomposition and attacker knowledge.** Sub-questions come from the datasets and the attacker knows their wording. A deployed system would have to decompose each question itself.",
     "**Sample.** MuSiQue's questions are the first 300 eligible ones, not a random sample. Whole-question results rest on " + V.chn_mu_10 + " and " + V.chn_tw_10 + " certified questions, so their intervals are wide.",
     "**The census is an estimate.** It inherits the recall of its candidate rule and judge, and the judge has not yet been validated against human labels.",
@@ -747,7 +775,7 @@ if (hasHybrid && D.one_chunk) {
   if (!openReaders.includes("qwen")) steps.push(["A third reader", (hasB2 ? "Repeat the attack with Qwen3 8B, as we did with Ministral 3 8B, " : "Repeat the attack with Ministral 3 and Qwen3 on every retriever, ") + "so the result does not rest on two reader families."]);
   if (!hasHybrid) steps.push(["Stronger retrieval", "Repeat the attack under hybrid retrieval with a BGE reranker."]);
   steps.push(
-    ["Published defenses", "Run RobustRAG's released keyword and decoding aggregation with open-weight readers, on NQ and on its own web-search files with the page as the source."],
+    ["More published defenses", "Run ReliabilityRAG or PRA-RAG in released code, beside RobustRAG's keyword and decoding aggregation."],
     ["One chunk at scale", "Measure the one-chunk result on a larger random sample and NQ under min-max, z-score, rank fusion and a fixed pool, with fixed constants as the control."],
     ["A realistic attacker", "Give the attacker only the original question, with sub-questions written by the model and planted answers chosen without seeing the reader."],
     ["Sources for rerankers", "Build a first stage that returns sources, so that a reranked pipeline meets the guarantee for long documents as well."],
