@@ -13,6 +13,13 @@
 
 # FINDINGS
 
+## Added 2026-11-24, evening: closed pools, and two reviewer counts (RESEARCH_LOG B1f-RESULT, B1f-NOTE, B6-NOTE, WC-NOTE)
+
+- **The benchmarks' own paragraph pools (B1f, all three predictions held, $10.90).** Retrieval is easier on the pools MuSiQue and 2WikiMultihopQA ship (an answer-bearing paragraph in the BM25 top 10 on 81.3% and 82.0% of hops) but fewer hops are certified (BM25 100 and 158; Contriever 89 and 151, against 234, 243, 178 and 158 on Wikipedia). Five template chunks change 93.3% to 100.0% of certified hops at k = 10, ten chunks 98.9% to 100.0%, and one vote per source changed none in any of 80 cells. So the main result does not depend on the open-corpus setting.
+- **The near-duplicate filter keeps a quarter of the template attack and all of the prose attack.** It keeps 359 of 1,170 (MuSiQue) and 321 of 1,215 (2Wiki) five-chunk template chunks that reach the top 10, at least one on every certified hop, and every prose window.
+- **Wrong answers that hold the certificate.** At k = 10 under BM25 a wrong answer (one that matches neither the reference nor its aliases) is certified on 23 MuSiQue and 28 2Wiki hops of 600, beside 234 and 243 certified for the reference; 52 and 33 at k = 50.
+- **Paper.** New appendices for the closed pools and an overview figure of a real hop; Section 3 now gives votes per document for chunks with overlap, (w - o)/(c - o); the writing kit, submission package and ERRATA are updated. API spend about $451.56 by the log ($448.02 by the ledgers).
+
 ## Added 2026-11-24, afternoon: a system that writes its own sub-questions (RESEARCH_LOG RE3-PREREG, RE3-AMEND-1, RE3-RESULT)
 
 - **The attack does not need the sub-question (RE3, all five predictions held).** Ministral 3 8B and Qwen3 8B decomposed 95.6% to 98.7% of 2,736 questions themselves and retrieved with BM25 for their own sub-questions. Against an attacker who sees only the original question, ten chunks still change 92.7% to 95.7% of certified hops at k = 10 with templates built from the attacker's own decomposition, and 81.9% to 95.4% with sentences in the attacker's own words. The run-time check certifies the planted answer on 84.2% to 93.0% and 66.0% to 91.6%.
