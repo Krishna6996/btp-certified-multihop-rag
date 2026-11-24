@@ -704,3 +704,13 @@ if B6NS:
         V[f"b6ns_top_{s_}"] = f"{r_['template5|planted_in_top']:,}"
         V[f"b6ns_two_{s_}"] = P(r_.get("template5|kept_2", 0) / r_["template5|hops"])
         assert r_.get("template5|kept_0", 0) == 0 and r_["prose5|planted_kept"] == r_["prose5|planted_in_top"]      # a zero count is absent from the file
+
+# ------------------------------------------------------------------ wrong answers that hold the certificate (scripts/checks/wrong_certified.py)
+WC = _opt("results/h2/wrong_certified.json")
+if WC:
+    for d in (MU, TW):
+        s_ = SHORT[d]
+        for k in (10, 20, 50):
+            V[f"wc_{s_}_{k}"] = str(WC[d].get(f"k{k}|wrong", 0))
+            V[f"wcc_{s_}_{k}"] = str(WC[d].get(f"k{k}|correct", 0))
+        assert WC[d]["k10|correct"] == R[d]["n_passage|k10"], "the certified count differs from the main tables"

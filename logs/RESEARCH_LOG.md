@@ -5937,3 +5937,12 @@ The blind reviewers asked how many planted template chunks survive B6's near-dup
 - Ten template chunks: 476 of 2,340 and 387 of 2,430 kept.
 - Prose (five windows): all 464 and 479 kept.
 Result: `results/h2/b6_neardup_survivors.json`. The paper's defense appendix now states it.
+
+
+## WC-NOTE | 2026-11-24T10:21:11Z | [NOTE] Hops on which a wrong answer holds the certificate (no model calls)
+
+The blind reviewers asked for the number of hops on which a wrong answer holds the certificate, beside the certified counts. `scripts/checks/wrong_certified.py` reads the saved clean votes of all 1,200 hops (BM25, Claude Sonnet 5) and certifies the plurality winner at f = 1. A wrong answer is one that matches neither the reference nor its aliases, so some may be paraphrases our matching misses. No prediction was registered.
+- k = 10: MuSiQue 23 wrong against 234 correct, 2Wiki 28 against 243.
+- k = 20: 30 against 262, and 31 against 265.
+- k = 50: 52 against 296, and 33 against 275.
+The certified-correct counts equal the main tables'. Result: `results/h2/wrong_certified.json`; the denominators appendix states it.

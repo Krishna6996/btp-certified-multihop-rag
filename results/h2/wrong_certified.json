@@ -1,0 +1,24 @@
+{
+ "MuSiQue": {
+  "k10|correct": 234,
+  "k10|hops": 600,
+  "k10|wrong": 23,
+  "k20|correct": 262,
+  "k20|hops": 600,
+  "k20|wrong": 30,
+  "k50|correct": 296,
+  "k50|hops": 600,
+  "k50|wrong": 52
+ },
+ "2WikiMultihopQA": {
+  "k10|correct": 243,
+  "k10|hops": 600,
+  "k10|wrong": 28,
+  "k20|correct": 265,
+  "k20|hops": 600,
+  "k20|wrong": 31,
+  "k50|correct": 275,
+  "k50|hops": 600,
+  "k50|wrong": 33
+ }
+}

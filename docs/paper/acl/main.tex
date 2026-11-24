@@ -333,8 +333,10 @@ The project's log holds \val{pred_log_total} predictions with identifiers. The \
 \centering\footnotesize
 \setlength{\tabcolsep}{3pt}
 \input{generated/tab_denominators}
-\caption{Populations used under BM25. Table~\ref{tab:pipelines} gives the populations of the other pipelines.}
+\caption{Populations used under BM25. Table~\ref{tab:pipelines} gives the populations of the other pipelines and of the open-weight readers, and each later appendix table states its own $n$.}
 \end{table}
+
+A wrong answer, one that matches neither the reference answer nor its aliases, holds the certificate per passage under BM25 on \val{wc_mu_10} MuSiQue and \val{wc_tw_10} 2WikiMultihopQA hops of 600 at $k=10$, beside the \val{wcc_mu_10} and \val{wcc_tw_10} certified for the reference answer, and on \val{wc_mu_50} and \val{wc_tw_50} at $k=50$. Some of these answers may be paraphrases that our matching misses.
 
 \section{Retrieval depth}
 \label{app:depth}
