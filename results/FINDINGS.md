@@ -13,6 +13,15 @@
 
 # FINDINGS
 
+## Added 2026-11-24, evening: the larger sample, and the exact limit for the fusion pipelines (RESEARCH_LOG RE5-RESULT, N1F-EXT-RESULT)
+
+- **The attack on the larger sample (RE5, registered, all five predictions held).** With Ministral 3 8B and Qwen3 8B under BM25 on all 1,236 eligible MuSiQue questions, 1,500 2Wiki questions and all 3,610 NQ questions, at k = 10 five chunks change 92.5% and 96.3% of certified MuSiQue hops, 100.0% of 2Wiki hops and 84.2% and 83.4% of NQ hops; ten chunks change at least 99.8% everywhere, and the run-time check certifies the planted answer on 83.7% to 100.0%. With one vote per source nothing changed. 1.7 GPU-hours.
+- **The file-order sample does not matter.** On MuSiQue the five-chunk share over all 1,236 questions is within 0.7 points of the share over the original 300, for both readers.
+- **Question-level intervals.** Resampling whole questions widens hop-level 95% intervals by at most 0.47 points over Wilson's (40 cells).
+- **Thin certificates.** At k = 10, 41.6% to 69.9% of certificates per passage rest on the smallest margin a certificate at f = 1 allows (2), so one more rival vote removes them.
+- **Few certified questions.** Even all eligible MuSiQue questions give at most 68 with both hops certified at k = 10 for these readers (2Wiki at most 69 of 1,500), so the plan's B3 target of 150 per dataset cannot be met with them.
+- **The recommended pipeline loses no certifiable coverage (N1F-EXT, both predictions held).** At k = 10 the exact limit under fixed constants + BGE is 21.0% and 11.7% of questions, against 21.7% and 11.0% for rank fusion + BGE; at k = 20 it is the highest of all nine pipelines. A rank-aware rule could add up to 6.7 points over plurality at k = 10.
+
 ## Added 2026-11-24, later: one planted chunk at scale, and RobustRAG's released aggregators (RESEARCH_LOG RE2-RESULT, RE1-RESULT)
 
 Both registered in advance, both with two open readers (Ministral 3 8B and Qwen3 8B), no API spend.
