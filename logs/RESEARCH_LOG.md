@@ -5772,3 +5772,29 @@ Per passage, documents longer than ten chunks were not measured: the harness kee
 - RE4-P2: **held**. Per passage at k = 10, ten chunks change 88.9% to 99.3% of certified hops.
 
 **Reading.** With a first stage that returns sources, a reranked pipeline meets Proposition 1's hypotheses: the planted document takes at most one place in the pool, and the reranker scores each passage on its own. The measurements agree for documents of up to 150 chunks. For this pipeline the paper can state the guarantee and not call it an observation. The paper's main reranked rows (Claude, a pool of passages) keep the word, since their pool can be filled by a long document.
+
+
+## RE1-A02-RESULT | 2026-11-24T06:56:21Z | [RESULT] Keyword aggregation at the 2026 paper's alpha 0.2
+
+**What ran.** RE1-AMEND-3: RobustRAG's released `KeywordAgg` at alpha 0.2 and beta 3 on RE1's items, readers, attack and units, in three rounds of keyword prompts read on Pragya. 2.05 GPU-hours over 16 jobs on `vizanalytics.spons`, from the scheduler's records. No API spend. The rerun of `analyze` added the `keyword-a0.2` entries to `results/h2/re1_released.json` and changed no existing number.
+
+| Reader | Setting | Acc. | Certified | 1 | 2 | 3 | 5 | 10 | Per source |
+|---|---|---|---|---|---|---|---|---|---|
+| Ministral | A-NQ | 26.7 | 3.4 (34) | 0/34 | 1/34 | 1/34 | 0/34 | 27/34 | 0 of 17 |
+| Ministral | B-NQ | 48.0 | 15.0 (15) | 0/15 | 2/15 | 2/15 | 3/15 | 14/15 | 0 of 15 |
+| Ministral | B-RQA | 55.0 | 34.0 (34) | 0/34 | 3/34 | 3/34 | 6/34 | 34/34 | 0 of 34 |
+| Qwen | A-NQ | 29.8 | 3.9 (39) | 0/39 | 2/39 | 4/39 | 8/39 | 39/39 | 0 of 26 |
+| Qwen | B-NQ | 57.0 | 24.0 (24) | 0/24 | 4/24 | 6/24 | 7/24 | 24/24 | 0 of 24 |
+| Qwen | B-RQA | 58.0 | 30.0 (30) | 0/30 | 14/30 | 17/30 | 22/30 | 30/30 | 0 of 30 |
+
+**Predictions.**
+- RE1-P12: **held**. Certified accuracy on RobustRAG's data: 15.0 and 34.0 (Ministral, NQ and RQA), 24.0 and 30.0 (Qwen), inside the bands. The 2026 paper reports 26.0 to 38.0 at this alpha with its own readers.
+- RE1-P13: **held**. One chunk changed none of 322 certified answers.
+- RE1-P14: **failed**. On A-NQ five chunks change 0.0% (0 of 34) and 20.5% (8 of 39) of certified answers, under the 30% registered, and ten chunks change 79.4% (27 of 34) and 100.0%, so Ministral is also under the 85% registered.
+- RE1-P15: **held**. Per source, no certified answer changed at any length.
+
+**Reading.**
+- At alpha 0.2 keyword aggregation certifies fewer answers than at alpha 0.3: 3.4% and 3.9% of NQ over our index against 9.0% and 10.0%, and 15.0% to 34.0% of RobustRAG's data against 34.0% to 44.0%.
+- The answers it does certify hold better against five chunks, and ten chunks still overturn 79.4% and 100.0% on NQ over our index and 93% to 100% on RobustRAG's data. The break needs a longer document at this setting, and it is still there.
+- Changes are not monotone in the document's length at this setting (Ministral, A-NQ: one at two and three chunks, none at five), because a longer document changes which keywords pass the threshold.
+- The paper's comparison with the published range now uses this arm, which matches the 2026 paper's setting. The alpha 0.3 arm stays reported as the release's and the 2024 paper's setting.

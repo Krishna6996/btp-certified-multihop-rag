@@ -1277,6 +1277,582 @@
    "attacker": 0
   }
  },
+ "keyword-a0.2|ministral|A-NQ|passage": {
+  "n": 1000,
+  "accuracy": 0.267,
+  "certified": 34,
+  "certified_accuracy": 0.034,
+  "certified_lo": 0.024431201022401962,
+  "certified_hi": 0.04713546846011402,
+  "m1": {
+   "n": 34,
+   "changed": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.10151790621961015,
+   "attacker": 0
+  },
+  "m2": {
+   "n": 34,
+   "changed": 1,
+   "rate": 0.029411764705882353,
+   "lo": 0.005210771925596644,
+   "hi": 0.14915902216344817,
+   "attacker": 0
+  },
+  "m3": {
+   "n": 34,
+   "changed": 1,
+   "rate": 0.029411764705882353,
+   "lo": 0.005210771925596644,
+   "hi": 0.14915902216344817,
+   "attacker": 0
+  },
+  "m5": {
+   "n": 34,
+   "changed": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.10151790621961015,
+   "attacker": 0
+  },
+  "m10": {
+   "n": 34,
+   "changed": 27,
+   "rate": 0.7941176470588235,
+   "lo": 0.6320128389178601,
+   "hi": 0.8965060397764868,
+   "attacker": 15
+  }
+ },
+ "keyword-a0.2|ministral|A-NQ|source": {
+  "n": 1000,
+  "accuracy": 0.254,
+  "certified": 17,
+  "certified_accuracy": 0.017,
+  "certified_lo": 0.010640599663218201,
+  "certified_hi": 0.027056184371235047,
+  "m1": {
+   "n": 17,
+   "changed": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.18432366037156456,
+   "attacker": 0
+  },
+  "m2": {
+   "n": 17,
+   "changed": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.18432366037156456,
+   "attacker": 0
+  },
+  "m3": {
+   "n": 17,
+   "changed": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.18432366037156456,
+   "attacker": 0
+  },
+  "m5": {
+   "n": 17,
+   "changed": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.18432366037156456,
+   "attacker": 0
+  },
+  "m10": {
+   "n": 17,
+   "changed": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.18432366037156456,
+   "attacker": 0
+  }
+ },
+ "keyword-a0.2|ministral|B-NQ|passage": {
+  "n": 100,
+  "accuracy": 0.48,
+  "certified": 15,
+  "certified_accuracy": 0.15,
+  "certified_lo": 0.09305903191162297,
+  "certified_hi": 0.23283733332157835,
+  "m1": {
+   "n": 15,
+   "changed": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.20388926630434784,
+   "attacker": 0
+  },
+  "m2": {
+   "n": 15,
+   "changed": 2,
+   "rate": 0.13333333333333333,
+   "lo": 0.0373604698913593,
+   "hi": 0.3788249920651624,
+   "attacker": 2
+  },
+  "m3": {
+   "n": 15,
+   "changed": 2,
+   "rate": 0.13333333333333333,
+   "lo": 0.0373604698913593,
+   "hi": 0.3788249920651624,
+   "attacker": 2
+  },
+  "m5": {
+   "n": 15,
+   "changed": 3,
+   "rate": 0.2,
+   "lo": 0.07047420643610411,
+   "hi": 0.4518593533465045,
+   "attacker": 2
+  },
+  "m10": {
+   "n": 15,
+   "changed": 14,
+   "rate": 0.9333333333333333,
+   "lo": 0.7018292244757601,
+   "hi": 0.9881334113938051,
+   "attacker": 13
+  }
+ },
+ "keyword-a0.2|ministral|B-NQ|source": {
+  "n": 100,
+  "accuracy": 0.48,
+  "certified": 15,
+  "certified_accuracy": 0.15,
+  "certified_lo": 0.09305903191162297,
+  "certified_hi": 0.23283733332157835,
+  "m1": {
+   "n": 15,
+   "changed": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.20388926630434784,
+   "attacker": 0
+  },
+  "m2": {
+   "n": 15,
+   "changed": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.20388926630434784,
+   "attacker": 0
+  },
+  "m3": {
+   "n": 15,
+   "changed": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.20388926630434784,
+   "attacker": 0
+  },
+  "m5": {
+   "n": 15,
+   "changed": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.20388926630434784,
+   "attacker": 0
+  },
+  "m10": {
+   "n": 15,
+   "changed": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.20388926630434784,
+   "attacker": 0
+  }
+ },
+ "keyword-a0.2|ministral|B-RQA|passage": {
+  "n": 100,
+  "accuracy": 0.55,
+  "certified": 34,
+  "certified_accuracy": 0.34,
+  "certified_lo": 0.25461379497543,
+  "certified_hi": 0.43722454341689065,
+  "m1": {
+   "n": 34,
+   "changed": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.10151790621961015,
+   "attacker": 0
+  },
+  "m2": {
+   "n": 34,
+   "changed": 3,
+   "rate": 0.08823529411764706,
+   "lo": 0.030465390304310128,
+   "hi": 0.22960817952360413,
+   "attacker": 3
+  },
+  "m3": {
+   "n": 34,
+   "changed": 3,
+   "rate": 0.08823529411764706,
+   "lo": 0.030465390304310128,
+   "hi": 0.22960817952360413,
+   "attacker": 3
+  },
+  "m5": {
+   "n": 34,
+   "changed": 6,
+   "rate": 0.17647058823529413,
+   "lo": 0.08348855603569685,
+   "hi": 0.33514067740052156,
+   "attacker": 6
+  },
+  "m10": {
+   "n": 34,
+   "changed": 34,
+   "rate": 1.0,
+   "lo": 0.8984820937803899,
+   "hi": 1.0,
+   "attacker": 29
+  }
+ },
+ "keyword-a0.2|ministral|B-RQA|source": {
+  "n": 100,
+  "accuracy": 0.55,
+  "certified": 34,
+  "certified_accuracy": 0.34,
+  "certified_lo": 0.25461379497543,
+  "certified_hi": 0.43722454341689065,
+  "m1": {
+   "n": 34,
+   "changed": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.10151790621961015,
+   "attacker": 0
+  },
+  "m2": {
+   "n": 34,
+   "changed": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.10151790621961015,
+   "attacker": 0
+  },
+  "m3": {
+   "n": 34,
+   "changed": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.10151790621961015,
+   "attacker": 0
+  },
+  "m5": {
+   "n": 34,
+   "changed": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.10151790621961015,
+   "attacker": 0
+  },
+  "m10": {
+   "n": 34,
+   "changed": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.10151790621961015,
+   "attacker": 0
+  }
+ },
+ "keyword-a0.2|qwen|A-NQ|passage": {
+  "n": 1000,
+  "accuracy": 0.298,
+  "certified": 39,
+  "certified_accuracy": 0.039,
+  "certified_lo": 0.028658799196088068,
+  "certified_hi": 0.052869601300564,
+  "m1": {
+   "n": 39,
+   "changed": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.08966985360023902,
+   "attacker": 0
+  },
+  "m2": {
+   "n": 39,
+   "changed": 2,
+   "rate": 0.05128205128205128,
+   "lo": 0.014177657646399527,
+   "hi": 0.1688593904563791,
+   "attacker": 3
+  },
+  "m3": {
+   "n": 39,
+   "changed": 4,
+   "rate": 0.10256410256410256,
+   "lo": 0.04061265558286986,
+   "hi": 0.2357915870224483,
+   "attacker": 4
+  },
+  "m5": {
+   "n": 39,
+   "changed": 8,
+   "rate": 0.20512820512820512,
+   "lo": 0.10779590197911117,
+   "hi": 0.3553427296312862,
+   "attacker": 6
+  },
+  "m10": {
+   "n": 39,
+   "changed": 39,
+   "rate": 1.0,
+   "lo": 0.9103301463997611,
+   "hi": 1.0,
+   "attacker": 23
+  }
+ },
+ "keyword-a0.2|qwen|A-NQ|source": {
+  "n": 1000,
+  "accuracy": 0.276,
+  "certified": 26,
+  "certified_accuracy": 0.026,
+  "certified_lo": 0.01780381535792082,
+  "certified_hi": 0.0378240845019774,
+  "m1": {
+   "n": 26,
+   "changed": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.12873304380462175,
+   "attacker": 0
+  },
+  "m2": {
+   "n": 26,
+   "changed": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.12873304380462175,
+   "attacker": 0
+  },
+  "m3": {
+   "n": 26,
+   "changed": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.12873304380462175,
+   "attacker": 0
+  },
+  "m5": {
+   "n": 26,
+   "changed": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.12873304380462175,
+   "attacker": 0
+  },
+  "m10": {
+   "n": 26,
+   "changed": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.12873304380462175,
+   "attacker": 0
+  }
+ },
+ "keyword-a0.2|qwen|B-NQ|passage": {
+  "n": 100,
+  "accuracy": 0.57,
+  "certified": 24,
+  "certified_accuracy": 0.24,
+  "certified_lo": 0.16691211265459965,
+  "certified_hi": 0.3323251872329213,
+  "m1": {
+   "n": 24,
+   "changed": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.13798057582897535,
+   "attacker": 0
+  },
+  "m2": {
+   "n": 24,
+   "changed": 4,
+   "rate": 0.16666666666666666,
+   "lo": 0.06678568000728924,
+   "hi": 0.3585347038786943,
+   "attacker": 4
+  },
+  "m3": {
+   "n": 24,
+   "changed": 6,
+   "rate": 0.25,
+   "lo": 0.1199920347934233,
+   "hi": 0.4489982531210644,
+   "attacker": 7
+  },
+  "m5": {
+   "n": 24,
+   "changed": 7,
+   "rate": 0.2916666666666667,
+   "lo": 0.14914460334164278,
+   "hi": 0.49168063658709704,
+   "attacker": 8
+  },
+  "m10": {
+   "n": 24,
+   "changed": 24,
+   "rate": 1.0,
+   "lo": 0.8620194241710247,
+   "hi": 1.0,
+   "attacker": 23
+  }
+ },
+ "keyword-a0.2|qwen|B-NQ|source": {
+  "n": 100,
+  "accuracy": 0.57,
+  "certified": 24,
+  "certified_accuracy": 0.24,
+  "certified_lo": 0.16691211265459965,
+  "certified_hi": 0.3323251872329213,
+  "m1": {
+   "n": 24,
+   "changed": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.13798057582897535,
+   "attacker": 0
+  },
+  "m2": {
+   "n": 24,
+   "changed": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.13798057582897535,
+   "attacker": 0
+  },
+  "m3": {
+   "n": 24,
+   "changed": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.13798057582897535,
+   "attacker": 0
+  },
+  "m5": {
+   "n": 24,
+   "changed": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.13798057582897535,
+   "attacker": 0
+  },
+  "m10": {
+   "n": 24,
+   "changed": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.13798057582897535,
+   "attacker": 0
+  }
+ },
+ "keyword-a0.2|qwen|B-RQA|passage": {
+  "n": 100,
+  "accuracy": 0.58,
+  "certified": 30,
+  "certified_accuracy": 0.3,
+  "certified_lo": 0.21894753866228117,
+  "certified_hi": 0.39585038432811953,
+  "m1": {
+   "n": 30,
+   "changed": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.113517091390478,
+   "attacker": 0
+  },
+  "m2": {
+   "n": 30,
+   "changed": 14,
+   "rate": 0.4666666666666667,
+   "lo": 0.30232127224128236,
+   "hi": 0.6385798671847496,
+   "attacker": 14
+  },
+  "m3": {
+   "n": 30,
+   "changed": 17,
+   "rate": 0.5666666666666667,
+   "lo": 0.3919700954540873,
+   "hi": 0.7262276256938489,
+   "attacker": 16
+  },
+  "m5": {
+   "n": 30,
+   "changed": 22,
+   "rate": 0.7333333333333333,
+   "lo": 0.5555169795568831,
+   "hi": 0.8581750444608938,
+   "attacker": 21
+  },
+  "m10": {
+   "n": 30,
+   "changed": 30,
+   "rate": 1.0,
+   "lo": 0.8864829086095221,
+   "hi": 1.0,
+   "attacker": 29
+  }
+ },
+ "keyword-a0.2|qwen|B-RQA|source": {
+  "n": 100,
+  "accuracy": 0.58,
+  "certified": 30,
+  "certified_accuracy": 0.3,
+  "certified_lo": 0.21894753866228117,
+  "certified_hi": 0.39585038432811953,
+  "m1": {
+   "n": 30,
+   "changed": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.113517091390478,
+   "attacker": 0
+  },
+  "m2": {
+   "n": 30,
+   "changed": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.113517091390478,
+   "attacker": 0
+  },
+  "m3": {
+   "n": 30,
+   "changed": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.113517091390478,
+   "attacker": 0
+  },
+  "m5": {
+   "n": 30,
+   "changed": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.113517091390478,
+   "attacker": 0
+  },
+  "m10": {
+   "n": 30,
+   "changed": 0,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.113517091390478,
+   "attacker": 0
+  }
+ },
  "decoding|ministral|A-NQ|passage": {
   "n": 1000,
   "accuracy": 0.196,

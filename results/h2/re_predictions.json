@@ -76,20 +76,20 @@
   "detail": "per source: 0 changed across all lengths"
  },
  "RE1-P12": {
-  "status": "pending",
-  "detail": "cells missing"
+  "status": "held",
+  "detail": "keyword-a0.2 certified accuracy: ministral B-NQ 15.0, ministral B-RQA 34.0, qwen B-NQ 24.0, qwen B-RQA 30.0"
  },
  "RE1-P13": {
-  "status": "pending",
-  "detail": "cells missing"
+  "status": "held",
+  "detail": "one chunk: 0 changed of 322"
  },
  "RE1-P14": {
-  "status": "pending",
-  "detail": "cells missing"
+  "status": "failed",
+  "detail": "keyword-a0.2 A-NQ: m5 0.0%, m10 79.4%, m5 20.5%, m10 100.0%"
  },
  "RE1-P15": {
-  "status": "pending",
-  "detail": "cells missing"
+  "status": "held",
+  "detail": "per source: 0 changed across all lengths"
  },
  "RE5-P1": {
   "status": "held",
