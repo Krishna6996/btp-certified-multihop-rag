@@ -1,11 +1,12 @@
 // Appendix of the end-term deck: proofs, full tables, more real examples, audit trail and references.
 const { pres, slide, T, BL, E, TBL, texTable, box, arrow, chartOpts, pct, p1, C, F } = require("./lib.js");
 
-module.exports = function ({ D, V, X, CH, TB, H, NAMES, SHORT, hasB2, hasHybrid, retNames, RET }) {
+module.exports = function ({ D, V, X, CH, TB, H, NAMES, SHORT, hasB2, hasHybrid, retNames, RET, backup }) {
   // ---------------------------------------------------------------- divider
   {
     const s = slide("Appendix");
     const parts = [
+      ["Backup from the talk", "Full setup, the field's retrieval choices, retrieval quality, depth, retrievers, readers, keyword aggregation and prose, RobustRAG's released code, fusion, costs, practitioner fixes, three guarantees, the census"],
       ["Theory", "Retrieval models, proofs of Observation 1 and Theorem 2, and theory notes N1 to N6"],
       ["Full results", "Attack tables, question-first documents, budgets, retrievers" + (hasB2 ? ", open-weight readers" : "")],
       ["More real examples", "A reranker failure, and the planted document templates"],
@@ -13,8 +14,9 @@ module.exports = function ({ D, V, X, CH, TB, H, NAMES, SHORT, hasB2, hasHybrid,
       ["Audit trail", "Every prediction that failed, corrections since the midterm, and every denominator"],
       ["Context", "Related work and references with links"],
     ];
-    TBL(s, parts.map((p) => [{ text: p[0], options: { bold: true } }, p[1]]), [3.0, 9.33], { y: 1.4, headRows: 0, fontSize: 18, rowH: 0.75 });
+    TBL(s, parts.map((p) => [{ text: p[0], options: { bold: true } }, p[1]]), [3.0, 9.33], { y: 1.3, headRows: 0, fontSize: 17, rowH: 0.74 });
   }
+  if (backup) backup();
 
   // ---------------------------------------------------------------- retrieval models
   {
