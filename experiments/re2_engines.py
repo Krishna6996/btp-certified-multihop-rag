@@ -118,6 +118,10 @@ def start(kind, home, work, port):
     common = ["-Ediscovery.type=single-node", "-Enetwork.host=127.0.0.1", f"-Ehttp.port={port}", f"-Epath.data={work}/data", f"-Epath.logs={work}/logs",
               "-Enode.store.allow_mmap=false", "-Ecluster.routing.allocation.disk.threshold_enabled=false"]
     env = dict(os.environ)
+    tmp = os.environ.get("ENGINE_TMPDIR")            # Java unpacks native libraries here, so it must allow execution (/dev/shm does not)
+    if tmp:
+        os.makedirs(tmp, exist_ok=True)
+        env.update({"OPENSEARCH_TMPDIR": tmp, "ES_TMPDIR": tmp})
     if kind == "opensearch":
         env.update({"OPENSEARCH_JAVA_OPTS": "-Xms8g -Xmx8g", "DISABLE_INSTALL_DEMO_CONFIG": "true", "DISABLE_SECURITY_PLUGIN": "true"})
         cmd = [f"{home}/bin/opensearch"] + common + ["-Eplugins.security.disabled=true"]

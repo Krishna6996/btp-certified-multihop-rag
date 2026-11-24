@@ -1,8 +1,9 @@
 #!/bin/bash
 # RE2E, the real-engine check of E2 (24 Nov brief), on PARAM Pragya. Submit from ~/btp, one GPU per job:
 #   qsub -v STEP=all scripts/hpc/re2e.pbs                       # encode, then OpenSearch, then Elasticsearch on its basic licence
+#   qsub -v STEP=engines scripts/hpc/re2e.pbs                   # the two engines, once the vectors exist
 #   qsub -v STEP=elasticsearch,TRIAL=1 scripts/hpc/re2e.pbs     # Elasticsearch's rank fusion, only with Krishna's approval of the trial licence
-# Each engine runs on loopback in a scratch directory under /dev/shm that the job deletes.
+# Each engine runs on loopback; its data sit under /dev/shm and its files under the engines folder, and the job deletes both.
 #PBS -N re2e
 #PBS -P vizanalytics.spons
 #PBS -q standard
@@ -19,14 +20,17 @@ F=experiments/re2_engines.py
 L=runs/re2_engines
 ENG="$HOME/flash/btp/engines"
 ID="${PBS_JOBID%%.*}"
-W="/dev/shm/re2e_${ID}"
+W="/dev/shm/re2e_${ID}"                       # index data and logs, in memory (no execution needed)
+X="$ENG/run_${ID}"                             # the unpacked engines and Java's temporary files: /dev/shm does not allow execution
 PORT=$((20000 + ID % 20000))
-mkdir -p "$W"; trap 'rm -rf "$W"' EXIT
+mkdir -p "$W" "$X"; trap 'rm -rf "$W" "$X"' EXIT
+export ENGINE_TMPDIR="$X/tmp"
 step_encode() { "$PY" "$F" encode --model "$HOME/flash/btp/models/contriever" > "$L/encode.log" 2>&1; }
-step_os() { tar -xzf "$ENG/opensearch-3.10.0/opensearch-3.10.0-linux-x64.tar.gz" -C "$W" && "$PY" "$F" opensearch --home "$W/opensearch-3.10.0" --work "$W/os" --port "$PORT" > "$L/opensearch.log" 2>&1; }
-step_es() { tar -xzf "$ENG/elasticsearch-9.5.7/elasticsearch-9.5.7-linux-x86_64.tar.gz" -C "$W" && "$PY" "$F" elasticsearch --home "$W/elasticsearch-9.5.7" --work "$W/es" --port "$((PORT + 1))" ${TRIAL:+--trial} > "$L/elasticsearch${TRIAL:+_trial}.log" 2>&1; }
+step_os() { tar -xzf "$ENG/opensearch-3.10.0/opensearch-3.10.0-linux-x64.tar.gz" -C "$X" && "$PY" "$F" opensearch --home "$X/opensearch-3.10.0" --work "$W/os" --port "$PORT" > "$L/opensearch.log" 2>&1; }
+step_es() { tar -xzf "$ENG/elasticsearch-9.5.7/elasticsearch-9.5.7-linux-x86_64.tar.gz" -C "$X" && "$PY" "$F" elasticsearch --home "$X/elasticsearch-9.5.7" --work "$W/es" --port "$((PORT + 1))" ${TRIAL:+--trial} > "$L/elasticsearch${TRIAL:+_trial}.log" 2>&1; }
 case "${STEP:?set STEP}" in
   all) step_encode && step_os; step_es ;;
+  engines) step_os; step_es ;;
   encode) step_encode ;;
   opensearch) step_os ;;
   elasticsearch) step_es ;;
