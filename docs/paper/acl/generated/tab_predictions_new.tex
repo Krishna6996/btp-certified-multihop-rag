@@ -70,5 +70,10 @@ RE2-P5 & All cells together, k = 10: z-score changes a smaller share than min-ma
 RE2-P6 & Rank fusion, k = 10: at most 2\% change, in each cell & at most 0.2\% & held & \texttt{2fa77b2} \\
 RE2-P7 & Contriever + BGE over a fixed pool, k = 10: at most 2\% change, in each cell & at most 0.0\% & held & \texttt{2fa77b2} \\
 RE2-P8 & Min-max, all cells together: more change at k = 5 than at k = 20 & 10.9\% vs 4.0\% & held & \texttt{2fa77b2} \\
+RE5-P1 & Larger sample, BM25, k = 10: five chunks change at least 80\% of certified hops on MuSiQue and 2Wiki and 60\% on NQ, each open reader & lowest 92.5\% and 83.4\% & held & \texttt{381293b} \\
+RE5-P2 & Larger sample, k = 10: ten chunks change at least 95\% of certified hops, each reader and dataset & lowest 99.8\% & held & \texttt{381293b} \\
+RE5-P3 & Larger sample, k = 10: at ten chunks the run-time check certifies the planted answer on at least 70\%, each reader and dataset & lowest 83.7\% & held & \texttt{381293b} \\
+RE5-P4 & Larger sample, one vote per source: no certified hop changes at any length or depth & 0 changes & held & \texttt{381293b} \\
+RE5-P5 & MuSiQue, k = 10: five chunks change the same share of all 1,236 questions as of the original 300, within 5 points, each reader & +0.7 points / +0.0 points & held & \texttt{381293b} \\
 \bottomrule
 \end{tabular}

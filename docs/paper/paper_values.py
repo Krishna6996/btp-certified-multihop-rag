@@ -603,3 +603,31 @@ if RE2:
     if _i:
         _g = _i["ministral"]["NQ|mm|passage|k10"]
         V["re2_p1_int"], V["re2_p1_int_c"], V["re2_p1_int_n"] = P(_g["rate"]), str(_g["changed"]), str(_g["n"])
+
+# ------------------------------------------------------------------ RE5 (24 Nov): the one-document attack on the larger seeded sample
+RE5 = _opt("results/h2/re5_sample_attack.json")
+if RE5:
+    def re5(r, d, unit, k, m):
+        return RE5[r][f"{d}|{unit}|k{k}|m{m}"]
+    _six = [(r, d) for r in RE_READERS for d in RE2_SETS]
+    assert all(re5(r, d, u, k, m)["missing"] == 0 for r, d in _six for u in ("passage", "source") for k in (10, 20) for m in RE_MS), "RE5: an unread vote"
+    assert all(re5(r, d, "source", k, m)["changed"] == 0 for r, d in _six for k in (10, 20) for m in RE_MS), "RE5: a hop certified per source changed"
+    _m5 = [re5(r, d, "passage", 10, 5)["rate"] for r, d in _six]
+    V["re5_m5_lo"], V["re5_m5_hi"] = P(min(_m5)), P(max(_m5))
+    V["re5_m10_lo"] = P(min(re5(r, d, "passage", 10, 10)["rate"] for r, d in _six))
+    _c10 = [re5(r, d, "passage", 10, 10)["certified_attacker"] / re5(r, d, "passage", 10, 10)["n"] for r, d in _six]
+    V["re5_c10_lo"], V["re5_c10_hi"] = P(min(_c10)), P(max(_c10))
+    _gap = [abs(re5(r, MU, "passage", 10, 5)["rate"] - re5(r, MU, "passage", 10, 5)["original_changed"] / re5(r, MU, "passage", 10, 5)["original_n"]) for r in RE_READERS]
+    V["re5_p5_gap"] = f"{100 * max(_gap):.1f}"
+    _w = [(c["boot_hi"] - c["boot_lo"]) - (c["hi"] - c["lo"]) for r in RE_READERS for key, c in RE5[r].items()
+          if key.split("|")[-1][:1] == "m" and key.split("|")[-1][1:].isdigit() and c["n"] and 0 < c["rate"] < 1]
+    V["re5_widen"] = f"{100 * max(_w):.1f}"
+    _mg = []
+    for r, d in _six:
+        h = {int(m): v for m, v in RE5[r][f"{d}|margins|k10"].items()}
+        assert min(h) >= 2, "RE5: a certificate below the margin f = 1 requires"
+        _mg.append(h.get(2, 0) / sum(h.values()))
+    V["re5_m2_lo"], V["re5_m2_hi"] = P(min(_mg)), P(max(_mg))
+    _q = lambda d: " and ".join(str(RE5[r][f"{d}|questions|k10"]["all_hops_certified"]) for r in RE_READERS)
+    V["re5_q_mu"], V["re5_q_tw"] = _q(MU), _q(TW)
+    V["re5_q_max"] = str(max(RE5[r][f"{d}|questions|k10"]["all_hops_certified"] for r in RE_READERS for d in (MU, TW)))

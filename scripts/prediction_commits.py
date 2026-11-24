@@ -39,6 +39,7 @@ GROUPS = [
     ([f"RE1-P{i}" for i in range(1, 8)], "RE1-PREREG", "RE1-RESULT"),
     ([f"RE1-P{i}" for i in range(8, 12)], "RE1-AMEND-1", "RE1-RESULT"),
     ([f"RE2-P{i}" for i in range(1, 9)], "RE2-PREREG", "RE2-INTERIM"),        # the interim entry is where any result was first seen
+    ([f"RE5-P{i}" for i in range(1, 6)], "RE5-PREREG", "RE5-RESULT"),
 ]
 
 

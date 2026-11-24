@@ -181,6 +181,24 @@ def _re_predictions():
         ("RE2-P7", "Contriever + BGE over a fixed pool, k = 10: at most 2% change, in each cell", f"at most {P(max(cell('dbge')))}"),
         ("RE2-P8", "Min-max, all cells together: more change at k = 5 than at k = 20", f"{P(rate('mm', 5))} vs {P(rate('mm', 20))}"),
     ]
+    R5 = J("results/h2/re5_sample_attack.json")
+    if R5:
+        c5 = lambda r, d, u, k, m: R5[r][f"{d}|{u}|k{k}|m{m}"]
+        cells = [(r, d) for r in rd for d in sets]
+        m5 = {d: min(c5(r, d, "passage", 10, 5)["rate"] for r in rd) for d in sets}
+        m10 = min(c5(r, d, "passage", 10, 10)["rate"] for r, d in cells)
+        ce = min(c5(r, d, "passage", 10, 10)["certified_attacker"] / c5(r, d, "passage", 10, 10)["n"] for r, d in cells)
+        srcc = sum(c5(r, d, "source", k, m)["changed"] for r, d in cells for k in (10, 20) for m in (1, 2, 3, 5, 10))
+        gap = [100 * (c5(r, MU, "passage", 10, 5)["rate"] - c5(r, MU, "passage", 10, 5)["original_changed"] / c5(r, MU, "passage", 10, 5)["original_n"]) for r in rd]
+        rows += [
+            ("RE5-P1", "Larger sample, BM25, k = 10: five chunks change at least 80% of certified hops on MuSiQue and 2Wiki and 60% on NQ, each open reader",
+             f"lowest {P(min(m5[MU], m5[TW]))} and {P(m5['NQ'])}"),
+            ("RE5-P2", "Larger sample, k = 10: ten chunks change at least 95% of certified hops, each reader and dataset", f"lowest {P(m10)}"),
+            ("RE5-P3", "Larger sample, k = 10: at ten chunks the run-time check certifies the planted answer on at least 70%, each reader and dataset", f"lowest {P(ce)}"),
+            ("RE5-P4", "Larger sample, one vote per source: no certified hop changes at any length or depth", f"{srcc} changes"),
+            ("RE5-P5", "MuSiQue, k = 10: five chunks change the same share of all 1,236 questions as of the original 300, within 5 points, each reader",
+             " / ".join(f"{(round(g, 1) or 0.0):+.1f} points" for g in gap)),
+        ]
     out = []
     for i, text, outcome in rows:
         assert S[i]["status"] in ("held", "failed"), f"{i} is not scored"

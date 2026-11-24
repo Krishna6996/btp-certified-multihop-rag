@@ -342,9 +342,45 @@ def ci_wide(k, n):
     return f"{100 * k / n:.1f} {{\\scriptsize[{100 * lo:.1f}, {100 * hi:.1f}]}}"
 
 
+def tab_sample():
+    """RE5: the one-document attack under BM25 on the larger seeded sample, by reader, dataset and depth."""
+    rows, mids = [], []
+    lab = {MU: "MuSiQue", TW: "2Wiki", "NQ": "NQ"}
+    for i, k in enumerate((10, 20)):
+        if i:
+            mids.append(len(rows))
+        for r in PV.RE_READERS:
+            for d in PV.RE2_SETS:
+                c = {m: PV.re5(r, d, "passage", k, m) for m in PV.RE_MS}
+                s1 = PV.re5(r, d, "source", k, 1)
+                rows.append([k, r.capitalize(), lab[d], c[1]["n"]] + [pc(c[m]["rate"]) for m in PV.RE_MS] +
+                            [pc(c[10]["certified_attacker"] / c[10]["n"]), f"0 of {s1['n']}"])
+    head = [["", "", "", "\\multicolumn{7}{c}{One vote per passage}", "Source"],
+            ["$k$", "Reader", "Data", "$n$", "1", "2", "3", "5", "10", "Cert., 10", "changed"]]
+    return table("lllrrrrrrrr", head, rows, mids)
+
+
+def tab_margins():
+    """RE5: the margin of each certificate per passage, correct votes minus the strongest rival after the lowest vote is dropped."""
+    rows = []
+    lab = {MU: "MuSiQue", TW: "2Wiki", "NQ": "NQ"}
+    for r in PV.RE_READERS:
+        for d in PV.RE2_SETS:
+            row = [r.capitalize(), lab[d]]
+            for k in (10, 20):
+                h = {int(m): v for m, v in PV.RE5[r][f"{d}|margins|k{k}"].items()}
+                n = sum(h.values())
+                row += [n, f"{h.get(2, 0)} ({pc(h.get(2, 0) / n)})", h.get(3, 0), sum(v for m, v in h.items() if m >= 4)]
+            rows.append(row)
+    head = [["", "", "\\multicolumn{4}{c}{$k=10$}", "\\multicolumn{4}{c}{$k=20$}"],
+            ["Reader", "Data", "$n$", "2", "3", "4+", "$n$", "2", "3", "4+"]]
+    return table("llrrrrrrrr", head, rows)
+
+
 def all_tables():
     return {"tab_attack": tab_attack(), "tab_attack_qfirst": tab_attack_qfirst(), "tab_keyword": tab_keyword(), "tab_chain": tab_chain(), "tab_defenses": tab_defenses(),
             "tab_census": tab_census(), "tab_sources": tab_sources(), "tab_c4": tab_c4(), "tab_budgets": tab_budgets(),
             "tab_denominators": tab_denominators(), "tab_predictions_old": tab_predictions_old(), "tab_predictions_new": tab_predictions_new(), "tab_readers": tab_readers(),
             "tab_pipelines": tab_pipelines(), "tab_frontier": tab_frontier(), "tab_frontier_full": tab_frontier((10, 20), minmax=True), "tab_overview": tab_overview(),
-            **({"tab_released": tab_released(), "tab_released_full": tab_released_full()} if PV.RE1 else {}), **({"tab_one_chunk": tab_one_chunk()} if PV.RE2 else {})}
+            **({"tab_released": tab_released(), "tab_released_full": tab_released_full()} if PV.RE1 else {}), **({"tab_one_chunk": tab_one_chunk()} if PV.RE2 else {}),
+            **({"tab_sample": tab_sample(), "tab_margins": tab_margins()} if PV.RE5 else {})}

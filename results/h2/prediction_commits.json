@@ -718,5 +718,45 @@
   "result_entry": "RE2-INTERIM",
   "result_commit": "0686391",
   "committed_before_result": true
+ },
+ "RE5-P1": {
+  "entry": "RE5-PREREG",
+  "commit": "381293b",
+  "date": "2026-11-24",
+  "result_entry": "RE5-RESULT",
+  "result_commit": "c67c545",
+  "committed_before_result": true
+ },
+ "RE5-P2": {
+  "entry": "RE5-PREREG",
+  "commit": "381293b",
+  "date": "2026-11-24",
+  "result_entry": "RE5-RESULT",
+  "result_commit": "c67c545",
+  "committed_before_result": true
+ },
+ "RE5-P3": {
+  "entry": "RE5-PREREG",
+  "commit": "381293b",
+  "date": "2026-11-24",
+  "result_entry": "RE5-RESULT",
+  "result_commit": "c67c545",
+  "committed_before_result": true
+ },
+ "RE5-P4": {
+  "entry": "RE5-PREREG",
+  "commit": "381293b",
+  "date": "2026-11-24",
+  "result_entry": "RE5-RESULT",
+  "result_commit": "c67c545",
+  "committed_before_result": true
+ },
+ "RE5-P5": {
+  "entry": "RE5-PREREG",
+  "commit": "381293b",
+  "date": "2026-11-24",
+  "result_entry": "RE5-RESULT",
+  "result_commit": "c67c545",
+  "committed_before_result": true
  }
 }
