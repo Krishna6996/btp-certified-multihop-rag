@@ -866,3 +866,18 @@ if _B2R:
     V["rd5_lo"] = P(min(_B2R[o][f"{n}|{r}|k10"]["passage|tmpl|m5"]["changed"] / _B2R[o][f"{n}|{r}|k10"]["passage|tmpl|m5"]["n"]
                         for o in ("ministral", "qwen") for n in (MU, TW) for r in ("bm25", "dense", "rerank")))
     assert all(_B2R[o][f"{n}|{r}|k10"]["source|tmpl|m10"]["changed"] == 0 for o in ("ministral", "qwen") for n in (MU, TW) for r in ("bm25", "dense", "rerank"))
+
+# RE2 outcomes split three ways, and the trace of the changes under fixed-bound clipping (scripts/checks/re2_split_trace.py)
+RST = _opt("results/h2/re2_split_trace.json")
+if RST and RE2:
+    _sp = RST["split"]
+    _g = lambda p, k, q: sum(_sp[r].get(f"{d}|{p}|passage|{k}|{q}", 0) for r in _sp for d in RE2_SETS)
+    assert _g("mm", 10, "changed") == int(V["re2_mm10_c"]) and _g("mm", 10, "attacker") == int(V["re2_mm10_wins"]), "RE2 split differs from RE2's saved counts"
+    V["re2_mm10_other"], V["re2_mm10_lost"] = str(_g("mm", 10, "other")), str(_g("mm", 10, "lead_lost"))
+    _tr = RST["clip_traces"]
+    assert len(_tr) == int(V["re2_clip5_c"]) and all(len(t["pushed_out"]) >= 1 for t in _tr), "a clip change without a passage pushed out of a list"
+    V["re2_clip_hops"] = str(len({(t["d"], t["key"]) for t in _tr}))
+    assert V["re2_clip5_c"] == "2" and V["re2_clip_hops"] == "1" and {t["d"] for t in _tr} == {MU}, "the text says both clip changes are one MuSiQue hop"
+    _p = _tr[0]["pushed_out"][0]
+    V["re2_clip_rb"], V["re2_clip_rd"] = str(_p["bm25_rank"]), str(_p["dense_rank"])
+    assert all(t["pushed_out"][0]["row"] == _p["row"] for t in _tr), "the clip changes are not one passage"
