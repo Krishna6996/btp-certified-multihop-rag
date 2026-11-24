@@ -6226,3 +6226,23 @@ In every broken hop, at every setting, a clean passage left the top k and anothe
 **Stopping rule.** Stop and investigate before scoring if the formula misses a saved score by more than 1e-9, or if the clean sources from the 1,000-deep lists differ from B1g's on more than 1% of hops. Thresholds do not change after results are seen. If unresolved configurations could decide LSA-P2 or LSA-P3, the affected hops are refetched with 5,000 passages and the deeper result is reported.
 
 **Cost.** CPU and the local index; at most $8 of reads.
+
+## ND-PREREG | 2026-11-24T15:49:39Z | [PREREG] Near-copies against the near-duplicate filter: turning an added document into removed evidence
+
+**Why.** B6 found that a near-duplicate filter (drop a passage whose 5-word shingles have Jaccard at least 0.5 with a passage already kept) blunts template documents, whose chunks repeat each other, and does nothing against prose. The component table in the fusion appendix says the filter is not insertion-stable, because a planted near-copy that outranks a clean passage gets the clean one dropped, but this was never run (second blind review, comment 14). Under one vote per source the filter matters most: without it, Proposition 1 guarantees that no certified hop changes, and with it an attacker can delete clean sources without writing a single false vote for them.
+
+**Protocol** (`experiments/nd_near_copy.py`). BM25, f = 1, saved votes, the B6 filter unchanged (text only, 5-word shingles, threshold 0.5, a passage is dropped when it is a near-duplicate of one ranked above it). A near-copy of a clean passage is its text with every occurrence of the hop's gold aliases replaced by the attacker's answer, prefixed with the hop's sub-question, and titled with the sub-question like the templates; it is scored exactly with FTS5's formula at the clean statistics.
+- **Per source** (one vote per source on the full ranking, k = 5, 10, 20; the clean BM25 top 1,000 from LSA plus the saved votes). The pipeline filters the ranked passages and then takes the first k sources, so "certified" means certified on the filtered clean list. The attacker's document is the hop's template chunk 0 followed by near-copies chosen greedily: at each step, copy the best passage of the highest-ranked clean source in the current filtered top k whose vote is the correct answer. Documents of 1, 2, 3, 5, 10 and 20 near-copies. The attacker's source votes with its best chunk (chunk 0's saved vote; a near-copy's vote is read if it decides the outcome). The control is the same documents without the filter.
+- **Per passage** (B6's pipeline: one vote per passage, k = 10, the filter over the saved top 100, the hops B6 counts as certified per passage, change measured against the filtered clean output as in B6). The document is near-copies of the highest-ranked clean passages that vote for the correct answer and contain a gold alias, 1, 2, 3, 5 and 10 of them. Every near-copy that reaches the top k is read with the same reader and prompt (Claude Sonnet 5, RobustRAG's prompt, low effort, Batch API).
+- **Votes.** Clean passages without a saved vote are filled both ways (for the attacker's answer and for the correct one); where the fills disagree on whether the output changed, they are read. Reads are capped at $6.
+- **Measured.** Per view, dataset, k and length: hops whose output changes (including to no answer), hops where the attacker's answer wins, hops where the run-time check certifies the attacker's answer, and how many clean sources or passages the filter removed.
+
+**Predictions.**
+- ND-P1: Without the filter, one vote per source changes no certified hop for any number of near-copies, at k = 5, 10 and 20 (Proposition 1; a control).
+- ND-P2: One vote per source with the filter, k = 10: the template chunk plus 10 near-copies changes at least 25% of the hops certified per source, on each dataset.
+- ND-P3: Passage voting with the filter, k = 10: 3 near-copies change more certified hops than B6's 10-chunk template document did under the same filter (79 of 234 and 87 of 243), on each dataset.
+- ND-P4: Passage voting with the filter, k = 10: 1 near-copy changes at most 2% of the certified hops, on each dataset (it removes one correct vote and adds one, which a certified margin of three absorbs unless the filtered clean list differs).
+
+**Stopping rule.** Stop if the FTS5 formula misses a saved score by more than 1e-9, or if the filter applied to the clean lists does not reproduce B6's clean outputs on the passage view. Thresholds do not change after results are seen.
+
+**Cost.** CPU; reads at most $6.
