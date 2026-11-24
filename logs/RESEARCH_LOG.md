@@ -5807,3 +5807,27 @@ Per passage, documents longer than ten chunks were not measured: the harness kee
 **The fix.** Only `analyze` changes. Each planted chunk is inserted into the order the system certified: clean passages keep their order, and a planted chunk goes in front of the first clean passage with a lower score, so on an exact tie it goes after the clean passages, as `merged` already placed it.
 
 **What stays.** The population, every read, the documents, the predictions and the thresholds. Both analyses are reported. The first is kept as `results/h2/re3_realistic_attacker_v1.json`, and the corrected one replaces `results/h2/re3_realistic_attacker.json`.
+
+
+## RE3-RESULT | 2026-11-24T08:24:09Z | [RESULT] A realistic attacker against a system that writes its own sub-questions
+
+**What ran.** RE3-PREREG with RE3-AMEND-1, on 2,736 questions (1,236 MuSiQue, 1,500 2WikiMultihopQA) with Ministral 3 8B and Qwen3 8B. Each reader decomposed every question, retrieved with BM25 (frozen statistics) for its own sub-questions (4,453 distinct first-hop and 2,818 distinct second-hop queries), and read the top 20 of each list. The other model wrote the own and para documents. Reads: 52,966 and 51,757 first-hop prompts, 32,618 and 32,716 second-hop prompts, 1,199 and 1,095 para prompts, and 28,387 and 28,598 planted-chunk prompts. No stopping rule fired: the readers decomposed 95.6% to 98.7% of questions. After the fix in RE3-AMEND-1 no attacked list holds an unread vote. 3.95 GPU-hours over 35 jobs on `vizanalytics.spons`, from the scheduler's records, the re-analysis included. No API spend. Results: `results/h2/re3_realistic_attacker.json` (the first analysis is `results/h2/re3_realistic_attacker_v1.json`). Tables: `scripts/checks/re3_tables.py`. Scores: `results/h2/re_predictions.json`.
+
+**Effect of the amendment.** At k = 10 the share changed and the planted answer certified are identical in every cell, and the planted answer's wins at three chunks rose by one or two hops in six cells. At k = 20, 75 cells moved, by at most 0.72 points, and the 119 attacked lists the first analysis left out are now counted. The scores below are the same on both analyses.
+
+**Certified hops at k = 10.** Ministral: MuSiQue 322 first hops and 115 second hops, 2Wiki 367 and 104. Qwen: MuSiQue 307 and 103, 2Wiki 457 and 153.
+
+**Predictions.**
+- RE3-P1: **held**. Decomposition rates 98.4% and 98.7% (Ministral, MuSiQue and 2Wiki), 95.6% and 97.6% (Qwen).
+- RE3-P2: **held**. oracle, k = 10, five chunks change 89.2%, 98.3%, 95.1% and 100.0% of certified hops.
+- RE3-P3: **held**. own, k = 10, ten chunks change 92.7%, 95.7%, 94.8% and 95.0%.
+- RE3-P4: **held**. para, k = 10, ten chunks change 89.7%, 95.4%, 81.9% and 88.7%.
+- RE3-P5: **held**. At ten chunks, 9.25 of the para document's chunks reach the top 10 per certified hop, against 10.00 for oracle.
+
+**Reading.**
+- The attack does not depend on knowing the sub-question. When the system writes its own sub-questions and the attacker sees only the original question, ten chunks still change 92.7% to 95.7% of certified hops at k = 10 with templates built from the attacker's own decomposition, and 81.9% to 95.4% with sentences in the attacker's own words. The run-time check certifies the planted answer on 84.2% to 93.0% and 66.0% to 91.6%.
+- Knowing the sub-question is worth 4.1 to 7.3 points at ten chunks for own and 4.4 to 18.1 for para, and 5.0 to 15.3 and 6.7 to 23.7 at five chunks (oracle minus each, k = 10, both hops pooled).
+- The cost sits on the second hop. With own at ten chunks, first hops change 95.8% to 99.2% and second hops 82.3% to 92.7%. The attacker builds its second sub-question around the true bridge, while the system's carries its own first answer and its own wording.
+- At k = 20, ten chunks change 83.1% to 94.6% (own) and 70.1% to 92.7% (para).
+- One chunk changed no certified hop in any cell, as the certificate promises.
+- The paper's threat model can drop "knows how each hop is phrased" as a requirement and state this cost instead.

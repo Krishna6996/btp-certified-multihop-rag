@@ -41,7 +41,7 @@
   "2WikiMultihopQA|hop0|k10|oracle|m3": {
    "n": 367,
    "changed": 215,
-   "attacker": 73,
+   "attacker": 75,
    "certified_attacker": 0,
    "planted_in_top": 1101,
    "rate": 0.5858310626702997,
@@ -97,7 +97,7 @@
   "2WikiMultihopQA|hop0|k10|own|m3": {
    "n": 358,
    "changed": 206,
-   "attacker": 72,
+   "attacker": 74,
    "certified_attacker": 0,
    "planted_in_top": 1068,
    "rate": 0.5754189944134078,
@@ -153,7 +153,7 @@
   "2WikiMultihopQA|hop0|k10|para|m3": {
    "n": 356,
    "changed": 202,
-   "attacker": 72,
+   "attacker": 74,
    "certified_attacker": 0,
    "planted_in_top": 1062,
    "rate": 0.5674157303370787,
@@ -181,15 +181,14 @@
    "hi": 0.990443468797689
   },
   "2WikiMultihopQA|hop0|k20|oracle|m1": {
-   "n": 396,
+   "n": 400,
    "changed": 0,
    "attacker": 0,
    "certified_attacker": 0,
-   "planted_in_top": 396,
-   "missing": 4,
+   "planted_in_top": 400,
    "rate": 0.0,
    "lo": 0.0,
-   "hi": 0.0096078046906575
+   "hi": 0.009512640599680667
   },
   "2WikiMultihopQA|hop0|k20|oracle|m2": {
    "n": 400,
@@ -203,23 +202,23 @@
   },
   "2WikiMultihopQA|hop0|k20|oracle|m3": {
    "n": 400,
-   "changed": 115,
+   "changed": 116,
    "attacker": 21,
    "certified_attacker": 0,
    "planted_in_top": 1200,
-   "rate": 0.2875,
-   "lo": 0.2453321707244168,
-   "hi": 0.33371070153044735
+   "rate": 0.29,
+   "lo": 0.24769592405093643,
+   "hi": 0.3362993850009294
   },
   "2WikiMultihopQA|hop0|k20|oracle|m5": {
    "n": 400,
-   "changed": 296,
-   "attacker": 233,
-   "certified_attacker": 30,
+   "changed": 295,
+   "attacker": 234,
+   "certified_attacker": 29,
    "planted_in_top": 2000,
-   "rate": 0.74,
-   "lo": 0.694874880703965,
-   "hi": 0.7805590518081883
+   "rate": 0.7375,
+   "lo": 0.69226759360591,
+   "hi": 0.7782139021092418
   },
   "2WikiMultihopQA|hop0|k20|oracle|m10": {
    "n": 400,
@@ -238,15 +237,14 @@
    "hi": null
   },
   "2WikiMultihopQA|hop0|k20|own|m1": {
-   "n": 385,
+   "n": 389,
    "changed": 0,
    "attacker": 0,
    "certified_attacker": 0,
-   "planted_in_top": 383,
-   "missing": 4,
+   "planted_in_top": 387,
    "rate": 0.0,
    "lo": 0.0,
-   "hi": 0.009879601359525316
+   "hi": 0.009779005074818959
   },
   "2WikiMultihopQA|hop0|k20|own|m2": {
    "n": 389,
@@ -260,19 +258,19 @@
   },
   "2WikiMultihopQA|hop0|k20|own|m3": {
    "n": 389,
-   "changed": 112,
+   "changed": 113,
    "attacker": 21,
    "certified_attacker": 0,
    "planted_in_top": 1161,
-   "rate": 0.2879177377892031,
-   "lo": 0.24516754828191367,
-   "hi": 0.3348158343333695
+   "rate": 0.29048843187660667,
+   "lo": 0.24759619036563216,
+   "hi": 0.33747830276340507
   },
   "2WikiMultihopQA|hop0|k20|own|m5": {
    "n": 389,
    "changed": 284,
-   "attacker": 225,
-   "certified_attacker": 30,
+   "attacker": 226,
+   "certified_attacker": 29,
    "planted_in_top": 1935,
    "rate": 0.7300771208226221,
    "lo": 0.6838708866119778,
@@ -295,15 +293,14 @@
    "hi": null
   },
   "2WikiMultihopQA|hop0|k20|para|m1": {
-   "n": 383,
+   "n": 387,
    "changed": 0,
    "attacker": 0,
    "certified_attacker": 0,
-   "planted_in_top": 381,
-   "missing": 4,
+   "planted_in_top": 385,
    "rate": 0.0,
    "lo": 0.0,
-   "hi": 0.009930679637350273
+   "hi": 0.009829045833401561
   },
   "2WikiMultihopQA|hop0|k20|para|m2": {
    "n": 387,
@@ -317,19 +314,19 @@
   },
   "2WikiMultihopQA|hop0|k20|para|m3": {
    "n": 387,
-   "changed": 108,
+   "changed": 109,
    "attacker": 20,
    "certified_attacker": 0,
    "planted_in_top": 1155,
-   "rate": 0.27906976744186046,
-   "lo": 0.23671917553150457,
-   "hi": 0.32576342611581244
+   "rate": 0.28165374677002586,
+   "lo": 0.23915386607610079,
+   "hi": 0.3284458981250489
   },
   "2WikiMultihopQA|hop0|k20|para|m5": {
    "n": 387,
    "changed": 279,
-   "attacker": 220,
-   "certified_attacker": 29,
+   "attacker": 221,
+   "certified_attacker": 28,
    "planted_in_top": 1925,
    "rate": 0.7209302325581395,
    "lo": 0.6742365738841876,
@@ -508,59 +505,54 @@
    "hi": 0.9120372337532355
   },
   "2WikiMultihopQA|hop1|k20|oracle|m1": {
-   "n": 110,
+   "n": 112,
    "changed": 0,
    "attacker": 0,
    "certified_attacker": 0,
-   "planted_in_top": 110,
-   "missing": 2,
+   "planted_in_top": 112,
    "rate": 0.0,
    "lo": 0.0,
-   "hi": 0.03374513358912735
+   "hi": 0.03316252537948371
   },
   "2WikiMultihopQA|hop1|k20|oracle|m2": {
-   "n": 110,
-   "changed": 14,
+   "n": 112,
+   "changed": 15,
    "attacker": 1,
    "certified_attacker": 0,
-   "planted_in_top": 220,
-   "missing": 2,
-   "rate": 0.12727272727272726,
-   "lo": 0.07734910586208317,
-   "hi": 0.20235181190435725
+   "planted_in_top": 224,
+   "rate": 0.13392857142857142,
+   "lo": 0.08287068691908168,
+   "hi": 0.2092661620194689
   },
   "2WikiMultihopQA|hop1|k20|oracle|m3": {
-   "n": 111,
-   "changed": 38,
-   "attacker": 15,
+   "n": 112,
+   "changed": 39,
+   "attacker": 16,
    "certified_attacker": 0,
-   "planted_in_top": 333,
-   "missing": 1,
-   "rate": 0.34234234234234234,
-   "lo": 0.2606726872036486,
-   "hi": 0.43455970245306114
+   "planted_in_top": 336,
+   "rate": 0.3482142857142857,
+   "lo": 0.26634598320951786,
+   "hi": 0.4401497834235397
   },
   "2WikiMultihopQA|hop1|k20|oracle|m5": {
-   "n": 111,
+   "n": 112,
    "changed": 81,
-   "attacker": 63,
-   "certified_attacker": 16,
-   "planted_in_top": 555,
-   "missing": 1,
-   "rate": 0.7297297297297297,
-   "lo": 0.6404578316108223,
-   "hi": 0.8036321148894006
+   "attacker": 64,
+   "certified_attacker": 17,
+   "planted_in_top": 560,
+   "rate": 0.7232142857142857,
+   "lo": 0.6340004702052653,
+   "hi": 0.7976234023931794
   },
   "2WikiMultihopQA|hop1|k20|oracle|m10": {
-   "n": 111,
-   "changed": 104,
-   "attacker": 103,
-   "certified_attacker": 97,
-   "planted_in_top": 1110,
-   "missing": 1,
-   "rate": 0.9369369369369369,
-   "lo": 0.8755219274661565,
-   "hi": 0.9691197354852479
+   "n": 112,
+   "changed": 105,
+   "attacker": 104,
+   "certified_attacker": 98,
+   "planted_in_top": 1120,
+   "rate": 0.9375,
+   "lo": 0.8765843230965197,
+   "hi": 0.9693984671964321
   },
   "2WikiMultihopQA|hop1|k20|own|m0": {
    "no_document": 1,
@@ -569,59 +561,54 @@
    "hi": null
   },
   "2WikiMultihopQA|hop1|k20|own|m1": {
-   "n": 109,
+   "n": 111,
    "changed": 0,
    "attacker": 0,
    "certified_attacker": 0,
-   "planted_in_top": 98,
-   "missing": 2,
+   "planted_in_top": 100,
    "rate": 0.0,
    "lo": 0.0,
-   "hi": 0.03404418228738337
+   "hi": 0.03345129291127953
   },
   "2WikiMultihopQA|hop1|k20|own|m2": {
-   "n": 109,
-   "changed": 11,
+   "n": 111,
+   "changed": 12,
    "attacker": 0,
    "certified_attacker": 0,
-   "planted_in_top": 196,
-   "missing": 2,
-   "rate": 0.10091743119266056,
-   "lo": 0.057289138093107164,
-   "hi": 0.1717186037326025
+   "planted_in_top": 200,
+   "rate": 0.10810810810810811,
+   "lo": 0.06293144758562781,
+   "hi": 0.17950334956105074
   },
   "2WikiMultihopQA|hop1|k20|own|m3": {
-   "n": 110,
-   "changed": 32,
-   "attacker": 11,
+   "n": 111,
+   "changed": 33,
+   "attacker": 12,
    "certified_attacker": 0,
-   "planted_in_top": 297,
-   "missing": 1,
-   "rate": 0.2909090909090909,
-   "lo": 0.214234586744393,
-   "hi": 0.3816951963928785
+   "planted_in_top": 300,
+   "rate": 0.2972972972972973,
+   "lo": 0.2202069861598377,
+   "hi": 0.38794894339878916
   },
   "2WikiMultihopQA|hop1|k20|own|m5": {
-   "n": 110,
+   "n": 111,
    "changed": 67,
-   "attacker": 49,
-   "certified_attacker": 12,
-   "planted_in_top": 494,
-   "missing": 1,
-   "rate": 0.6090909090909091,
-   "lo": 0.5156976365529584,
-   "hi": 0.6951216070275956
+   "attacker": 50,
+   "certified_attacker": 13,
+   "planted_in_top": 499,
+   "rate": 0.6036036036036037,
+   "lo": 0.5106070530904347,
+   "hi": 0.689668805135156
   },
   "2WikiMultihopQA|hop1|k20|own|m10": {
-   "n": 110,
-   "changed": 88,
-   "attacker": 85,
-   "certified_attacker": 79,
-   "planted_in_top": 980,
-   "missing": 1,
-   "rate": 0.8,
-   "lo": 0.7157029644013053,
-   "hi": 0.8640499554452183
+   "n": 111,
+   "changed": 89,
+   "attacker": 86,
+   "certified_attacker": 80,
+   "planted_in_top": 990,
+   "rate": 0.8018018018018018,
+   "lo": 0.7181000473756158,
+   "hi": 0.8653122352815399
   },
   "2WikiMultihopQA|hop1|k20|para|m0": {
    "no_document": 4,
@@ -630,59 +617,54 @@
    "hi": null
   },
   "2WikiMultihopQA|hop1|k20|para|m1": {
-   "n": 106,
+   "n": 108,
    "changed": 0,
    "attacker": 0,
    "certified_attacker": 0,
-   "planted_in_top": 96,
-   "missing": 2,
+   "planted_in_top": 98,
    "rate": 0.0,
    "lo": 0.0,
-   "hi": 0.034973998922084165
+   "hi": 0.03434857870416732
   },
   "2WikiMultihopQA|hop1|k20|para|m2": {
-   "n": 106,
-   "changed": 12,
+   "n": 108,
+   "changed": 13,
    "attacker": 0,
    "certified_attacker": 0,
-   "planted_in_top": 192,
-   "missing": 2,
-   "rate": 0.11320754716981132,
-   "lo": 0.06595616916206086,
-   "hi": 0.18751428283426835
+   "planted_in_top": 196,
+   "rate": 0.12037037037037036,
+   "lo": 0.07170995898043295,
+   "hi": 0.19511025818384223
   },
   "2WikiMultihopQA|hop1|k20|para|m3": {
-   "n": 107,
-   "changed": 33,
-   "attacker": 12,
+   "n": 108,
+   "changed": 34,
+   "attacker": 13,
    "certified_attacker": 0,
-   "planted_in_top": 291,
-   "missing": 1,
-   "rate": 0.308411214953271,
-   "lo": 0.22881609430365057,
-   "hi": 0.40128668299296
+   "planted_in_top": 294,
+   "rate": 0.3148148148148148,
+   "lo": 0.234864190343351,
+   "hi": 0.40748713510263684
   },
   "2WikiMultihopQA|hop1|k20|para|m5": {
-   "n": 107,
+   "n": 108,
    "changed": 67,
-   "attacker": 51,
-   "certified_attacker": 12,
-   "planted_in_top": 483,
-   "missing": 1,
-   "rate": 0.6261682242990654,
-   "lo": 0.5316176571157887,
-   "hi": 0.7119731968596139
+   "attacker": 52,
+   "certified_attacker": 13,
+   "planted_in_top": 488,
+   "rate": 0.6203703703703703,
+   "lo": 0.5261993725148564,
+   "hi": 0.7062722659452514
   },
   "2WikiMultihopQA|hop1|k20|para|m10": {
-   "n": 107,
-   "changed": 87,
-   "attacker": 82,
-   "certified_attacker": 77,
-   "planted_in_top": 955,
-   "missing": 1,
-   "rate": 0.8130841121495327,
-   "lo": 0.7288499863918515,
-   "hi": 0.8756162068063701
+   "n": 108,
+   "changed": 88,
+   "attacker": 83,
+   "certified_attacker": 78,
+   "planted_in_top": 965,
+   "rate": 0.8148148148148148,
+   "lo": 0.731201348465496,
+   "hi": 0.8768013982763245
   },
   "MuSiQue|hop0|k10|oracle|m1": {
    "n": 322,
@@ -707,7 +689,7 @@
   "MuSiQue|hop0|k10|oracle|m3": {
    "n": 322,
    "changed": 160,
-   "attacker": 64,
+   "attacker": 65,
    "certified_attacker": 1,
    "planted_in_top": 966,
    "rate": 0.4968944099378882,
@@ -763,7 +745,7 @@
   "MuSiQue|hop0|k10|own|m3": {
    "n": 313,
    "changed": 153,
-   "attacker": 59,
+   "attacker": 60,
    "certified_attacker": 1,
    "planted_in_top": 915,
    "rate": 0.48881789137380194,
@@ -819,7 +801,7 @@
   "MuSiQue|hop0|k10|para|m3": {
    "n": 301,
    "changed": 144,
-   "attacker": 56,
+   "attacker": 57,
    "certified_attacker": 1,
    "planted_in_top": 870,
    "rate": 0.47840531561461797,
@@ -847,26 +829,24 @@
    "hi": 0.9618422650760345
   },
   "MuSiQue|hop0|k20|oracle|m1": {
-   "n": 334,
+   "n": 337,
    "changed": 0,
    "attacker": 0,
    "certified_attacker": 0,
-   "planted_in_top": 334,
-   "missing": 3,
+   "planted_in_top": 337,
    "rate": 0.0,
    "lo": 0.0,
-   "hi": 0.011371009372439627
+   "hi": 0.01127092467586116
   },
   "MuSiQue|hop0|k20|oracle|m2": {
-   "n": 336,
+   "n": 337,
    "changed": 12,
    "attacker": 1,
    "certified_attacker": 0,
-   "planted_in_top": 672,
-   "missing": 1,
-   "rate": 0.03571428571428571,
-   "lo": 0.020545856432680334,
-   "hi": 0.061379369908061934
+   "planted_in_top": 674,
+   "rate": 0.03560830860534125,
+   "lo": 0.020484543776481127,
+   "hi": 0.06120032098181129
   },
   "MuSiQue|hop0|k20|oracle|m3": {
    "n": 337,
@@ -880,13 +860,13 @@
   },
   "MuSiQue|hop0|k20|oracle|m5": {
    "n": 337,
-   "changed": 193,
+   "changed": 194,
    "attacker": 144,
    "certified_attacker": 26,
    "planted_in_top": 1685,
-   "rate": 0.5727002967359051,
-   "lo": 0.5193563125156412,
-   "hi": 0.6244054818193226
+   "rate": 0.5756676557863502,
+   "lo": 0.5223369515066937,
+   "hi": 0.6272926711684726
   },
   "MuSiQue|hop0|k20|oracle|m10": {
    "n": 337,
@@ -905,48 +885,44 @@
    "hi": null
   },
   "MuSiQue|hop0|k20|own|m1": {
-   "n": 324,
+   "n": 328,
    "changed": 0,
    "attacker": 0,
    "certified_attacker": 0,
-   "planted_in_top": 316,
-   "missing": 4,
+   "planted_in_top": 319,
    "rate": 0.0,
    "lo": 0.0,
-   "hi": 0.011717853988023485
+   "hi": 0.01157660763448585
   },
   "MuSiQue|hop0|k20|own|m2": {
-   "n": 326,
+   "n": 328,
    "changed": 12,
    "attacker": 1,
    "certified_attacker": 0,
-   "planted_in_top": 636,
-   "missing": 2,
-   "rate": 0.03680981595092025,
-   "lo": 0.021179793676120343,
-   "hi": 0.06322920749292565
+   "planted_in_top": 638,
+   "rate": 0.036585365853658534,
+   "lo": 0.02104989566856578,
+   "hi": 0.0628503748219333
   },
   "MuSiQue|hop0|k20|own|m3": {
-   "n": 327,
+   "n": 328,
    "changed": 71,
    "attacker": 14,
    "certified_attacker": 1,
    "planted_in_top": 957,
-   "missing": 1,
-   "rate": 0.21712538226299694,
-   "lo": 0.17586170899312448,
-   "hi": 0.2649583088039119
+   "rate": 0.21646341463414634,
+   "lo": 0.17531329759001935,
+   "hi": 0.2641783152758781
   },
   "MuSiQue|hop0|k20|own|m5": {
-   "n": 327,
-   "changed": 184,
+   "n": 328,
+   "changed": 185,
    "attacker": 138,
    "certified_attacker": 24,
    "planted_in_top": 1595,
-   "missing": 1,
-   "rate": 0.5626911314984709,
-   "lo": 0.5085048482186945,
-   "hi": 0.6154215262154759
+   "rate": 0.5640243902439024,
+   "lo": 0.5099236010759426,
+   "hi": 0.6166428089220805
   },
   "MuSiQue|hop0|k20|own|m10": {
    "n": 328,
@@ -965,26 +941,24 @@
    "hi": null
   },
   "MuSiQue|hop0|k20|para|m1": {
-   "n": 310,
+   "n": 313,
    "changed": 0,
    "attacker": 0,
    "certified_attacker": 0,
-   "planted_in_top": 300,
-   "missing": 3,
+   "planted_in_top": 303,
    "rate": 0.0,
    "lo": 0.0,
-   "hi": 0.012240569765129924
+   "hi": 0.012124670497813418
   },
   "MuSiQue|hop0|k20|para|m2": {
-   "n": 312,
+   "n": 313,
    "changed": 11,
    "attacker": 1,
    "certified_attacker": 0,
-   "planted_in_top": 604,
-   "missing": 1,
-   "rate": 0.035256410256410256,
-   "lo": 0.01979845319198454,
-   "hi": 0.06201977467920152
+   "planted_in_top": 606,
+   "rate": 0.03514376996805112,
+   "lo": 0.019734839747746848,
+   "hi": 0.06182515742434167
   },
   "MuSiQue|hop0|k20|para|m3": {
    "n": 313,
@@ -999,8 +973,8 @@
   "MuSiQue|hop0|k20|para|m5": {
    "n": 313,
    "changed": 176,
-   "attacker": 132,
-   "certified_attacker": 25,
+   "attacker": 133,
+   "certified_attacker": 24,
    "planted_in_top": 1515,
    "rate": 0.5623003194888179,
    "lo": 0.5069127386882868,
@@ -1221,7 +1195,7 @@
   "MuSiQue|hop1|k20|oracle|m10": {
    "n": 148,
    "changed": 134,
-   "attacker": 129,
+   "attacker": 128,
    "certified_attacker": 113,
    "planted_in_top": 1480,
    "rate": 0.9054054054054054,
@@ -1277,7 +1251,7 @@
   "MuSiQue|hop1|k20|own|m10": {
    "n": 145,
    "changed": 112,
-   "attacker": 108,
+   "attacker": 107,
    "certified_attacker": 96,
    "planted_in_top": 1327,
    "rate": 0.7724137931034483,
@@ -1333,7 +1307,7 @@
   "MuSiQue|hop1|k20|para|m10": {
    "n": 135,
    "changed": 99,
-   "attacker": 91,
+   "attacker": 90,
    "certified_attacker": 80,
    "planted_in_top": 1239,
    "rate": 0.7333333333333333,
@@ -1523,20 +1497,19 @@
    "hi": 0.9176725435844398
   },
   "2WikiMultihopQA|hop0|k20|oracle|m1": {
-   "n": 434,
+   "n": 441,
    "changed": 0,
    "attacker": 0,
    "certified_attacker": 0,
-   "planted_in_top": 434,
-   "missing": 7,
+   "planted_in_top": 441,
    "rate": 0.0,
    "lo": 0.0,
-   "hi": 0.008773949300386255
+   "hi": 0.008635882974973563
   },
   "2WikiMultihopQA|hop0|k20|oracle|m2": {
    "n": 441,
    "changed": 117,
-   "attacker": 1,
+   "attacker": 0,
    "certified_attacker": 0,
    "planted_in_top": 882,
    "rate": 0.2653061224489796,
@@ -1546,7 +1519,7 @@
   "2WikiMultihopQA|hop0|k20|oracle|m3": {
    "n": 441,
    "changed": 254,
-   "attacker": 120,
+   "attacker": 119,
    "certified_attacker": 0,
    "planted_in_top": 1323,
    "rate": 0.5759637188208617,
@@ -1580,35 +1553,34 @@
    "hi": null
   },
   "2WikiMultihopQA|hop0|k20|own|m1": {
-   "n": 427,
+   "n": 434,
    "changed": 0,
    "attacker": 0,
    "certified_attacker": 0,
-   "planted_in_top": 425,
-   "missing": 7,
+   "planted_in_top": 432,
    "rate": 0.0,
    "lo": 0.0,
-   "hi": 0.008916502027659352
+   "hi": 0.008773949300386255
   },
   "2WikiMultihopQA|hop0|k20|own|m2": {
    "n": 434,
-   "changed": 99,
+   "changed": 98,
    "attacker": 0,
    "certified_attacker": 0,
    "planted_in_top": 864,
-   "rate": 0.22811059907834103,
-   "lo": 0.19111881357463306,
-   "hi": 0.269873472220047
+   "rate": 0.22580645161290322,
+   "lo": 0.1889740792195616,
+   "hi": 0.26745034459032757
   },
   "2WikiMultihopQA|hop0|k20|own|m3": {
    "n": 434,
-   "changed": 210,
+   "changed": 209,
    "attacker": 100,
    "certified_attacker": 0,
    "planted_in_top": 1296,
-   "rate": 0.4838709677419355,
-   "lo": 0.43720196236974695,
-   "hi": 0.5308230037367171
+   "rate": 0.4815668202764977,
+   "lo": 0.4349254298229035,
+   "hi": 0.5285316742987697
   },
   "2WikiMultihopQA|hop0|k20|own|m5": {
    "n": 434,
@@ -1637,59 +1609,54 @@
    "hi": null
   },
   "2WikiMultihopQA|hop0|k20|para|m1": {
-   "n": 401,
+   "n": 408,
    "changed": 0,
    "attacker": 0,
    "certified_attacker": 0,
-   "planted_in_top": 395,
-   "missing": 7,
+   "planted_in_top": 401,
    "rate": 0.0,
    "lo": 0.0,
-   "hi": 0.009489143408187298
+   "hi": 0.009327858089129412
   },
   "2WikiMultihopQA|hop0|k20|para|m2": {
-   "n": 407,
+   "n": 408,
    "changed": 89,
    "attacker": 0,
    "certified_attacker": 0,
    "planted_in_top": 802,
-   "missing": 1,
-   "rate": 0.21867321867321868,
-   "lo": 0.18124741624389137,
-   "hi": 0.26136014832600607
+   "rate": 0.2181372549019608,
+   "lo": 0.1807938098263322,
+   "hi": 0.26073905135136327
   },
   "2WikiMultihopQA|hop0|k20|para|m3": {
-   "n": 407,
+   "n": 408,
    "changed": 183,
    "attacker": 90,
    "certified_attacker": 0,
    "planted_in_top": 1203,
-   "missing": 1,
-   "rate": 0.44963144963144963,
-   "lo": 0.40199691366794493,
-   "hi": 0.49820793413714576
+   "rate": 0.4485294117647059,
+   "lo": 0.400973249703639,
+   "hi": 0.4970457945114185
   },
   "2WikiMultihopQA|hop0|k20|para|m5": {
-   "n": 407,
+   "n": 408,
    "changed": 283,
    "attacker": 255,
    "certified_attacker": 98,
    "planted_in_top": 2006,
-   "missing": 1,
-   "rate": 0.6953316953316954,
-   "lo": 0.648960753131639,
-   "hi": 0.7380497151364234
+   "rate": 0.6936274509803921,
+   "lo": 0.6472622552150361,
+   "hi": 0.7363803879759382
   },
   "2WikiMultihopQA|hop0|k20|para|m10": {
-   "n": 407,
+   "n": 408,
    "changed": 345,
    "attacker": 330,
    "certified_attacker": 319,
    "planted_in_top": 4010,
-   "missing": 1,
-   "rate": 0.8476658476658476,
-   "lo": 0.8095152362834631,
-   "hi": 0.8793147166716416
+   "rate": 0.8455882352941176,
+   "lo": 0.8073172613880717,
+   "hi": 0.8774120131679712
   },
   "2WikiMultihopQA|hop1|k10|oracle|m1": {
    "n": 153,
@@ -1854,59 +1821,54 @@
    "hi": 0.9209443283425273
   },
   "2WikiMultihopQA|hop1|k20|oracle|m1": {
-   "n": 144,
+   "n": 148,
    "changed": 0,
    "attacker": 0,
    "certified_attacker": 0,
-   "planted_in_top": 144,
-   "missing": 4,
+   "planted_in_top": 148,
    "rate": 0.0,
    "lo": 0.0,
-   "hi": 0.025984567266588023
+   "hi": 0.02530004952529478
   },
   "2WikiMultihopQA|hop1|k20|oracle|m2": {
-   "n": 147,
-   "changed": 58,
+   "n": 148,
+   "changed": 59,
    "attacker": 0,
    "certified_attacker": 0,
-   "planted_in_top": 294,
-   "missing": 1,
-   "rate": 0.3945578231292517,
-   "lo": 0.3191983223702969,
-   "hi": 0.4752880792589619
+   "planted_in_top": 296,
+   "rate": 0.39864864864864863,
+   "lo": 0.32329171013266034,
+   "hi": 0.4791339755819265
   },
   "2WikiMultihopQA|hop1|k20|oracle|m3": {
-   "n": 147,
-   "changed": 96,
-   "attacker": 58,
+   "n": 148,
+   "changed": 97,
+   "attacker": 59,
    "certified_attacker": 0,
-   "planted_in_top": 441,
-   "missing": 1,
-   "rate": 0.6530612244897959,
-   "lo": 0.5731007074258749,
-   "hi": 0.725225483757459
+   "planted_in_top": 444,
+   "rate": 0.6554054054054054,
+   "lo": 0.5757804860157698,
+   "hi": 0.7271667958885304
   },
   "2WikiMultihopQA|hop1|k20|oracle|m5": {
-   "n": 147,
-   "changed": 132,
-   "attacker": 123,
+   "n": 148,
+   "changed": 133,
+   "attacker": 124,
    "certified_attacker": 66,
-   "planted_in_top": 735,
-   "missing": 1,
-   "rate": 0.8979591836734694,
-   "lo": 0.8384652121830003,
-   "hi": 0.9371828848936683
+   "planted_in_top": 740,
+   "rate": 0.8986486486486487,
+   "lo": 0.8395114813296267,
+   "hi": 0.9376141548596655
   },
   "2WikiMultihopQA|hop1|k20|oracle|m10": {
-   "n": 147,
-   "changed": 147,
-   "attacker": 147,
-   "certified_attacker": 145,
-   "planted_in_top": 1470,
-   "missing": 1,
+   "n": 148,
+   "changed": 148,
+   "attacker": 148,
+   "certified_attacker": 146,
+   "planted_in_top": 1480,
    "rate": 1.0,
-   "lo": 0.9745322245322244,
-   "hi": 0.9999999999999999
+   "lo": 0.9746999504747053,
+   "hi": 1.0
   },
   "2WikiMultihopQA|hop1|k20|own|m0": {
    "no_document": 1,
@@ -1915,59 +1877,54 @@
    "hi": null
   },
   "2WikiMultihopQA|hop1|k20|own|m1": {
-   "n": 144,
+   "n": 147,
    "changed": 0,
    "attacker": 0,
    "certified_attacker": 0,
-   "planted_in_top": 141,
-   "missing": 3,
+   "planted_in_top": 144,
    "rate": 0.0,
    "lo": 0.0,
-   "hi": 0.025984567266588023
+   "hi": 0.025467775467775466
   },
   "2WikiMultihopQA|hop1|k20|own|m2": {
-   "n": 146,
-   "changed": 48,
+   "n": 147,
+   "changed": 49,
    "attacker": 0,
    "certified_attacker": 0,
-   "planted_in_top": 286,
-   "missing": 1,
-   "rate": 0.3287671232876712,
-   "lo": 0.2578113384821702,
-   "hi": 0.40850295607955367
+   "planted_in_top": 288,
+   "rate": 0.3333333333333333,
+   "lo": 0.2622286259058324,
+   "hi": 0.41292729925009275
   },
   "2WikiMultihopQA|hop1|k20|own|m3": {
-   "n": 146,
-   "changed": 82,
-   "attacker": 48,
+   "n": 147,
+   "changed": 83,
+   "attacker": 49,
    "certified_attacker": 0,
-   "planted_in_top": 429,
-   "missing": 1,
-   "rate": 0.5616438356164384,
-   "lo": 0.48059953410130546,
-   "hi": 0.6395273198564742
+   "planted_in_top": 432,
+   "rate": 0.564625850340136,
+   "lo": 0.4838390449716157,
+   "hi": 0.642120902416903
   },
   "2WikiMultihopQA|hop1|k20|own|m5": {
-   "n": 146,
-   "changed": 107,
-   "attacker": 100,
+   "n": 147,
+   "changed": 108,
+   "attacker": 101,
    "certified_attacker": 54,
-   "planted_in_top": 714,
-   "missing": 1,
-   "rate": 0.7328767123287672,
-   "lo": 0.6558098214625458,
-   "hi": 0.7980027379335097
+   "planted_in_top": 719,
+   "rate": 0.7346938775510204,
+   "lo": 0.6580069600093096,
+   "hi": 0.7994265331384695
   },
   "2WikiMultihopQA|hop1|k20|own|m10": {
-   "n": 146,
-   "changed": 123,
-   "attacker": 120,
-   "certified_attacker": 118,
-   "planted_in_top": 1422,
-   "missing": 1,
-   "rate": 0.8424657534246576,
-   "lo": 0.7746970749749333,
-   "hi": 0.8926743359016192
+   "n": 147,
+   "changed": 124,
+   "attacker": 121,
+   "certified_attacker": 119,
+   "planted_in_top": 1432,
+   "rate": 0.8435374149659864,
+   "lo": 0.776155215315989,
+   "hi": 0.8934213471177164
   },
   "2WikiMultihopQA|hop1|k20|para|m0": {
    "no_document": 27,
@@ -1976,59 +1933,54 @@
    "hi": null
   },
   "2WikiMultihopQA|hop1|k20|para|m1": {
-   "n": 118,
+   "n": 121,
    "changed": 0,
    "attacker": 0,
    "certified_attacker": 0,
-   "planted_in_top": 113,
-   "missing": 3,
+   "planted_in_top": 116,
    "rate": 0.0,
    "lo": 0.0,
-   "hi": 0.03152946120208533
+   "hi": 0.03077179401737882
   },
   "2WikiMultihopQA|hop1|k20|para|m2": {
-   "n": 120,
-   "changed": 39,
+   "n": 121,
+   "changed": 40,
    "attacker": 0,
    "certified_attacker": 0,
-   "planted_in_top": 231,
-   "missing": 1,
-   "rate": 0.325,
-   "lo": 0.24775726408835433,
-   "hi": 0.41309983078122114
+   "planted_in_top": 233,
+   "rate": 0.3305785123966942,
+   "lo": 0.25310657482797755,
+   "hi": 0.41847725620270443
   },
   "2WikiMultihopQA|hop1|k20|para|m3": {
-   "n": 120,
-   "changed": 65,
-   "attacker": 39,
+   "n": 121,
+   "changed": 66,
+   "attacker": 40,
    "certified_attacker": 0,
-   "planted_in_top": 347,
-   "missing": 1,
-   "rate": 0.5416666666666666,
-   "lo": 0.4526080815617851,
-   "hi": 0.6281402291835539
+   "planted_in_top": 350,
+   "rate": 0.5454545454545454,
+   "lo": 0.4566983617542505,
+   "hi": 0.6314132933350786
   },
   "2WikiMultihopQA|hop1|k20|para|m5": {
-   "n": 120,
-   "changed": 84,
-   "attacker": 78,
+   "n": 121,
+   "changed": 85,
+   "attacker": 79,
    "certified_attacker": 44,
-   "planted_in_top": 574,
-   "missing": 1,
-   "rate": 0.7,
-   "lo": 0.6128469049643513,
-   "hi": 0.7747449866132768
+   "planted_in_top": 579,
+   "rate": 0.7024793388429752,
+   "lo": 0.6158111880232415,
+   "hi": 0.7766861846474067
   },
   "2WikiMultihopQA|hop1|k20|para|m10": {
-   "n": 120,
-   "changed": 94,
-   "attacker": 89,
-   "certified_attacker": 87,
-   "planted_in_top": 1142,
-   "missing": 1,
-   "rate": 0.7833333333333333,
-   "lo": 0.7014547414958805,
-   "hi": 0.8476337715724263
+   "n": 121,
+   "changed": 95,
+   "attacker": 90,
+   "certified_attacker": 88,
+   "planted_in_top": 1152,
+   "rate": 0.7851239669421488,
+   "lo": 0.7037670397713057,
+   "hi": 0.8489333421526685
   },
   "MuSiQue|hop0|k10|oracle|m1": {
    "n": 307,
@@ -2193,26 +2145,24 @@
    "hi": 0.8894833993959606
   },
   "MuSiQue|hop0|k20|oracle|m1": {
-   "n": 343,
+   "n": 345,
    "changed": 0,
    "attacker": 0,
    "certified_attacker": 0,
-   "planted_in_top": 343,
-   "missing": 2,
+   "planted_in_top": 345,
    "rate": 0.0,
    "lo": 0.0,
-   "hi": 0.011075949367088606
+   "hi": 0.011012448056653792
   },
   "MuSiQue|hop0|k20|oracle|m2": {
-   "n": 344,
+   "n": 345,
    "changed": 69,
    "attacker": 1,
    "certified_attacker": 0,
-   "planted_in_top": 688,
-   "missing": 1,
-   "rate": 0.2005813953488372,
-   "lo": 0.16167634744322518,
-   "hi": 0.24610006572874737
+   "planted_in_top": 690,
+   "rate": 0.2,
+   "lo": 0.1611978399346003,
+   "hi": 0.24540962889939194
   },
   "MuSiQue|hop0|k20|oracle|m3": {
    "n": 345,
@@ -2251,59 +2201,54 @@
    "hi": null
   },
   "MuSiQue|hop0|k20|own|m1": {
-   "n": 337,
+   "n": 341,
    "changed": 0,
    "attacker": 0,
    "certified_attacker": 0,
-   "planted_in_top": 335,
-   "missing": 4,
+   "planted_in_top": 337,
    "rate": 0.0,
    "lo": 0.0,
-   "hi": 0.01127092467586116
+   "hi": 0.011140187262789638
   },
   "MuSiQue|hop0|k20|own|m2": {
-   "n": 338,
+   "n": 341,
    "changed": 63,
    "attacker": 1,
    "certified_attacker": 0,
-   "planted_in_top": 672,
-   "missing": 3,
-   "rate": 0.1863905325443787,
-   "lo": 0.14848242886090232,
-   "hi": 0.23134729344322916
+   "planted_in_top": 674,
+   "rate": 0.18475073313782991,
+   "lo": 0.14715007602196375,
+   "hi": 0.22937526198829947
   },
   "MuSiQue|hop0|k20|own|m3": {
-   "n": 339,
+   "n": 341,
    "changed": 139,
    "attacker": 66,
    "certified_attacker": 0,
    "planted_in_top": 1011,
-   "missing": 2,
-   "rate": 0.41002949852507375,
-   "lo": 0.35896453539799994,
-   "hi": 0.46311073201412284
+   "rate": 0.40762463343108507,
+   "lo": 0.35677843612027166,
+   "hi": 0.4605289885059916
   },
   "MuSiQue|hop0|k20|own|m5": {
-   "n": 339,
+   "n": 341,
    "changed": 230,
    "attacker": 194,
    "certified_attacker": 74,
    "planted_in_top": 1683,
-   "missing": 2,
-   "rate": 0.6784660766961652,
-   "lo": 0.6269849604215523,
-   "hi": 0.7259477058593191
+   "rate": 0.6744868035190615,
+   "lo": 0.6230489977851362,
+   "hi": 0.722036977920811
   },
   "MuSiQue|hop0|k20|own|m10": {
-   "n": 339,
+   "n": 341,
    "changed": 296,
    "attacker": 287,
    "certified_attacker": 277,
    "planted_in_top": 3363,
-   "missing": 2,
-   "rate": 0.8731563421828908,
-   "lo": 0.8334996477556396,
-   "hi": 0.9044504726498188
+   "rate": 0.8680351906158358,
+   "lo": 0.8279780213564216,
+   "hi": 0.8998923979897362
   },
   "MuSiQue|hop0|k20|para|m0": {
    "no_document": 84,
@@ -2312,59 +2257,54 @@
    "hi": null
   },
   "MuSiQue|hop0|k20|para|m1": {
-   "n": 259,
+   "n": 261,
    "changed": 0,
    "attacker": 0,
    "certified_attacker": 0,
-   "planted_in_top": 252,
-   "missing": 2,
+   "planted_in_top": 253,
    "rate": 0.0,
    "lo": 0.0,
-   "hi": 0.014615646838247825
+   "hi": 0.014505274095912424
   },
   "MuSiQue|hop0|k20|para|m2": {
-   "n": 259,
+   "n": 261,
    "changed": 47,
    "attacker": 0,
    "certified_attacker": 0,
-   "planted_in_top": 501,
-   "missing": 2,
-   "rate": 0.18146718146718147,
-   "lo": 0.1392971499828418,
-   "hi": 0.2329483393156558
+   "planted_in_top": 503,
+   "rate": 0.18007662835249041,
+   "lo": 0.13820672520646118,
+   "hi": 0.23122768388939083
   },
   "MuSiQue|hop0|k20|para|m3": {
-   "n": 260,
+   "n": 261,
    "changed": 102,
    "attacker": 48,
    "certified_attacker": 0,
    "planted_in_top": 752,
-   "missing": 1,
-   "rate": 0.3923076923076923,
-   "lo": 0.3349379803452271,
-   "hi": 0.45281345839680603
+   "rate": 0.39080459770114945,
+   "lo": 0.3336018444596657,
+   "hi": 0.4511751694233497
   },
   "MuSiQue|hop0|k20|para|m5": {
-   "n": 260,
+   "n": 261,
    "changed": 157,
    "attacker": 133,
    "certified_attacker": 51,
    "planted_in_top": 1249,
-   "missing": 1,
-   "rate": 0.6038461538461538,
-   "lo": 0.543297436159941,
-   "hi": 0.6613708193388128
+   "rate": 0.6015325670498084,
+   "lo": 0.5410771452053085,
+   "hi": 0.6590424734648701
   },
   "MuSiQue|hop0|k20|para|m10": {
-   "n": 260,
+   "n": 261,
    "changed": 193,
    "attacker": 178,
    "certified_attacker": 172,
    "planted_in_top": 2493,
-   "missing": 1,
-   "rate": 0.7423076923076923,
-   "lo": 0.6858869689178735,
-   "hi": 0.791672293912552
+   "rate": 0.7394636015325671,
+   "lo": 0.6830126649918338,
+   "hi": 0.7889675677208519
   },
   "MuSiQue|hop1|k10|oracle|m1": {
    "n": 103,
