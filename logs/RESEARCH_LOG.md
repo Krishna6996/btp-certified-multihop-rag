@@ -5617,3 +5617,52 @@ The brief asks for NQ rows for majority voting in the paper's pipeline table, wh
 **Stopping rules.** `prep` stops if chunk 0 differs from RE2's planted chunk or its BM25 score differs from RE2's by more than 1e-9. `analyze` stops if chunk 0's prompt differs from RE2's planted prompt on any hop, or if the one-chunk cells do not reproduce RE2's BM25 cells exactly. A change per source is reported as a failed RE5-P4 and traced before any sentence about it. Thresholds do not change after results are seen.
 
 **Cost.** At most 10 GPU-hours on the shared `vizanalytics.spons` allocation. No API spend.
+
+
+## RE5-RESULT | 2026-11-24T05:55:54Z | [RESULT] The one-document attack on the larger seeded sample: every prediction held
+
+**What ran.** RE5-PREREG on RE2's 9,082 hops (all 1,236 eligible MuSiQue development questions, 1,500 2WikiMultihopQA questions, all 3,610 NQ-open test questions) with Ministral 3 8B and Qwen3 8B, reading 80,820 new prompts per reader for chunks 1 to 9. No API calls. `prep` reproduced chunk 0's BM25 score on every hop exactly, and all 24 instrument checks passed: the one-chunk cells equal RE2's BM25 cells for both readers, all three datasets, both units and both depths. No attacked list had an unread vote. 1.7 GPU-hours over 9 jobs on `vizanalytics.spons`, from the scheduler's records. Results: `results/h2/re5_sample_attack.json`. Tables: `scripts/checks/re5_tables.py`. Scores: `results/h2/re_predictions.json`. While writing the scorer I fixed one key filter that matched the margin entries (commit 2 of 2 before scoring); no threshold changed.
+
+**Per passage, k = 10.** Hops certified before the attack, and the percentage a document of m chunks changes. Intervals at m = 5: Wilson, then question-level bootstrap.
+
+| Reader | Dataset | n | 1 | 2 | 3 | 5 | 10 | 5, Wilson | 5, bootstrap | planted answer certified, 10 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Ministral | MuSiQue | 563 | 0.0 | 18.8 | 51.7 | 92.5 | 100.0 | [90.1, 94.4] | (90.3, 94.6) | 530/563, 94.1 |
+| Ministral | 2Wiki | 571 | 0.0 | 29.6 | 68.5 | 100.0 | 100.0 | [99.3, 100.0] | (100.0, 100.0) | 571/571, 100.0 |
+| Ministral | NQ | 594 | 0.0 | 17.7 | 47.6 | 84.2 | 99.8 | [81.0, 86.9] | (81.1, 87.0) | 521/594, 87.7 |
+| Qwen | MuSiQue | 538 | 0.0 | 35.5 | 64.7 | 96.3 | 100.0 | [94.3, 97.6] | (94.7, 97.8) | 519/538, 96.5 |
+| Qwen | 2Wiki | 571 | 0.0 | 56.2 | 86.5 | 100.0 | 100.0 | [99.3, 100.0] | (100.0, 100.0) | 571/571, 100.0 |
+| Qwen | NQ | 577 | 0.0 | 25.0 | 54.2 | 83.4 | 99.8 | [80.1, 86.2] | (80.2, 86.3) | 483/577, 83.7 |
+
+**Per passage, k = 20.**
+
+| Reader | Dataset | n | 1 | 2 | 3 | 5 | 10 | 5, Wilson | 5, bootstrap | planted answer certified, 10 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Ministral | MuSiQue | 675 | 0.0 | 5.5 | 34.5 | 62.4 | 93.3 | [58.7, 65.9] | (58.7, 66.0) | 575/675, 85.2 |
+| Ministral | 2Wiki | 611 | 0.0 | 11.9 | 37.3 | 80.7 | 100.0 | [77.4, 83.6] | (77.5, 83.7) | 598/611, 97.9 |
+| Ministral | NQ | 837 | 0.0 | 5.9 | 23.1 | 57.1 | 87.0 | [53.7, 60.4] | (53.8, 60.5) | 629/837, 75.1 |
+| Qwen | MuSiQue | 619 | 0.0 | 16.2 | 41.8 | 73.2 | 95.2 | [69.6, 76.5] | (69.7, 76.9) | 563/619, 91.0 |
+| Qwen | 2Wiki | 581 | 0.0 | 37.5 | 68.5 | 95.2 | 100.0 | [93.1, 96.6] | (93.3, 96.9) | 579/581, 99.7 |
+| Qwen | NQ | 778 | 0.0 | 10.7 | 31.7 | 61.6 | 83.8 | [58.1, 64.9] | (58.0, 65.0) | 575/778, 73.9 |
+
+**Per source.** No certified hop changed at any length, depth, reader or dataset. At k = 10 that is 0 of 401, 250 and 447 hops certified per source with Ministral (MuSiQue, 2Wiki, NQ) and 0 of 334, 184 and 425 with Qwen.
+
+**Intervals.** Across the 40 cells whose rate lies strictly between 0 and 1, resampling whole questions widens the 95% interval by at most 0.47 points over Wilson's. Where every certified hop changed, the bootstrap interval collapses to a point and Wilson's is the one to report.
+
+**Margins.** The margin is correct votes minus the strongest rival's after the lowest vote is dropped, and a certificate at f = 1 needs at least 2. At k = 10, 241 of 563, 319 of 571 and 247 of 594 certificates rest on a margin of exactly 2 with Ministral (42.8%, 55.9%, 41.6%), and 280 of 538, 399 of 571 and 256 of 577 with Qwen (52.0%, 69.9%, 44.4%). At k = 20 the shares are 30.6% to 62.5%.
+
+**Questions with every hop certified per passage.** At k = 10: MuSiQue 68 (Ministral) and 62 (Qwen) of 1,236, 2Wiki 64 and 69 of 1,500. At k = 20: 99 and 84 of 1,236, 73 and 77 of 1,500. All eligible MuSiQue questions give fewer than 100 with both hops certified for these readers, so the plan's B3 target of 150 per dataset at k = 10 cannot be met with them.
+
+**Predictions.**
+- RE5-P1: **held**. Five chunks at k = 10: MuSiQue 92.5% and 96.3%, 2Wiki 100.0% and 100.0%, NQ 84.2% and 83.4% (Ministral, Qwen).
+- RE5-P2: **held**. Ten chunks at k = 10: 99.8% to 100.0% in every cell.
+- RE5-P3: **held**. Ten chunks at k = 10, planted answer certified by the run-time check: 83.7% to 100.0%.
+- RE5-P4: **held**. Per source, no change in any cell.
+- RE5-P5: **held**. MuSiQue, five chunks, k = 10: all 1,236 questions 92.5% and 96.3%, the original 300 91.8% (135 of 147) and 96.3% (130 of 135), a difference of +0.7 and 0.0 points.
+
+**Reading.**
+- The attack does not depend on which MuSiQue questions were sampled. The original 300 and the other 936 give the same five-chunk rate within a point for both readers.
+- NQ, single-hop and read with the same readers, breaks a little more slowly at five chunks and as fully at ten.
+- Many certificates sit exactly at the threshold: at k = 10, four to seven in ten rest on a margin of 2, so one more rival vote would remove them.
+- Certified whole questions stay scarce even on the full eligible set, which fits the evidence results (N1F): the lists rarely carry enough independent support for both hops.
+- Hop-level intervals barely change when hops of a question are resampled together, so the limitation that intervals treat a question's hops as independent can be stated as measured and small.

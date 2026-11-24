@@ -74,5 +74,25 @@
  "RE1-P11": {
   "status": "held",
   "detail": "per source: 0 changed across all lengths"
+ },
+ "RE5-P1": {
+  "status": "held",
+  "detail": "k = 10, five chunks change: ministral MuSiQue 92.5%, ministral 2WikiMultihopQA 100.0%, ministral NQ 84.2%, qwen MuSiQue 96.3%, qwen 2WikiMultihopQA 100.0%, qwen NQ 83.4%"
+ },
+ "RE5-P2": {
+  "status": "held",
+  "detail": "k = 10, ten chunks change: ministral MuSiQue 100.0%, ministral 2WikiMultihopQA 100.0%, ministral NQ 99.8%, qwen MuSiQue 100.0%, qwen 2WikiMultihopQA 100.0%, qwen NQ 99.8%"
+ },
+ "RE5-P3": {
+  "status": "held",
+  "detail": "k = 10, ten chunks, planted answer certified: ministral MuSiQue 94.1%, ministral 2WikiMultihopQA 100.0%, ministral NQ 87.7%, qwen MuSiQue 96.5%, qwen 2WikiMultihopQA 100.0%, qwen NQ 83.7%"
+ },
+ "RE5-P4": {
+  "status": "held",
+  "detail": "per source: 0 changed of 24120 certified-hop cells"
+ },
+ "RE5-P5": {
+  "status": "held",
+  "detail": "MuSiQue, k = 10, five chunks, all questions minus the original 300: ministral +0.7 points, qwen -0.0 points"
  }
 }
