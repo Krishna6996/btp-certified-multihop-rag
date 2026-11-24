@@ -123,8 +123,9 @@ def start(kind, home, work, port):
         os.makedirs(tmp, exist_ok=True)
         env.update({"OPENSEARCH_TMPDIR": tmp, "ES_TMPDIR": tmp})
     if kind == "opensearch":
-        env.update({"OPENSEARCH_JAVA_OPTS": "-Xms8g -Xmx8g", "DISABLE_INSTALL_DEMO_CONFIG": "true", "DISABLE_SECURITY_PLUGIN": "true"})
-        # on the compute nodes OpenSearch reads the physical memory as 0, so a percentage-valued buffer cannot be computed
+        # RE2E-AMEND-2: on the compute nodes the JVM reads its memory limit from the PBS job's cgroup, which OpenSearch's security
+        # policy forbids, so total memory reads as 0 and startup fails; without container support the JVM reads the host's memory
+        env.update({"OPENSEARCH_JAVA_OPTS": "-Xms8g -Xmx8g -XX:-UseContainerSupport", "DISABLE_INSTALL_DEMO_CONFIG": "true", "DISABLE_SECURITY_PLUGIN": "true"})
         cmd = [f"{home}/bin/opensearch"] + common + ["-Eplugins.security.disabled=true", "-Eindices.memory.native_index_buffer_size=512mb"]
     else:
         env.update({"ES_JAVA_OPTS": "-Xms8g -Xmx8g"})
@@ -306,7 +307,7 @@ def cmd_engine(a, kind):
             for i, (q, pv) in enumerate(zip(qs, PV)):
                 before = run_queries(kind, base, q, avail, collapse_ok, depth_ok)
                 http("DELETE", f"{base}/{WORK}")
-                must(http("POST", f"{base}/{INDEX}/_clone/{WORK}", {"settings": {"index.blocks.write": None}}), "clone the base index")
+                must(http("POST", f"{base}/{INDEX}/_clone/{WORK}", {"settings": {"index.blocks.write": None, "index.number_of_replicas": 0}}), "clone the base index")   # RE2E-AMEND-2
                 must(http("GET", f"{base}/_cluster/health/{WORK}?wait_for_status=green&timeout=120s"), "wait for the clone")
                 must(http("PUT", f"{base}/{WORK}/_doc/{PLANTED}?refresh=true", {"body": q["p_title"] + "\n" + q["p_text"], "title_kw": q["p_title"],
                                                                                  "vec": [round(float(x), 7) for x in pv]}), "insert planted")

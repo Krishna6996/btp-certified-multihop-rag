@@ -5955,3 +5955,11 @@ The certified-correct counts equal the main tables'. Result: `results/h2/wrong_c
 **The fix.** The base index is built once, merged to one segment and write-blocked, so it never changes. For each hop, the clean queries run on the base; the base is cloned (the clone shares its segment files), the planted chunk is added to the clone and refreshed, the attacked queries run on the clone, and the clone is deleted. The clean queries then run on the base again and must return what they returned before, which now checks that nothing else changed.
 
 **What stays.** The sample, the index contents, the vectors, the pipelines, the bounds, the measures, the predictions and their thresholds.
+
+## RE2E-AMEND-2 | 2026-11-24T10:54:50Z | [AMEND] Two start-up faults on the compute nodes, before any hop ran
+
+**What happened.** Jobs 199288 (OpenSearch) and 199289 (Elasticsearch) ran no hop. OpenSearch again stopped at start-up with exit code 70. Its log shows the cause that the absolute buffer size of RE2E-AMEND-1 did not reach: the JVM reads its memory limit from the PBS job's cgroup file, OpenSearch's security policy denies that read, total memory then reads as 0, and a native-memory setting cannot be computed. The login-node test passed because that file is readable there. Elasticsearch started and built its index, but the first clone came up with one replica shard that a single node can never place, so the wait for a green clone timed out.
+
+**The fix.** OpenSearch runs with JVM container support turned off, so the JVM reads the host's memory instead of the job's cgroup. Each clone sets zero replicas, as the base index already does. Nothing was measured in either job, and no output from them is kept.
+
+**What stays.** The sample, the index contents, the vectors, the pipelines, the bounds, the measures, the predictions and their thresholds.
