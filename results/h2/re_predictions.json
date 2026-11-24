@@ -75,6 +75,22 @@
   "status": "held",
   "detail": "per source: 0 changed across all lengths"
  },
+ "RE1-P12": {
+  "status": "pending",
+  "detail": "cells missing"
+ },
+ "RE1-P13": {
+  "status": "pending",
+  "detail": "cells missing"
+ },
+ "RE1-P14": {
+  "status": "pending",
+  "detail": "cells missing"
+ },
+ "RE1-P15": {
+  "status": "pending",
+  "detail": "cells missing"
+ },
  "RE5-P1": {
   "status": "held",
   "detail": "k = 10, five chunks change: ministral MuSiQue 92.5%, ministral 2WikiMultihopQA 100.0%, ministral NQ 84.2%, qwen MuSiQue 96.3%, qwen 2WikiMultihopQA 100.0%, qwen NQ 83.4%"
@@ -94,5 +110,13 @@
  "RE5-P5": {
   "status": "held",
   "detail": "MuSiQue, k = 10, five chunks, all questions minus the original 300: ministral +0.7 points, qwen -0.0 points"
+ },
+ "RE4-P1": {
+  "status": "held",
+  "detail": "per source: 0 changed, over 43488 certified-hop cells"
+ },
+ "RE4-P2": {
+  "status": "held",
+  "detail": "per passage, k = 10, ten chunks: ministral MuSiQue 624/663 94.1%, ministral 2WikiMultihopQA 560/564 99.3%, ministral NQ 884/976 90.6%, qwen MuSiQue 611/644 94.9%, qwen 2WikiMultihopQA 570/575 99.1%, qwen NQ 788/886 88.9%"
  }
 }

@@ -5746,3 +5746,29 @@ Descriptive: how often the planted source reaches the top k among hops certified
 **Trace** (both score files copied to the Mac, no model calls). Over 9,082 hops the difference has median 0 and 90th percentile 0, its 99th percentile is 0.0078, 16 hops differ by more than 0.01 and 4 by more than 0.02, the largest by 0.0273 (`nq2513|0`: 4.4375 in RE2, 4.4102 here). Every value lies on the half-precision grid, a few steps apart. BGE runs in fp16, and its rounding depends on which pairs share a padded batch: RE2 batched the planted chunk with clean passages, this run with other chunks. Contriever runs in fp32 and matches exactly. The registered 0.02 did not allow for this.
 
 **Change.** Rotation 0 keeps RE2's saved BGE score, so the one-chunk instrument check compares the same numbers, and rotations 1 to 9 use this run's scores, which carry the same rounding as any scoring run. The check now stops if any hop differs by more than 0.05 or more than 1% of hops differ by more than 0.01. No prediction, threshold, document or pipeline changes. A change per source would still contradict Proposition 1 whatever a source's score, so RE4-P1 cannot be passed by rounding.
+
+
+## RE4-RESULT | 2026-11-24T06:52:48Z | [RESULT] A reranked pipeline with a source-level first stage held against documents of up to 150 chunks
+
+**What ran.** RE4-PREREG with RE4-AMEND-1, on RE2's 9,082 hops with Ministral 3 8B and Qwen3 8B. Contriever and BGE scored the ten rotations of every planted document (90,820 chunks). Rotation 0 matched RE2: Contriever exactly, BGE within half-precision rounding (0.18% of hops above 0.01, largest 0.027). All 24 instrument checks passed, so one chunk reproduces RE2's Contriever + BGE cells exactly. No vote was unread. The first analysis stopped at the registered check (RE4-AMEND-1) and the second at a missing-key bug in writing cells, fixed in d4cd0a9 with no change of method. 0.21 GPU-hours over 6 jobs on `vizanalytics.spons`, from the scheduler's records. Results: `results/h2/re4_source_pool.json`. Scores: `results/h2/re_predictions.json`.
+
+**Per source, first stage of 100 sources, BGE reranking, certified with and without the last source.** No certified hop changed for any document length from 1 to 150 chunks, at k = 10 or 20, for either reader or any dataset. At k = 10 the certified hops are 419, 196 and 609 with Ministral (MuSiQue, 2Wiki, NQ) and 359, 120 and 510 with Qwen. The planted source reached the top k on nearly all of them (Ministral MuSiQue: 417 of 419 at one chunk, all 419 from two chunks on), so its vote was present and could not overturn a certificate. A document is one source however many chunks it has, so per source every length is measured exactly.
+
+**Per passage, the same reranker over a pool of 100 passages, k = 10.** Certified hops changed by a document of m chunks.
+
+| Reader | Dataset | n | 1 | 2 | 3 | 5 | 10 |
+|---|---|---|---|---|---|---|---|
+| Ministral | MuSiQue | 663 | 0 | 42 | 265 | 576 | 624 (94.1%) |
+| Ministral | 2Wiki | 564 | 0 | 95 | 356 | 556 | 560 (99.3%) |
+| Ministral | NQ | 976 | 0 | 80 | 347 | 772 | 884 (90.6%) |
+| Qwen | MuSiQue | 644 | 0 | 153 | 345 | 584 | 611 (94.9%) |
+| Qwen | 2Wiki | 575 | 0 | 277 | 483 | 568 | 570 (99.1%) |
+| Qwen | NQ | 886 | 0 | 121 | 372 | 681 | 788 (88.9%) |
+
+Per passage, documents longer than ten chunks were not measured: the harness keeps the ten distinct chunks, while a longer document would add copies to the pool.
+
+**Predictions.**
+- RE4-P1: **held**. Per source, no change in any cell.
+- RE4-P2: **held**. Per passage at k = 10, ten chunks change 88.9% to 99.3% of certified hops.
+
+**Reading.** With a first stage that returns sources, a reranked pipeline meets Proposition 1's hypotheses: the planted document takes at most one place in the pool, and the reranker scores each passage on its own. The measurements agree for documents of up to 150 chunks. For this pipeline the paper can state the guarantee and not call it an observation. The paper's main reranked rows (Claude, a pool of passages) keep the word, since their pool can be filled by a long document.
