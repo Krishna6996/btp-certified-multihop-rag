@@ -926,5 +926,37 @@
   "result_entry": "KW2-RESULT",
   "result_commit": "821c5bc",
   "committed_before_result": true
+ },
+ "RE6-P1": {
+  "entry": "RE6-PREREG",
+  "commit": "14a216d",
+  "date": "2026-11-24",
+  "result_entry": "RE6-RESULT",
+  "result_commit": "a2ac124",
+  "committed_before_result": true
+ },
+ "RE6-P2": {
+  "entry": "RE6-PREREG",
+  "commit": "14a216d",
+  "date": "2026-11-24",
+  "result_entry": "RE6-RESULT",
+  "result_commit": "a2ac124",
+  "committed_before_result": true
+ },
+ "RE6-P3": {
+  "entry": "RE6-PREREG",
+  "commit": "14a216d",
+  "date": "2026-11-24",
+  "result_entry": "RE6-RESULT",
+  "result_commit": "a2ac124",
+  "committed_before_result": true
+ },
+ "RE6-P4": {
+  "entry": "RE6-PREREG",
+  "commit": "14a216d",
+  "date": "2026-11-24",
+  "result_entry": "RE6-RESULT",
+  "result_commit": "a2ac124",
+  "committed_before_result": true
  }
 }

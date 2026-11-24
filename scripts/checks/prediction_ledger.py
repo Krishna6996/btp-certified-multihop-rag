@@ -11,7 +11,6 @@ LOG = open(f"{ROOT}/logs/RESEARCH_LOG.md").read()
 GEN = f"{ROOT}/docs/paper/acl/generated"
 ID = re.compile(r"\b([A-Z][A-Za-z0-9]*-P\d+)\b")
 PENDING = {"C3-P1": "Waits on the human labels (E7).", "C3-P2": "Waits on the human labels (E7).", "C3-P3": "Waits on the human labels (E7).",
-           **{f"RE6-P{i}": "Registered in RE6-PREREG; running." for i in range(1, 5)},
            **{f"RE2E-P{i}": "Registered in RE2E-PREREG; running." for i in range(1, 7)}}
 OUTSIDE = {"W1-P1": "Held. Decomposition against whole-question retrieval, which the paper does not report. Not rescored after the code audit.",
            "W1-P2": "Held. Product rule for chains, not reported. Not rescored after the code audit.",

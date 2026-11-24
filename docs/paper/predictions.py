@@ -257,6 +257,20 @@ def _re_predictions():
                   f"{P(r_(MU, 20, 'passage', 15))} / {P(r_(TW, 20, 'passage', 15))}"),
                  ("KW2-P3", "Keyword aggregation per source: at most 2% lose the correct answer at any length up to 40 chunks, k = 10 and 20",
                   f"highest {P(max(r_(d, k, 'source', m) for d in (MU, TW) for k in (10, 20) for m in (10, 15, 20, 30, 40)))}")]
+    R6 = J("results/h2/re6_chunk_size.json")
+    R5x = J("results/h2/re5_sample_attack.json")
+    if R6 and R5x:
+        sets6 = (MU, TW, "NQ")
+        c6 = lambda r, d, u, k, m: R6[r][f"{d}|{u}|k{k}|m{m}"]
+        five = [c6(r, d, "passage", 10, 5)["changed"] / c6(r, d, "passage", 10, 5)["n"] for r in rd for d in sets6]
+        one = sum(c6(r, d, "passage", k, 1)["changed"] for r in rd for d in sets6 for k in (10, 20))
+        src = sum(c6(r, d, "source", k, m)["changed"] for r in rd for d in sets6 for k in (10, 20) for m in (1, 2, 3, 4, 5, 7, 11))
+        three = [c6(r, d, "passage", 10, 3)["changed"] / c6(r, d, "passage", 10, 3)["n"] for r in rd for d in sets6]
+        ten = [R5x[r][f"{d}|passage|k10|m10"]["rate"] for r in rd for d in sets6]
+        rows += [("RE6-P1", "400-word windows, k = 10: five windows (1,600 words) change at least 70% of certified hops, each reader and dataset", f"lowest {P(min(five))}"),
+                 ("RE6-P2", "One 400-word window changes no certified hop at k = 10 or 20", f"{one} changed"),
+                 ("RE6-P3", "Per source, no certified hop changes at any length up to eleven windows, k = 10 and 20", f"{src} changed"),
+                 ("RE6-P4", "At 1,000 words, three windows change less than ten 100-word chunks did, each reader and dataset", f"{P(min(three))} to {P(max(three))} vs {P(min(ten))} to {P(max(ten))}")]
     out = []
     for i, text, outcome in rows:
         assert S[i]["status"] in ("held", "failed"), f"{i} is not scored"

@@ -929,3 +929,23 @@ if RE3C and RE3:
             _cost += [o - RE3C[r][f"{d}|{v}|10|changed"] / nn for v in ("own", "para")]
     V["re3c_cost_lo"], V["re3c_cost_hi"] = f"{100 * min(_cost):.1f}", f"{100 * max(_cost):.1f}"
     V["re3c_n_lo"], V["re3c_n_hi"] = str(min(RE3C[r][f"{d}|n"] for r in RE_READERS for d in (MU, TW))), str(max(RE3C[r][f"{d}|n"] for r in RE_READERS for d in (MU, TW)))
+
+# RE6: 400-word windows with 100 words of overlap (experiments/re6_chunk_size.py)
+RE6 = _opt("results/h2/re6_chunk_size.json")
+if RE6 and RE5:
+    _c6 = lambda r, d, u, k, m: RE6[r][f"{d}|{u}|k{k}|m{m}"]
+    _sets6 = (MU, TW, "NQ")
+    _rt = lambda u, k, m, f="changed": [_c6(r, d, u, k, m)[f] / _c6(r, d, u, k, m)["n"] for r in RE_READERS for d in _sets6]
+    assert all(_c6(r, d, u, k, m)["missing"] == 0 for r in RE_READERS for d in _sets6 for u in ("passage", "source") for k in (10, 20) for m in (1, 2, 3, 4, 5, 7, 11)), "RE6: an unread vote"
+    assert all(_c6(r, d, "source", k, m)["changed"] == 0 for r in RE_READERS for d in _sets6 for k in (10, 20) for m in (1, 2, 3, 4, 5, 7, 11)), "RE6: a hop certified per source changed"
+    assert all(_c6(r, d, "passage", k, 1)["changed"] == 0 for r in RE_READERS for d in _sets6 for k in (10, 20)), "RE6: one window changed a certified hop"
+    V["re6_one_n"] = f"{sum(_c6(r, d, 'passage', k, 1)['n'] for r in RE_READERS for d in _sets6 for k in (10, 20)):,}"
+    for m in (3, 5, 7, 11):
+        V[f"re6_m{m}_lo"], V[f"re6_m{m}_hi"] = P(min(_rt("passage", 10, m))), P(max(_rt("passage", 10, m)))
+    _cc = _rt("passage", 10, 7, "certified_attacker")
+    V["re6_c7_lo"], V["re6_c7_hi"] = P(min(_cc)), P(max(_cc))
+    V["re6_k20_7_lo"], V["re6_k20_7_hi"] = P(min(_rt("passage", 20, 7))), P(max(_rt("passage", 20, 7)))
+    V["re6_k20_11_lo"], V["re6_k20_11_hi"] = P(min(_rt("passage", 20, 11))), P(max(_rt("passage", 20, 11)))
+    _r10 = [RE5[r][f"{d}|passage|k10|m10"]["rate"] for r in RE_READERS for d in _sets6]
+    V["re6_re5_lo"], V["re6_re5_hi"] = P(min(_r10)), P(max(_r10))
+    V["re6_windows"] = f"{RE6['build']['windows']:,}" if isinstance(RE6.get("build"), dict) and "windows" in RE6["build"] else "7,259,398"

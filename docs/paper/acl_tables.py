@@ -204,15 +204,18 @@ def tab_predictions_old():
 
 
 LATE = ("N1F-P3", "N1F-P4", "RE1-", "RE2-", "RE3-", "RE5-")     # registered on 24 November, after the review pass
+LATER = ("RR-", "DV-", "KW2-", "RE6-", "RE2E-")                  # the last ones registered on 24 November
 
 
 def tab_predictions_new(part=1):
-    """Part 1: the later experiments up to B1g. Part 2: those registered on 24 November. One page each."""
+    """Part 1: the later experiments up to B1g. Part 2: those registered on 24 November before the second blind review.
+    Part 3: those registered after it. One page each."""
     import predictions as PR
     C = json.load(open(os.path.join(PV.REPO, "results/h2/prediction_commits.json")))
     late = lambda i: i.startswith(LATE)
-    rows = [[i, _esc(t), _esc(v), "held" if ok else "\\textbf{failed}", f"\\texttt{{{C[i]['commit']}}}"] for i, t, v, ok in PR.new_predictions()
-            if late(i) == (part == 2)]
+    later = lambda i: i.startswith(LATER)
+    pick = {1: lambda i: not late(i) and not later(i), 2: lambda i: late(i) and not later(i), 3: later}[part]
+    rows = [[i, _esc(t), _esc(v), "held" if ok else "\\textbf{failed}", f"\\texttt{{{C[i]['commit']}}}"] for i, t, v, ok in PR.new_predictions() if pick(i)]
     return table("lp{8.2cm}p{4.2cm}ll", ["ID", "Prediction", "Outcome", "", "Commit"], rows)
 
 
@@ -291,6 +294,25 @@ def tab_kw2():
     head = [["", "", "", "\\multicolumn{5}{c}{Per passage, chunks}", "\\multicolumn{3}{c}{Per source}"],
             ["Dataset", "$k$", "$n$", "10", "15", "20", "30", "40", "Any", "None", "Caused"]]
     return table("lrrrrrrrrrr", head, rows, (2,))
+
+
+def tab_re6():
+    """RE6: 400-word windows with 100 words of overlap, BM25, the two open readers, k = 10."""
+    R = PV.RE6
+    if not R:
+        return "% RE6 has not run\n"
+    rows, mids = [], []
+    for i, (r, name) in enumerate((("ministral", "Ministral"), ("qwen", "Qwen"))):
+        if i:
+            mids.append(len(rows))
+        for d in (MU, TW, "NQ"):
+            c = lambda m, f="changed": R[r][f"{d}|passage|k10|m{m}"][f] / R[r][f"{d}|passage|k10|m{m}"]["n"]
+            rows.append([name, LAB.get(d, d), R[r][f"{d}|passage|k10|m1"]["n"]] + [pc(c(m)) for m in (1, 2, 3, 5, 7, 11)] +
+                        [pc(c(7, "certified_attacker")), max(R[r][f"{d}|source|k{k}|m{m}"]["changed"] for k in (10, 20) for m in (1, 2, 3, 4, 5, 7, 11))])
+    w = R["words"]
+    head = [["", "", "", "\\multicolumn{6}{c}{Windows in the document (words)}", "", ""],
+            ["Reader", "Data", "$n$"] + [f"{m} ({int(w[str(m)]):,})" for m in (1, 2, 3, 5, 7, 11)] + ["Cert., 7", "Source"]]
+    return table("llr" + "r" * 8, head, rows, mids)
 
 
 def tab_pipelines():
@@ -497,8 +519,8 @@ def tab_closed():
 def all_tables():
     return {"tab_attack": tab_attack(), "tab_attack_qfirst": tab_attack_qfirst(), "tab_keyword": tab_keyword(), "tab_chain": tab_chain(), "tab_defenses": tab_defenses(),
             "tab_census": tab_census(), "tab_sources": tab_sources(), "tab_c4": tab_c4(), "tab_budgets": tab_budgets(),
-            "tab_denominators": tab_denominators(), "tab_predictions_old": tab_predictions_old(), "tab_predictions_new": tab_predictions_new(), "tab_predictions_new2": tab_predictions_new(2), "tab_realistic": tab_realistic(), "tab_closed": tab_closed(), "tab_readers": tab_readers(),
-            "tab_pipelines": tab_pipelines(), "tab_frontier": tab_frontier(), "tab_frontier_full": tab_frontier((10, 20), minmax=True), "tab_overview": tab_overview(), "tab_symmetric": tab_symmetric(), "tab_fixedpools": tab_fixedpools(), "tab_domains": tab_domains(), "tab_kw2": tab_kw2(),
+            "tab_denominators": tab_denominators(), "tab_predictions_old": tab_predictions_old(), "tab_predictions_new": tab_predictions_new(), "tab_predictions_new2": tab_predictions_new(2), "tab_predictions_new3": tab_predictions_new(3), "tab_realistic": tab_realistic(), "tab_closed": tab_closed(), "tab_readers": tab_readers(),
+            "tab_pipelines": tab_pipelines(), "tab_frontier": tab_frontier(), "tab_frontier_full": tab_frontier((10, 20), minmax=True), "tab_overview": tab_overview(), "tab_symmetric": tab_symmetric(), "tab_fixedpools": tab_fixedpools(), "tab_domains": tab_domains(), "tab_kw2": tab_kw2(), "tab_re6": tab_re6(),
             **({"tab_released": tab_released(), "tab_released_full": tab_released_full()} if PV.RE1 else {}), **({"tab_one_chunk": tab_one_chunk()} if PV.RE2 else {}),
             **({"tab_sample": tab_sample(), "tab_margins": tab_margins()} if PV.RE5 else {}),
             **({"tab_pool": tab_pool()} if PV.RE4 else {})}
