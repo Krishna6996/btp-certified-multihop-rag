@@ -5589,3 +5589,31 @@ The brief asks for NQ rows for majority voting in the paper's pipeline table, wh
 |---|---|---|
 | ministral | 44.9% | 121 of 151 |
 | qwen | 43.6% | 127 of 151 |
+
+
+## RE5-PREREG | 2026-11-24T05:32:57Z | [PREREG] The one-document attack on the larger seeded sample, with the open readers
+
+(The 24 November brief calls this E5. A September experiment already has that name in this log, so its entries and prediction IDs use RE5.)
+
+**Question.** The paper's main tables use MuSiQue's first 300 eligible questions in file order and a random 300 from 2WikiMultihopQA. Does the one-document attack give the same picture on all 1,236 eligible MuSiQue questions, 1,500 2WikiMultihopQA questions and NQ, how wide are the intervals when hops of one question are resampled together, and how many certificates rest on the smallest margin the certificate allows?
+
+**Population and answers.** RE2's 9,082 hops (`runs/re2_one_chunk`, `runs/re2_nq_ext`), with RE2's planted answers, chosen with no view of any reader, and RE2's saved clean answers from Ministral 3 8B and Qwen3 8B (RobustRAG's prompt, 64 new tokens). RE2 read chunk 0 of each planted document. This reads chunks 1 to 9 of the same document for every hop, about 82,000 prompts per reader.
+
+**Pipeline.** BM25 alone with frozen collection statistics, the setting of the paper's main tables, at k = 10 and 20. Planted chunks carry the T4 title, are scored by BM25 and merged at their exact scores, with ties broken by passage id as in RE2. Per passage, and per source with the first k distinct sources of the full ranking and the planted document as one source.
+
+**Attack.** One document of m = 1, 2, 3, 5 or 10 chunks (rotations 0 to m - 1 of the T4 templates), f = 1.
+
+**Measured.** Among hops certified before the attack: the share whose answer changes, the share where the planted answer wins and the share where the run-time check certifies it, with Wilson intervals and with question-level bootstrap intervals (2,000 resamples of questions, seeded). Descriptive, with no prediction: k = 20, the margin of each certificate (correct votes minus the strongest rival's after the lowest vote is dropped, which must be at least 2), and the number of questions with every hop certified.
+
+**What is already known.** B2 measured the original 600 questions with these readers and the judge-chosen planted answers: at k = 10 five chunks changed 95.9% to 100.0% of certified hops, ten chunks 100.0%, the run-time check certified the planted answer on 97.8% to 100.0%, and no hop certified per source changed. RE1's majority-voting rows measured the first 1,000 NQ questions with these planted answers, though with RobustRAG's 20-token setting and the repository's answer matching: five chunks 72.8% and 80.1%, ten chunks 100.0% and 99.3%, planted answer certified at ten chunks 80.1% and 84.1%. RE2 found one chunk changes no hop certified under BM25 in this population. The NQ thresholds below are set from RE1.
+
+**Predictions.** A cell is one reader on one dataset.
+- RE5-P1. At k = 10, five chunks change at least 80% of hops certified per passage on MuSiQue and on 2WikiMultihopQA, and at least 60% on NQ, for each reader.
+- RE5-P2. At k = 10, ten chunks change at least 95% of hops certified per passage, in each of the six cells.
+- RE5-P3. At k = 10, ten chunks make the run-time check certify the planted answer on at least 70% of hops certified per passage, in each cell.
+- RE5-P4. With one vote per source, no certified hop changes for any document length, depth, reader or dataset.
+- RE5-P5. On MuSiQue at k = 10, the five-chunk share over all 1,236 questions is within 5 points of the share over the original 300, for each reader.
+
+**Stopping rules.** `prep` stops if chunk 0 differs from RE2's planted chunk or its BM25 score differs from RE2's by more than 1e-9. `analyze` stops if chunk 0's prompt differs from RE2's planted prompt on any hop, or if the one-chunk cells do not reproduce RE2's BM25 cells exactly. A change per source is reported as a failed RE5-P4 and traced before any sentence about it. Thresholds do not change after results are seen.
+
+**Cost.** At most 10 GPU-hours on the shared `vizanalytics.spons` allocation. No API spend.
