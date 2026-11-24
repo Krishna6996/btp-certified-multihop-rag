@@ -219,6 +219,10 @@ def main():
                     continue
                 if part.startswith("\\appendix"):
                     appendix = True; part = part[len("\\appendix"):].strip()
+                # layout settings (float fractions, counters) are not text
+                part = re.sub(r"\\(renewcommand\{\\\w+\}\{[^}]*\}|setcounter\{\w+\}\{[^}]*\})", "", part).strip()
+                if not part:
+                    continue
                 if re.match(r"\\(maketitle|bibliography|bibliographystyle)", part):
                     continue
                 m = re.match(r"@@PAR@@(.*?)@@(.*)$", part, re.S)
