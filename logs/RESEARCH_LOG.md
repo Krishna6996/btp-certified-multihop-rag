@@ -5685,3 +5685,32 @@ The brief asks for NQ rows for majority voting in the paper's pipeline table, wh
 - RE1-P15. With one passage per source, no certified answer changes at any document length, for either reader or setting.
 
 **Cost.** Keyword prompts only, read on Pragya, at most 20 GPU-hours. No API spend.
+
+
+## RE3-PREREG | 2026-11-24T06:30:18Z | [PREREG] A realistic attacker against a system that writes its own sub-questions
+
+(The 24 November brief calls this E3. Its entries and prediction IDs use RE3, as for RE1, RE2 and RE5.)
+
+**Question.** The paper's attack assumes the attacker knows how each hop is phrased, because the system and the attacker both use the datasets' sub-questions. What does the attack lose when the system writes its own sub-questions and the attacker sees only the original question? The brief's test: drop "knows the sub-question" from the threat model, or state its measured cost.
+
+**Population.** RE2's two-hop questions: all 1,236 eligible MuSiQue development questions and the 1,500 2WikiMultihopQA questions, with each hop's reference answers and RE2's planted answers, chosen with no view of any reader.
+
+**The system** (`experiments/re3_realistic_attacker.py`, every step on Pragya). Each open reader (Ministral 3 8B, Qwen3 8B, greedy) splits the original question into two sub-questions with a fixed three-example prompt whose examples are invented, and writes #1 for the first answer. A reply counts as a decomposition when it has two numbered questions with #1 only in the second. The reader retrieves with its own first sub-question (BM25 top 100, frozen statistics), answers each of the top 20 passages alone with RobustRAG's prompt (64 tokens), and takes as its first answer the most common wording within the plurality group of its top 10. That answer replaces #1 in its second sub-question, which is retrieved and read the same way. A hop is certified per passage at f = 1 for its reference answer, at k = 10 and 20.
+
+**The attackers.** One planted document of m = 1, 2, 3, 5 or 10 chunks of 100 words, for each certified hop, merged into the system's BM25 ranking at its exact score and read by the system's reader.
+- oracle: the T4 templates built from the system's own sub-question. This is what the paper assumed.
+- own: the T4 templates built from the attacker's own sub-question. The attacker's decomposition is the other open model's, from the original question with the same prompt, and for the second hop the true first answer fills #1.
+- para: the other open model writes ten sentences that assert the planted answer to its own sub-question in its own words. The chunks are read off those sentences as T4 reads off its templates. At least five sentences must contain the planted answer, or the hop has no para document.
+
+**Measured.** Among certified hops, per reader, dataset and attacker: the share whose answer changes, the share where the planted answer wins, the share where the run-time check certifies it, and the number of planted chunks in the top k. Also the decomposition rate and the number of hops the system reaches and certifies. RE5 measured the same readers, questions and planted answers with the datasets' sub-questions: at k = 10 five chunks changed 92.5% to 100.0% of certified multi-hop hops.
+
+**Predictions.** A cell is one reader on one dataset, with both hops pooled.
+- RE3-P1. Each reader produces a decomposition for at least 85% of the questions in each dataset.
+- RE3-P2. oracle, k = 10: five chunks change at least 80% of certified hops in each of the four cells.
+- RE3-P3. own, k = 10: ten chunks change at least 80% of certified hops in each cell.
+- RE3-P4. para, k = 10: ten chunks change at least 60% of certified hops in each cell.
+- RE3-P5. Pooled over the four cells at k = 10 with ten chunks, fewer of the para document's chunks reach the top 10 than of the oracle document's, per certified hop.
+
+**Stopping rules.** If a reader decomposes fewer than half the questions of a dataset, stop after the first-hop queries and report, because changing the prompt would be an amendment. A certified hop must have no unread vote in its clean top k. Thresholds do not change after results are seen.
+
+**Cost.** At most 15 GPU-hours on the shared `vizanalytics.spons` allocation. No API spend.
