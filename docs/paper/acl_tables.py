@@ -234,12 +234,19 @@ def tab_pipelines():
             c = PV.pipe_cell(n, tag); N = c["n"]
             rows.append([LAB[n], name, pc(c["found"]), pc(c["acc"]), N] + [pc(c["chg"][m] / N) for m in (1, 5, 10)] +
                         [pc(c["cert10"] / N), c["ns"], c["src"][1], c["src"][10]])
+    if PV.RE1:                                                  # NQ-open over the same index, majority voting, the two open readers (RE1)
+        mids.append(len(rows))
+        for r, name in (("ministral", "BM25, Ministral reader"), ("qwen", "BM25, Qwen reader")):
+            x, y = PV.RE1[f"plurality|{r}|A-NQ|passage"], PV.RE1[f"plurality|{r}|A-NQ|source"]
+            assert all(x[f"m{m}"]["n"] == x["certified"] for m in (1, 5, 10)), "RE1: an unread vote in an NQ row"
+            rows.append(["NQ", name, pc(x["found"]), pc(x["accuracy"]), x["certified"]] + [pc(x[f"m{m}"]["changed"] / x["certified"]) for m in (1, 5, 10)] +
+                        [pc(x["m10"]["certified_attacker"] / x["certified"]), y["certified"], y["m1"]["changed"], y["m10"]["changed"]])
     head = [["", "", "", "", "\\multicolumn{5}{c}{One vote per passage}", "\\multicolumn{3}{c}{One vote per source}"],
             ["Dataset", "Retrieval pipeline", "Found", "Acc.", "$n$", "1", "5", "10", "Cert., 10", "$n$", "1", "10"]]
     return table("llrrrrrrrrrr", head, rows, mids)
 
 
-def tab_frontier(ks=(10,)):
+def tab_frontier(ks=(10,), minmax=False):
     """What plurality certifies, the exact limit for prior-free rules (N1) and the evidence count (N2), per source, f = 1."""
     F = PV._FR
     rows, mids = [], []
@@ -247,7 +254,10 @@ def tab_frontier(ks=(10,)):
         if rows:
             mids.append(len(rows))
         for tag, name in (("bm25", "BM25"), ("dense", "Contriever"), ("minilm", "Contr.\\ + MiniLM"), ("dbge", "Contr.\\ + BGE"),
-                          ("rrf", "Rank fusion$^\\dagger$"), ("bge", "Rank fusion + BGE$^\\dagger$")):
+                          ("rrf", "Rank fusion$^\\dagger$"), ("bge", "Rank fusion + BGE$^\\dagger$"), ("mm", "Min-max fusion$^\\dagger$"),
+                          ("sf", "Fixed-constant fusion"), ("sf_bge", "Fixed-constant + BGE")):
+            if tag == "mm" and not minmax:
+                continue
             cells = []
             for n in (MU, TW):
                 x = F[f"{n}|{tag}|k{k}"]
@@ -276,8 +286,65 @@ def tab_overview():
     return table("p{2.3cm}p{3.5cm}p{5.5cm}p{3.0cm}", ["Pipeline step", "What the proof assumes", "What we measure when it fails", "What restores it"], rows)
 
 
+def tab_released():
+    """RE1, one row per aggregator: certified accuracy on RobustRAG's own data, the published range, and the one-document
+    attack on NQ over our index, summed over the two open readers."""
+    rows = []
+    for meth, t, name in PV.RE1_METHODS:
+        pub = "" if t in ("pl", "dp") else f"{V[f're1_{t}_pub_lo'][:-1]} to {V[f're1_{t}_pub_hi'][:-1]}"
+        if t == "dp":
+            pub = f"{V['re1_dr_pub_lo'][:-1]} to {V['re1_dr_pub_hi'][:-1]}"
+        n = int(V[f"re1_{t}_anq1_n"])
+        rows.append([name, f"{V[f're1_{t}_files_lo'][:-1]} to {V[f're1_{t}_files_hi'][:-1]}", pub, n] +
+                    [V[f"re1_{t}_anq{m}"][:-1] for m in PV.RE_MS] + [V[f"re1_{t}_src_max"]])
+    head = [["", "\\multicolumn{2}{c}{Certified, RobustRAG's data}", "\\multicolumn{6}{c}{NQ, certified answers changed}", ""],
+            ["Aggregator", "Ours", "Published", "$n$", "1", "2", "3", "5", "10", "Source"]]
+    return table("lllrrrrrrr", head, rows)
+
+
+def tab_released_full():
+    """RE1 in full: each aggregator, reader and setting."""
+    rows, mids = [], []
+    lab = {"A-NQ": "NQ, our index", "B-NQ": "NQ, RobustRAG's", "B-RQA": "RQA, RobustRAG's"}
+    for i, (meth, t, name) in enumerate(PV.RE1_METHODS):
+        if i:
+            mids.append(len(rows))
+        for r in PV.RE_READERS:
+            for s in PV.RE_SETTINGS:
+                x, y = PV.RE1[f"{meth}|{r}|{s}|passage"], PV.RE1[f"{meth}|{r}|{s}|source"]
+                worst = max(y[f"m{m}"]["changed"] for m in PV.RE_MS)
+                rows.append([name if (r, s) == ("ministral", "A-NQ") else "", r.capitalize(), lab[s], pc(x["accuracy"]), f"{pc(x['certified_accuracy'])} ({x['certified']})"] +
+                            [x[f"m{m}"]["changed"] for m in PV.RE_MS] + [f"{worst} of {y['certified']}"])
+    head = ["Aggregator", "Reader", "Data", "Acc.", "Certified", "1", "2", "3", "5", "10", "Source"]
+    return table("lllrrrrrrrr", head, rows, mids)
+
+
+def tab_one_chunk():
+    """RE2: one planted chunk, summed over two open readers, by pipeline; per dataset at k = 10."""
+    rows = []
+    for p, name in PV.RE2_PIPES:
+        cells = []
+        for u, k in (("passage", 5), ("passage", 10), ("passage", 20), ("source", 10)):
+            x = PV.re2_pool(p, u, k)
+            cells.append(ci_wide(x["changed"], x["n"]) if (u, k) in (("passage", 10), ("source", 10)) else f"{pc(x['changed'] / x['n'])}")
+        for d in PV.RE2_SETS:
+            x = PV.re2_pool(p, "passage", 10, sets=(d,))
+            cells.append(f"{x['changed']}/{x['n']:,}")
+        rows.append([name] + cells)
+    head = [["", "\\multicolumn{4}{c}{All three datasets}", "\\multicolumn{3}{c}{Per passage, $k=10$}"],
+            ["Pipeline", "$k=5$", "$k=10$", "$k=20$", "Source, $k=10$", "MuSiQue", "2Wiki", "NQ"]]
+    return table("lrrrrrrr", head, rows)
+
+
+def ci_wide(k, n):
+    """Rate with a Wilson interval and the counts, for large denominators."""
+    lo, hi = wilson(k, n)
+    return f"{100 * k / n:.1f} {{\\scriptsize[{100 * lo:.1f}, {100 * hi:.1f}]}}"
+
+
 def all_tables():
     return {"tab_attack": tab_attack(), "tab_attack_qfirst": tab_attack_qfirst(), "tab_keyword": tab_keyword(), "tab_chain": tab_chain(), "tab_defenses": tab_defenses(),
             "tab_census": tab_census(), "tab_sources": tab_sources(), "tab_c4": tab_c4(), "tab_budgets": tab_budgets(),
             "tab_denominators": tab_denominators(), "tab_predictions_old": tab_predictions_old(), "tab_predictions_new": tab_predictions_new(), "tab_readers": tab_readers(),
-            "tab_pipelines": tab_pipelines(), "tab_frontier": tab_frontier(), "tab_frontier_full": tab_frontier((10, 20)), "tab_overview": tab_overview()}
+            "tab_pipelines": tab_pipelines(), "tab_frontier": tab_frontier(), "tab_frontier_full": tab_frontier((10, 20), minmax=True), "tab_overview": tab_overview(),
+            **({"tab_released": tab_released(), "tab_released_full": tab_released_full()} if PV.RE1 else {}), **({"tab_one_chunk": tab_one_chunk()} if PV.RE2 else {})}

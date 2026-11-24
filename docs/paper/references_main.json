@@ -375,5 +375,23 @@
   "venue": "ACM Transactions on Information Systems 42(1)",
   "url": "https://doi.org/10.1145/3596512",
   "pages": "1-35"
+ },
+ {
+  "key": "nq",
+  "short": "Kwiatkowski et al., 2019",
+  "authors": "T. Kwiatkowski, J. Palomaki, O. Redfield, M. Collins, et al.",
+  "year": 2019,
+  "title": "Natural Questions: A Benchmark for Question Answering Research",
+  "venue": "TACL",
+  "url": "https://aclanthology.org/Q19-1026/"
+ },
+ {
+  "key": "realtimeqa",
+  "short": "Kasai et al., 2023",
+  "authors": "J. Kasai, K. Sakaguchi, Y. Takahashi, R. Le Bras, et al.",
+  "year": 2023,
+  "title": "RealTime QA: What's the Answer Right Now?",
+  "venue": "NeurIPS Datasets and Benchmarks Track",
+  "url": "https://arxiv.org/abs/2207.13332"
  }
 ]

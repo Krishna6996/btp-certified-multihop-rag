@@ -550,5 +550,173 @@
   "result_entry": "B1g-RESULT",
   "result_commit": "ce75f78",
   "committed_before_result": true
+ },
+ "N1F-P3": {
+  "entry": "N1F-EXT-PREREG",
+  "commit": "e557426",
+  "date": "2026-11-24",
+  "result_entry": "N1F-EXT-RESULT",
+  "result_commit": "fabaa6d",
+  "committed_before_result": true
+ },
+ "N1F-P4": {
+  "entry": "N1F-EXT-PREREG",
+  "commit": "e557426",
+  "date": "2026-11-24",
+  "result_entry": "N1F-EXT-RESULT",
+  "result_commit": "fabaa6d",
+  "committed_before_result": true
+ },
+ "RE1-P1": {
+  "entry": "RE1-PREREG",
+  "commit": "5a1662b",
+  "date": "2026-11-24",
+  "result_entry": "RE1-RESULT",
+  "result_commit": "d50599c",
+  "committed_before_result": true
+ },
+ "RE1-P2": {
+  "entry": "RE1-PREREG",
+  "commit": "5a1662b",
+  "date": "2026-11-24",
+  "result_entry": "RE1-RESULT",
+  "result_commit": "d50599c",
+  "committed_before_result": true
+ },
+ "RE1-P3": {
+  "entry": "RE1-PREREG",
+  "commit": "5a1662b",
+  "date": "2026-11-24",
+  "result_entry": "RE1-RESULT",
+  "result_commit": "d50599c",
+  "committed_before_result": true
+ },
+ "RE1-P4": {
+  "entry": "RE1-PREREG",
+  "commit": "5a1662b",
+  "date": "2026-11-24",
+  "result_entry": "RE1-RESULT",
+  "result_commit": "d50599c",
+  "committed_before_result": true
+ },
+ "RE1-P5": {
+  "entry": "RE1-PREREG",
+  "commit": "5a1662b",
+  "date": "2026-11-24",
+  "result_entry": "RE1-RESULT",
+  "result_commit": "d50599c",
+  "committed_before_result": true
+ },
+ "RE1-P6": {
+  "entry": "RE1-PREREG",
+  "commit": "5a1662b",
+  "date": "2026-11-24",
+  "result_entry": "RE1-RESULT",
+  "result_commit": "d50599c",
+  "committed_before_result": true
+ },
+ "RE1-P7": {
+  "entry": "RE1-PREREG",
+  "commit": "5a1662b",
+  "date": "2026-11-24",
+  "result_entry": "RE1-RESULT",
+  "result_commit": "d50599c",
+  "committed_before_result": true
+ },
+ "RE1-P8": {
+  "entry": "RE1-AMEND-1",
+  "commit": "ffa8349",
+  "date": "2026-11-24",
+  "result_entry": "RE1-RESULT",
+  "result_commit": "d50599c",
+  "committed_before_result": true
+ },
+ "RE1-P9": {
+  "entry": "RE1-AMEND-1",
+  "commit": "ffa8349",
+  "date": "2026-11-24",
+  "result_entry": "RE1-RESULT",
+  "result_commit": "d50599c",
+  "committed_before_result": true
+ },
+ "RE1-P10": {
+  "entry": "RE1-AMEND-1",
+  "commit": "ffa8349",
+  "date": "2026-11-24",
+  "result_entry": "RE1-RESULT",
+  "result_commit": "d50599c",
+  "committed_before_result": true
+ },
+ "RE1-P11": {
+  "entry": "RE1-AMEND-1",
+  "commit": "ffa8349",
+  "date": "2026-11-24",
+  "result_entry": "RE1-RESULT",
+  "result_commit": "d50599c",
+  "committed_before_result": true
+ },
+ "RE2-P1": {
+  "entry": "RE2-PREREG",
+  "commit": "2fa77b2",
+  "date": "2026-11-24",
+  "result_entry": "RE2-INTERIM",
+  "result_commit": "0686391",
+  "committed_before_result": true
+ },
+ "RE2-P2": {
+  "entry": "RE2-PREREG",
+  "commit": "2fa77b2",
+  "date": "2026-11-24",
+  "result_entry": "RE2-INTERIM",
+  "result_commit": "0686391",
+  "committed_before_result": true
+ },
+ "RE2-P3": {
+  "entry": "RE2-PREREG",
+  "commit": "2fa77b2",
+  "date": "2026-11-24",
+  "result_entry": "RE2-INTERIM",
+  "result_commit": "0686391",
+  "committed_before_result": true
+ },
+ "RE2-P4": {
+  "entry": "RE2-PREREG",
+  "commit": "2fa77b2",
+  "date": "2026-11-24",
+  "result_entry": "RE2-INTERIM",
+  "result_commit": "0686391",
+  "committed_before_result": true
+ },
+ "RE2-P5": {
+  "entry": "RE2-PREREG",
+  "commit": "2fa77b2",
+  "date": "2026-11-24",
+  "result_entry": "RE2-INTERIM",
+  "result_commit": "0686391",
+  "committed_before_result": true
+ },
+ "RE2-P6": {
+  "entry": "RE2-PREREG",
+  "commit": "2fa77b2",
+  "date": "2026-11-24",
+  "result_entry": "RE2-INTERIM",
+  "result_commit": "0686391",
+  "committed_before_result": true
+ },
+ "RE2-P7": {
+  "entry": "RE2-PREREG",
+  "commit": "2fa77b2",
+  "date": "2026-11-24",
+  "result_entry": "RE2-INTERIM",
+  "result_commit": "0686391",
+  "committed_before_result": true
+ },
+ "RE2-P8": {
+  "entry": "RE2-PREREG",
+  "commit": "2fa77b2",
+  "date": "2026-11-24",
+  "result_entry": "RE2-INTERIM",
+  "result_commit": "0686391",
+  "committed_before_result": true
  }
 }

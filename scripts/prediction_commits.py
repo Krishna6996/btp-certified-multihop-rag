@@ -35,6 +35,10 @@ GROUPS = [
     (["N1F-P1", "N1F-P2"], "N1F-PREREG", "N1F-RESULT"),
     (["B1e-P1", "B1e-P2", "B1e-P3", "B1e-P4"], "B1e-PREREG", "B1e-RESULT"),
     (["B1g-P1", "B1g-P2"], "B1g-PREREG", "B1g-RESULT"),
+    (["N1F-P3", "N1F-P4"], "N1F-EXT-PREREG", "N1F-EXT-RESULT"),
+    ([f"RE1-P{i}" for i in range(1, 8)], "RE1-PREREG", "RE1-RESULT"),
+    ([f"RE1-P{i}" for i in range(8, 12)], "RE1-AMEND-1", "RE1-RESULT"),
+    ([f"RE2-P{i}" for i in range(1, 9)], "RE2-PREREG", "RE2-INTERIM"),        # the interim entry is where any result was first seen
 ]
 
 

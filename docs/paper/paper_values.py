@@ -520,3 +520,86 @@ _fz = os.path.join(REPO, "runs/b1e/constants.json")
 if os.path.exists(_fz):
     _z = json.load(open(_fz))
     V["fz_mu_b"], V["fz_sd_b"], V["fz_mu_d"], V["fz_sd_d"], V["fz_pairs"] = f"{_z['mu_b']:.2f}", f"{_z['sd_b']:.2f}", f"{_z['mu_d']:.3f}", f"{_z['sd_d']:.3f}", f"{_z['pairs']:,}"
+
+# ------------------------------------------------------------------ RE1 and RE2 (24 Nov): RobustRAG's released aggregators, and one chunk at scale
+def wilson(c, n, z=1.96):
+    if n == 0:
+        return 0.0, 0.0
+    p, d = c / n, 1 + z * z / n
+    m, h = (p + z * z / (2 * n)) / d, z * ((p * (1 - p) + z * z / (4 * n)) / n) ** 0.5 / d
+    return max(0.0, m - h), min(1.0, m + h)
+
+
+RE1, RE2 = _opt("results/h2/re1_released.json"), _opt("results/h2/re2_one_chunk.json")
+RE_READERS, RE_SETTINGS, RE_MS = ("ministral", "qwen"), ("A-NQ", "B-NQ", "B-RQA"), (1, 2, 3, 5, 10)
+RE1_METHODS = (("plurality", "pl", "Majority voting (ours)"), ("keyword", "kw", "Keyword, released code"),
+               ("decoding", "dr", "Decoding, released code"), ("decoding-paper", "dp", "Decoding, as published"))
+RE2_SETS = (MU, TW, "NQ")
+RE2_PIPES = (("mm", "Min-max fusion"), ("z", "z-score fusion"), ("apply", "Min-max, lower bound"), ("rrf", "Rank fusion"),
+             ("dbge", "Contriever + BGE"), ("clip", "Min-max, fixed bounds"), ("sf", "Fixed-constant fusion"), ("bm25", "BM25"))
+
+
+def re1_pool(method, setting, unit, m):
+    """Certified answers changed by an m-chunk document, summed over the two open readers."""
+    cs = [RE1[f"{method}|{r}|{setting}|{unit}"][f"m{m}"] for r in RE_READERS]
+    return sum(c["changed"] for c in cs), sum(c["n"] for c in cs)
+
+
+def re2_pool(p, u, k, sets=RE2_SETS):
+    """One planted chunk, summed over the two open readers and the given datasets."""
+    cs = [RE2[r][f"{d}|{p}|{u}|k{k}"] for r in RE_READERS for d in sets]
+    return {f: sum(c[f] for c in cs) for f in ("n", "changed", "attacker", "certified_attacker", "missing")}
+
+
+if RE1:
+    for _meth, _t, _ in RE1_METHODS:
+        for _m in RE_MS:
+            _c, _n = re1_pool(_meth, "A-NQ", "passage", _m)
+            V[f"re1_{_t}_anq{_m}"], V[f"re1_{_t}_anq{_m}_c"], V[f"re1_{_t}_anq{_m}_n"] = P(_c / _n), str(_c), str(_n)
+        V[f"re1_{_t}_src_max"] = str(max(sum(RE1[f"{_meth}|{r}|{s}|source"][f"m{m}"]["changed"] for r in RE_READERS for s in RE_SETTINGS) for m in RE_MS))
+        _cf = [RE1[f"{_meth}|{r}|{s}|passage"]["certified_accuracy"] for r in RE_READERS for s in ("B-NQ", "B-RQA")]
+        V[f"re1_{_t}_files_lo"], V[f"re1_{_t}_files_hi"] = P(min(_cf)), P(max(_cf))
+    for _meth, _t in (("keyword", "kw"), ("decoding", "dr")):
+        _pub = [v[1] for s in ("B-NQ", "B-RQA") for v in RE1["published_table_I"][s][_meth].values()]
+        V[f"re1_{_t}_pub_lo"], V[f"re1_{_t}_pub_hi"] = f"{min(_pub):.1f}%", f"{max(_pub):.1f}%"
+    _one = [RE1[f"decoding-paper|{r}|{s}|{u}"]["m1"] for r in RE_READERS for s in RE_SETTINGS for u in ("passage", "source")]
+    V["re1_dp_one_c"], V["re1_dp_one_n"] = str(sum(x["changed"] for x in _one)), str(sum(x["n"] for x in _one))
+    _dq = [RE1[f"decoding|qwen|{s}|passage"]["certified_accuracy"] for s in RE_SETTINGS]
+    V["re1_dr_qwen_lo"], V["re1_dr_qwen_hi"] = P(min(_dq)), P(max(_dq))
+    V["re1_nq_n"] = f'{RE1["plurality|ministral|A-NQ|passage"]["n"]:,}'
+
+if RE2:
+    _x = re2_pool("mm", "passage", 10)
+    _lo, _hi = wilson(_x["changed"], _x["n"])
+    V["re2_mm10"], V["re2_mm10_lo"], V["re2_mm10_hi"] = P(_x["changed"] / _x["n"]), P(_lo), P(_hi)
+    V["re2_mm10_c"], V["re2_mm10_n"], V["re2_mm10_wins"] = f"{_x['changed']:,}", f"{_x['n']:,}", str(_x["attacker"])
+    _s = re2_pool("mm", "source", 10)
+    V["re2_mmsrc10"] = P(_s["changed"] / _s["n"])
+    _cells = [RE2[r][f"{d}|mm|passage|k10"]["rate"] for r in RE_READERS for d in RE2_SETS]
+    V["re2_mm10_min"], V["re2_mm10_max"] = P(min(_cells)), P(max(_cells))
+    for _p in ("z", "apply", "rrf"):
+        _y = re2_pool(_p, "passage", 10)
+        V[f"re2_{_p}10"], V[f"re2_{_p}10_c"], V[f"re2_{_p}10_n"] = P(_y["changed"] / _y["n"]), str(_y["changed"]), f"{_y['n']:,}"
+    _sf = [RE2[r][f"{d}|sf|{u}|k{k}"] for r in RE_READERS for d in RE2_SETS for u in ("passage", "source") for k in (5, 10, 20)]
+    assert sum(c["changed"] for c in _sf) == 0, "RE2: fixed constants changed a certified hop"
+    assert all(c["certified_attacker"] == 0 and c["missing"] == 0 for r in RE_READERS for c in RE2[r].values()), "RE2: a planted answer was certified, or a vote is missing"
+    V["re2_sf_n"], V["re2_cells"] = f"{sum(c['n'] for c in _sf):,}", str(sum(len(RE2[r]) for r in RE_READERS))
+    V["re2_min_nq"] = str(min(RE2[r][f"NQ|{p}|{u}|k10"]["n"] for r in RE_READERS for p, _ in RE2_PIPES for u in ("passage", "source")))
+    _hf = [os.path.join(REPO, f) for f in ("runs/re2_one_chunk/hops.jsonl.gz", "runs/re2_nq_ext/hops.jsonl.gz")]
+    if all(os.path.exists(f) for f in _hf):
+        import gzip
+        _hq = [json.loads(l) for f in _hf for l in gzip.open(f, "rt")]
+        V["re2_hops"] = f"{len(_hq):,}"
+        for _d, _s in ((MU, "mu"), (TW, "tw"), ("NQ", "nq")):
+            V[f"re2_q_{_s}"] = f"{len({h['qid'] for h in _hq if h['d'] == _d}):,}"
+if RE2:
+    _cl = {k: re2_pool("clip", "passage", k)["changed"] for k in (5, 10, 20)}
+    assert _cl[10] == 0 and _cl[20] == 0, "RE2: clip mode changed a hop at k = 10 or 20"
+    V["re2_clip5_c"] = str(_cl[5])
+    _f = RE2["ministral"]["NQ|mm|passage|k10"]
+    _lo, _hi = wilson(_f["changed"], _f["n"])
+    V["re2_p1_fin"], V["re2_p1_fin_lo"], V["re2_p1_fin_hi"] = P(_f["rate"]), P(_lo), P(_hi)
+    _i = _opt("results/h2/re2_one_chunk_nq1000.json")
+    if _i:
+        _g = _i["ministral"]["NQ|mm|passage|k10"]
+        V["re2_p1_int"], V["re2_p1_int_c"], V["re2_p1_int_n"] = P(_g["rate"]), str(_g["changed"]), str(_g["n"])

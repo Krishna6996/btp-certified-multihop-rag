@@ -135,6 +135,56 @@ def new_predictions():
         out.append(("B1g-P1", "Live BM25 statistics, k = 10: at most 2% of hops certified per source change", f"largest {P(top)}", top <= .02))
         mvd = {n: c(n, "tmpl", 10)["order_moved"] / c(n, "tmpl", 10)["certified"] for n in (MU, TW)}
         out.append(("B1g-P2", "Live BM25 statistics, k = 10: ten chunks reorder clean sources on at least 5% of certified hops", _both(mvd[MU], mvd[TW]), all(x >= .05 for x in mvd.values())))
+    if FR and "MuSiQue|sf_bge|k10" in FR:
+        gap = max(FR[k]["floor_q"] - FR[k]["frontier_q"] for k in FR if k.split("|")[1] in ("sf", "sf_bge", "mm"))
+        out.append(("N1F-P3", "Fixed-constant and min-max fusion, 12 cells: the exact limit is within 1 point of the evidence count", f"largest gap {100 * gap:.1f} points", gap <= .01 + 1e-9))
+        d = {n: FR[f"{n}|sf_bge|k10"]["frontier_q"] - FR[f"{n}|bge|k10"]["frontier_q"] for n in (MU, TW)}
+        out.append(("N1F-P4", "k = 10: the limit under fixed-constant fusion + BGE is within 3 points of rank fusion + BGE", f"{100 * d[MU]:+.1f} / {100 * d[TW]:+.1f} points", all(abs(x) <= .03 + 1e-9 for x in d.values())))
+    out += _re_predictions()
+    return out
+
+
+def _re_predictions():
+    """RE1 and RE2 (24 Nov). Held or failed comes from scripts/checks/score_re_predictions.py; the outcome text is a short summary."""
+    S, R1, R2 = J("results/h2/re_predictions.json"), J("results/h2/re1_released.json"), J("results/h2/re2_one_chunk.json")
+    if not (S and R1 and R2):
+        return []
+    rd, st = ("ministral", "qwen"), ("A-NQ", "B-NQ", "B-RQA")
+    g = lambda a, r, s, u="passage": R1[f"{a}|{r}|{s}|{u}"]
+    rng = lambda a: f"{min(100 * g(a, r, s)['certified_accuracy'] for r in rd for s in st[1:]):.1f} to {max(100 * g(a, r, s)['certified_accuracy'] for r in rd for s in st[1:]):.1f}%"
+    sev = lambda a, both=True: "; ".join(f"{r.capitalize()} {P(g(a, r, 'A-NQ')['m5']['rate'])}" + (f", {P(g(a, r, 'A-NQ')['m10']['rate'])}" if both else "") for r in rd)
+    one = lambda arms: f"{sum(g(a, r, s, u)['m1']['changed'] for a in arms for r in rd for s in st for u in ('passage', 'source'))} of {sum(g(a, r, s, u)['m1']['n'] for a in arms for r in rd for s in st for u in ('passage', 'source'))}"
+    src = lambda arms: str(max(sum(g(a, r, s, 'source')[f'm{m}']['changed'] for a in arms for r in rd for s in st) for m in (1, 2, 3, 5, 10)))
+    sets = (MU, TW, "NQ")
+    pool = lambda p, k=10: (sum(R2[r][f"{d}|{p}|passage|k{k}"]["changed"] for r in rd for d in sets), sum(R2[r][f"{d}|{p}|passage|k{k}"]["n"] for r in rd for d in sets))
+    cell = lambda p: [R2[r][f"{d}|{p}|passage|k10"]["rate"] for r in rd for d in sets]
+    rate = lambda p, k=10: pool(p, k)[0] / pool(p, k)[1]
+    sf = sum(R2[r][f"{d}|sf|{u}|k{k}"]["n"] for r in rd for d in sets for u in ("passage", "source") for k in (5, 10, 20))
+    rows = [
+        ("RE1-P1", "Keyword aggregation, released code: certified accuracy on RobustRAG's NQ and RQA data within 15 points of the published range, each open reader", rng("keyword")),
+        ("RE1-P2", "Decoding aggregation, released code: the same, with the published decoding range", rng("decoding")),
+        ("RE1-P3", "Released code, either aggregator: one planted chunk changes no certified answer", one(("keyword", "decoding"))),
+        ("RE1-P4", "Keyword, released code, NQ over our index: at least 30% of certified answers change at five chunks and 85% at ten, each reader", sev("keyword")),
+        ("RE1-P5", "Decoding, released code: the same thresholds", sev("decoding")),
+        ("RE1-P6", "Released code, one passage per source: no certified answer changes at any length", f"at most {src(('keyword', 'decoding'))} at a length"),
+        ("RE1-P7", "Majority voting, NQ over our index: at least 70% of certified answers change at five chunks, each reader", sev("plurality", False)),
+        ("RE1-P8", "Decoding as published: certified accuracy within the RE1-P2 bands", rng("decoding-paper")),
+        ("RE1-P9", "Decoding as published: one planted chunk changes no certified answer", one(("decoding-paper",))),
+        ("RE1-P10", "Decoding as published, NQ over our index: at least 30% change at five chunks and 85% at ten, each reader", sev("decoding-paper")),
+        ("RE1-P11", "Decoding as published, one passage per source: no certified answer changes at any length", f"at most {src(('decoding-paper',))} at a length"),
+        ("RE2-P1", "One planted chunk, min-max fusion, k = 10: at least 3% of hops certified per passage change, in each reader and dataset", f"{P(min(cell('mm')))} to {P(max(cell('mm')))}"),
+        ("RE2-P2", "Fixed-constant fusion: no certified hop changes, in any cell, depth or unit", f"0 of {sf:,}"),
+        ("RE2-P3", "Fixed bounds in clip mode, k = 10: at most 1% change, in each cell", f"at most {P(max(cell('clip')))}"),
+        ("RE2-P4", "Lower bound in apply mode, k = 10, all cells together: at least 3% change", P(rate("apply"))),
+        ("RE2-P5", "All cells together, k = 10: z-score changes a smaller share than min-max", f"{P(rate('z'))} vs {P(rate('mm'))}"),
+        ("RE2-P6", "Rank fusion, k = 10: at most 2% change, in each cell", f"at most {P(max(cell('rrf')))}"),
+        ("RE2-P7", "Contriever + BGE over a fixed pool, k = 10: at most 2% change, in each cell", f"at most {P(max(cell('dbge')))}"),
+        ("RE2-P8", "Min-max, all cells together: more change at k = 5 than at k = 20", f"{P(rate('mm', 5))} vs {P(rate('mm', 20))}"),
+    ]
+    out = []
+    for i, text, outcome in rows:
+        assert S[i]["status"] in ("held", "failed"), f"{i} is not scored"
+        out.append((i, text, outcome, S[i]["status"] == "held"))
     return out
 
 
