@@ -6078,3 +6078,7 @@ The views do differ: per domain replaces 172 passages on 88 NQ questions and 85 
 - KW2-P3: Per source, at most 2% of the certified hops lose the correct answer at any length up to 40 chunks, at k = 10 and 20, on each dataset.
 
 **Cost.** Ledger cap $3 (`runs/kw2/spend.jsonl`), inside the project's $500 limit.
+
+## KW2-AMEND-1 | 2026-11-24T12:00:38Z | [AMEND] A post hoc diagnostic for KW2-P3, added after the result
+
+KW2's registered analysis finished (KW2-RESULT follows) and KW2-P3 failed: per source, 5.3% to 13.6% of the certified hops lose the correct answer, and the share is the same at every length from 10 to 40 chunks. Because it does not change with length, the likely cause is the per-source word list itself rather than the planted document. A diagnostic, not a registered test, adds the per-source list with no planted document (m = 0) for the same hops; it needs 24 new word lists from the same reader under the same $3 cap. The registered outcomes stay as scored.

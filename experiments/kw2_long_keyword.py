@@ -27,6 +27,7 @@ OUT = "runs/kw2"
 PLAN, ANS, STATE, RESULT = f"{OUT}/plan.json", f"{OUT}/answers.jsonl", f"{OUT}/batches.json", "results/h2/kw2_long_keyword.json"
 KS = {"MuSiQue": (10, 20), "2WikiMultihopQA": (10, 20)}
 MS = (10, 15, 20, 30, 40)                 # 10 reproduces T4b's saved rates
+DIAG_MS = (0,)                            # KW2-NOTE, after the result: the per-source list with no planted document
 UNITS = ("passage", "source")
 
 
@@ -62,7 +63,7 @@ def cmd_plan(a):
             pops[f"{name}|{k}"] = pop
             for key in pop:
                 p, rec = plans[(name, key)], H[(name, key)]
-                for m in MS:
+                for m in MS + DIAG_MS:
                     rank = T.attacked(rec, adv(p, answers, m))
                     lists = {"passage": rank[:k], "source": T.distinct(rank, k, T.by_source)}
                     for unit, L in lists.items():
@@ -130,6 +131,9 @@ def cmd_analyze(a):
     saved = json.load(open("results/h2/t4b_keyword_chain.json"))["keyword"]
     for name in T.NAMES:
         for k in KS[name]:
+            c0 = res.get(f"{name}|k{k}|source|m0")
+            if c0:
+                print(f"diagnostic {name} k={k}: with no planted document the per-source list already loses the correct answer on {c0['lost']} of {c0['n']}", flush=True)
             c = res[f"{name}|k{k}|passage|m10"]
             want = saved[f"{name}|k{k}"]["lost|m10"]
             print(f"instrument check {name} k={k}: ten chunks lose {c['lost'] / c['n']:.4f}, T4b saved {want:.4f}", flush=True)
