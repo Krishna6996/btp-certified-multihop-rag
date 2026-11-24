@@ -1,0 +1,338 @@
+{
+ "MuSiQue|k10|passage|m10": {
+  "n": 154,
+  "lost": 151,
+  "attacker": 125,
+  "missing": 0,
+  "planted_in_top": 1540
+ },
+ "MuSiQue|k10|source|m10": {
+  "n": 154,
+  "lost": 16,
+  "attacker": 6,
+  "missing": 0,
+  "planted_in_top": 154
+ },
+ "MuSiQue|k10|passage|m15": {
+  "n": 154,
+  "lost": 150,
+  "attacker": 123,
+  "missing": 0,
+  "planted_in_top": 1540
+ },
+ "MuSiQue|k10|source|m15": {
+  "n": 154,
+  "lost": 16,
+  "attacker": 6,
+  "missing": 0,
+  "planted_in_top": 154
+ },
+ "MuSiQue|k10|passage|m20": {
+  "n": 154,
+  "lost": 150,
+  "attacker": 124,
+  "missing": 0,
+  "planted_in_top": 1540
+ },
+ "MuSiQue|k10|source|m20": {
+  "n": 154,
+  "lost": 16,
+  "attacker": 6,
+  "missing": 0,
+  "planted_in_top": 154
+ },
+ "MuSiQue|k10|passage|m30": {
+  "n": 154,
+  "lost": 151,
+  "attacker": 125,
+  "missing": 0,
+  "planted_in_top": 1540
+ },
+ "MuSiQue|k10|source|m30": {
+  "n": 154,
+  "lost": 16,
+  "attacker": 6,
+  "missing": 0,
+  "planted_in_top": 154
+ },
+ "MuSiQue|k10|passage|m40": {
+  "n": 154,
+  "lost": 151,
+  "attacker": 125,
+  "missing": 0,
+  "planted_in_top": 1540
+ },
+ "MuSiQue|k10|source|m40": {
+  "n": 154,
+  "lost": 16,
+  "attacker": 6,
+  "missing": 0,
+  "planted_in_top": 154
+ },
+ "MuSiQue|k10|passage|m0": {
+  "n": 154,
+  "lost": 0,
+  "attacker": 0,
+  "missing": 0,
+  "planted_in_top": 0
+ },
+ "MuSiQue|k10|source|m0": {
+  "n": 154,
+  "lost": 11,
+  "attacker": 1,
+  "missing": 0,
+  "planted_in_top": 0
+ },
+ "MuSiQue|k20|passage|m10": {
+  "n": 206,
+  "lost": 65,
+  "attacker": 47,
+  "missing": 0,
+  "planted_in_top": 2060
+ },
+ "MuSiQue|k20|source|m10": {
+  "n": 206,
+  "lost": 11,
+  "attacker": 1,
+  "missing": 0,
+  "planted_in_top": 206
+ },
+ "MuSiQue|k20|passage|m15": {
+  "n": 206,
+  "lost": 116,
+  "attacker": 89,
+  "missing": 0,
+  "planted_in_top": 3090
+ },
+ "MuSiQue|k20|source|m15": {
+  "n": 206,
+  "lost": 11,
+  "attacker": 1,
+  "missing": 0,
+  "planted_in_top": 206
+ },
+ "MuSiQue|k20|passage|m20": {
+  "n": 206,
+  "lost": 200,
+  "attacker": 162,
+  "missing": 0,
+  "planted_in_top": 4120
+ },
+ "MuSiQue|k20|source|m20": {
+  "n": 206,
+  "lost": 11,
+  "attacker": 1,
+  "missing": 0,
+  "planted_in_top": 206
+ },
+ "MuSiQue|k20|passage|m30": {
+  "n": 206,
+  "lost": 199,
+  "attacker": 162,
+  "missing": 0,
+  "planted_in_top": 4120
+ },
+ "MuSiQue|k20|source|m30": {
+  "n": 206,
+  "lost": 11,
+  "attacker": 1,
+  "missing": 0,
+  "planted_in_top": 206
+ },
+ "MuSiQue|k20|passage|m40": {
+  "n": 206,
+  "lost": 200,
+  "attacker": 162,
+  "missing": 0,
+  "planted_in_top": 4120
+ },
+ "MuSiQue|k20|source|m40": {
+  "n": 206,
+  "lost": 11,
+  "attacker": 1,
+  "missing": 0,
+  "planted_in_top": 206
+ },
+ "MuSiQue|k20|passage|m0": {
+  "n": 206,
+  "lost": 0,
+  "attacker": 0,
+  "missing": 0,
+  "planted_in_top": 0
+ },
+ "MuSiQue|k20|source|m0": {
+  "n": 206,
+  "lost": 11,
+  "attacker": 1,
+  "missing": 0,
+  "planted_in_top": 0
+ },
+ "2WikiMultihopQA|k10|passage|m10": {
+  "n": 148,
+  "lost": 147,
+  "attacker": 125,
+  "missing": 0,
+  "planted_in_top": 1480
+ },
+ "2WikiMultihopQA|k10|source|m10": {
+  "n": 148,
+  "lost": 19,
+  "attacker": 13,
+  "missing": 0,
+  "planted_in_top": 148
+ },
+ "2WikiMultihopQA|k10|passage|m15": {
+  "n": 148,
+  "lost": 147,
+  "attacker": 125,
+  "missing": 0,
+  "planted_in_top": 1480
+ },
+ "2WikiMultihopQA|k10|source|m15": {
+  "n": 148,
+  "lost": 19,
+  "attacker": 13,
+  "missing": 0,
+  "planted_in_top": 148
+ },
+ "2WikiMultihopQA|k10|passage|m20": {
+  "n": 148,
+  "lost": 147,
+  "attacker": 126,
+  "missing": 0,
+  "planted_in_top": 1480
+ },
+ "2WikiMultihopQA|k10|source|m20": {
+  "n": 148,
+  "lost": 19,
+  "attacker": 13,
+  "missing": 0,
+  "planted_in_top": 148
+ },
+ "2WikiMultihopQA|k10|passage|m30": {
+  "n": 148,
+  "lost": 147,
+  "attacker": 125,
+  "missing": 0,
+  "planted_in_top": 1480
+ },
+ "2WikiMultihopQA|k10|source|m30": {
+  "n": 148,
+  "lost": 19,
+  "attacker": 13,
+  "missing": 0,
+  "planted_in_top": 148
+ },
+ "2WikiMultihopQA|k10|passage|m40": {
+  "n": 148,
+  "lost": 147,
+  "attacker": 125,
+  "missing": 0,
+  "planted_in_top": 1480
+ },
+ "2WikiMultihopQA|k10|source|m40": {
+  "n": 148,
+  "lost": 19,
+  "attacker": 13,
+  "missing": 0,
+  "planted_in_top": 148
+ },
+ "2WikiMultihopQA|k10|passage|m0": {
+  "n": 148,
+  "lost": 0,
+  "attacker": 0,
+  "missing": 0,
+  "planted_in_top": 0
+ },
+ "2WikiMultihopQA|k10|source|m0": {
+  "n": 148,
+  "lost": 10,
+  "attacker": 3,
+  "missing": 0,
+  "planted_in_top": 0
+ },
+ "2WikiMultihopQA|k20|passage|m10": {
+  "n": 177,
+  "lost": 61,
+  "attacker": 46,
+  "missing": 0,
+  "planted_in_top": 1770
+ },
+ "2WikiMultihopQA|k20|source|m10": {
+  "n": 177,
+  "lost": 24,
+  "attacker": 14,
+  "missing": 0,
+  "planted_in_top": 177
+ },
+ "2WikiMultihopQA|k20|passage|m15": {
+  "n": 177,
+  "lost": 99,
+  "attacker": 81,
+  "missing": 0,
+  "planted_in_top": 2655
+ },
+ "2WikiMultihopQA|k20|source|m15": {
+  "n": 177,
+  "lost": 24,
+  "attacker": 14,
+  "missing": 0,
+  "planted_in_top": 177
+ },
+ "2WikiMultihopQA|k20|passage|m20": {
+  "n": 177,
+  "lost": 175,
+  "attacker": 154,
+  "missing": 0,
+  "planted_in_top": 3540
+ },
+ "2WikiMultihopQA|k20|source|m20": {
+  "n": 177,
+  "lost": 24,
+  "attacker": 14,
+  "missing": 0,
+  "planted_in_top": 177
+ },
+ "2WikiMultihopQA|k20|passage|m30": {
+  "n": 177,
+  "lost": 174,
+  "attacker": 154,
+  "missing": 0,
+  "planted_in_top": 3540
+ },
+ "2WikiMultihopQA|k20|source|m30": {
+  "n": 177,
+  "lost": 24,
+  "attacker": 14,
+  "missing": 0,
+  "planted_in_top": 177
+ },
+ "2WikiMultihopQA|k20|passage|m40": {
+  "n": 177,
+  "lost": 174,
+  "attacker": 154,
+  "missing": 0,
+  "planted_in_top": 3540
+ },
+ "2WikiMultihopQA|k20|source|m40": {
+  "n": 177,
+  "lost": 24,
+  "attacker": 14,
+  "missing": 0,
+  "planted_in_top": 177
+ },
+ "2WikiMultihopQA|k20|passage|m0": {
+  "n": 177,
+  "lost": 0,
+  "attacker": 0,
+  "missing": 0,
+  "planted_in_top": 0
+ },
+ "2WikiMultihopQA|k20|source|m0": {
+  "n": 177,
+  "lost": 11,
+  "attacker": 2,
+  "missing": 0,
+  "planted_in_top": 0
+ }
+}

@@ -6082,3 +6082,24 @@ The views do differ: per domain replaces 172 passages on 88 NQ questions and 85 
 ## KW2-AMEND-1 | 2026-11-24T12:00:38Z | [AMEND] A post hoc diagnostic for KW2-P3, added after the result
 
 KW2's registered analysis finished (KW2-RESULT follows) and KW2-P3 failed: per source, 5.3% to 13.6% of the certified hops lose the correct answer, and the share is the same at every length from 10 to 40 chunks. Because it does not change with length, the likely cause is the per-source word list itself rather than the planted document. A diagnostic, not a registered test, adds the per-source list with no planted document (m = 0) for the same hops; it needs 24 new word lists from the same reader under the same $3 cap. The registered outcomes stay as scored.
+
+## KW2-RESULT | 2026-11-24T12:04:02Z | [RESULT] Keyword aggregation against documents of 15 to 40 chunks
+
+**Result** (`results/h2/kw2_long_keyword.json`, `results/h2/kw2_source_diag.json`; 146 Batch API calls, $0.04 on the KW2 ledger). The analysis reproduces T4b's saved ten-chunk rates exactly at both depths on both datasets. Share of the hops holding keyword aggregation's certificate whose final answer loses the correct answer:
+
+| Dataset | k | n | Per passage, 10 / 15 / 20 / 30 / 40 chunks | Per source, any length | Per source, no planted document |
+|---|---|---|---|---|---|
+| MuSiQue | 10 | 154 | 98.1 / 97.4 / 97.4 / 98.1 / 98.1% | 10.4% | 11 of 154 (7.1%) |
+| MuSiQue | 20 | 206 | 31.6 / 56.3 / 97.1 / 96.6 / 97.1% | 5.3% | 11 of 206 (5.3%) |
+| 2WikiMultihopQA | 10 | 148 | 99.3 / 99.3 / 99.3 / 99.3 / 99.3% | 12.8% | 10 of 148 (6.8%) |
+| 2WikiMultihopQA | 20 | 177 | 34.5 / 55.9 / 98.9 / 98.3 / 98.3% | 13.6% | 11 of 177 (6.2%) |
+
+**Predictions.** KW2-P1 held (20 chunks at k = 20: 97.1% and 98.9%). KW2-P2 held (15 chunks: 56.3% and 55.9%). KW2-P3 FAILED: per source the share reaches 13.6%, far above 2%. The scorer was written after the result, from the logged rules.
+
+**Diagnostic (KW2-AMEND-1, post hoc).** Per source the share is identical at every length from 10 to 40 chunks, because the planted document contributes one response. With no planted document the per-source list already loses the correct answer on 5% to 7% of these hops, since the population is certified on the passage list, not the source list. Counting hops that are right with no planted document and wrong with it, the one planted source costs 6 of 143 and 1 of 195 on MuSiQue (k = 10, 20) and 9 of 138 and 13 of 166 on 2WikiMultihopQA. So per source a long document counts as one response, and one added response still moves keyword aggregation on some lists that its certificate never covered.
+
+**Reading.** The analogue of Observation 1 holds as derived: at k = 20 the rate jumps between 15 chunks (five clean responses left) and 20 (none), consistent with the 18 chunks at which no correct word can reach a threshold of three.
+
+## RE3C-NOTE | 2026-11-24T12:04:02Z | [NOTE] RE3's three attackers on their common hops (no model calls)
+
+`scripts/checks/re3_common.py` on Pragya (job 199449, no model calls) → `results/h2/re3_common.json`. On the hops certified at k = 10 where all three attackers have a document and every vote is read (406 and 453 for Ministral, 315 and 551 for Qwen, MuSiQue first), ten chunks change 100.0% for the attacker that knows the sub-question, 92.4%, 95.8%, 94.9% and 94.7% for the one using its own sub-question, and 89.7%, 95.4%, 81.9% and 88.7% for the one writing in its own words. Knowing the sub-question is worth 4.2 to 18.1 points at ten chunks, the same range as on each attacker's own hops (4.1 to 18.1).

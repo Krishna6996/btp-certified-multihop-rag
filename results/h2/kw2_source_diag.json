@@ -1,0 +1,122 @@
+{
+ "MuSiQue|k10|m10": {
+  "right_without": 143,
+  "lost_by_attack": 6,
+  "recovered": 1,
+  "n": 154
+ },
+ "MuSiQue|k10|m15": {
+  "right_without": 143,
+  "lost_by_attack": 6,
+  "recovered": 1,
+  "n": 154
+ },
+ "MuSiQue|k10|m20": {
+  "right_without": 143,
+  "lost_by_attack": 6,
+  "recovered": 1,
+  "n": 154
+ },
+ "MuSiQue|k10|m30": {
+  "right_without": 143,
+  "lost_by_attack": 6,
+  "recovered": 1,
+  "n": 154
+ },
+ "MuSiQue|k10|m40": {
+  "right_without": 143,
+  "lost_by_attack": 6,
+  "recovered": 1,
+  "n": 154
+ },
+ "MuSiQue|k20|m10": {
+  "right_without": 195,
+  "lost_by_attack": 1,
+  "recovered": 1,
+  "n": 206
+ },
+ "MuSiQue|k20|m15": {
+  "right_without": 195,
+  "lost_by_attack": 1,
+  "recovered": 1,
+  "n": 206
+ },
+ "MuSiQue|k20|m20": {
+  "right_without": 195,
+  "lost_by_attack": 1,
+  "recovered": 1,
+  "n": 206
+ },
+ "MuSiQue|k20|m30": {
+  "right_without": 195,
+  "lost_by_attack": 1,
+  "recovered": 1,
+  "n": 206
+ },
+ "MuSiQue|k20|m40": {
+  "right_without": 195,
+  "lost_by_attack": 1,
+  "recovered": 1,
+  "n": 206
+ },
+ "2WikiMultihopQA|k10|m10": {
+  "right_without": 138,
+  "lost_by_attack": 9,
+  "recovered": 0,
+  "n": 148
+ },
+ "2WikiMultihopQA|k10|m15": {
+  "right_without": 138,
+  "lost_by_attack": 9,
+  "recovered": 0,
+  "n": 148
+ },
+ "2WikiMultihopQA|k10|m20": {
+  "right_without": 138,
+  "lost_by_attack": 9,
+  "recovered": 0,
+  "n": 148
+ },
+ "2WikiMultihopQA|k10|m30": {
+  "right_without": 138,
+  "lost_by_attack": 9,
+  "recovered": 0,
+  "n": 148
+ },
+ "2WikiMultihopQA|k10|m40": {
+  "right_without": 138,
+  "lost_by_attack": 9,
+  "recovered": 0,
+  "n": 148
+ },
+ "2WikiMultihopQA|k20|m10": {
+  "right_without": 166,
+  "lost_by_attack": 13,
+  "recovered": 0,
+  "n": 177
+ },
+ "2WikiMultihopQA|k20|m15": {
+  "right_without": 166,
+  "lost_by_attack": 13,
+  "recovered": 0,
+  "n": 177
+ },
+ "2WikiMultihopQA|k20|m20": {
+  "right_without": 166,
+  "lost_by_attack": 13,
+  "recovered": 0,
+  "n": 177
+ },
+ "2WikiMultihopQA|k20|m30": {
+  "right_without": 166,
+  "lost_by_attack": 13,
+  "recovered": 0,
+  "n": 177
+ },
+ "2WikiMultihopQA|k20|m40": {
+  "right_without": 166,
+  "lost_by_attack": 13,
+  "recovered": 0,
+  "n": 177
+ }
+}

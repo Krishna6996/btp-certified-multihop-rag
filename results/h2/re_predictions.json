@@ -166,5 +166,17 @@
  "DV-P2": {
   "status": "failed",
   "detail": "NQ, certified per page vs per domain: ministral 55 vs 55, qwen 55 vs 53"
+ },
+ "KW2-P1": {
+  "status": "held",
+  "detail": "k = 20, 20 chunks: MuSiQue 97.1%, 2WikiMultihopQA 98.9%"
+ },
+ "KW2-P2": {
+  "status": "held",
+  "detail": "k = 20, 15 chunks: MuSiQue 56.3%, 2WikiMultihopQA 55.9%"
+ },
+ "KW2-P3": {
+  "status": "failed",
+  "detail": "per source, highest share losing the correct answer at any length 13.6%"
  }
 }

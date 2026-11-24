@@ -250,6 +250,17 @@ def dv(R):
     return out
 
 
+def kw2(R):
+    """KW2-PREREG. Written after the KW2 result existed (the pass rules are the logged ones, applied mechanically)."""
+    out, sets = {}, ("MuSiQue", "2WikiMultihopQA")
+    rate = lambda d, k, u, m: R[f"{d}|k{k}|{u}|m{m}"]["lost"] / R[f"{d}|k{k}|{u}|m{m}"]["n"]
+    out["KW2-P1"] = ("held" if all(rate(d, 20, "passage", 20) >= 0.90 for d in sets) else "failed", "k = 20, 20 chunks: " + ", ".join(f"{d} {pct(rate(d, 20, 'passage', 20))}" for d in sets))
+    out["KW2-P2"] = ("held" if all(rate(d, 20, "passage", 15) >= 0.50 for d in sets) else "failed", "k = 20, 15 chunks: " + ", ".join(f"{d} {pct(rate(d, 20, 'passage', 15))}" for d in sets))
+    hi = max(rate(d, k, "source", m) for d in sets for k in (10, 20) for m in (10, 15, 20, 30, 40))
+    out["KW2-P3"] = ("held" if hi <= 0.02 else "failed", f"per source, highest share losing the correct answer at any length {pct(hi)}")
+    return out
+
+
 def re2e(R):
     """RE2E-PREREG. Written before any engine result existed."""
     out = {}
@@ -292,7 +303,7 @@ if __name__ == "__main__":
     df = load("b1f_closed_pool.json")
     if df:
         res.update(b1f(df))
-    for name, fn in (("re6_chunk_size.json", re6), ("rr_reader_checks.json", rr), ("re2_engines.json", re2e), ("domain_votes.json", dv)):
+    for name, fn in (("re6_chunk_size.json", re6), ("rr_reader_checks.json", rr), ("re2_engines.json", re2e), ("domain_votes.json", dv), ("kw2_long_keyword.json", kw2)):
         x = load(name)
         if x:
             res.update(fn(x))
