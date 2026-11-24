@@ -1,17 +1,19 @@
 # What is waiting on you, in order
 
+Updated 24 November, late, after the second pair of blind reviews (`RESPONSE_TO_BLIND_REVIEWS_2.md`). The paper changed in several places a careful reader should check before the advisor sees it: the abstract, contribution 1, Section 6 (the fusion repair now needs an exact top k), Corollary 3 (now needs a free answer label) and the Limitations.
+
 This is the one page the 24 November brief asks for. Everything here is yours or Naman's to do or decide. The agent keeps working on the rest.
 
 | # | What | Who | Time | By when |
 |---|---|---|---|---|
 | 1 | Rehearse the talk: `slides/btp_endterm_talk.pptx`, 23 slides, about 26 minutes with the speaker notes. If the slot turns out shorter, slides 13, 17 and 19 can be skipped live, and they stay in the deck. | You and Naman | 1 to 2 hours | 27 Nov |
-| 2 | Label the census sheet, `docs/judge_validation/census_sheet.csv`, 200 rows each, independently. Instructions are below. | You and Naman | 2 to 3 hours each | 10 Dec |
+| 2 | Label the census sheet, `docs/judge_validation/census_sheet.csv`, 200 rows each, independently. Instructions are below. Both blind reviews also ask for a human check of a random sample of planted answers (that each is really wrong); I can add 100 such rows to the sheet if you agree. | You and Naman | 2 to 3 hours each | 10 Dec |
 | 3 | Choose the title: "What Certified RAG Requires of the Retrieval Pipeline" or "Why Certified RAG Needs Independent Evidence". | You | 5 minutes | Any time before 20 Dec |
 | 4 | Commit hashes in the prediction tables: keep them in the paper, or move them to supplementary material. | You | 5 minutes | Before 20 Dec |
 | 5 | The AI-use statement (draft is in the paper), and whether one of you rewrites the abstract and introduction by hand. | You | 15 minutes to decide, a few hours to rewrite | Before 20 Dec |
 | 6 | Which ARR cycle: 4 January 2027 if the 20 December cut line holds, otherwise the next cycle. | You, with the advisor | 15 minutes | Mid-December |
-| 7 | Say yes or no to downloading a search engine for the real-engine check: OpenSearch 3.10.0 (about 1.1 GB, artifacts.opensearch.org) and Elasticsearch 9.5.7 (about 840 MB, artifacts.elastic.co), on the cluster only. | You | 1 minute | When convenient |
-| 8 | Say yes or no to about $11 of API budget for the closed-pool benchmark (E8). $59.34 of the $500 cap is left. | You | 1 minute | When convenient |
+| 7 | Done: you approved the engine downloads. Still open: yes or no to starting Elasticsearch's free 30-day trial licence on the cluster copy, which its rank-fusion and linear retrievers need. It means accepting Elastic's trial terms; no account, no payment, nothing leaves the cluster. | You | 1 minute | When convenient |
+| 8 | Done: the closed-pool benchmark ran for $10.90. About $48 of the $500 cap is left by the ledgers; the Console's billing page is the authoritative figure (I could not open it). | You | 1 minute | When convenient |
 | 9 | Whether to write to RobustRAG's authors about the three places where their released decoding code differs from their paper. The paper describes this neutrally and does not call it a bug. | You | 15 minutes | Before any public version |
 | 10 | The advisor's read of the full draft (`docs/paper/acl/main.pdf`). | Prof. Mukherjea | About a week | Send by early December |
 | 11 | The submission form on OpenReview, authors' profiles and the final upload. The agent does not submit anything. | You | About an hour | The cycle's deadline |
