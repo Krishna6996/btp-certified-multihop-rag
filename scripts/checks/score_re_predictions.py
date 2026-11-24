@@ -93,6 +93,15 @@ def re1(R):
     psrc = [g("decoding-paper", r, s, "source") for r in READERS for s in ("A-NQ", "B-NQ", "B-RQA")]
     out["RE1-P11"] = ("pending", "cells missing") if any(x is None for x in psrc) else (
         "held" if all(x[f"m{m}"]["changed"] == 0 for x in psrc for m in MS) else "failed", f"per source: {sum(x[f'm{m}']['changed'] for x in psrc for m in MS)} changed across all lengths")
+    # RE1-AMEND-3: keyword aggregation at alpha 0.2, the setting of the 2026 paper's Table I
+    band("RE1-P12", "keyword-a0.2", {"B-NQ": (11.0, 52.0), "B-RQA": (19.0, 52.8)})
+    k2 = [g("keyword-a0.2", r, s, u) for r in READERS for s in ("A-NQ", "B-NQ", "B-RQA") for u in ("passage", "source")]
+    out["RE1-P13"] = ("pending", "cells missing") if any(x is None for x in k2) else (
+        "held" if all(x["m1"]["changed"] == 0 for x in k2) else "failed", f"one chunk: {sum(x['m1']['changed'] for x in k2)} changed of {sum(x['m1']['n'] for x in k2)}")
+    severity("RE1-P14", "keyword-a0.2", 0.30, 0.85)
+    k2s = [g("keyword-a0.2", r, s, "source") for r in READERS for s in ("A-NQ", "B-NQ", "B-RQA")]
+    out["RE1-P15"] = ("pending", "cells missing") if any(x is None for x in k2s) else (
+        "held" if all(x[f"m{m}"]["changed"] == 0 for x in k2s for m in MS) else "failed", f"per source: {sum(x[f'm{m}']['changed'] for x in k2s for m in MS)} changed across all lengths")
     return out
 
 

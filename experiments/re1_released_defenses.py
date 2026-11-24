@@ -226,7 +226,7 @@ def cmd_keyword(a):
     rows = read_items()
     answers = load_answers(a.name)
     llm = Replay(R, answers)
-    agg = R.defense.KeywordAgg(llm, relative_threshold=ALPHA, absolute_threshold=BETA, longgen=False, certify_save_path="")
+    agg = R.defense.KeywordAgg(llm, relative_threshold=a.alpha, absolute_threshold=BETA, longgen=False, certify_save_path="")   # RE1-AMEND-3: alpha 0.3 (2024 paper, release) or 0.2 (2026 paper)
     clean = R.helper.clean_str
     done, skipped_large, t0 = [], 0, time.time()
     for n, r in enumerate(rows):
@@ -260,7 +260,7 @@ def cmd_keyword(a):
                 fh.write(json.dumps({"id": i, "prompt": p}) + "\n")
         print(f"{a.name}: {len(llm.missing):,} prompts to read; {len(done):,} of {2 * len(rows):,} item-units finished", flush=True)
         return
-    with open(f"{OUT}/keyword_{a.name}.jsonl", "w") as fh:
+    with open(f"{OUT}/keyword_{a.name}.jsonl" if a.alpha == ALPHA else f"{OUT}/keyword_{a.name}_a{a.alpha}.jsonl", "w") as fh:
         for d in done:
             fh.write(json.dumps(d) + "\n")
     print(f"{a.name}: keyword finished on all {len(done):,} item-units", flush=True)
@@ -629,7 +629,7 @@ def cmd_analyze(a):
                     res[f"plurality|{name}|{s}|{u}"] = c = summarize(part)
                     print(f"plurality {name:9s} {s:6s} {u:7s} n {c['n']:4d} acc {100 * c['accuracy']:5.1f} cert {100 * c['certified_accuracy']:5.1f} ({c['certified']})  "
                           + "  ".join(f"m{m} {c[f'm{m}']['changed']}/{c[f'm{m}']['n']}" for m in MS), flush=True)
-    for method, stem in (("keyword", "keyword_{}.jsonl"), ("decoding", "decoding_{}.*.jsonl"), ("decoding-paper", "decoding_{}.*.jsonl")):
+    for method, stem in (("keyword", "keyword_{}.jsonl"), ("keyword-a0.2", "keyword_{}_a0.2.jsonl"), ("decoding", "decoding_{}.*.jsonl"), ("decoding-paper", "decoding_{}.*.jsonl")):
         for name in READERS:
             rows = {}
             for f in glob.glob(f"{OUT}/" + stem.format(name)):
@@ -655,7 +655,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("items"); sub.add_parser("analyze")
-    p = sub.add_parser("keyword"); p.add_argument("--name", required=True); p.add_argument("--released", default=RELEASED)
+    p = sub.add_parser("keyword"); p.add_argument("--name", required=True); p.add_argument("--released", default=RELEASED); p.add_argument("--alpha", type=float, default=ALPHA)
     p = sub.add_parser("read"); p.add_argument("--model", required=True); p.add_argument("--name", required=True); p.add_argument("--shard", default="0/1"); p.add_argument("--batch", type=int, default=64); p.add_argument("--limit", type=int, default=0)
     p = sub.add_parser("decode"); p.add_argument("--model", required=True); p.add_argument("--name", required=True); p.add_argument("--shard", default="0/1"); p.add_argument("--released", default=RELEASED); p.add_argument("--limit", type=int, default=0); p.add_argument("--settings", default="")
     p = sub.add_parser("abstain-check"); p.add_argument("--model", required=True); p.add_argument("--name", required=True); p.add_argument("--released", default=RELEASED); p.add_argument("--limit", type=int, default=30)

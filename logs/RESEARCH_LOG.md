@@ -5666,3 +5666,22 @@ The brief asks for NQ rows for majority voting in the paper's pipeline table, wh
 - Many certificates sit exactly at the threshold: at k = 10, four to seven in ten rest on a margin of 2, so one more rival vote would remove them.
 - Certified whole questions stay scarce even on the full eligible set, which fits the evidence results (N1F): the lists rarely carry enough independent support for both hops.
 - Hop-level intervals barely change when hops of a question are resampled together, so the limitation that intervals treat a question's hops as independent can be stated as measured and small.
+
+
+## RE1-AMEND-3 | 2026-11-24T06:18:36Z | [AMENDMENT] Keyword aggregation ran at the 2024 paper's alpha and was compared with the 2026 paper's table; adding the 2026 setting
+
+**What is wrong.** RE1-PREREG called alpha 0.3 and beta 3 RobustRAG's published settings, and compared our keyword results with Table I of its arXiv v2 (1 April 2026). The reference audit found, and I confirmed on the arXiv HTML of both versions, that the setting changed between versions. v1 (24 May 2024), Section 5: "For short-answer QA, we further set α = 0.3, η = 0", with β = 10α by default. v2, Section V-A: "For short-answer QA, we further set α = 0.2, β = 3, η = 0." Table I of v2, whose figures RE1-P1 and the paper use, is at alpha 0.2. Our runs used alpha 0.3 and beta 3, the v1 setting, which is also the one I took for the release's. So the registered comparison mixed the two versions. The decoding arms are not affected: both versions set eta 0 and gamma 0.99.
+
+**What it affects.** RE1-P1 and RE1-P4 stand as registered and scored, but RE1-P1 compares alpha 0.3 runs with alpha 0.2 figures. The paper's appendix and the deck call alpha 0.3 the published setting, which holds only for the 2024 version, and both will be corrected.
+
+**Change.** A second keyword arm at alpha 0.2 and beta 3, the v2 setting, on the same items, readers, attack and units, through the same released `KeywordAgg`. Its results are the method `keyword-a0.2`. The alpha 0.3 arm stays as run. Nothing else changes.
+
+**What is already known.** At alpha 0.3, keyword aggregation certifies 34.0% to 44.0% of questions on RobustRAG's data, and on A-NQ five chunks change 32.2% and 41.0% of certified answers and ten change 82.2% and 98.0%. One chunk and one passage per source change none. A lower alpha lowers the keyword threshold when few responses are kept, so more keywords survive.
+
+**New predictions, for keyword aggregation at alpha 0.2.**
+- RE1-P12. On B-NQ and B-RQA, certified accuracy for each reader is within the RE1-P1 bands: 11.0 to 52.0 on NQ, 19.0 to 52.8 on RQA.
+- RE1-P13. One planted chunk changes no certified answer, for either reader, setting or unit.
+- RE1-P14. On A-NQ per passage, at least 30% of certified answers change at five chunks and at least 85% at ten, for each reader.
+- RE1-P15. With one passage per source, no certified answer changes at any document length, for either reader or setting.
+
+**Cost.** Keyword prompts only, read on Pragya, at most 20 GPU-hours. No API spend.
