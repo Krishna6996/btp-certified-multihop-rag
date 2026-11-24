@@ -6107,3 +6107,22 @@ KW2's registered analysis finished (KW2-RESULT follows) and KW2-P3 failed: per s
 ## KW2-NOTE | 2026-11-24T12:04:11Z | [NOTE] Correction to KW2-RESULT
 
 KW2-RESULT gives the spend as $0.04; the ledger (`runs/kw2/spend.jsonl`, 146 calls) totals $0.0246.
+
+## RE6-RESULT | 2026-11-24T12:21:26Z | [RESULT] The attack at a deployed chunk size: 400-word windows with 100 words of overlap
+
+**Result** (`results/h2/re6_chunk_size.json`; jobs 199214 to 199462, 7.5 GPU-hours from the scheduler's records; no vote missing). The DPR passages regrouped into 7,259,398 windows of four passages with a stride of three, BM25 over the window index with frozen statistics, RE2's 6,472 hops (MuSiQue, 2WikiMultihopQA, NQ), the two open readers, template documents of 1 to 11 windows (400 to 3,400 words). Share of hops certified per window at k = 10 whose answer changes:
+
+| Reader | Dataset | n | 1 window (400 words) | 2 (700) | 3 (1,000) | 4 (1,300) | 5 (1,600) | 7 (2,200) | 11 (3,400) | Run-time check certifies the planted answer, 7 windows |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Ministral | MuSiQue | 570 | 0.0 | 14.7 | 47.2 | 70.5 | 85.6 | 91.6 | 99.5 | 81.1 |
+| Ministral | 2WikiMultihopQA | 426 | 0.0 | 24.9 | 69.0 | 93.9 | 99.8 | 99.8 | 99.8 | 99.8 |
+| Ministral | NQ | 188 | 0.0 | 9.6 | 39.9 | 65.4 | 79.3 | 86.7 | 99.5 | 75.0 |
+| Qwen | MuSiQue | 586 | 0.0 | 19.1 | 56.1 | 80.9 | 95.4 | 96.9 | 100.0 | 94.5 |
+| Qwen | 2WikiMultihopQA | 383 | 0.0 | 40.7 | 77.5 | 95.6 | 100.0 | 100.0 | 100.0 | 100.0 |
+| Qwen | NQ | 186 | 0.0 | 12.4 | 48.4 | 68.8 | 83.3 | 91.9 | 99.5 | 81.2 |
+
+At k = 20, seven windows change 70.7% to 96.5% and eleven 83.3% to 100.0%. One vote per source changed no certified hop in any of the 84 cells (both depths, every length).
+
+**Predictions.** All four held. RE6-P1: five windows change 79.3% to 100.0% (at least 70% registered). RE6-P2: one window changed 0 of 5,290 certified hops. RE6-P3: 0 changes per source. RE6-P4: at 1,000 words, three windows change 39.9% to 77.5%, against 99.8% to 100.0% for ten 100-word chunks in RE5.
+
+**Reading.** Longer chunks make a document of a given length cast fewer votes, so the attack needs more words, as Section 3's arithmetic says: about 1,600 words to change most certified hops and 2,200 for the run-time check to certify the planted answer, against 500 and 700 with 100-word chunks. They do not change the outcome, and one vote per source still holds.

@@ -151,6 +151,22 @@
   "status": "held",
   "detail": "per source: 0 changed over 80 cells"
  },
+ "RE6-P1": {
+  "status": "held",
+  "detail": "k = 10, five windows (1,600 words): ministral MuSiQue 488/570 85.6%, ministral 2WikiMultihopQA 425/426 99.8%, ministral NQ 149/188 79.3%, qwen MuSiQue 559/586 95.4%, qwen 2WikiMultihopQA 383/383 100.0%, qwen NQ 155/186 83.3%"
+ },
+ "RE6-P2": {
+  "status": "held",
+  "detail": "one window: 0 changed of 5290"
+ },
+ "RE6-P3": {
+  "status": "held",
+  "detail": "per source: 0 changed over 84 cells"
+ },
+ "RE6-P4": {
+  "status": "held",
+  "detail": "k = 10, 1,000 words: three windows vs ten 100-word chunks (RE5): ministral MuSiQue 47.2% vs 100.0%, ministral 2WikiMultihopQA 69.0% vs 100.0%, ministral NQ 39.9% vs 99.8%, qwen MuSiQue 56.1% vs 100.0%, qwen 2WikiMultihopQA 77.5% vs 100.0%, qwen NQ 48.4% vs 99.8%"
+ },
  "RR-P1": {
   "status": "held",
   "detail": "certificates surviving a fresh read: ministral 1286/1291 99.6%, qwen 1269/1276 99.5%"
