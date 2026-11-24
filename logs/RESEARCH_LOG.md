@@ -5430,7 +5430,7 @@ Per source at k = 10: min-max 133/1,251 (10.6% [9.0, 12.5]), z-score 58/1,191 (4
 
 ## RE1-RESULT | 2026-11-24T03:20:52Z | [RESULT] RobustRAG's released aggregators under the one-document attacker
 
-**What ran.** RE1-PREREG with RE1-AMEND-1 and RE1-AMEND-2. Two open readers, 1,000 NQ questions over the DPR index (A-NQ) and the first 100 questions of RobustRAG's released NQ and RQA web-search files (B-NQ, B-RQA), k = 10, f = 1, alpha 0.3, beta 3, eta 0. No API calls. About 25 GPU-hours on `vizanalytics.spons` for this experiment. Results: `results/h2/re1_released.json`, scores: `results/h2/re_predictions.json`.
+**What ran.** RE1-PREREG with RE1-AMEND-1 and RE1-AMEND-2. Two open readers, 1,000 NQ questions over the DPR index (A-NQ) and the first 100 questions of RobustRAG's released NQ and RQA web-search files (B-NQ, B-RQA), k = 10, f = 1, alpha 0.3, beta 3, eta 0. No API calls. 18.5 GPU-hours on `vizanalytics.spons` across 54 jobs, from the scheduler's records. Results: `results/h2/re1_released.json`, scores: `results/h2/re_predictions.json`.
 
 Columns: benign accuracy, certified accuracy (count), certified answers lost to a document of 1, 2, 3, 5 and 10 chunks per passage, and the most lost at any length with one passage per source. Plurality rows use the repository's answer matching and leave out items whose planted answer matches the reference (2 of B-NQ, 1 of B-RQA).
 
