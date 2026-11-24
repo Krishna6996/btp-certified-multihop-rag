@@ -13,6 +13,22 @@
 
 # FINDINGS
 
+## Added 2026-11-24, late: the second blind review and the checks in reply (RESEARCH_LOG RR-RESULT, FX, PLC, SYM, POS, XF, RE2S, DV, KW2, RE3C, R2-NOTE)
+
+- **Fixed-constant fusion needs an exact top k (FX).** Fixed constants keep clean scores, but cutting each list at its top 100 lets a long document push clean candidates out. Certified answers start to change at 75 (MuSiQue) and 50 (2Wiki) chunks, and at 100 chunks 148 of 177 and 94 of 127 change. The exact fused top k (threshold algorithm) is insertion-stable. The saved lists certify it for the top 10 sources on 90.7% and 90.3% of hops, and attacked lists need at most m more entries per list. The paper now states the repair this way.
+- **Why the top-100 BM25 pool is all or nothing (PLC).** A hop changes only once the document pushes its first nine clean sources out of the pool: 86 chunks on the median hop, at least 60 and 46. Nothing changes up to 60 chunks; all hops change at 100.
+- **Matching, one fixed rule, held-out constants.**
+  - SYM: grouping wrong answers like right ones, or dropping aliases, lowers certified counts by at most 5.7%. It moves the five-chunk rate by at most 1.0 point and leaves the limit-to-count gap unchanged.
+  - POS: counting votes and breaking ties by rank closes only 14% and 22% of the gap between plurality and the per-list limit.
+  - XF: constants fitted on the other dataset move Found by at most 0.2 points.
+- **Min-max mostly costs the lead.** One chunk at k = 10 with Claude: 5 planted wins and 15 lost leads (MuSiQue), 11 and 11 (2Wiki). At scale: 27 planted, 7 other wrong answers, 190 lost leads, never certified. The two clipping changes are one hop where a passage at BM25 rank 100 was pushed out of the top-100 list.
+- **Fresh reads (RR, both predictions held).** 99.6% and 99.5% of certificates survive a fresh greedy read. A reader given all ten passages is 6.8 to 12.5 points more accurate than isolate-then-vote. Among certified plurality winners, 10% to 15% are wrong.
+- **One vote per web domain (DV, both predictions failed).** On RobustRAG's NQ and RealTime QA files, per-domain voting certifies 53 to 56 of 100 questions against 55 and 56 per page, although it replaces 172 passages on 88 NQ questions. A unit an attacker would have to own costs almost nothing on web results.
+- **Keyword aggregation with long documents (KW2, two of three held).** At k = 20, 15 chunks cost the correct answer on 56.3% and 55.9% of certified hops, and 20 chunks on 97.1% and 98.9%, as the threshold of three responses implies once 18 chunks fill the top 20. Per source the rate does not change with length (5.3% to 13.6%), mostly because the per-source list already misses on 5% to 7% of these hops. KW2-P3 (at most 2%) failed.
+- **RE3 on common hops (RE3C).** Knowing the sub-question is worth 4.2 to 18.1 points at ten chunks, as before.
+- **Theory.** Corollary 3 needs an answer absent from the list; with two possible answers it fails, which `scripts/verify_theory.py` T8 confirms. Check (2) and Proposition 5 now state insertion stability. Theorem 2 is the per-list limit for answer-neutral rules that see only the votes.
+- **Paper.** Revision R2 answers both reviews (`docs/review/RESPONSE_TO_BLIND_REVIEWS_2.md`) and adds 23 verified references. The body still ends on page 8. API spend today since B1f is about $0.05.
+
 ## Added 2026-11-24, evening: closed pools, and two reviewer counts (RESEARCH_LOG B1f-RESULT, B1f-NOTE, B6-NOTE, WC-NOTE)
 
 - **The benchmarks' own paragraph pools (B1f, all three predictions held, $10.90).** Retrieval is easier on the pools MuSiQue and 2WikiMultihopQA ship (an answer-bearing paragraph in the BM25 top 10 on 81.3% and 82.0% of hops) but fewer hops are certified (BM25 100 and 158; Contriever 89 and 151, against 234, 243, 178 and 158 on Wikipedia). Five template chunks change 93.3% to 100.0% of certified hops at k = 10, ten chunks 98.9% to 100.0%, and one vote per source changed none in any of 80 cells. So the main result does not depend on the open-corpus setting.
