@@ -394,5 +394,120 @@
   "title": "RealTime QA: What's the Answer Right Now?",
   "venue": "NeurIPS Datasets and Benchmarks Track",
   "url": "https://arxiv.org/abs/2207.13332"
+ },
+ {
+  "key": "conitzer",
+  "short": "Conitzer, 2008",
+  "authors": "V. Conitzer",
+  "year": 2008,
+  "title": "Anonymity-Proof Voting Rules",
+  "venue": "Internet and Network Economics (WINE 2008), Lecture Notes in Computer Science 5385, Springer",
+  "url": "https://doi.org/10.1007/978-3-540-92185-1_36",
+  "pages": "295-306"
+ },
+ {
+  "key": "jiaknn",
+  "short": "Jia et al., 2022",
+  "authors": "J. Jia, Y. Liu, X. Cao, N. Z. Gong",
+  "year": 2022,
+  "title": "Certified Robustness of Nearest Neighbors against Data Poisoning and Backdoor Attacks",
+  "venue": "Proceedings of the AAAI Conference on Artificial Intelligence 36(9)",
+  "url": "https://doi.org/10.1609/aaai.v36i9.21191",
+  "pages": "9575-9583"
+ },
+ {
+  "key": "lethaldose",
+  "short": "Wang et al., 2022",
+  "authors": "W. Wang, A. Levine, S. Feizi",
+  "year": 2022,
+  "title": "Lethal Dose Conjecture on Data Poisoning",
+  "venue": "Advances in Neural Information Processing Systems 35 (NeurIPS)",
+  "url": "https://proceedings.neurips.cc/paper_files/paper/2022/hash/0badcb4e95306df76a719409155e46e8-Abstract-Conference.html",
+  "pages": "1776-1789"
+ },
+ {
+  "key": "runoff",
+  "short": "Rezaei et al., 2023",
+  "authors": "K. Rezaei, K. Banihashem, A. Chegini, S. Feizi",
+  "year": 2023,
+  "title": "Run-off Election: Improved Provable Defense against Data Poisoning Attacks",
+  "venue": "Proceedings of the 40th International Conference on Machine Learning (ICML), PMLR 202",
+  "url": "https://proceedings.mlr.press/v202/rezaei23a.html",
+  "pages": "29030-29050"
+ },
+ {
+  "key": "laundering",
+  "short": "Zhou et al., 2026",
+  "authors": "R. Zhou, H. Huang, Y. Zheng, J. Luo, Y. Li, Y. Liu, D. Du",
+  "year": 2026,
+  "title": "Evidence Laundering: Deep Research Agents Mistake Correlated Sources for Independent Evidence",
+  "venue": "EMNLP",
+  "url": "https://aclanthology.org/2026.emnlp-main.509/",
+  "pages": "11682-11693"
+ },
+ {
+  "key": "chameleon",
+  "short": "Thornton, 2026",
+  "authors": "S. Thornton",
+  "year": 2026,
+  "title": "Semantic Chameleon: Corpus-Dependent Poisoning Attacks and Defenses in RAG Systems",
+  "venue": "arXiv preprint",
+  "url": "https://arxiv.org/abs/2603.18034"
+ },
+ {
+  "key": "sung",
+  "short": "Sung et al., 2026",
+  "authors": "J. Sung, K. Zhou, G. Qian, H. Xiao, L. Yi",
+  "year": 2026,
+  "title": "Reliability Stress Testing of RAG Retrieval under Query-Relevant Corpus Poisoning",
+  "venue": "arXiv preprint",
+  "url": "https://arxiv.org/abs/2611.04264"
+ },
+ {
+  "key": "dong",
+  "short": "Dong et al., 2009",
+  "authors": "X. L. Dong, L. Berti-Equille, D. Srivastava",
+  "year": 2009,
+  "title": "Integrating Conflicting Data: The Role of Source Dependence",
+  "venue": "Proceedings of the VLDB Endowment 2(1)",
+  "url": "https://doi.org/10.14778/1687627.1687690",
+  "pages": "550-561"
+ },
+ {
+  "key": "mcmahan",
+  "short": "McMahan et al., 2018",
+  "authors": "H. B. McMahan, D. Ramage, K. Talwar, L. Zhang",
+  "year": 2018,
+  "title": "Learning Differentially Private Recurrent Language Models",
+  "venue": "International Conference on Learning Representations (ICLR)",
+  "url": "https://openreview.net/forum?id=BJ0hF1Z0b"
+ },
+ {
+  "key": "dworkroth",
+  "short": "Dwork and Roth, 2014",
+  "authors": "C. Dwork, A. Roth",
+  "year": 2014,
+  "title": "The Algorithmic Foundations of Differential Privacy",
+  "venue": "Foundations and Trends in Theoretical Computer Science 9(3-4)",
+  "url": "https://doi.org/10.1561/0400000042",
+  "pages": "211-407"
+ },
+ {
+  "key": "oshybridcollapse",
+  "short": "OpenSearch Project, 2026",
+  "authors": "OpenSearch Project",
+  "year": 2026,
+  "title": "Collapsing hybrid query results",
+  "venue": "OpenSearch documentation (3.10)",
+  "url": "https://docs.opensearch.org/latest/vector-search/ai-search/hybrid-search/collapse/"
+ },
+ {
+  "key": "minilmce",
+  "short": "Sentence Transformers, 2021",
+  "authors": "Sentence Transformers",
+  "year": 2021,
+  "title": "ms-marco-MiniLM-L6-v2 (model card)",
+  "venue": "Hugging Face",
+  "url": "https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2"
  }
 ]
