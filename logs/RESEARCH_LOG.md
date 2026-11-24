@@ -5546,3 +5546,36 @@ Per source at k = 10: min-max 181/2,013 (9.0% [7.8, 10.3]), z-score 84/1,886 (4.
 - N1F-P4: at k = 10, the frontier under fixed fusion + BGE is within 3.0 points of the frontier under Hybrid + BGE (21.7% on MuSiQue, 11.0% on 2Wiki), on both datasets. I set this knowing that plurality coverage under fixed fusion + BGE is 1.7 and 0.3 points below Hybrid + BGE.
 
 **Stopping rule.** If an earlier cell changes, stop and trace it before anything is written.
+
+
+## N1F-EXT-RESULT | 2026-11-24T05:10:02Z | [RESULT] The recommended pipeline's exact limit matches the best rank-fusion stack
+
+**What ran.** N1F-EXT-PREREG on saved reads, with no model calls and no cluster time. The 24 earlier cells were recomputed and equal the saved file, and no new list holds an unread passage. Output: `results/h2/n1_frontier.json`, now 36 cells. Plurality coverage for the new pipelines reproduces B1e-RESULT exactly.
+
+Percent of 300 questions with both hops passing, one vote per source, f = 1. Min-max rows are descriptive, because min-max does not keep clean passages in order.
+
+| dataset | pipeline | k | plurality | exact limit (N1) | evidence count (N2) |
+|---|---|---|---|---|---|
+| MuSiQue | Fixed fusion | 10 | 9.0 | 12.0 | 12.3 |
+| MuSiQue | Fixed fusion | 20 | 11.0 | 17.7 | 18.0 |
+| MuSiQue | Fixed fusion + BGE | 10 | 14.3 | 21.0 | 21.0 |
+| MuSiQue | Fixed fusion + BGE | 20 | 18.3 | 27.3 | 27.3 |
+| MuSiQue | Per-query min-max | 10 | 8.3 | 12.0 | 12.7 |
+| MuSiQue | Per-query min-max | 20 | 11.0 | 16.3 | 16.7 |
+| 2WikiMultihopQA | Fixed fusion | 10 | 5.0 | 8.0 | 8.7 |
+| 2WikiMultihopQA | Fixed fusion | 20 | 7.0 | 10.7 | 11.3 |
+| 2WikiMultihopQA | Fixed fusion + BGE | 10 | 5.7 | 11.7 | 11.7 |
+| 2WikiMultihopQA | Fixed fusion + BGE | 20 | 8.3 | 16.7 | 16.7 |
+| 2WikiMultihopQA | Per-query min-max | 10 | 3.3 | 5.3 | 6.0 |
+| 2WikiMultihopQA | Per-query min-max | 20 | 5.3 | 8.3 | 9.0 |
+
+**Predictions.**
+- N1F-P3: **held**. The largest gap between the limit and the evidence count in the 12 new cells is 0.67 points (four cells). Across all 36 cells the largest is still 1.0.
+- N1F-P4: **held**. At k = 10 the limit under fixed fusion + BGE is 21.0% against 21.7% for Hybrid + BGE on MuSiQue, and 11.7% against 11.0% on 2Wiki.
+
+**Reading.**
+- The pipeline the paper recommends gives up nothing in what could be certified. Its exact limit equals the best rank-fusion stack's within 0.7 points at k = 10, and it is the highest of all nine pipelines at k = 20 (27.3% and 16.7%).
+- Plurality is further from the limit there. At k = 10 a rank-aware rule could add up to 6.7 points over plurality under fixed fusion + BGE on MuSiQue and 6.0 on 2Wiki, and at k = 20 up to 9.0 and 8.3. These are now the largest gaps in the table, so the paper's "at most" figures rise from 5.7 to 6.7 at k = 10 and from 8.3 to 9.0 at k = 20.
+- The best limit at k = 10 is now 21.7% on MuSiQue (Hybrid + BGE) and 11.7% on 2Wiki (fixed fusion + BGE), up from 11.0% on 2Wiki.
+
+**Next.** Add the three pipelines to the paper's frontier table and the deck's frontier slide.

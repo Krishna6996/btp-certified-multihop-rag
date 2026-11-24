@@ -131,6 +131,72 @@
   "floor_h": 312,
   "frontier_h": 309
  },
+ "MuSiQue|sf|k10": {
+  "retriever": "Fixed fusion",
+  "keeps_order": true,
+  "questions": 300,
+  "plurality_q": 0.09,
+  "floor_q": 0.12333333333333334,
+  "frontier_q": 0.12,
+  "plurality_h": 177,
+  "floor_h": 208,
+  "frontier_h": 205
+ },
+ "MuSiQue|sf|k20": {
+  "retriever": "Fixed fusion",
+  "keeps_order": true,
+  "questions": 300,
+  "plurality_q": 0.11,
+  "floor_q": 0.18,
+  "frontier_q": 0.17666666666666667,
+  "plurality_h": 197,
+  "floor_h": 248,
+  "frontier_h": 245
+ },
+ "MuSiQue|sf_bge|k10": {
+  "retriever": "Fixed fusion + BGE",
+  "keeps_order": true,
+  "questions": 300,
+  "plurality_q": 0.14333333333333334,
+  "floor_q": 0.21,
+  "frontier_q": 0.21,
+  "plurality_h": 236,
+  "floor_h": 283,
+  "frontier_h": 281
+ },
+ "MuSiQue|sf_bge|k20": {
+  "retriever": "Fixed fusion + BGE",
+  "keeps_order": true,
+  "questions": 300,
+  "plurality_q": 0.18333333333333332,
+  "floor_q": 0.2733333333333333,
+  "frontier_q": 0.2733333333333333,
+  "plurality_h": 252,
+  "floor_h": 310,
+  "frontier_h": 308
+ },
+ "MuSiQue|mm|k10": {
+  "retriever": "Per-query min-max",
+  "keeps_order": false,
+  "questions": 300,
+  "plurality_q": 0.08333333333333333,
+  "floor_q": 0.12666666666666668,
+  "frontier_q": 0.12,
+  "plurality_h": 165,
+  "floor_h": 204,
+  "frontier_h": 201
+ },
+ "MuSiQue|mm|k20": {
+  "retriever": "Per-query min-max",
+  "keeps_order": false,
+  "questions": 300,
+  "plurality_q": 0.11,
+  "floor_q": 0.16666666666666666,
+  "frontier_q": 0.16333333333333333,
+  "plurality_h": 191,
+  "floor_h": 241,
+  "frontier_h": 239
+ },
  "2WikiMultihopQA|bm25|k10": {
   "retriever": "BM25",
   "keeps_order": true,
@@ -262,5 +328,71 @@
   "plurality_h": 175,
   "floor_h": 228,
   "frontier_h": 227
+ },
+ "2WikiMultihopQA|sf|k10": {
+  "retriever": "Fixed fusion",
+  "keeps_order": true,
+  "questions": 300,
+  "plurality_q": 0.05,
+  "floor_q": 0.08666666666666667,
+  "frontier_q": 0.08,
+  "plurality_h": 127,
+  "floor_h": 156,
+  "frontier_h": 154
+ },
+ "2WikiMultihopQA|sf|k20": {
+  "retriever": "Fixed fusion",
+  "keeps_order": true,
+  "questions": 300,
+  "plurality_q": 0.07,
+  "floor_q": 0.11333333333333333,
+  "frontier_q": 0.10666666666666667,
+  "plurality_h": 151,
+  "floor_h": 188,
+  "frontier_h": 186
+ },
+ "2WikiMultihopQA|sf_bge|k10": {
+  "retriever": "Fixed fusion + BGE",
+  "keeps_order": true,
+  "questions": 300,
+  "plurality_q": 0.056666666666666664,
+  "floor_q": 0.11666666666666667,
+  "frontier_q": 0.11666666666666667,
+  "plurality_h": 150,
+  "floor_h": 191,
+  "frontier_h": 189
+ },
+ "2WikiMultihopQA|sf_bge|k20": {
+  "retriever": "Fixed fusion + BGE",
+  "keeps_order": true,
+  "questions": 300,
+  "plurality_q": 0.08333333333333333,
+  "floor_q": 0.16666666666666666,
+  "frontier_q": 0.16666666666666666,
+  "plurality_h": 169,
+  "floor_h": 223,
+  "frontier_h": 221
+ },
+ "2WikiMultihopQA|mm|k10": {
+  "retriever": "Per-query min-max",
+  "keeps_order": false,
+  "questions": 300,
+  "plurality_q": 0.03333333333333333,
+  "floor_q": 0.06,
+  "frontier_q": 0.05333333333333334,
+  "plurality_h": 112,
+  "floor_h": 144,
+  "frontier_h": 142
+ },
+ "2WikiMultihopQA|mm|k20": {
+  "retriever": "Per-query min-max",
+  "keeps_order": false,
+  "questions": 300,
+  "plurality_q": 0.05333333333333334,
+  "floor_q": 0.09,
+  "frontier_q": 0.08333333333333333,
+  "plurality_h": 137,
+  "floor_h": 173,
+  "frontier_h": 171
  }
 }
