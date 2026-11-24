@@ -13,6 +13,15 @@
 
 # FINDINGS
 
+## Added 2026-11-24, afternoon: a system that writes its own sub-questions (RESEARCH_LOG RE3-PREREG, RE3-AMEND-1, RE3-RESULT)
+
+- **The attack does not need the sub-question (RE3, all five predictions held).** Ministral 3 8B and Qwen3 8B decomposed 95.6% to 98.7% of 2,736 questions themselves and retrieved with BM25 for their own sub-questions. Against an attacker who sees only the original question, ten chunks still change 92.7% to 95.7% of certified hops at k = 10 with templates built from the attacker's own decomposition, and 81.9% to 95.4% with sentences in the attacker's own words. The run-time check certifies the planted answer on 84.2% to 93.0% and 66.0% to 91.6%.
+- **What knowing the sub-question is worth.** 4.1 to 7.3 points at ten chunks for the own-template attacker and 4.4 to 18.1 for own words (5.0 to 23.7 at five chunks). The cost sits on the second hop (own, ten chunks: first hops 95.8% to 99.2%, second hops 82.3% to 92.7%), where the system's sub-question carries its own first answer and wording.
+- **One chunk changed nothing** in any RE3 cell, at k = 10 or 20.
+- **Instrument fix.** The first analysis merged planted chunks by re-sorting the list, which reorders clean passages tied on BM25 score; RE3-AMEND-1 inserts them into the certified order. No registered outcome and no k = 10 share changed; k = 20 cells moved by at most 0.72 points. Both analyses are kept (`results/h2/re3_realistic_attacker_v1.json`).
+- **Paper and deck.** The threat model now states this cost instead of assuming the sub-question is known (new appendix "A realistic attacker"). The deck is now a 30-minute talk of 23 slides (`slides/btp_endterm_talk.pptx`), with the rest as backup.
+- 3.95 GPU-hours over 35 jobs on `vizanalytics.spons`. No API spend.
+
 ## Added 2026-11-24, night: rerankers over a pool of sources, and RobustRAG's keyword threshold (RESEARCH_LOG RE4-RESULT, RE1-AMEND-3, RE1-A02-RESULT)
 
 - **Rerankers can carry the guarantee (RE4, both predictions held).** Contriever with BGE, where the first stage returns the first 100 distinct sources: no hop certified per source changed for planted documents of 1 to 150 chunks, at k = 10 or 20, with either open reader, on MuSiQue, 2Wiki or NQ (2,213 certified hops at k = 10). The planted source reached the top ten on 99.6% of them. Over a pool of passages the same reranker loses 88.9% to 99.3% of hops certified per passage to ten chunks. The paper's passage-pool rows keep the word observation.
