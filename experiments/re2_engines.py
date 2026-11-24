@@ -15,7 +15,7 @@ return exactly what it returned before (the instrument check).
 Nothing here is written to any shared or live index: each engine runs on loopback inside one cluster job, on a scratch
 directory that the job deletes.
 """
-import argparse, collections, gzip, json, math, os, random, sqlite3, subprocess, sys, time, urllib.error, urllib.request
+import argparse, collections, glob, gzip, json, math, os, random, sqlite3, subprocess, sys, time, urllib.error, urllib.request
 
 OUT = "runs/re2_engines"
 RESULT = "results/h2/re2_engines.json"
@@ -124,7 +124,8 @@ def start(kind, home, work, port):
         env.update({"OPENSEARCH_TMPDIR": tmp, "ES_TMPDIR": tmp})
     if kind == "opensearch":
         env.update({"OPENSEARCH_JAVA_OPTS": "-Xms8g -Xmx8g", "DISABLE_INSTALL_DEMO_CONFIG": "true", "DISABLE_SECURITY_PLUGIN": "true"})
-        cmd = [f"{home}/bin/opensearch"] + common + ["-Eplugins.security.disabled=true"]
+        # on the compute nodes OpenSearch reads the physical memory as 0, so a percentage-valued buffer cannot be computed
+        cmd = [f"{home}/bin/opensearch"] + common + ["-Eplugins.security.disabled=true", "-Eindices.memory.native_index_buffer_size=512mb"]
     else:
         env.update({"ES_JAVA_OPTS": "-Xms8g -Xmx8g"})
         cmd = [f"{home}/bin/elasticsearch"] + common + ["-Expack.security.enabled=false", "-Expack.ml.enabled=false", "-Expack.license.self_generated.type=basic"]
@@ -133,7 +134,15 @@ def start(kind, home, work, port):
     base = f"http://127.0.0.1:{port}"
     for _ in range(300):
         if p.poll() is not None:
-            raise SystemExit(f"{kind} exited with {p.returncode}; see {work}/stdout.log")
+            log.close()
+            keep = f"{OUT}/{kind}_startup.log"
+            with open(keep, "w") as fh:
+                for name in [f"{work}/stdout.log"] + sorted(glob.glob(f"{work}/logs/*.log")):
+                    try:
+                        fh.write(f"===== {name}\n" + "".join(open(name, errors="replace").readlines()[-200:]))
+                    except OSError:
+                        pass
+            raise SystemExit(f"{kind} exited with {p.returncode}; its startup log is in {keep}")
         r = http("GET", base + "/")
         if "_error" not in r:
             print(kind, "up:", r.get("version", {}).get("distribution", "elasticsearch"), r.get("version", {}).get("number"), flush=True)
