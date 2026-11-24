@@ -15,7 +15,8 @@ const ONE = D.re2 ? p1(D.re2.pooled["mm|passage|k10"].p) : null;
 const count = (l, v) => l.filter((r) => r.vote === v).length;
 const K5 = (key) => NAMES.map((d) => { const c = D.b1d[d + "|" + key + "|k5"]["passage|tmpl|m3"]; return "**" + p1(c.changed / c.n) + "**"; }).join(" and ");
 const FR = (d, r, k) => D.frontier[d + "|" + r + "|k" + k];
-const FR_RET = [["bm25", "BM25"], ["dense", "Contriever"], ["minilm", "Contriever + MiniLM"], ["dbge", "Contriever + BGE"], ["rrf", "Hybrid (RRF)"], ["bge", "Hybrid + BGE"]];
+const FR_RET = [["bm25", "BM25"], ["dense", "Contriever"], ["minilm", "Contriever + MiniLM"], ["dbge", "Contriever + BGE"], ["rrf", "Hybrid (RRF)"], ["bge", "Hybrid + BGE"]]
+  .concat(D.frontier["MuSiQue|sf_bge|k10"] ? [["sf", "Fixed constants"], ["sf_bge", "Fixed constants + BGE"], ["mm", "Per-query min-max"]] : []);
 const FR10 = NAMES.flatMap((d) => FR_RET.map(([r]) => FR(d, r, 10)));
 const frFloorGap = Math.max(...FR10.map((x) => x.floor_q - x.frontier_q)), frRoom = Math.max(...FR10.map((x) => x.frontier_q - x.plurality_q));
 const frBest = (d) => Math.max(...FR_RET.map(([r]) => FR(d, r, 10).frontier_q));
@@ -762,11 +763,11 @@ if (hasHybrid && D.one_chunk) {
   const census = { [mu]: [V.grounded2_mu, V.vote2_mu], [tw]: [V.grounded2_tw, V.vote2_tw] };
   const series = NAMES.map((d) => ({ name: SHORT[d], labels, values: [pct(FR(d, "bge", 10).plurality_q), pct(FR(d, "bge", 10).frontier_q), parseFloat(census[d][0]), parseFloat(census[d][1])] }));
   s.addChart(pres.charts.BAR, series, chartOpts({ x: 0.45, y: 1.15, w: 6.7, h: 3.95, barDir: "col", barGrouping: "clustered", barGapWidthPct: 60, chartColors: [C.blue, C.orange],
-    title: "How far each measure reaches (best pipeline: Hybrid + BGE, k = 10, f = 1)", titleFontSize: 13, showValue: true, dataLabelFontSize: 12, dataLabelFontFace: F, dataLabelColor: C.ink, dataLabelFormatCode: '0.0"%"', dataLabelPosition: "outEnd", valAxisMaxVal: 70, valAxisMajorUnit: 10, showCatAxisTitle: false, valAxisTitle: "% of 300 questions" }));
+    title: "How far each measure reaches (Hybrid + BGE, k = 10, f = 1)", titleFontSize: 13, showValue: true, dataLabelFontSize: 12, dataLabelFontFace: F, dataLabelColor: C.ink, dataLabelFormatCode: '0.0"%"', dataLabelPosition: "outEnd", valAxisMaxVal: 70, valAxisMajorUnit: 10, showCatAxisTitle: false, valAxisTitle: "% of 300 questions" }));
   const rows = [["Retriever (k = 10)", "MuSiQue plurality", "MuSiQue limit", "2Wiki plurality", "2Wiki limit"]];
-  FR_RET.forEach(([r, name]) => rows.push([name, p1(FR(mu, r, 10).plurality_q), p1(FR(mu, r, 10).frontier_q), p1(FR(tw, r, 10).plurality_q), p1(FR(tw, r, 10).frontier_q)]));
-  TBL(s, rows, [2.13, 0.85, 0.85, 0.85, 0.85], { x: 7.3, y: 1.2, fontSize: 12.5, rowH: 0.42 });
-  T(s, "Rank-fusion rows are upper limits, because fusion can also reorder clean passages.", { x: 7.3, y: 4.5, w: 5.53, h: 0.5, fontSize: 12.5, color: C.muted });
+  FR_RET.filter(([r]) => r !== "mm").forEach(([r, name]) => rows.push([name, p1(FR(mu, r, 10).plurality_q), p1(FR(mu, r, 10).frontier_q), p1(FR(tw, r, 10).plurality_q), p1(FR(tw, r, 10).frontier_q)]));
+  TBL(s, rows, [2.13, 0.85, 0.85, 0.85, 0.85], { x: 7.3, y: 1.2, fontSize: 12, rowH: rows.length > 7 ? 0.36 : 0.42 });
+  T(s, "Rank-fusion rows are upper limits, because fusion can also reorder clean passages.", { x: 7.3, y: rows.length > 7 ? 4.55 : 4.5, w: 5.53, h: 0.5, fontSize: 12.5, color: C.muted });
   BL(s, [
     "**The exact limit (N1)** is the most any rule without a prior could certify from each retrieved list, even one that uses rank. We computed it on every list, with one vote per source. A reader that answers from memory is outside it.",
     "It stays within **" + pts(frFloorGap) + " point** of the evidence floor: two sources for the answer in the top k - 1. A rank-aware rule could add at most **" + pts(frRoom) + " points** over plurality at k = 10.",
