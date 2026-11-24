@@ -150,5 +150,13 @@
  "B1f-P3": {
   "status": "held",
   "detail": "per source: 0 changed over 80 cells"
+ },
+ "RR-P1": {
+  "status": "held",
+  "detail": "certificates surviving a fresh read: ministral 1286/1291 99.6%, qwen 1269/1276 99.5%"
+ },
+ "RR-P2": {
+  "status": "held",
+  "detail": "concatenated vs plurality accuracy: ministral MuSiQue 49.3% vs 38.9%, ministral 2WikiMultihopQA 50.4% vs 38.0%, ministral NQ 37.4% vs 27.3%, qwen MuSiQue 45.6% vs 38.8%, qwen 2WikiMultihopQA 46.1% vs 38.6%, qwen NQ 36.0% vs 29.2%"
  }
 }
