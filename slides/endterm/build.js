@@ -12,6 +12,9 @@ const hasB2 = !!D.b2 && Object.keys(D.b2).length > 0;
 const READER = { ministral: "Ministral 3 8B", qwen: "Qwen3 8B" }, openReaders = hasB2 ? Object.keys(D.b2) : [];
 // RE2, the registered one-chunk test: pooled share of hops certified per passage that one chunk changes under min-max at k = 10
 const ONE = D.re2 ? p1(D.re2.pooled["mm|passage|k10"].p) : null;
+// RE4: reranking over a pool of sources; hops certified per source at k = 10 over both readers and three datasets, all unchanged
+const POOL_N = D.re4 ? ["ministral", "qwen"].flatMap((r) => ["MuSiQue", "2WikiMultihopQA", "NQ"].map((d) => D.re4[r][d + "|source|k10|m1"].n)).reduce((a, b) => a + b, 0) : null;
+if (D.re4 && Object.values(D.re4).some((R) => Object.entries(R).some(([k, c]) => k.includes("|source|") && c.changed))) throw new Error("RE4: a hop certified per source changed");
 const count = (l, v) => l.filter((r) => r.vote === v).length;
 const K5 = (key) => NAMES.map((d) => { const c = D.b1d[d + "|" + key + "|k5"]["passage|tmpl|m3"]; return "**" + p1(c.changed / c.n) + "**"; }).join(" and ");
 const FR = (d, r, k) => D.frontier[d + "|" + r + "|k" + k];
@@ -170,11 +173,11 @@ const pts = (x) => (100 * x).toFixed(1);
 // ---------------------------------------------------------------- 8 findings
 {
   const s = slide("Main findings",
-    "Four results. One five hundred word document overturns almost every certified answer at depth ten. A longer one gets the attacker's answer through our run-time check. Counting one vote per source stopped this in every test on a ranker that keeps clean passages in order. With a reranker that is an observation up to ten chunks, and the guarantee covers one chunk. Even one planted chunk, within the budget, changes " + (ONE ? ONE + " of certified hops when the pipeline scales scores per query, in a test we registered in advance with two open readers on three datasets" : V.mm1_p_mu + " and " + V.mm1_p_tw + " of certified hops when the pipeline scales scores per query") + ". And the corpus limits how much can be certified at all.");
+    "Four results. One five hundred word document overturns almost every certified answer at depth ten. A longer one gets the attacker's answer through our run-time check. Counting one vote per source stopped this in every test on a ranker that keeps clean passages in order. " + (POOL_N ? "With a reranker over a pool of passages that is an observation up to ten chunks, and over a pool of sources it is a guarantee, which documents of up to 150 chunks confirm." : "With a reranker that is an observation up to ten chunks, and the guarantee covers one chunk.") + " Even one planted chunk, within the budget, changes " + (ONE ? ONE + " of certified hops when the pipeline scales scores per query, in a test we registered in advance with two open readers on three datasets" : V.mm1_p_mu + " and " + V.mm1_p_tw + " of certified hops when the pipeline scales scores per query") + ". And the corpus limits how much can be certified at all.");
   const stats = [
     [V.a5_mu_10 + " / " + V.a5_tw_10, "of certified answers changed", "by one 500-word document at k = 10, on MuSiQue / 2Wiki"],
     [V.c10_mu_10 + " / " + V.c10_tw_10, "attacker's answer certified", "by our run-time form of the certificate, with a 1,000-word document"],
-    ["0", "certified hops changed", "with one vote per source over the full ranking. With a reranker this is observed up to 10 chunks, and the guarantee covers one"],
+    ["0", "certified hops changed", POOL_N ? "with one vote per source over the full ranking, and with a reranker over a pool of sources for documents of up to 150 chunks" : "with one vote per source over the full ranking. With a reranker this is observed up to 10 chunks, and the guarantee covers one"],
     [V.vote3_mu + " / " + V.vote3_tw, "of questions have enough sources", "for an undeniable guarantee under insertion: three distinct articles on both hops (estimate; " + V.grounded3_mu + " / " + V.grounded3_tw + " if they must state the fact)"],
   ];
   stats.forEach((x, i) => {
@@ -524,7 +527,7 @@ if (D.re1) {
   BL(s, [
     "In a top-100 pool, a 100-chunk document (10,000 words) changed **" + V.poolc100_mu_10 + " of " + V.pool_n_mu_10 + "** MuSiQue and **" + V.poolc100_tw_10 + " of " + V.pool_n_tw_10 + "** 2Wiki hops certified per source.",
     "Collecting the first k distinct sources from the **full ranking** changed **none**, at every length up to 150 chunks.",
-    "No certified hop changed under dense retrieval or rerankers either, up to ten chunks. For rerankers that is an **observation**: holding with and without the last first-stage candidate covers a one-chunk document only.",
+    POOL_N ? "No certified hop changed under dense retrieval or rerankers either, up to ten chunks. With a first stage of passages, that is an **observation** for rerankers. With a first stage of 100 sources it is a **guarantee**, and documents of up to 150 chunks changed none of " + POOL_N.toLocaleString("en-US") + " certified hops with the open readers." : "No certified hop changed under dense retrieval or rerankers either, up to ten chunks. For rerankers that is an **observation**: holding with and without the last first-stage candidate covers a one-chunk document only.",
     "So the fix is at the index: **group by source, or page until k sources are found.**",
   ], { x: 8.25, y: 2.1, w: 4.6, h: 4.7, fontSize: 15, paraSpaceAfter: 7 });
   T(s, "The full-ranking lines are zero at every length tested.", { x: 0.6, y: 6.42, w: 7.3, h: 0.3, fontSize: 13, color: C.muted });
@@ -814,7 +817,7 @@ if (hasHybrid && D.one_chunk) {
     ["Question", "Answer from this work"],
     ["RQ1 Severity", "One 500-word document changes " + V.a5_mu_10 + " and " + V.a5_tw_10 + " of certified answers at k = 10, and a 1,000-word document gets the attacker's answer through our run-time check on " + V.c10_mu_10 + " and " + V.c10_tw_10 + "."],
     ["RQ2 Generality", "The break holds across six retrievers, three readers, four depths, template and prose documents, RobustRAG's " + (D.re1 ? "released keyword and decoding aggregation (which need a longer document)" : "keyword aggregation (which needs a longer document)") + ", and whole two-hop questions."],
-    ["RQ3 Repair", "One vote per source has an exact certificate (Theorem 1). It needs the full ranking, a ranking that keeps clean passages in order, which fixed-constant score fusion provides at no retrieval cost, and identities the attacker cannot forge. Under those conditions no certified hop changed (with a reranker, an observation up to ten chunks). Without them, one chunk within the budget changes " + (ONE ? ONE + " of certified hops under per-query scaling, in a registered test." : V.mm1_p_mu + " and " + V.mm1_p_tw + " under per-query scaling.")],
+    ["RQ3 Repair", "One vote per source has an exact certificate (Theorem 1). It needs the full ranking, a ranking that keeps clean passages in order, which fixed-constant score fusion provides at no retrieval cost, and identities the attacker cannot forge. " + (POOL_N ? "Under those conditions no certified hop changed, a reranker over a pool of sources included, up to 150 chunks." : "Under those conditions no certified hop changed (with a reranker, an observation up to ten chunks).") + " Without them, one chunk within the budget changes " + (ONE ? ONE + " of certified hops under per-query scaling, in a registered test." : V.mm1_p_mu + " and " + V.mm1_p_tw + " under per-query scaling.")],
     ["RQ4 Evidence", "No neutral rule can certify below the evidence floor. On our lists the exact limit reaches at most " + p1(frBest("MuSiQue")) + " and " + p1(frBest("2WikiMultihopQA")) + " of questions, while we estimate that " + V.vote2_mu + " and " + V.vote2_tw + " have two supporting articles in the corpus and " + V.vote3_mu + " and " + V.vote3_tw + " have the three an undeniable guarantee needs under insertion."],
   ], [2.3, 10.03], { y: 1.2, fontSize: 14.5, rowH: 0.78 });
   s.addText("A certificate is proved about a list of votes. A deployment must check that its pipeline delivers the list the proof assumed: state the budget in sources, keep clean passages in order, and test a document-level attacker.",
@@ -832,7 +835,7 @@ if (hasHybrid && D.one_chunk) {
     D.re2 ? ["A real search engine", "Repeat the one-chunk test inside OpenSearch's own hybrid search pipeline, rather than our implementation of its normalization."]
       : ["One chunk at scale", "Measure the one-chunk result on a larger random sample and NQ under min-max, z-score, rank fusion and a fixed pool, with fixed constants as the control."],
     ["A realistic attacker", "Give the attacker only the original question, with sub-questions written by the model and planted answers chosen without seeing the reader."],
-    ["Sources for rerankers", "Build a first stage that returns sources, so that a reranked pipeline meets the guarantee for long documents as well."],
+    ...(POOL_N ? [] : [["Sources for rerankers", "Build a first stage that returns sources, so that a reranked pipeline meets the guarantee for long documents as well."]]),
     ...(D.re5 ? [] : [["Random, larger samples", "Draw a seeded random sample, report question-level bootstrap intervals, and show how many certificates rest on a margin of two."]]),
     ["Human validation", "Hand-label a blind sample of 200 census judgments to measure the judge's error."],
     ["Deployed chunk sizes", "Re-index at about 400 words with overlap and report the attack by document length in words."],
