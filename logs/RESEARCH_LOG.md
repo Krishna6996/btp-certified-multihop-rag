@@ -5409,3 +5409,20 @@ Per source at k = 10: min-max 133/1,251 (10.6% [9.0, 12.5]), z-score 58/1,191 (4
 **Interim scoring.** RE2-P2 held (0 changed of 12,020 in 36 fixed-constant cells), and P3, P5, P6, P7 and P8 held. **RE2-P1 failed** in one of six cells (Ministral on NQ, 5 of 177, 2.8% against a 3% threshold). **RE2-P4 failed** (`apply` pooled at k = 10 is 2.5% against 3%). Both are scored again on the final population, and any change will be reported.
 
 **Next.** Extend NQ to all 3,610 test questions in the same seeded order, with the frozen constants and bounds. Existing hops keep their planted answers.
+
+
+## RE1-AMEND-2 | 2026-11-24T02:17:10Z | [AMENDMENT] A harness bug that blocked Qwen's decoding certificates, and a third difference in the released code
+
+**What the first full decoding run showed.** Qwen certified nothing in either arm. With Ministral, one planted chunk changed one certified answer (`nq3394`), which a sound certificate should not allow. RE1-P3 requires tracing that before any claim, so the first-step and whole-path decisions were traced (`trace`, no new certificates).
+
+**Harness bug, mine.** Qwen's chat prompt ends with a blank-line token. The released stop check looks at the last token, so at step 0 of certification it saw a stop before anything was generated, returned an empty response, and failed every question. Stop strings now apply only to generated tokens. Ministral's prompt does not end that way, so its released-arm results are unaffected. **All Qwen decoding results are discarded and rerun.**
+
+**Third difference between the released code and its own inference.** To stop answers starting with "I don't know", inference zeroes three tokens on the summed probabilities. The released certificate instead sets those tokens' logits to 0 before the softmax, which moves their probability onto other tokens. So the certificate can see a larger first-token lead than inference has. On `nq3394` with Ministral, inference has 'The' 0.71 against 0.28, a lead of 0.43, while the certificate sees 3.13 against 1.52, a lead of 1.61, and passes. One planted chunk then wins the first token. In a 60-question sample of the first step, the certificate saw a lead above 1 on 43 questions and inference on 31.
+
+**What changes.**
+- `decoding` stays the released code, with only the stop fix above. Its Ministral rows are kept.
+- `decoding-paper` now certifies with Algorithm 4 at eta = 0 on the top k - k' passages, using the same first-token mask as inference. With that, a certified path is exactly what inference outputs under any one injected passage.
+- Both arms are rerun for Qwen, and `decoding-paper` is rerun for Ministral. The earlier outputs move to `runs/re1_released/superseded/`.
+- RE1-P2, P3, P5, P6 and P8 to P11 keep their wording and are scored on the rerun. Any failure is reported.
+
+**Writing rule.** As in RE1-AMEND-1. The mismatch is a statement about the released code at commit 9bc35b2, to be checked once more and raised with its authors by Krishna before any public claim.

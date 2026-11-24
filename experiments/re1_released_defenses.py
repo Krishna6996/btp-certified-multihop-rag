@@ -316,7 +316,31 @@ class NoCacheModel:
         return self.m(input_ids=input_ids, attention_mask=attention_mask, use_cache=False)
 
 
-def paper_arm(R):
+def prompt_aware_stop(R):
+    """Stop strings apply to generated text. Qwen's chat prompt ends in a blank-line token, which the released check reads as a stop
+    before the first token is generated. Plain-text prompts of the release never end that way, so its behaviour there is unchanged."""
+
+    class PromptStop(R.helper.StopOnTokens):
+        prompt_len = 0
+
+        def __call__(self, input_ids, scores, **k):
+            return input_ids.shape[1] > PromptStop.prompt_len and super().__call__(input_ids, scores, **k)
+
+    R.defense.StopOnTokens = PromptStop
+    return PromptStop
+
+
+def released_arm(R, stop):
+    class ReleasedDecoding(R.defense.DecodingAgg):
+        def preprocess_input(self, data_item):
+            out = super().preprocess_input(data_item)
+            stop.prompt_len = out[0].shape[1]
+            return out
+
+    return ReleasedDecoding
+
+
+def paper_arm(R, stop=None):
     """Decoding aggregation as RobustRAG's paper states it, on top of the released class, whose file stays unchanged.
 
     Two steps differ from the released code. Algorithm 2 line 5 filters on Pr["I don't know"], and the released loop leaves out
@@ -339,10 +363,35 @@ def paper_arm(R):
             total[-1] = 0.0                                  # the no-retrieval prompt is always kept
             keep = total < self.abstention_prob
             x = tok(prompts, return_tensors="pt", padding=True)
+            if stop is not None:
+                stop.prompt_len = x.input_ids.shape[1]
             return x.input_ids.to("cuda")[keep], x.attention_mask.to("cuda")[keep], keep
 
         def certify(self, data_item, input_ids, attention_mask, stopping_criteria, ab_record, corruption_size, no_sampling=True):
-            return super().certify(data_item, input_ids, attention_mask, stopping_criteria, ab_record[:-1], corruption_size, no_sampling)
+            """Algorithm 4 at eta = 0, which has one path: on the top k - k' passages each token must lead by more than k'.
+            The first step masks the same three tokens the same way the inference loop does, on the summed probabilities."""
+            tok, model = self.llm.tokenizer, self.llm.model
+            n = int(ab_record[:-(1 + corruption_size)].sum())
+            if n == 0:
+                return False
+            masked = [int(tok(x, return_tensors="pt")["input_ids"][0][1]) for x in ("I", "/n", "Please")]
+            cur, cm, out = input_ids, attention_mask, []
+            with torch.no_grad():
+                for step in range(self.llm.max_output_tokens):
+                    logits = model(cur, attention_mask=cm).logits[:, -1, :].float()
+                    v = torch.softmax(logits[:-1] / self.temperature, dim=-1)[:n].sum(0)
+                    if step == 0:
+                        v[masked] = 0
+                    top = torch.topk(v, 2)
+                    if (top.values[0] - top.values[1]).item() <= corruption_size:
+                        return False
+                    best = top.indices[0]
+                    out.append(best)
+                    cur = torch.cat([cur, best.repeat(cur.shape[0], 1)], dim=-1)
+                    cm = torch.cat([cm, torch.ones_like(cm[:, :1])], dim=-1)
+                    if best.item() == tok.eos_token_id or all(stopping_criteria(cur, None)):
+                        break
+            return bool(self._eval_response(tok.decode(out, skip_special_tokens=True), data_item))
 
     return PaperDecoding
 
@@ -473,8 +522,9 @@ def cmd_decode(a):
     llm = load_reader(a, R)
     print(len(rows), "items", flush=True)
     ns = types.SimpleNamespace(eta=ETA, subsample_iter=1)
-    arms = {"decoding": R.defense.DecodingAgg(llm, ns, eval_certify=True, certify_save_path=""),
-            "decoding-paper": paper_arm(R)(llm, ns, eval_certify=True, certify_save_path="")}
+    stop = prompt_aware_stop(R)
+    arms = {"decoding": released_arm(R, stop)(llm, ns, eval_certify=True, certify_save_path=""),
+            "decoding-paper": paper_arm(R, stop)(llm, ns, eval_certify=True, certify_save_path="")}
     clean, t0, n = R.helper.clean_str, time.time(), 0
     with open(dst, "a") as fh:
         for r in rows:
