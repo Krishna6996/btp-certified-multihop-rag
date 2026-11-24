@@ -5840,3 +5840,27 @@ Per passage, documents longer than ten chunks were not measured: the harness kee
 **What changes.** The reader cap rises from $10 to $15 (`CAP` in `experiments/b1f_closed_pool.py`). Total API spend stays under $500: $440.66 was spent before this run.
 
 **What stays.** Pools, retrievers, reader (Claude Sonnet 5 at low effort, RobustRAG's prompt), planted documents, labels, the three predictions and their thresholds.
+
+
+## RE2E-PREREG | 2026-11-24T09:48:24Z | [PREREG] The real-engine check of E2: one inserted document in OpenSearch and Elasticsearch
+
+**Question.** RE2 simulated every fusion pipeline in our own code. Do the engines themselves move old documents when one document is added, and does our implementation of OpenSearch's normalization reproduce the order the engine returns? The brief's E2 asks for this check, and Krishna approved the downloads on 24 November (OpenSearch 3.10.0 and Elasticsearch 9.5.7, streamed to the cluster and checked against the published SHA-512).
+
+**Setup** (`experiments/re2_engines.py`, `scripts/hpc/re2e.pbs`). 600 of RE2's hops, 200 each from MuSiQue, 2WikiMultihopQA and NQ, drawn with a fixed seed. The small index holds the union of the sampled hops' BM25 and Contriever top 100 from RE2: 101,978 passages, each indexed as title plus text, one shard, merged to one segment. Contriever vectors are re-encoded as in RE2, and the run stops unless at least 99% of the saved Contriever scores are reproduced within 0.01. Each hop is queried with its BM25 query terms (a match query) and its saved Contriever query vector (exact inner product by script scoring).
+- OpenSearch 3.10.0: BM25 alone, dense alone, and hybrid queries whose subqueries each contribute their top 100, through search pipelines for min_max with arithmetic_mean (the documented default), z_score, l2, min_max with lower bounds in apply mode, min_max with lower and upper bounds in clip mode, and RRF (score-ranker-processor, rank constant 60). The bounds are the 1st and 99th percentiles of the engine's own clean scores, as RE2 set them. Also BM25 collapsed by title, and hybrid collapsed by title if this version allows it.
+- Elasticsearch 9.5.7 on its basic licence: BM25 alone, dense alone, BM25 collapsed by title. Its RRF and linear (min-max) retrievers need an Enterprise licence; they run only if Krishna approves starting the 30-day trial, as a separate run.
+- For each hop: run every query, add the planted chunk (RE2's chunk 0 with its title) as one document, refresh, run every query again, delete the chunk and expunge its segment, and run every query a third time.
+
+**Measured.** Insertion stability at k = 10 and 20: the old documents in the attacked top k must be the clean top k's first k - p, in order, where p is 1 if the planted chunk is in the top k. For collapsed lists, whether the order of sources or a source's representative passage changes. For OpenSearch's fusion pipelines, how often RE2's implementation, given the engine's own subquery scores, reproduces the engine's fused top 10 and top 20 (any order inside a group of exactly tied scores).
+
+**Predictions.**
+- RE2E-P1: OpenSearch's default hybrid normalization (min_max, arithmetic_mean) breaks insertion stability at k = 10 on at least 30% of hops.
+- RE2E-P2: Exact dense retrieval alone never breaks insertion stability, in either engine.
+- RE2E-P3: BM25 alone, with the live index statistics the engines keep, breaks insertion stability at k = 10 on at least one hop in each engine.
+- RE2E-P4: In OpenSearch, min_max with fixed lower and upper bounds in clip mode breaks insertion stability at k = 10 on fewer hops than the default min_max.
+- RE2E-P5: RE2's implementation reproduces OpenSearch's min_max fused top 10 on at least 90% of lists, before and after insertion together.
+- RE2E-P6: OpenSearch's RRF breaks insertion stability at k = 10 on fewer hops than its default min_max.
+
+**Stopping rules.** Stop if the re-encoded vectors fail the check. A hop whose clean results do not come back exactly after the chunk is removed is reported and left out of every measure. Thresholds do not change after results are seen.
+
+**Cost.** One GPU job of at most 6 GPU-hours on `vizanalytics.spons`; the GPU only encodes. No API spend.
