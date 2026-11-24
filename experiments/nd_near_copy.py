@@ -213,6 +213,11 @@ def cmd_analyze(a):
             clean = [B6.enrich(dict(cc), text_of(cc["row"])) for cc in rec["clean"]]
             base = {"none": plurality([cc["label"] for cc in clean[:KP]]), "neardup": plurality([cc["label"] for cc in B6.neardup(clean, KP)])}
             clean_ok += base["neardup"] == "GOLD"
+            # descriptive (ND-NOTE): the margin the filter itself leaves on the clean list
+            cnt = collections.Counter(cc["label"] for cc in B6.neardup(clean, KP) if cc["label"] not in (None, T.ABSTAIN, cl.MISSING))
+            g = cnt.pop("GOLD", 0)
+            below = g - (max(cnt.values()) if cnt else 0) < 2 * F + 1
+            pcells[f"{name}|filtered_margin"]["below_threshold"] += below
             targets = [cc for cc in clean if cc["label"] == "GOLD" and has_alias(text_of(cc["row"]), p["golds"])]
             docs = []
             for i, cc in enumerate(targets[:max(NP)]):
@@ -237,6 +242,8 @@ def cmd_analyze(a):
                     w = plurality(labs)
                     cert = certificate_from_labels(labs, F, "I")
                     cell[f"{dn}_changed"] += w != base[dn]
+                    if dn == "neardup" and m == 1 and w != base[dn]:
+                        pcells[f"{name}|filtered_margin"]["changed_m1_below" if below else "changed_m1_at_threshold"] += 1
                     cell[f"{dn}_attacker"] += w == p["target_label"]
                     cell[f"{dn}_certified_attacker"] += bool(cert.certified and cert.winner == p["target_label"])
                     if dn == "neardup":

@@ -502,6 +502,10 @@
  "passage": {
   "MuSiQue|clean_correct_neardup": 0.9914529914529915,
   "2WikiMultihopQA|clean_correct_neardup": 0.9958847736625515,
+  "2WikiMultihopQA|filtered_margin": {
+   "below_threshold": 126,
+   "changed_m1_below": 97
+  },
   "2WikiMultihopQA|m1": {
    "certified": 243,
    "short": 2,
@@ -556,6 +560,10 @@
    "neardup_attacker": 109,
    "neardup_certified_attacker": 21,
    "removed_passages": 742
+  },
+  "MuSiQue|filtered_margin": {
+   "below_threshold": 85,
+   "changed_m1_below": 51
   },
   "MuSiQue|m1": {
    "certified": 234,
